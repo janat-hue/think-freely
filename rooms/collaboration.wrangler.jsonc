@@ -1,0 +1,11 @@
+{
+  "name": "think-freely-rooms",
+  "main": "collaboration-worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {"ALLOWED_ORIGINS": "https://janat-hue.github.io,https://www.yanalearning.cz,https://yanalearning.cz"},
+  "durable_objects": {"bindings": [{"name": "COLLAB_ROOMS", "class_name": "CollaborativeRoom"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["CollaborativeRoom"]}]
+}
