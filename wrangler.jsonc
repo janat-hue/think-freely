@@ -1,5 +1,5 @@
 {
-  "name": "think-freely",
+  "name": "think-freely-pilot",
   "main": "rooms/worker.js",
   "compatibility_date": "2026-11-29",
   "workers_dev": true,
