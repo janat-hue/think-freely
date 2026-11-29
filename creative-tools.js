@@ -61,6 +61,40 @@ const purpose=E('select',{'aria-label':'Language focus'});['All','Describe','Act
 function addWord(w){let t=$('story'),a=t.selectionStart,z=t.selectionEnd;let prefix=a>0&&!/\s/.test(t.value[a-1])?' ':'';t.setRangeText(prefix+w+' ',a,z,'end');t.focus()}
 function renderSupport(v){$('language').value=$('supportLevel').value=v;let box=$('support');box.hidden=purpose.hidden=v==='none';box.replaceChildren();if(!bank[v])return;for(let [name,items] of bank[v]){if(purpose.value!=='All'&&purpose.value!==name)continue;let group=E('section',{class:'wordGroup'});group.append(E('h3',{},name));let words=E('div',{class:name==='Examples'?'content':'words'});for(let w of items.split('|')){if(name==='Examples')words.append(E('p',{class:'supportExample'},w));else words.append(B(w,()=>addWord(w)))}group.append(words);box.append(group)}}
 $('language').onchange=e=>{renderSupport(e.target.value);$('supportDetails').open=e.target.value!=='none'};$('supportLevel').onchange=e=>renderSupport(e.target.value);purpose.onchange=()=>renderSupport($('supportLevel').value);
+// Word-based scene composition: a deliberately limited local language-to-object mapping.
+const wordField=E('section',{class:'exchange','aria-labelledby':'wordCreateTitle'});
+wordField.append(E('h3',{id:'wordCreateTitle'},'Create with words'));
+const input=E('textarea',{rows:'3','aria-label':'Describe what you imagine in English',placeholder:'A solitary figure beneath a tree in a misty valley…'});
+const result=E('p',{class:'status',role:'status'});
+const sceneWords={blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
+const tokenize=t=>t.toLowerCase().match(/[a-z]+(?:-[a-z]+)*/g)||[];
+function matches(t,phrase){return new RegExp('(?:^|[^a-z])'+phrase.replace(/[.*+?^\${}()|[\]\\]/g,'\\// Real-life creative exchange')+'(?:s|es)?(?=$|[^a-z])','i').test(t)}
+const positions=['middle-center','middle-left','middle-right','bottom-left','bottom-right','top-left','top-right','bottom-center','top-center'];
+const sky=new Set(['sun','moon','star','cloud','rain','snow','rainbow','bird']);
+function buildFromWords(){
+ let t=input.value.trim();if(!t){result.textContent='Write an idea first, or add objects yourself.';return}
+ let candidates=Object.entries(sceneWords).filter(([k,words])=>words.split(' ').some(w=>matches(t,w)));
+ let scene=candidates[0]?.[0],found=[],recognized=new Set();
+ for(let [kind,label,glyph,aliases] of Object.values(groups).flat()){
+  let terms=[label.toLowerCase(),kind,...aliases.split(' ')].filter(Boolean);
+  if(terms.some(w=>matches(t,w))){found.push({kind,label});for(let w of terms)if(matches(t,w))tokenize(w).forEach(x=>recognized.add(x))}
+ }
+ if(scene)for(let w of sceneWords[scene].split(' '))if(matches(t,w))tokenize(w).forEach(x=>recognized.add(x));
+ // Prefer the selected background to an identical generic object only if no other explicit object request.
+ if(!scene&&!found.length){result.textContent='No matching picture elements yet. Keep your idea in words, search the library or add your own marks.';return}
+ const placed=found.map((o,i)=>({kind:o.kind,position:sky.has(o.kind)?['top-right','top-left','top-center'][i%3]:positions[i%positions.length]}));
+ // A few spatial phrases can refine the position of the first matching subject.
+ if(placed.length>1&&/\b(?:under|beneath|below)\b/i.test(t)){placed[0].position='bottom-center';placed[1].position='middle-center'}
+ if(placed.length>1&&/\b(?:beside|next to|alongside)\b/i.test(t)){placed[0].position='middle-left';placed[1].position='middle-center'}
+ change(()=>{if(scene){state.scene=scene;delete state.reference}state.objects.push(...placed)},'Scene elements added. Undo restores your previous canvas.');
+ $('visualNote').value=t;
+ let shown=[...(scene?[scene]:[]),...found.map(o=>o.label)];
+ result.textContent='Added: '+shown.join(', ')+'. This is a starting point, not AI image generation. Actions, mood and details may not be represented; move or add objects to develop your idea.';
+}
+wordField.append(input,B('Build a scene',buildFromWords),result);
+$('createPanel').insertBefore(wordField,$('createPanel').firstElementChild.nextSibling);
+const useWords=B('Use words',()=>{panel('createPanel');input.focus()});$('createToggle').before(useWords);
+
 // Real-life creative exchange, no accounts or automatic upload.
 $('shareToggle').textContent='Share & continue';$('shareWords').checked=false;
 const exchange=E('section',{class:'exchange','aria-labelledby':'exchangeTitle'});
