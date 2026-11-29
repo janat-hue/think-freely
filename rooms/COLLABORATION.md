@@ -1,6 +1,6 @@
 # Shared rooms and silent debate
 
-This addition is prepared on a feature branch. It is not deployed. The existing production health-check Worker, isolated adult pilot and GitHub Pages application remain in place until this branch is reviewed and integrated.
+The separate room service has been deployed at https://think-freely-rooms.jana-tabaskova.workers.dev . Its public health endpoint reports configured=true after the owner saved the host creation secret. The personal application points to this origin; the original health-check Worker and isolated adult pilot remain separate.
 
 ## Experience
 
@@ -46,6 +46,6 @@ Active contents expire after two hours or are removed on host close. Expired/clo
 
 Verification in this change: all 23 model/router tests passed, JavaScript syntax checks passed, and Wrangler 4.169.1 bundled the new Worker in a dry run. A browser check confirmed that the disconnected room panel opens/closes, original writing persists and Board tools still opens.
 
-The local workerd smoke test could not start: this environment returned `uv_interface_addresses ... Unknown system error 1`. Consequently a connected two-browser room check is still outstanding. Real Cloudflare deployment, two physical devices, iOS Safari, microphone regression and assistive technology testing must be reported separately. No WCAG certification is claimed. New controls use the app’s shared variables, labels, focus styles and responsive layout. English is retained as in the existing application; the Learning Menu’s separate multilingual wrapper is unchanged.
+The local workerd smoke test could not start: this environment returned `uv_interface_addresses ... Unknown system error 1`. The owner then deployed the actual service. Live HTTP checks confirmed configured=true, the expected GitHub Pages CORS headers, and an expected room-not-found response through the Durable Object binding. A two-participant live room test still requires a host-created room; the private creation key was not requested or read by the agent. Two physical devices, iOS Safari, microphone regression and assistive technology testing remain outstanding. No WCAG certification is claimed. New controls use the app’s shared variables, labels, focus styles and responsive layout. English is retained as in the existing application; the Learning Menu’s separate multilingual wrapper is unchanged.
 
 Official implementation references: https://developers.cloudflare.com/durable-objects/api/alarms/ and https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/ .
