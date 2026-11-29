@@ -1,6 +1,9 @@
 /* Optional collaboration panel. Existing drawing, audio and exports remain local. */
 (() => {
   'use strict';
+  // Entry selection controls visibility; the server still requires the owner's key.
+  const roomEntry = new URLSearchParams(location.search).get('rooms');
+  if (!['host', 'join'].includes(roomEntry)) return;
   const make = (tag, text = '', attrs = {}) => {
     const node = document.createElement(tag); node.textContent = text;
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -22,8 +25,8 @@
   document.head.append(css);
   let session = null, snapshot = null, revision = null, parent = null, busy = false, pendingId = null, timer = null, refreshing = false, generation = 0, ended = false;
   const panel = make('section', '', {id: 'sharedRoomPanel', class: 'shared-room', hidden: '', 'aria-label': 'Shared room'});
-  const title = make('h2', 'Shared room', {tabindex: '-1'});
-  const toggle = button('Shared room', () => {
+  const title = make('h2', roomEntry === 'host' ? 'My room controls' : 'Join an invited room', {tabindex: '-1'});
+  const toggle = button(roomEntry === 'host' ? 'My rooms' : 'Invited room', () => {
     panel.hidden = !panel.hidden; toggle.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) { title.focus(); panel.scrollIntoView({block: 'start'}); if (session) refresh(); }
   });
@@ -31,7 +34,7 @@
   document.querySelector('.toptools').append(toggle);
   document.querySelector('.layout').after(panel);
   const closePanel = button('Hide shared room', () => { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); });
-  panel.append(title, make('p', 'Share an idea, read another perspective and respond. Your personal canvas stays yours.'), closePanel);
+  panel.append(title, make('p', roomEntry === 'host' ? 'Personal room controls. Keep your host key to yourself. Invite participants with the guest link and room code only.' : 'Enter the room code shared by your host. You do not need a host key.'), closePanel);
   const status = make('p', '', {class: 'room-status', role: 'status', 'aria-live': 'polite'});
   const say = text => { status.textContent = text; };
   if (!base) {
@@ -56,11 +59,16 @@
   const create = make('button', 'Create room', {type: 'submit', class: 'primary'});
   const planB = make('a', 'Explore silent debate topics in Plan B', {href: 'https://www.yanalearning.cz/lessons/talk-it-through/?mode=silent', target: '_blank', rel: 'noopener noreferrer'});
   createForm.append(make('h3', 'Host a room'), field('Room format', format), field('Topic from Plan B (optional)', presets), field('Topic or question', topic), moderationLabel, make('p', 'Turn approval off for a live written discussion. Participants can then see each other’s contributions immediately.', {class: 'muted'}), field('Private host access key', hostKey), make('p', 'Only the host needs this key. Participants join with the room code.', {class: 'muted'}), create, planB);
-  setup.append(joinForm, createForm);
+  setup.append(roomEntry === 'host' ? createForm : joinForm);
   const live = make('section', '', {hidden: ''}), topicHeading = make('h3'), info = make('p', '', {class: 'muted'});
   const codeDisplay = make('p', '', {class: 'room-code'}), hostControls = make('div', '', {class: 'actions'});
   const refreshButton = button('Refresh room', () => refresh(true));
-  const copyCode = button('Copy room code', async () => { try { await navigator.clipboard.writeText(displayCode(session.code)); say('Room code copied.'); } catch { say('Select the room code above and copy it.'); } });
+  const copyCode = button('Copy guest invitation', async () => {
+    const url = new URL(location.href); url.search = ''; url.hash = ''; url.searchParams.set('rooms', 'join');
+    const invitation = url.href + '\nRoom code: ' + displayCode(session.code);
+    try { await navigator.clipboard.writeText(invitation); say('Guest link and room code copied. Your host key is not included.'); }
+    catch { say('Guest link: ' + url.href + '\nRoom code: ' + displayCode(session.code)); }
+  });
   const pauseButton = button('Pause contributions', () => mutate('pause', {paused: !snapshot?.paused}));
   const closeRoom = button('Close room', async () => {
     if (!confirm('Close this shared room? Its active contents will be removed. Export first if you want to keep a copy.')) return;
@@ -126,7 +134,7 @@
   };
   function endSession() {
     generation++; clearTimeout(timer); session = null; snapshot = null; revision = null; pendingId = null; parent = null;
-    setup.hidden = false; live.hidden = true; board.replaceChildren(); text.value = ''; reflection.value = ''; imageSelected.checked = false; descriptionField.hidden = true; imageDescription.value = ''; code.value = ''; join.focus();
+    setup.hidden = false; live.hidden = true; board.replaceChildren(); text.value = ''; reflection.value = ''; imageSelected.checked = false; descriptionField.hidden = true; imageDescription.value = ''; code.value = ''; (roomEntry === 'host' ? topic : code).focus();
   }
   function setReply(post) {
     parent = post?.id || null; pendingId = null;
@@ -246,4 +254,5 @@
     }
     downloadFile(new Blob(['<!doctype html>\n' + doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),'think-freely-room.html'); say('Approved shared contributions exported.');
   }
+  toggle.click();
 })();
