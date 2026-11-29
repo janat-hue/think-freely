@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   // Entry selection controls visibility; the server still requires the owner's key.
-  const roomEntry = new URLSearchParams(location.search).get('rooms');
-  if (!['host', 'join'].includes(roomEntry)) return;
+  const requestedEntry = new URLSearchParams(location.search).get('rooms');
+  const roomEntry = requestedEntry === 'host' ? 'host' : 'join';
   const make = (tag, text = '', attrs = {}) => {
     const node = document.createElement(tag); node.textContent = text;
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -31,6 +31,17 @@
     if (!panel.hidden) { title.focus(); panel.scrollIntoView({block: 'start'}); if (session) refresh(); }
   });
   toggle.id = 'sharedRoomToggle'; toggle.setAttribute('aria-controls', panel.id); toggle.setAttribute('aria-expanded', 'false');
+  if (roomEntry === 'join') {
+    toggle.textContent = '';
+    toggle.setAttribute('aria-label', 'Join a room');
+    toggle.title = 'Join a room';
+    toggle.style.minWidth = '44px';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const [name, value] of Object.entries({viewBox: '0 0 24 24', width: '22', height: '22', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false'})) svg.setAttribute(name, value);
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', 'M14 7a5 5 0 1 0 0 6h3v3h3v-3h2V7h-8ZM7 10h.01');
+    svg.append(path); toggle.append(svg);
+  }
   document.querySelector('.toptools').append(toggle);
   document.querySelector('.layout').after(panel);
   const closePanel = button('Hide shared room', () => { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); });
@@ -254,5 +265,5 @@
     }
     downloadFile(new Blob(['<!doctype html>\n' + doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),'think-freely-room.html'); say('Approved shared contributions exported.');
   }
-  toggle.click();
+  if (['host', 'join'].includes(requestedEntry)) toggle.click();
 })();
