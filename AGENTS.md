@@ -8,7 +8,7 @@ Visible Evidence of Thinking is the project author's own evolving pedagogical mo
 - Support drawing, movable objects, shapes, free composition, English vocabulary, natural sentence construction and storytelling. Offer optional A1–C1 scaffolding, written or recorded expression, voluntary snapshots and export/share.
 - No scores, rankings, timers, reward loops, forced progression, compulsory reflection, mascots or generic AI slogans.
 - Inclusive by default: keyboard and touch alternatives, meaningful labels, visible focus, sufficient contrast, zoom/reflow, reduced motion, nonvisual/text-based alternatives to drawing, and adjustable optional support. WCAG 2.2 AA is a target, not a certification.
-- Silence by default. Optional calm or encouraging original or appropriately licensed music with volume and stop controls. Pause music during voice recording. Record provenance and licensing of assets.
+- Silence by default. Background music is currently removed because it was distracting. Do not reintroduce it without author approval of sound quality, licensing and reliable playback. Retain voice recording, playback and export. Any future music must be opt-in, have independent volume and stop controls, and pause during voice recording.
 - No mandatory accounts, paid APIs, subscriptions or unnecessary personal data collection. Student work remains local unless the student explicitly exports or shares it. No public student submissions by default.
 - Keep the Learning Menu integration at https://www.yanalearning.cz/ and the personal GitHub namespace janat-hue separate from school accounts.
 
