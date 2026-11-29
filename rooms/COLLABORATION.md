@@ -4,7 +4,11 @@ The separate room service has been deployed at https://think-freely-rooms.jana-t
 
 ## Experience
 
-The personal canvas, drawing tools, undo/redo, audio recording, editable projects and existing exports remain unchanged. A separate Shared room panel supports:
+The personal canvas, drawing tools, undo/redo, audio recording, editable projects and existing exports remain unchanged. Room controls are absent from the public application menu. The owner opens `?rooms=host` to create and manage rooms. Participants receive only `?rooms=join` and a room code; their screen has no room-creation form or host-key input. The host key is never copied into an invitation.
+
+These URLs separate the interfaces, not server permissions: an unlisted host URL is not itself an authentication mechanism. Creating a room still requires the private host key already enforced by the Worker. The frontend and its source remain public, while room contents require their room-specific capabilities.
+
+The separate room panel supports:
 
 - Host chooses shared creations or silent debate, writes a question or selects one of Jana Tabášková’s original Plan B prompts.
 - Host creates a room with a private host access key; participants enter the displayed 12-character invitation code, without accounts or names.
