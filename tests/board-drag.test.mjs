@@ -6,13 +6,14 @@ const source=readFileSync(new URL('../whiteboard-tools.js',import.meta.url),'utf
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 function harness(){
  const handlers={},nodes={},history=[];
- const c={W:960,H:720,mode:'boardMove',drag:null,active:null,selected:-1,state:{objects:[{kind:'moon',position:'middle-center'}],boardItems:[],strokes:[]},clone:structuredClone,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),syncEditor(){},update(){},draw(){},notify(){},point:e=>[e.x,e.y],$:id=>nodes[id]||(nodes[id]={value:''}),items:()=>c.state.boardItems,bounds:it=>({x:it.x-50,y:it.y-20,w:100,h:40}),status:{},boardPanel:{},boardToggle:{},textInput:{},canvas:{style:{},setPointerCapture(){},focus(){},addEventListener(name,fn){handlers[name]=fn}}};
+ const c={W:960,H:720,mode:'boardMove',drag:null,active:null,selected:-1,state:{objects:[{kind:'moon',position:'middle-center'}],boardItems:[],strokes:[]},clone:structuredClone,finite:(v,fallback)=>Number.isFinite(Number(v))?Number(v):fallback,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),syncEditor(){},syncSelection(){},update(){},draw(){},notify(){},point:e=>[e.x,e.y],$:id=>nodes[id]||(nodes[id]={value:''}),items:()=>c.state.boardItems,bounds:it=>({x:it.x-50,y:it.y-20,w:100,h:40}),status:{},boardPanel:{},boardToggle:{},textInput:{},canvas:{style:{},setPointerCapture(){},focus(){},addEventListener(name,fn){handlers[name]=fn}}};
  c.change=fn=>{history.push(structuredClone(c.state));fn()};
  vm.createContext(c);
  vm.runInContext(html.slice(html.indexOf('const xy='),html.indexOf('function stamp(')),c);
  vm.runInContext(source.slice(source.indexOf('function objectBounds('),source.indexOf('const placementHelp=')),c);
+ vm.runInContext(source.slice(source.indexOf('function resizeTarget('),source.indexOf('const resizeTools=')),c);
  vm.runInContext(source.slice(source.lastIndexOf("canvas.addEventListener('pointerdown'"),source.indexOf('move.title=')),c);
- const send=(type,x,y,extra={})=>{const e={pointerId:1,button:0,type,x,y,preventDefault(){this.prevented=true},stopImmediatePropagation(){this.stopped=true},...extra};handlers[type](e);return e};
+ const send=(type,x,y,extra={})=>{const e={pointerId:1,button:0,type,x,y,preventDefault(){this.prevented=true},stopImmediatePropagation(){this.stopped=true},stopPropagation(){},...extra};handlers[type](e);return e};
  return {c,send,history};
 }
 test('legacy object can be dragged with mouse or touch; one undo restores the exact original object',()=>{
@@ -59,4 +60,34 @@ test('a later-added worksheet never intercepts an image, note or library object 
  c.state.boardItems=[{type:'image',layer:'paper',x:480,y:360}];
  send('pointerdown',480,360);send('pointermove',600,450);send('pointerup',600,450);
  assert.equal(c.state.objects[0].x,600);assert.equal(c.state.boardItems[0].x,480);
+});
+
+test('resize handle changes scale while preserving position and commits one undo step',()=>{
+ for(const pointerType of ['mouse','touch']){
+  const {c,send,history}=harness();c.active={kind:'object',i:0};const original=structuredClone(c.state);
+  c.beginResize({x:540,y:430,pointerId:1,button:0,pointerType,preventDefault(){},stopPropagation(){}});
+  send('pointermove',600,500,{pointerType});send('pointerup',600,500,{pointerType});
+  assert.equal(c.state.objects[0].scale,2);assert.equal(c.state.objects[0].x,undefined);assert.equal(history.length,1);assert.deepEqual(history[0],original);
+ }
+});
+test('cancelled resizing restores every original property and creates no history',()=>{
+ for(const type of ['pointercancel','lostpointercapture']){
+  const {c,send,history}=harness();c.active={kind:'object',i:0};const original=structuredClone(c.state);
+  c.beginResize({x:540,y:430,pointerId:1,button:0,preventDefault(){},stopPropagation(){}});send('pointermove',600,500);send(type,600,500);
+  assert.deepEqual(c.state,original);assert.equal(history.length,0);
+ }
+});
+test('keyboard resizing is bounded and keeps browser zoom shortcuts available',()=>{
+ const {c,send}=harness();c.active={kind:'object',i:0};send('keydown',0,0,{key:'+'});assert.equal(c.state.objects[0].scale,1.1);
+ send('keydown',0,0,{key:'0'});assert.equal(c.state.objects[0].scale,1);
+ for(let i=0;i<100;i++)send('keydown',0,0,{key:'-'});assert.equal(c.state.objects[0].scale,.2);
+ for(let i=0;i<100;i++)send('keydown',0,0,{key:'+'});assert.equal(c.state.objects[0].scale,5);
+ const e=send('keydown',0,0,{key:'+',ctrlKey:true});assert.equal(e.prevented,undefined);
+});
+test('photos, notes and media cards use the same persistent scale without changing aspect ratio',()=>{
+ for(const type of ['image','note','youtube','web','text']){
+  const {c,send,history}=harness();c.state.boardItems=[{type,x:480,y:360,width:280,ratio:.75,text:'Hello'}];c.active={kind:'board',i:0};
+  c.beginResize({x:620,y:465,pointerId:1,button:0,preventDefault(){},stopPropagation(){}});send('pointermove',690,517.5);send('pointerup',690,517.5);
+  const it=c.state.boardItems[0];assert.equal(it.scale,1.5);assert.equal(it.ratio,.75);assert.equal(it.width,280);assert.equal(it.x,480);assert.equal(it.y,360);assert.equal(history.length,1);assert.equal(JSON.parse(JSON.stringify(c.state)).boardItems[0].scale,1.5);
+ }
 });
