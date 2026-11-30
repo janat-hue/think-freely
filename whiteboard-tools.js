@@ -1,4 +1,4 @@
-/* Optional whiteboard tools for Think Freely. Local-only, no dependencies. */
+/* Optional whiteboard tools for Think Freely. Local artwork and optional media cards. */
 (()=>{
 'use strict';
 const el=(tag,attrs={},text='')=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;return n};
@@ -52,15 +52,15 @@ const addImage=button('Add a picture / photo',()=>file.click());
 const imgCache=new Map(),loading=new Set();
 function getImage(data){if(typeof data!=='string'||!/^data:image\/(?:png|jpeg|webp);base64,/.test(data))return null;if(imgCache.has(data))return imgCache.get(data);if(!loading.has(data)){loading.add(data);const img=new Image();img.onload=()=>{loading.delete(data);imgCache.set(data,img);draw()};img.onerror=()=>loading.delete(data);img.src=data}return null}
 async function addLocalImage(f,at){
- if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>15*1024*1024){status.textContent='Choose PNG, JPEG or WebP under 15 MB.';return}
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>15*1024*1024){status.textContent='Choose PNG, JPEG or WebP under 15 MB.';return false}
  const url=URL.createObjectURL(f);
  try{
   const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
   const c=document.createElement('canvas'),s=Math.min(1,960/img.width,720/img.height);c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   const data=c.toDataURL('image/png'),loaded=new Image();await new Promise((ok,no)=>{loaded.onload=ok;loaded.onerror=no;loaded.src=data});imgCache.set(data,loaded);
   const [x,y]=at||xy(position.value);addItem({type:'image',data,label:(f.name||'Pasted picture').slice(0,120),x,y,width:Math.min(280,300*c.width/c.height),ratio:c.height/c.width});
-  status.textContent='Picture added locally. Drag it on the board.';canvas.focus({preventScroll:true});
- }catch(e){status.textContent='This picture could not be opened.'}finally{URL.revokeObjectURL(url)}
+  status.textContent='Picture added locally. Drag it on the board.';canvas.focus({preventScroll:true});return true;
+ }catch(e){status.textContent='This picture could not be opened.';return false}finally{URL.revokeObjectURL(url)}
 }
 file.onchange=async()=>{const f=file.files[0];file.value='';if(f)await addLocalImage(f)};
 canvas.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='copy'}});
@@ -73,30 +73,55 @@ document.addEventListener('paste',async e=>{
 boardPanel.append(el('h3',{},'Text and pictures'),field('Text to add','boardText',textInput),group,addText,addImage,file,status);
 // Keyboard-accessible editing and positioning.
 const editor=el('section',{class:'content',hidden:'','aria-label':'Edit board items'}),select=el('select',{id:'boardItemSelect'}),edit=el('textarea',{id:'boardEditText',rows:'2',maxlength:'2000'}),editField=field('Edit text','boardEditText',edit),scale=el('input',{type:'number',id:'boardItemSize',min:'14',max:'900',step:'2'}),xInput=el('input',{type:'number',id:'boardX',min:'0',max:'100',step:'1'}),yInput=el('input',{type:'number',id:'boardY',min:'0',max:'100',step:'1'}),desc=el('input',{id:'boardImageDescription',type:'text',maxlength:'300'}),descField=field('Picture description (optional)','boardImageDescription',desc),editColour=el('input',{type:'color',id:'boardEditColour'}),colourField=field('Text colour','boardEditColour',editColour);
+const paper=el('input',{id:'boardPaperLayer',type:'checkbox'}),paperField=el('label',{class:'check'});paperField.append(paper,document.createTextNode(' Draw over this picture (worksheet)'));
 const edits=el('div',{class:'boardGrid'});edits.append(field('Size','boardItemSize',scale),field('Horizontal position (%)','boardX',xInput),field('Vertical position (%)','boardY',yInput),colourField);
+function isText(it){return it.type==='text'||it.type==='note'}
 function selectedItem(){return items()[selected]}
-function syncEditor(){const a=items();editor.hidden=!a.length;if(!a.length){selected=-1;return}selected=clamp(selected,0,a.length-1);select.replaceChildren(...a.map((it,i)=>new Option((i+1)+'. '+(it.type==='text'?String(it.text).replace(/\s+/g,' ').slice(0,45):it.description||it.label||'Picture'),i)));select.value=String(selected);const it=selectedItem();editField.hidden=colourField.hidden=it.type!=='text';descField.hidden=it.type!=='image';edit.value=it.type==='text'?it.text:'';desc.value=it.description||'';scale.min=it.type==='text'?'14':'30';scale.max=it.type==='text'?'100':'900';scale.value=it.type==='text'?it.size:it.width;xInput.value=Math.round(it.x/W*100);yInput.value=Math.round(it.y/H*100);editColour.value=it.color||'#253c42'}
+function syncEditor(){const a=items();editor.hidden=!a.length;if(!a.length){selected=-1;return}selected=clamp(selected,0,a.length-1);select.replaceChildren(...a.map((it,i)=>new Option((i+1)+'. '+(isText(it)?String(it.text).replace(/\s+/g,' ').slice(0,45):it.description||it.label||'Picture'),i)));select.value=String(selected);const it=selectedItem();editField.hidden=colourField.hidden=!isText(it);descField.hidden=paperField.hidden=it.type!=='image';paper.checked=it.layer==='paper';edit.value=isText(it)?it.text:'';desc.value=it.description||'';scale.min=isText(it)?'14':'30';scale.max=isText(it)?'100':'900';scale.value=isText(it)?it.size:it.width;xInput.value=Math.round(it.x/W*100);yInput.value=Math.round(it.y/H*100);editColour.value=it.color||'#253c42'}
 select.onchange=()=>{selected=Number(select.value);syncEditor();setMode('boardMove')};
 function editItem(fn,msg){if(!selectedItem())return;change(()=>fn(selectedItem()),msg)}
-const apply=button('Apply changes',()=>editItem(it=>{it.x=clamp(finite(xInput.value,it.x/W*100),0,100)*W/100;it.y=clamp(finite(yInput.value,it.y/H*100),0,100)*H/100;if(it.type==='text'){it.text=edit.value.trim()||it.text;it.size=clamp(finite(scale.value,it.size),14,100);it.color=editColour.value}else{it.width=clamp(finite(scale.value,it.width),30,900);it.description=desc.value.trim()}},'Board item updated.'));
+const apply=button('Apply changes',()=>editItem(it=>{it.x=clamp(finite(xInput.value,it.x/W*100),0,100)*W/100;it.y=clamp(finite(yInput.value,it.y/H*100),0,100)*H/100;if(isText(it)){it.text=edit.value.trim()||it.text;it.size=clamp(finite(scale.value,it.size),14,100);it.color=editColour.value}else{it.width=clamp(finite(scale.value,it.width),30,900);it.description=desc.value.trim();if(it.type==='image'){if(paper.checked)it.layer='paper';else delete it.layer}}},'Board item updated.'));
 const controls=el('div',{class:'tools'});for(const [label,dx,dy] of [['← Left',-20,0],['↑ Up',0,-20],['↓ Down',0,20],['→ Right',20,0]])controls.append(button(label,()=>editItem(it=>{it.x=clamp(it.x+dx,0,W);it.y=clamp(it.y+dy,0,H)},'Board item moved.')));
 controls.append(button('Duplicate',()=>{if(selectedItem())addItem({...clone(selectedItem()),x:clamp(selectedItem().x+25,0,W),y:clamp(selectedItem().y+25,0,H)})}),button('Remove item',()=>{if(selectedItem())change(()=>items().splice(selected,1),'Board item removed.')}));
-editor.append(el('h3',{},'Move or edit an item'),field('Board item','boardItemSelect',select),editField,descField,edits,apply,controls,el('p',{class:'muted'},'Use Move items to drag objects, text or pictures. Arrow keys move a selected item when the board has focus. These controls also work without dragging.'));
+editor.append(el('h3',{},'Move or edit an item'),field('Board item','boardItemSelect',select),editField,descField,paperField,edits,apply,controls,el('p',{class:'muted'},'Use Move items to drag objects, text or pictures. Arrow keys move a selected item when the board has focus. These controls also work without dragging.'));
 boardPanel.append(editor);
 // Use the original logical coordinates so existing drawings and projects remain compatible.
 // Canvas format changes intentionally scale the entire composition; export matches the chosen format.
-function textLayout(it){const font=clamp(finite(it.size,34),14,100);ctx.font=font+'px system-ui, sans-serif';const maxWidth=W*.84,lines=[];for(const paragraph of String(it.text||'').slice(0,2000).split('\n')){let part='';for(const word of paragraph.split(/\s+/)){let next=part?part+' '+word:word;if(part&&ctx.measureText(next).width>maxWidth){lines.push(part);part=word}else part=next}lines.push(part)}const height=font*1.25,width=Math.min(maxWidth,Math.max(font,...lines.map(t=>ctx.measureText(t).width)));return {font,lines,width,height,total:height*lines.length}}
-function bounds(it){const x=finite(it.x,W/2),y=finite(it.y,H/2);if(it.type==='text'){ctx.save();const l=textLayout(it);ctx.restore();return {x:x-l.width/2,y:y-l.total/2,w:l.width,h:l.total}}const w=clamp(finite(it.width,200),30,900),h=w*clamp(finite(it.ratio,1),.05,20);return {x:x-w/2,y:y-h/2,w,h}}
+function textLayout(it){const font=clamp(finite(it.size,34),14,100);ctx.font=font+'px system-ui, sans-serif';const maxWidth=it.type==='note'?240:W*.84,lines=[];for(const paragraph of String(it.text||'').slice(0,2000).split('\n')){let part='';for(const word of paragraph.split(/\s+/)){let next=part?part+' '+word:word;if(part&&ctx.measureText(next).width>maxWidth){lines.push(part);part=word}else part=next}lines.push(part)}const height=font*1.25,width=Math.min(maxWidth,Math.max(font,...lines.map(t=>ctx.measureText(t).width)));return {font,lines,width,height,total:height*lines.length}}
+function bounds(it){const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),h=w*clamp(finite(it.ratio,1),.05,20);return {x:x-w/2,y:y-h/2,w,h}}
+function drawBoardItem(it){
+ if(!it||!['text','note','image','youtube','web'].includes(it.type))return;
+ ctx.save();const b=bounds(it);
+ if(isText(it)){
+  const l=textLayout(it);
+  if(it.type==='note'){ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.fill)?it.fill:'#fff0af';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#8c805b';ctx.lineWidth=1;ctx.strokeRect(b.x,b.y,b.w,b.h)}
+  ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';ctx.textAlign='center';ctx.textBaseline='middle';l.lines.forEach((t,i)=>ctx.fillText(t,b.x+b.w/2,b.y+(b.h-l.total)/2+l.height*(i+.5),it.type==='note'?240:W*.84));
+ }else if(it.type==='image'){const img=getImage(it.data);if(img)ctx.drawImage(img,b.x,b.y,b.w,b.h)}
+ else{
+  ctx.fillStyle='#f0f1f8';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#4146a1';ctx.lineWidth=2;ctx.strokeRect(b.x,b.y,b.w,b.h);
+  ctx.fillStyle='#22243a';ctx.textAlign='center';ctx.font='22px system-ui, sans-serif';ctx.fillText(it.type==='youtube'?'YouTube video':'Web / embed',it.x,it.y-24,b.w-24);ctx.font='16px system-ui, sans-serif';ctx.fillText(String(it.label||'Media link').slice(0,80),it.x,it.y+12,b.w-24);ctx.fillText(String(it.url||'').slice(0,110),it.x,it.y+42,b.w-24);
+ }
+ ctx.restore();
+}
 const baseDraw=draw;
-draw=function(){const [w,h]=formats[state.format]||formats.classic;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}canvas.style.setProperty('--board-ratio',w+'/'+h);canvas.style.setProperty('--board-aspect',String(w/h));ctx.setTransform(w/W,0,0,h/H,0,0);baseDraw();for(const it of items()){if(!it||!['text','image'].includes(it.type))continue;ctx.save();const b=bounds(it);if(it.type==='text'){const l=textLayout(it);ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';ctx.textAlign='center';ctx.textBaseline='middle';l.lines.forEach((t,i)=>ctx.fillText(t,b.x+b.w/2,b.y+l.height*(i+.5),W*.84))}else{const img=getImage(it.data);if(img)ctx.drawImage(img,b.x,b.y,b.w,b.h)}ctx.restore()}};
-const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();if(items().length){$('description').textContent+=' Board items: '+items().map(it=>it.type==='text'?'Text: '+it.text:(it.description||it.label||'Picture')).join('; ')+'.'}};
+draw=function(){
+ const [w,h]=formats[state.format]||formats.classic;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ canvas.style.setProperty('--board-ratio',w+'/'+h);canvas.style.setProperty('--board-aspect',String(w/h));ctx.setTransform(w/W,0,0,h/H,0,0);
+ baseDraw();
+ // Worksheet pages sit below ink; other items retain their original ordering.
+ if(items().some(it=>it.layer==='paper')){background();for(const it of items().filter(it=>it.layer==='paper'))drawBoardItem(it);state.objects.forEach(stamp);ctx.drawImage(ink,0,0)}
+ for(const it of items().filter(it=>it.layer!=='paper'))drawBoardItem(it);
+ document.dispatchEvent(new Event('thinkfreely:boardrender'));
+};
+const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();if(items().length){$('description').textContent+=' Board items: '+items().map(it=>isText(it)?'Text: '+it.text:(it.description||it.label||'Picture')).join('; ')+'.'}};
 function objectBounds(o){const [x,y]=objectPoint(o);if(o.kind==='tree')return {x:x-60,y:y-90,w:120,h:155};return {x:x-60,y:y-72,w:120,h:144}}
 function target(ref){return ref?.kind==='object'?state.objects[ref.i]:ref?.kind==='board'?items()[ref.i]:null}
 function targetPoint(ref){const it=target(ref);return ref.kind==='object'?objectPoint(it):[it.x,it.y]}
 function hit(p){
  const contains=b=>p[0]>=b.x-8&&p[0]<=b.x+b.w+8&&p[1]>=b.y-8&&p[1]<=b.y+b.h+8;
- for(let i=items().length-1;i>=0;i--)if(contains(bounds(items()[i])))return {kind:'board',i};
+ for(let i=items().length-1;i>=0;i--)if(items()[i].layer!=='paper'&&contains(bounds(items()[i])))return {kind:'board',i};
  for(let i=state.objects.length-1;i>=0;i--)if(contains(objectBounds(state.objects[i])))return {kind:'object',i};
+ for(let i=items().length-1;i>=0;i--)if(items()[i].layer==='paper'&&contains(bounds(items()[i])))return {kind:'board',i};
  return null;
 }
 function selectTarget(ref){
@@ -104,6 +129,7 @@ function selectTarget(ref){
  if(ref?.kind==='board'){selected=ref.i;syncEditor()}
  else if(ref?.kind==='object')$('placedObject').value=String(ref.i);
 }
+function beginDrag(ref,e){if(drag||e.button>0)return;e.preventDefault();selectTarget(ref);const [x,y]=targetPoint(ref);drag={id:e.pointerId,ref,start:point(e),x,y,original:clone(target(ref))};canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});canvas.style.cursor='grabbing'}
 function moveTarget(ref,x,y,message){const it=target(ref);if(!it)return;change(()=>{it.x=clamp(x,0,W);it.y=clamp(y,0,H)},message)}
 const placementHelp=el('details',{class:'boardPlacementHelp'});placementHelp.append(el('summary',{},'Place without dragging (optional)'),el('label',{for:'position'},'Starting position'),$('position'));
 $('addObject').parentElement.after(placementHelp);
@@ -118,7 +144,7 @@ canvas.addEventListener('pointerdown',e=>{
  if(mode==='boardText'){e.stopImmediatePropagation();e.preventDefault();if(e.button>0)return;textPoint=point(e);boardPanel.hidden=false;boardToggle.setAttribute('aria-expanded','true');textInput.focus();textInput.scrollIntoView({block:'nearest'});status.textContent='Text position selected. Type your text, then choose Add text to board.';return}
  if(mode!=='boardMove')return;e.stopImmediatePropagation();e.preventDefault();if(drag||e.button>0)return;
  const p=point(e),ref=hit(p);if(!ref){active=null;notify('Choose an object, text block or picture to move.');return}
- selectTarget(ref);const [x,y]=targetPoint(ref);drag={id:e.pointerId,ref,start:p,x,y,original:clone(target(ref))};canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});canvas.style.cursor='grabbing';
+ beginDrag(ref,e);
 },true);
 canvas.addEventListener('pointermove',e=>{
  if(mode!=='boardMove'&&!drag)return;e.stopImmediatePropagation();
@@ -139,5 +165,14 @@ canvas.addEventListener('keydown',e=>{
 move.title='Drag objects, text or pictures. Select an item, then use arrow keys on the board for precise movement.';
 const moveHelp=el('p',{class:'muted',id:'moveHelp'},'Move items: drag objects, text or pictures. You can also drop or paste a picture onto the board.');$('stage').before(moveHelp);canvas.setAttribute('aria-describedby','moveHelp');
 $('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}});
+window.ThinkFreelyBoard=Object.freeze({
+ add:addItem,items,bounds,redraw:()=>draw(),image:addLocalImage,
+ select:i=>{selectTarget({kind:'board',i});setMode('boardMove');canvas.focus({preventScroll:true})},
+ drag:(i,e)=>{setMode('boardMove');beginDrag({kind:'board',i},e)},
+ edit:(i,fn)=>{if(items()[i])change(()=>fn(items()[i]),'Board item updated.')},
+ readyImage:async data=>{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=data});imgCache.set(data,img)},
+ position:()=>xy(position.value),
+ stopGesture:()=>{if(drag)endDrag({pointerId:drag.id,type:'pointercancel',stopImmediatePropagation(){}})}
+});
 update();
 })();

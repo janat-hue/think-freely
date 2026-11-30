@@ -51,3 +51,12 @@ test('move mode suppresses strokes on empty space; drawing mode retains its orig
  const {c,send,history}=harness();assert.equal(send('pointerdown',30,30).stopped,true);assert.equal(history.length,0);
  c.mode='pen';assert.equal(send('pointerdown',480,360).stopped,undefined);assert.equal(c.drag,null);
 });
+
+test('a later-added worksheet never intercepts an image, note or library object drawn above it',()=>{
+ const {c,send}=harness();c.state.boardItems=[{type:'image',x:480,y:360},{type:'image',layer:'paper',x:480,y:360}];
+ send('pointerdown',480,360);send('pointermove',550,420);send('pointerup',550,420);
+ assert.equal(c.state.boardItems[0].x,550);assert.equal(c.state.boardItems[1].x,480);
+ c.state.boardItems=[{type:'image',layer:'paper',x:480,y:360}];
+ send('pointerdown',480,360);send('pointermove',600,450);send('pointerup',600,450);
+ assert.equal(c.state.objects[0].x,600);assert.equal(c.state.boardItems[0].x,480);
+});
