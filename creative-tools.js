@@ -68,16 +68,21 @@ Object.assign(groups,{
  'Clothes & accessories':[['coat','Coat','🧥','jacket warm'],['shirt','T-shirt','👕','top clothing'],['jeans','Jeans','👖','trousers pants'],['dress','Dress','👗','clothes'],['shoe','Shoe','👟','trainer sneaker'],['hat','Hat','👒','sunhat'],['cap','Cap','🧢','baseball hat'],['scarf','Scarf','🧣','winter warm'],['gloves','Gloves','🧤','hands winter'],['glasses','Glasses','👓','spectacles']],
  'Garden & beach':[['rose','Rose','🌹','flower garden'],['sunflower','Sunflower','🌻','flower yellow'],['cactus','Cactus','🌵','plant desert'],['palm','Palm tree','🌴','tropical beach'],['seedling','Seedling','🌱','plant grow'],['rock','Rock','🪨','stone pebble'],['shell','Shell','🐚','seashell sea'],['bucket','Bucket','🪣','water sand garden'],['beach-umbrella','Beach umbrella','⛱️','shade seaside'],['kite','Kite','🪁','wind flying']]
 });
+const seasonal=window.ThinkFreelySeasonal;
+if(seasonal){Object.assign(groups,seasonal.groups);groups.People=seasonal.people}
+const seasonalKinds=new Set(Object.values(seasonal?.groups||{}).flat().map(x=>x[0]));
 const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
-const originalStamp=stamp;stamp=function(o){let item=om[o.kind];if(!item?.[2])return originalStamp(o);let [x,y]=objectPoint(o);ctx.save();ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],x,y);ctx.restore()};
+const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y);if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y);if(!item?.[2])return originalStamp(o);ctx.save();ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],x,y);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement,cat=E('select',{'aria-label':'Object category'}),search=E('input',{type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{class:'muted',role:'status'});cat.append(new Option('All categories',''));Object.keys(groups).forEach(k=>cat.append(new Option(k,k)));field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
 galleryDetails.append(gallerySummary,gallery);field.insertBefore(galleryDetails,tools);
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
 function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value))}
 obj.addEventListener('change',syncGallery);
-function populate(){gallery.replaceChildren();let q=search.value.trim().toLowerCase(),prev=obj.value;obj.replaceChildren();let count=0;for(let [category,items] of Object.entries(groups)){if(cat.value&&cat.value!==category)continue;let found=items.filter(x=>(x.join(' ')+' '+category).toLowerCase().includes(q));if(!found.length)continue;let og=E('optgroup',{label:category});for(let [id,label,glyph] of found){og.append(new Option(label+(glyph?' '+glyph:''),id));
-const tile=B('',()=>{obj.value=id;syncGallery();objStatus.textContent=label+' selected. Choose Add, then drag it on the board.'});tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);tile.setAttribute('aria-pressed','false');tile.append(E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇'),E('span',{},label));gallery.append(tile);count++}obj.append(og)}if([...obj.options].some(o=>o.value===prev))obj.value=prev;syncGallery();gallerySummary.textContent='Object gallery ('+count+')';$('addObject').disabled=!count;objStatus.textContent=count?count+' objects available':'No matching objects. Try another word.'}
+function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
+function objectPreview(id,glyph){if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
+function populate(){gallery.replaceChildren();let q=normaliseSearch(search.value.trim()),prev=obj.value;obj.replaceChildren();let count=0;for(let [category,items] of Object.entries(groups)){if(cat.value&&cat.value!==category)continue;let found=items.filter(x=>normaliseSearch(x.join(' ')+' '+category).includes(q));if(!found.length)continue;let og=E('optgroup',{label:category});for(let [id,label,glyph] of found){og.append(new Option(label+(glyph&&!glyph.startsWith('@')?' '+glyph:''),id));
+const tile=B('',()=>{obj.value=id;syncGallery();objStatus.textContent=label+' selected. Choose Add, then drag it on the board.'});tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);tile.setAttribute('aria-pressed','false');tile.append(objectPreview(id,glyph),E('span',{},label));gallery.append(tile);count++}obj.append(og)}if([...obj.options].some(o=>o.value===prev))obj.value=prev;syncGallery();gallerySummary.textContent='Object gallery ('+count+')';$('addObject').disabled=!count;objStatus.textContent=count?count+' objects available':'No matching objects. Try another word.'}
 cat.onchange=populate;search.oninput=populate;populate();
 // Optional differentiated vocabulary and discourse support.
 const wordButton=B('Words & sentences',()=>{panel('storyPanel');$('supportDetails').open=true;$('supportLevel').focus()});$('tellToggle').after(wordButton);
@@ -121,12 +126,19 @@ const tokenize=t=>t.toLowerCase().match(/[a-z]+(?:-[a-z]+)*/g)||[];
 function matches(t,phrase){return new RegExp('(?:^|[^a-z])'+phrase.replace(/[.*+?^\${}()|[\]\\]/g,'\\// Real-life creative exchange')+'(?:s|es)?(?=$|[^a-z])','i').test(t)}
 const positions=['middle-center','middle-left','middle-right','bottom-left','bottom-right','top-left','top-right','bottom-center','top-center'];
 const sky=new Set(['sun','moon','star','cloud','rain','snow','rainbow','bird']);
+function sceneObjectTerms(kind,label,aliases){
+ // Search tags group objects by season; they must not insert a whole season
+ // or every person when a learner asks for one figure.
+ if(seasonal?.figures[kind]){const original={person:'figure human woman man individual',child:'kid girl boy youngster',adult:'grown-up','older-person':'elderly senior','wheelchair-user':'wheelchair',friends:'companions friendship',family:'relatives',traveller:'wanderer pedestrian explorer'};return [label.toLowerCase(),kind,...(original[kind]||'').split(' ')].filter(Boolean)}
+ if(seasonalKinds.has(kind))return [label.toLowerCase(),kind];
+ return [label.toLowerCase(),kind,...aliases.split(' ')].filter(Boolean);
+}
 function buildFromWords(){
  let t=input.value.trim();if(!t){result.textContent='Write an idea first, or add objects yourself.';return}
  let candidates=Object.entries(sceneWords).filter(([k,words])=>words.split(' ').some(w=>matches(t,w)));
  let scene=candidates[0]?.[0],found=[],recognized=new Set();
  for(let [kind,label,glyph,aliases] of Object.values(groups).flat()){
-  let terms=[label.toLowerCase(),kind,...aliases.split(' ')].filter(Boolean);
+  let terms=sceneObjectTerms(kind,label,aliases);
   if(terms.some(w=>matches(t,w))){found.push({kind,label});for(let w of terms)if(matches(t,w))tokenize(w).forEach(x=>recognized.add(x))}
  }
  if(scene)for(let w of sceneWords[scene].split(' '))if(matches(t,w))tokenize(w).forEach(x=>recognized.add(x));
