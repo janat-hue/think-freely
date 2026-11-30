@@ -88,10 +88,11 @@ boardPanel.append(editor);
 // Use the original logical coordinates so existing drawings and projects remain compatible.
 // Canvas format changes intentionally scale the entire composition; export matches the chosen format.
 function textLayout(it){const font=clamp(finite(it.size,34),14,100);ctx.font=font+'px system-ui, sans-serif';const maxWidth=it.type==='note'?240:W*.84,lines=[];for(const paragraph of String(it.text||'').slice(0,2000).split('\n')){let part='';for(const word of paragraph.split(/\s+/)){let next=part?part+' '+word:word;if(part&&ctx.measureText(next).width>maxWidth){lines.push(part);part=word}else part=next}lines.push(part)}const height=font*1.25,width=Math.min(maxWidth,Math.max(font,...lines.map(t=>ctx.measureText(t).width)));return {font,lines,width,height,total:height*lines.length}}
-function bounds(it){const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),h=w*clamp(finite(it.ratio,1),.05,20);return {x:x-w/2,y:y-h/2,w,h}}
+function baseBounds(it){const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),h=w*clamp(finite(it.ratio,1),.05,20);return {x:x-w/2,y:y-h/2,w,h}}
+function bounds(it){const b=baseBounds(it),s=itemScale(it),x=finite(it.x,W/2),y=finite(it.y,H/2);return {x:x+(b.x-x)*s,y:y+(b.y-y)*s,w:b.w*s,h:b.h*s}}
 function drawBoardItem(it){
  if(!it||!['text','note','image','youtube','web'].includes(it.type))return;
- ctx.save();const b=bounds(it);
+ ctx.save();const s=itemScale(it),cx=finite(it.x,W/2),cy=finite(it.y,H/2);ctx.translate(cx,cy);ctx.scale(s,s);ctx.translate(-cx,-cy);const b=baseBounds(it);
  if(isText(it)){
   const l=textLayout(it);
   if(it.type==='note'){ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.fill)?it.fill:'#fff0af';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#8c805b';ctx.lineWidth=1;ctx.strokeRect(b.x,b.y,b.w,b.h)}
@@ -114,7 +115,7 @@ draw=function(){
  document.dispatchEvent(new Event('thinkfreely:boardrender'));
 };
 const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();if(items().length){$('description').textContent+=' Board items: '+items().map(it=>isText(it)?'Text: '+it.text:(it.description||it.label||'Picture')).join('; ')+'.'}};
-function objectBounds(o){const [x,y]=objectPoint(o);if(o.kind==='tree')return {x:x-60,y:y-90,w:120,h:155};return {x:x-60,y:y-72,w:120,h:144}}
+function objectBounds(o){const [x,y]=objectPoint(o),s=itemScale(o);if(o.kind==='tree')return {x:x-60*s,y:y-90*s,w:120*s,h:155*s};return {x:x-60*s,y:y-80*s,w:120*s,h:150*s}}
 function target(ref){return ref?.kind==='object'?state.objects[ref.i]:ref?.kind==='board'?items()[ref.i]:null}
 function targetPoint(ref){const it=target(ref);return ref.kind==='object'?objectPoint(it):[it.x,it.y]}
 function hit(p){
@@ -128,6 +129,7 @@ function selectTarget(ref){
  active=ref;
  if(ref?.kind==='board'){selected=ref.i;syncEditor()}
  else if(ref?.kind==='object')$('placedObject').value=String(ref.i);
+ syncSelection();
 }
 function beginDrag(ref,e){if(drag||e.button>0)return;e.preventDefault();selectTarget(ref);const [x,y]=targetPoint(ref);drag={id:e.pointerId,ref,start:point(e),x,y,original:clone(target(ref))};canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});canvas.style.cursor='grabbing'}
 function moveTarget(ref,x,y,message){const it=target(ref);if(!it)return;change(()=>{it.x=clamp(x,0,W);it.y=clamp(y,0,H)},message)}
@@ -143,27 +145,51 @@ select.addEventListener('change',()=>selectTarget({kind:'board',i:Number(select.
 canvas.addEventListener('pointerdown',e=>{
  if(mode==='boardText'){e.stopImmediatePropagation();e.preventDefault();if(e.button>0)return;textPoint=point(e);boardPanel.hidden=false;boardToggle.setAttribute('aria-expanded','true');textInput.focus();textInput.scrollIntoView({block:'nearest'});status.textContent='Text position selected. Type your text, then choose Add text to board.';return}
  if(mode!=='boardMove')return;e.stopImmediatePropagation();e.preventDefault();if(drag||e.button>0)return;
- const p=point(e),ref=hit(p);if(!ref){active=null;notify('Choose an object, text block or picture to move.');return}
+ const p=point(e),ref=hit(p);if(!ref){active=null;syncSelection();notify('Choose an object, text block or picture to move.');return}
  beginDrag(ref,e);
 },true);
 canvas.addEventListener('pointermove',e=>{
  if(mode!=='boardMove'&&!drag)return;e.stopImmediatePropagation();
  if(!drag){canvas.style.cursor=hit(point(e))?'grab':'default';return}
- if(e.pointerId!==drag.id)return;e.preventDefault();const p=point(e),it=target(drag.ref);if(!it)return;it.x=clamp(drag.x+p[0]-drag.start[0],0,W);it.y=clamp(drag.y+p[1]-drag.start[1],0,H);draw();
+ if(e.pointerId!==drag.id)return;e.preventDefault();const p=point(e),it=target(drag.ref);if(!it)return;if(drag.resize){resizeFromPoint(drag,p,it);draw();return}it.x=clamp(drag.x+p[0]-drag.start[0],0,W);it.y=clamp(drag.y+p[1]-drag.start[1],0,H);draw();
 },true);
 function endDrag(e){
  if(!drag||e.pointerId!==drag.id)return;e.stopImmediatePropagation();const d=drag;drag=null;const it=target(d.ref);canvas.style.cursor='grab';if(!it)return;
- const x=it.x,y=it.y;for(const k of Object.keys(it))delete it[k];Object.assign(it,d.original);
+ const x=it.x,y=it.y,scale=itemScale(it);for(const k of Object.keys(it))delete it[k];Object.assign(it,d.original);
  if(e.type==='pointercancel'||e.type==='lostpointercapture'){update();return}
+ if(d.resize){if(scale!==itemScale(d.original))change(()=>{it.scale=scale},'Item resized.');else update();return}
  if(Number.isFinite(x)&&Number.isFinite(y)&&(x!==d.x||y!==d.y))moveTarget(d.ref,x,y,'Item moved.');else update();
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,endDrag,true);
 canvas.addEventListener('keydown',e=>{
- if(mode!=='boardMove'||!target(active)||drag)return;
+ if(mode!=='boardMove'||!target(active)||drag||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(['+','=','-','_','0'].includes(e.key)){e.preventDefault();resizeTarget(active,e.key==='0'?1:itemScale(target(active))*(e.key==='-'||e.key==='_'?1/1.1:1.1));return}
  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();const [x,y]=targetPoint(active),step=e.shiftKey?1:10;moveTarget(active,x+delta[0]*step,y+delta[1]*step,'Item moved.');
 });
-move.title='Drag objects, text or pictures. Select an item, then use arrow keys on the board for precise movement.';
-const moveHelp=el('p',{class:'muted',id:'moveHelp'},'Move items: drag objects, text or pictures. You can also drop or paste a picture onto the board.');$('stage').before(moveHelp);canvas.setAttribute('aria-describedby','moveHelp');
+move.title='Drag objects, text or pictures. Use the corner handle or size controls to resize. Select an item, then use arrow keys on the board for precise movement.';
+const moveHelp=el('p',{class:'muted',id:'moveHelp'},'Move items: select an item to move or resize it. Drag the corner handle, use Size (%), or press + and − while the board has focus.');$('stage').before(moveHelp);canvas.setAttribute('aria-describedby','moveHelp');
+// Selection and resizing controls live above the canvas, never in exports.
+function resizeTarget(ref,value){const it=target(ref);if(!it)return;const next=clamp(finite(value,1),.2,5);if(next===itemScale(it))return;change(()=>{it.scale=next},'Item resized.');syncSelection()}
+function resizeFromPoint(d,p,it){const dx=d.start[0]-d.x,dy=d.start[1]-d.y,denom=dx*dx+dy*dy;const factor=denom>1?((p[0]-d.x)*dx+(p[1]-d.y)*dy)/denom:1;it.scale=Math.round(clamp(itemScale(d.original)*factor,.2,5)*1000)/1000}
+function beginResize(e){const it=target(active);if(!it||drag||e.button>0)return;e.preventDefault();e.stopPropagation();const [x,y]=targetPoint(active);drag={id:e.pointerId,ref:{...active},resize:true,start:point(e),x,y,original:clone(it)};canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});canvas.style.cursor='nwse-resize'}
+const resizeTools=el('div',{id:'resizeTools',class:'tools resizeTools',hidden:'','aria-label':'Selected item size'}),sizeLabel=el('span',{id:'selectedSizeLabel'}),percent=el('input',{id:'itemScale',type:'number',min:'20',max:'500',step:'10',value:'100','aria-label':'Item size (%)'});
+percent.onchange=()=>resizeTarget(active,Number(percent.value)/100);percent.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();resizeTarget(active,Number(percent.value)/100)}});
+resizeTools.append(sizeLabel,button('Smaller',()=>resizeTarget(active,itemScale(target(active))/1.2)),field('Size (%)','itemScale',percent),button('Apply size',()=>resizeTarget(active,Number(percent.value)/100)),button('Larger',()=>resizeTarget(active,itemScale(target(active))*1.2)),button('Reset size',()=>resizeTarget(active,1)));
+moveHelp.after(resizeTools);
+const selectionLayer=el('div',{id:'selectionLayer',class:'selectionLayer',hidden:''}),selectionFrame=el('div',{class:'selectionFrame','aria-hidden':'true'}),resizeHandle=button('Size',()=>{});resizeHandle.id='resizeHandle';resizeHandle.setAttribute('aria-label','Resize selected item');resizeHandle.title='Drag to resize. Use the size controls or + and − without dragging.';resizeHandle.addEventListener('pointerdown',beginResize);selectionLayer.append(selectionFrame,resizeHandle);$('stage').append(selectionLayer);
+const resizeCSS=el('style');resizeCSS.textContent='.resizeTools{padding:6px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.resizeTools #selectedSizeLabel{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resizeTools .field{display:flex;align-items:center;gap:6px;margin:0}.resizeTools input{width:85px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--paper)}.selectionLayer{position:absolute;pointer-events:none;overflow:hidden;z-index:3}.selectionFrame{position:absolute;border:2px dashed var(--accent);box-sizing:border-box;pointer-events:none}.selectionLayer button{position:absolute;width:44px;height:44px;min-width:44px;padding:0;border:2px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--ink);font-size:.75rem;cursor:nwse-resize;touch-action:none;pointer-events:auto}.selectionLayer[hidden],.resizeTools[hidden]{display:none!important}@media print{.selectionLayer,.resizeTools{display:none!important}}';document.head.append(resizeCSS);
+function syncSelection(){
+ const it=target(active),editing=mode==='boardMove'&&!$('textOnly').checked;resizeTools.hidden=!editing;selectionLayer.hidden=!editing||!it;for(const control of resizeTools.querySelectorAll('button,input'))control.disabled=!it;if(!editing)return;if(!it){sizeLabel.textContent='Select an item';percent.value='';return}
+ percent.value=String(Math.round(itemScale(it)*100));sizeLabel.textContent=active.kind==='object'?it.kind.replaceAll('-',' '):(it.type==='text'||it.type==='note'?'Text / note':it.label||'Picture');
+ const r=canvas.getBoundingClientRect(),stage=$('stage'),sr=stage.getBoundingClientRect();if(!r.width||!r.height){selectionLayer.hidden=true;return}
+ const b=active.kind==='object'?objectBounds(it):bounds(it),sx=r.width/W,sy=r.height/H;
+ Object.assign(selectionLayer.style,{left:(r.left-sr.left+stage.scrollLeft)+'px',top:(r.top-sr.top+stage.scrollTop)+'px',width:r.width+'px',height:r.height+'px'});
+ Object.assign(selectionFrame.style,{left:b.x*sx+'px',top:b.y*sy+'px',width:b.w*sx+'px',height:b.h*sy+'px'});
+ Object.assign(resizeHandle.style,{left:clamp((b.x+b.w)*sx-22,0,Math.max(0,r.width-44))+'px',top:clamp((b.y+b.h)*sy-22,0,Math.max(0,r.height-44))+'px'});
+}
+document.addEventListener('thinkfreely:boardrender',syncSelection);new ResizeObserver(syncSelection).observe(canvas);
+const moveSetMode=setMode;setMode=function(m){moveSetMode(m);syncSelection()};
+$('textOnly').addEventListener('change',syncSelection);
 $('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}});
 window.ThinkFreelyBoard=Object.freeze({
  add:addItem,items,bounds,redraw:()=>draw(),image:addLocalImage,
