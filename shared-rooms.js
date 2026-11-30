@@ -31,18 +31,27 @@
     if (!panel.hidden) { title.focus(); panel.scrollIntoView({block: 'start'}); if (session) refresh(); }
   });
   toggle.id = 'sharedRoomToggle'; toggle.setAttribute('aria-controls', panel.id); toggle.setAttribute('aria-expanded', 'false');
-  if (roomEntry === 'join') {
-    toggle.textContent = '';
-    toggle.setAttribute('aria-label', 'Join a room');
-    toggle.title = 'Join a room';
-    toggle.style.minWidth = '44px';
+  const decorateEntry = (control, role) => {
+    const label = role === 'host' ? 'Host a room' : 'Join a room';
+    control.textContent = ''; control.setAttribute('aria-label', label); control.title = label;
+    control.style.minWidth = '44px';
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     for (const [name, value] of Object.entries({viewBox: '0 0 24 24', width: '22', height: '22', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false'})) svg.setAttribute(name, value);
     const path = document.createElementNS(svg.namespaceURI, 'path');
-    path.setAttribute('d', 'M14 7a5 5 0 1 0 0 6h3v3h3v-3h2V7h-8ZM7 10h.01');
-    svg.append(path); toggle.append(svg);
-  }
-  document.querySelector('.toptools').append(toggle);
+    path.setAttribute('d', role === 'host' ? 'M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5ZM12 14v3' : 'M14 7a5 5 0 1 0 0 6h3v3h3v-3h2V7h-8ZM7 10h.01');
+    svg.append(path); control.append(svg);
+  };
+  decorateEntry(toggle, roomEntry);
+  const otherRole = roomEntry === 'host' ? 'join' : 'host';
+  const otherEntry = button('', () => {
+    const url = new URL(location.href); url.search = ''; url.hash = ''; url.searchParams.set('rooms', otherRole);
+    window.open(url.href, '_blank', 'noopener,noreferrer');
+  });
+  decorateEntry(otherEntry, otherRole);
+  otherEntry.title += ' (new tab)';
+  otherEntry.setAttribute('aria-label', otherEntry.title);
+  otherEntry.id = 'otherRoomEntry';
+  document.querySelector('.toptools').append(...(roomEntry === 'host' ? [toggle, otherEntry] : [otherEntry, toggle]));
   document.querySelector('.layout').after(panel);
   const closePanel = button('Hide shared room', () => { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); });
   panel.append(title, make('p', roomEntry === 'host' ? 'Personal room controls. Keep your host key to yourself. Invite participants with the guest link and room code only.' : 'Enter the room code shared by your host. You do not need a host key.'), closePanel);
