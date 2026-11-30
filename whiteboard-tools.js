@@ -9,7 +9,7 @@ const formats={classic:[960,720],wide:[1280,720],square:[960,960],portrait:[720,
 const items=()=>Array.isArray(state.boardItems)?state.boardItems:[];
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const finite=(v,fallback)=>Number.isFinite(Number(v))?Number(v):fallback;
-let selected=-1,drag=null,textPoint=null;
+let selected=-1,drag=null,textPoint=null,active=null;
 const help=el('details',{class:'boardHelp'});
 help.append(el('summary',{},'How to use Think Freely'),el('p',{},'Use Think Freely as a creative whiteboard or personal notepad for any subject or everyday purpose. Make notes, doodle, sketch ideas, map connections or design your own way of learning. Draw, type, add pictures or build a scene with words.'),el('p',{},'Use Board tools for text, arrows, pictures and canvas formats. Choose Words & sentences for optional language support. Write or record your ideas, then keep or share what you choose.'),el('p',{},'Work at your own pace. You can also use words or voice without drawing, or invite someone to interpret and develop your idea. Nothing is sent automatically.'));
 $('art').prepend(help);
@@ -35,7 +35,7 @@ const arrow=button('→ Arrow',()=>setMode('arrow'));arrow.id='arrowTool';arrow.
 const move=button('Move items',()=>setMode('boardMove'));move.id='boardMove';move.setAttribute('aria-pressed','false');arrow.after(move);
 const typeText=button('T Type text',()=>{setMode('boardText');boardPanel.hidden=false;boardToggle.setAttribute('aria-expanded','true');textInput.focus();textInput.scrollIntoView({block:'nearest'});status.textContent='Type your text, then choose Add text to board. You can also click the board to choose its position.'});
 typeText.id='boardTypeText';typeText.setAttribute('aria-pressed','false');$('pen').after(typeText);
-const originalSetMode=setMode;setMode=function(m){originalSetMode(m);arrow.setAttribute('aria-pressed',String(m==='arrow'));move.setAttribute('aria-pressed',String(m==='boardMove'));canvas.dataset.moving=String(m==='boardMove');canvas.dataset.typing=String(m==='boardText');typeText.setAttribute('aria-pressed',String(m==='boardText'));if(m!=='boardText')textPoint=null};
+const originalSetMode=setMode;setMode=function(m){originalSetMode(m);arrow.setAttribute('aria-pressed',String(m==='arrow'));move.setAttribute('aria-pressed',String(m==='boardMove'));canvas.dataset.moving=String(m==='boardMove');canvas.style.cursor=m==='boardMove'?'grab':'';canvas.dataset.typing=String(m==='boardText');typeText.setAttribute('aria-pressed',String(m==='boardText'));if(m!=='boardText')textPoint=null};
 const originalStroke=stroke;stroke=function(s){if(s.mode!=='arrow')return originalStroke(s);if(!s.points?.length)return;const [x,y]=s.points[0],[a,b]=s.points[s.points.length-1],len=Math.hypot(a-x,b-y);if(len<2)return;const angle=Math.atan2(b-y,a-x),head=Math.min(len*.48,Math.max(14,s.size*3.5));ic.save();ic.strokeStyle=s.color;ic.lineWidth=s.size;ic.lineCap='round';ic.lineJoin='round';ic.beginPath();ic.moveTo(x,y);ic.lineTo(a,b);ic.moveTo(a-head*Math.cos(angle-.48),b-head*Math.sin(angle-.48));ic.lineTo(a,b);ic.lineTo(a-head*Math.cos(angle+.48),b-head*Math.sin(angle+.48));ic.stroke();ic.restore()};
 // Text blocks and local image stickers remain editable in project files.
 const textInput=el('textarea',{id:'boardText',rows:'2',placeholder:'Type any words, notes or labels…',maxlength:'2000'});
@@ -45,13 +45,31 @@ const position=el('select',{id:'boardPosition'});for(const [v,t] of [['middle-ce
 const group=el('div',{class:'boardGrid'});group.append(field('Text size','boardTextSize',size),field('Text colour','boardTextColour',textColour),field('Placement','boardPosition',position));
 const status=el('p',{class:'status',role:'status'});
 position.onchange=()=>{textPoint=null};
-function addItem(item){change(()=>{if(!Array.isArray(state.boardItems))state.boardItems=[];state.boardItems.push(item);selected=state.boardItems.length-1},'Board item added.');setMode('boardMove')}
-const addText=button('Add text to board',()=>{let t=textInput.value.trim();if(!t){status.textContent='Type something first.';return}const [x,y]=textPoint||xy(position.value);addItem({type:'text',text:t,x,y,size:clamp(finite(size.value,34),14,100),color:textColour.value});textInput.value='';status.textContent='Text added. Move it on the canvas or use the item controls.'});
+function addItem(item){change(()=>{if(!Array.isArray(state.boardItems))state.boardItems=[];state.boardItems.push(item);selected=state.boardItems.length-1;active={kind:'board',i:selected}},'Board item added.');setMode('boardMove');canvas.scrollIntoView({block:'nearest'});canvas.focus({preventScroll:true})}
+const addText=button('Add text to board',()=>{let t=textInput.value.trim();if(!t){status.textContent='Type something first.';return}const [x,y]=textPoint||xy(position.value);addItem({type:'text',text:t,x,y,size:clamp(finite(size.value,34),14,100),color:textColour.value});textInput.value='';status.textContent='Text added. Drag it on the board or use the item controls.'});
 const file=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp',hidden:''});
 const addImage=button('Add a picture / photo',()=>file.click());
 const imgCache=new Map(),loading=new Set();
 function getImage(data){if(typeof data!=='string'||!/^data:image\/(?:png|jpeg|webp);base64,/.test(data))return null;if(imgCache.has(data))return imgCache.get(data);if(!loading.has(data)){loading.add(data);const img=new Image();img.onload=()=>{loading.delete(data);imgCache.set(data,img);draw()};img.onerror=()=>loading.delete(data);img.src=data}return null}
-file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>15*1024*1024){status.textContent='Choose PNG, JPEG or WebP under 15 MB.';return}const url=URL.createObjectURL(f);try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});const c=document.createElement('canvas'),s=Math.min(1,960/img.width,720/img.height);c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);const data=c.toDataURL('image/png'),loaded=new Image();await new Promise((ok,no)=>{loaded.onload=ok;loaded.onerror=no;loaded.src=data});imgCache.set(data,loaded);const [x,y]=xy(position.value);addItem({type:'image',data,label:f.name.slice(0,120),x,y,width:Math.min(280,300*c.width/c.height),ratio:c.height/c.width});status.textContent='Picture added locally. The original file is unchanged.'}catch(e){status.textContent='This picture could not be opened.'}finally{URL.revokeObjectURL(url)}};
+async function addLocalImage(f,at){
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>15*1024*1024){status.textContent='Choose PNG, JPEG or WebP under 15 MB.';return}
+ const url=URL.createObjectURL(f);
+ try{
+  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  const c=document.createElement('canvas'),s=Math.min(1,960/img.width,720/img.height);c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const data=c.toDataURL('image/png'),loaded=new Image();await new Promise((ok,no)=>{loaded.onload=ok;loaded.onerror=no;loaded.src=data});imgCache.set(data,loaded);
+  const [x,y]=at||xy(position.value);addItem({type:'image',data,label:(f.name||'Pasted picture').slice(0,120),x,y,width:Math.min(280,300*c.width/c.height),ratio:c.height/c.width});
+  status.textContent='Picture added locally. Drag it on the board.';canvas.focus({preventScroll:true});
+ }catch(e){status.textContent='This picture could not be opened.'}finally{URL.revokeObjectURL(url)}
+}
+file.onchange=async()=>{const f=file.files[0];file.value='';if(f)await addLocalImage(f)};
+canvas.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='copy'}});
+canvas.addEventListener('drop',async e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();const files=[...e.dataTransfer.files];if(files.length>1){status.textContent='Add one picture at a time.';return}await addLocalImage(files[0],point(e))});
+document.addEventListener('paste',async e=>{
+ if(e.target.closest?.('input,textarea,[contenteditable=true]'))return;
+ const f=[...(e.clipboardData?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();if(!f)return;e.preventDefault();await addLocalImage(f);
+});
+
 boardPanel.append(el('h3',{},'Text and pictures'),field('Text to add','boardText',textInput),group,addText,addImage,file,status);
 // Keyboard-accessible editing and positioning.
 const editor=el('section',{class:'content',hidden:'','aria-label':'Edit board items'}),select=el('select',{id:'boardItemSelect'}),edit=el('textarea',{id:'boardEditText',rows:'2',maxlength:'2000'}),editField=field('Edit text','boardEditText',edit),scale=el('input',{type:'number',id:'boardItemSize',min:'14',max:'900',step:'2'}),xInput=el('input',{type:'number',id:'boardX',min:'0',max:'100',step:'1'}),yInput=el('input',{type:'number',id:'boardY',min:'0',max:'100',step:'1'}),desc=el('input',{id:'boardImageDescription',type:'text',maxlength:'300'}),descField=field('Picture description (optional)','boardImageDescription',desc),editColour=el('input',{type:'color',id:'boardEditColour'}),colourField=field('Text colour','boardEditColour',editColour);
@@ -63,7 +81,7 @@ function editItem(fn,msg){if(!selectedItem())return;change(()=>fn(selectedItem()
 const apply=button('Apply changes',()=>editItem(it=>{it.x=clamp(finite(xInput.value,it.x/W*100),0,100)*W/100;it.y=clamp(finite(yInput.value,it.y/H*100),0,100)*H/100;if(it.type==='text'){it.text=edit.value.trim()||it.text;it.size=clamp(finite(scale.value,it.size),14,100);it.color=editColour.value}else{it.width=clamp(finite(scale.value,it.width),30,900);it.description=desc.value.trim()}},'Board item updated.'));
 const controls=el('div',{class:'tools'});for(const [label,dx,dy] of [['← Left',-20,0],['↑ Up',0,-20],['↓ Down',0,20],['→ Right',20,0]])controls.append(button(label,()=>editItem(it=>{it.x=clamp(it.x+dx,0,W);it.y=clamp(it.y+dy,0,H)},'Board item moved.')));
 controls.append(button('Duplicate',()=>{if(selectedItem())addItem({...clone(selectedItem()),x:clamp(selectedItem().x+25,0,W),y:clamp(selectedItem().y+25,0,H)})}),button('Remove item',()=>{if(selectedItem())change(()=>items().splice(selected,1),'Board item removed.')}));
-editor.append(el('h3',{},'Move or edit an item'),field('Board item','boardItemSelect',select),editField,descField,edits,apply,controls,el('p',{class:'muted'},'Use Move items to drag text or pictures on the board, or use these controls without dragging.'));
+editor.append(el('h3',{},'Move or edit an item'),field('Board item','boardItemSelect',select),editField,descField,edits,apply,controls,el('p',{class:'muted'},'Use Move items to drag objects, text or pictures. Arrow keys move a selected item when the board has focus. These controls also work without dragging.'));
 boardPanel.append(editor);
 // Use the original logical coordinates so existing drawings and projects remain compatible.
 // Canvas format changes intentionally scale the entire composition; export matches the chosen format.
@@ -72,11 +90,54 @@ function bounds(it){const x=finite(it.x,W/2),y=finite(it.y,H/2);if(it.type==='te
 const baseDraw=draw;
 draw=function(){const [w,h]=formats[state.format]||formats.classic;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}canvas.style.setProperty('--board-ratio',w+'/'+h);canvas.style.setProperty('--board-aspect',String(w/h));ctx.setTransform(w/W,0,0,h/H,0,0);baseDraw();for(const it of items()){if(!it||!['text','image'].includes(it.type))continue;ctx.save();const b=bounds(it);if(it.type==='text'){const l=textLayout(it);ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';ctx.textAlign='center';ctx.textBaseline='middle';l.lines.forEach((t,i)=>ctx.fillText(t,b.x+b.w/2,b.y+l.height*(i+.5),W*.84))}else{const img=getImage(it.data);if(img)ctx.drawImage(img,b.x,b.y,b.w,b.h)}ctx.restore()}};
 const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();if(items().length){$('description').textContent+=' Board items: '+items().map(it=>it.type==='text'?'Text: '+it.text:(it.description||it.label||'Picture')).join('; ')+'.'}};
-function hit(p){const a=items();for(let i=a.length-1;i>=0;i--){const b=bounds(a[i]);if(p[0]>=b.x-8&&p[0]<=b.x+b.w+8&&p[1]>=b.y-8&&p[1]<=b.y+b.h+8)return i}return -1}
-canvas.addEventListener('pointerdown',e=>{if(mode==='boardText'){e.stopImmediatePropagation();e.preventDefault();if(e.button>0)return;textPoint=point(e);boardPanel.hidden=false;boardToggle.setAttribute('aria-expanded','true');textInput.focus();textInput.scrollIntoView({block:'nearest'});status.textContent='Text position selected. Type your text, then choose Add text to board.';return}if(mode!=='boardMove')return;e.stopImmediatePropagation();e.preventDefault();if(drag||e.button>0)return;const p=point(e),i=hit(p);if(i<0){notify('Select a text block or picture to move.');return}selected=i;const it=items()[i];drag={id:e.pointerId,i,start:p,x:it.x,y:it.y};canvas.setPointerCapture(e.pointerId);syncEditor()},true);
-canvas.addEventListener('pointermove',e=>{if(mode!=='boardMove'&&!drag)return;e.stopImmediatePropagation();if(!drag||e.pointerId!==drag.id)return;const p=point(e),it=items()[drag.i];if(!it)return;it.x=clamp(drag.x+p[0]-drag.start[0],0,W);it.y=clamp(drag.y+p[1]-drag.start[1],0,H);draw()},true);
-function endDrag(e){if(!drag||e.pointerId!==drag.id)return;e.stopImmediatePropagation();const d=drag;drag=null;const it=items()[d.i];if(!it)return;const x=it.x,y=it.y;it.x=d.x;it.y=d.y;if(e.type==='pointercancel'){update();return}if(x!==d.x||y!==d.y)change(()=>{it.x=x;it.y=y},'Board item moved.');else update()}
+function objectBounds(o){const [x,y]=objectPoint(o);if(o.kind==='tree')return {x:x-60,y:y-90,w:120,h:155};return {x:x-60,y:y-72,w:120,h:144}}
+function target(ref){return ref?.kind==='object'?state.objects[ref.i]:ref?.kind==='board'?items()[ref.i]:null}
+function targetPoint(ref){const it=target(ref);return ref.kind==='object'?objectPoint(it):[it.x,it.y]}
+function hit(p){
+ const contains=b=>p[0]>=b.x-8&&p[0]<=b.x+b.w+8&&p[1]>=b.y-8&&p[1]<=b.y+b.h+8;
+ for(let i=items().length-1;i>=0;i--)if(contains(bounds(items()[i])))return {kind:'board',i};
+ for(let i=state.objects.length-1;i>=0;i--)if(contains(objectBounds(state.objects[i])))return {kind:'object',i};
+ return null;
+}
+function selectTarget(ref){
+ active=ref;
+ if(ref?.kind==='board'){selected=ref.i;syncEditor()}
+ else if(ref?.kind==='object')$('placedObject').value=String(ref.i);
+}
+function moveTarget(ref,x,y,message){const it=target(ref);if(!it)return;change(()=>{it.x=clamp(x,0,W);it.y=clamp(y,0,H)},message)}
+const placementHelp=el('details',{class:'boardPlacementHelp'});placementHelp.append(el('summary',{},'Place without dragging (optional)'),el('label',{for:'position'},'Starting position'),$('position'));
+$('addObject').parentElement.after(placementHelp);
+$('addObject').onclick=()=>{
+ change(()=>state.objects.push({kind:$('object').value,position:$('position').value}),'Object added. Drag it on the board.');
+ selectTarget({kind:'object',i:state.objects.length-1});setMode('boardMove');canvas.scrollIntoView({block:'nearest'});canvas.focus({preventScroll:true});
+};
+$('moveObject').onclick=()=>{const it=state.objects[Number($('placedObject').value)];if(!it)return;change(()=>{it.position=$('position').value;delete it.x;delete it.y},'Object moved.');selectTarget({kind:'object',i:Number($('placedObject').value)});setMode('boardMove')};
+$('placedObject').addEventListener('change',()=>{selectTarget({kind:'object',i:Number($('placedObject').value)});setMode('boardMove')});
+select.addEventListener('change',()=>selectTarget({kind:'board',i:Number(select.value)}));
+canvas.addEventListener('pointerdown',e=>{
+ if(mode==='boardText'){e.stopImmediatePropagation();e.preventDefault();if(e.button>0)return;textPoint=point(e);boardPanel.hidden=false;boardToggle.setAttribute('aria-expanded','true');textInput.focus();textInput.scrollIntoView({block:'nearest'});status.textContent='Text position selected. Type your text, then choose Add text to board.';return}
+ if(mode!=='boardMove')return;e.stopImmediatePropagation();e.preventDefault();if(drag||e.button>0)return;
+ const p=point(e),ref=hit(p);if(!ref){active=null;notify('Choose an object, text block or picture to move.');return}
+ selectTarget(ref);const [x,y]=targetPoint(ref);drag={id:e.pointerId,ref,start:p,x,y,original:clone(target(ref))};canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});canvas.style.cursor='grabbing';
+},true);
+canvas.addEventListener('pointermove',e=>{
+ if(mode!=='boardMove'&&!drag)return;e.stopImmediatePropagation();
+ if(!drag){canvas.style.cursor=hit(point(e))?'grab':'default';return}
+ if(e.pointerId!==drag.id)return;e.preventDefault();const p=point(e),it=target(drag.ref);if(!it)return;it.x=clamp(drag.x+p[0]-drag.start[0],0,W);it.y=clamp(drag.y+p[1]-drag.start[1],0,H);draw();
+},true);
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;e.stopImmediatePropagation();const d=drag;drag=null;const it=target(d.ref);canvas.style.cursor='grab';if(!it)return;
+ const x=it.x,y=it.y;for(const k of Object.keys(it))delete it[k];Object.assign(it,d.original);
+ if(e.type==='pointercancel'||e.type==='lostpointercapture'){update();return}
+ if(Number.isFinite(x)&&Number.isFinite(y)&&(x!==d.x||y!==d.y))moveTarget(d.ref,x,y,'Item moved.');else update();
+}
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,endDrag,true);
+canvas.addEventListener('keydown',e=>{
+ if(mode!=='boardMove'||!target(active)||drag)return;
+ const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();const [x,y]=targetPoint(active),step=e.shiftKey?1:10;moveTarget(active,x+delta[0]*step,y+delta[1]*step,'Item moved.');
+});
+move.title='Drag objects, text or pictures. Select an item, then use arrow keys on the board for precise movement.';
+const moveHelp=el('p',{class:'muted',id:'moveHelp'},'Move items: drag objects, text or pictures. You can also drop or paste a picture onto the board.');$('stage').before(moveHelp);canvas.setAttribute('aria-describedby','moveHelp');
 $('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}});
 update();
 })();
