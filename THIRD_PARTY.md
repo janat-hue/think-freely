@@ -9,3 +9,13 @@ License: https://github.com/mozilla/pdf.js/blob/master/LICENSE
 
 PDF contents are read on the user's device. Only the reader and its support
 files are downloaded. The ordinary drawing workspace does not load this library.
+
+# Local QR code generation
+
+`vendor/qrcode-generator.js` is the unmodified ECMAScript module distribution of
+`qrcode-generator@2.0.4`, by Kazuhiko Arase. It is loaded on demand from the
+same site as the application. Links are encoded in the browser without an API
+or a link-shortening service.
+
+Project: https://github.com/kazuhikoarase/qrcode-generator
+License: [MIT](vendor/qrcode-generator.MIT.txt)

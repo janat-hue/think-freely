@@ -17,7 +17,7 @@ try{stored=localStorage.getItem(key)}catch{}
 const fromURL=new URL(location.href).searchParams.get('lang');
 let locale=valid(fromURL)?fromURL:valid(stored)?stored:'en';
 const userContent='script,style,noscript,svg,[data-ui-preserve],#picturePrompts li';
-const attributes=['title','aria-label','placeholder','aria-description'];
+const attributes=['title','aria-label','placeholder','aria-description','alt'];
 const textState=new WeakMap(), attributeState=new WeakMap();
 const bindings=new WeakMap(), bound=new Set();
 function t(english,vars={}){

@@ -96,6 +96,75 @@ entry('PDF / worksheet','mediaPDF',d=>{
  controls.append(entire,single);
  d.append(F('PDF from your device','pdfFile',file),info,controls,E('p',{class:'muted'},'Use the whole PDF to turn pages and keep notes with each page. The PDF stays on your device.'));
 });
+entry('QR code','mediaQR',d=>{
+ const field=E('input',{id:'qrLink',type:'text',inputmode:'url',placeholder:'https://example.org/',spellcheck:'false',autocapitalize:'none',autocomplete:'off'});
+ const form=E('form',{id:'qrForm',class:'content',novalidate:''});
+ const generate=E('button',{id:'qrGenerate',type:'submit',class:'primary'},'Create QR code');
+ const output=E('div',{id:'qrResult',class:'content',hidden:''});
+ const graphic=E('img',{id:'qrImage',width:'240',height:'240',alt:'QR code',style:'display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px'});
+ const linkText=E('p',{id:'qrLinkText',class:'muted','data-ui-preserve':'',style:'overflow-wrap:anywhere',dir:'ltr'});
+ let ready=null,inputVersion=0;
+ function clear(){ready=null;output.hidden=true;graphic.removeAttribute('src');linkText.textContent=''}
+ field.addEventListener('input',()=>{inputVersion++;clear();say('')});
+ function readLink(value){
+  const supplied=value.trim();
+  if(!supplied||/[\s\u0000-\u001f]/u.test(supplied))throw new MediaInputError('Enter an HTTP or HTTPS web link.');
+  let u;
+  try{
+   const candidate=/^\/\//.test(supplied)?'https:'+supplied:
+    /^[a-z][a-z0-9+.-]*:/i.test(supplied)?supplied:'https://'+supplied;
+   u=new URL(candidate);
+  }catch{throw new MediaInputError('Enter an HTTP or HTTPS web link.')}
+  if(!['http:','https:'].includes(u.protocol)||!u.hostname.includes('.')||u.username||u.password)
+   throw new MediaInputError('Enter an HTTP or HTTPS web link.');
+  if(u.href.length>1500)throw new MediaInputError('This link is too long for a clear QR code. Try a shorter link.');
+  return u;
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault();const version=++inputVersion;clear();
+  try{
+   const url=readLink(field.value);
+   generate.disabled=true;
+   // Same-site module; the link never leaves the browser during creation.
+   const {default:encoder}=await import('./vendor/qrcode-generator.js?v=2.0.4');
+   if(version!==inputVersion)return;
+   const code=encoder(0,'M');
+   code.addData(url.href,'Byte');code.make();
+   const size=code.getModuleCount(),quiet=4,pixel=Math.max(4,Math.floor(640/(size+2*quiet)));
+   const surface=document.createElement('canvas');
+   surface.width=surface.height=(size+quiet*2)*pixel;
+   const ctx=surface.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,surface.width,surface.height);
+   ctx.fillStyle='#000';
+   for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(code.isDark(y,x))ctx.fillRect((x+quiet)*pixel,(y+quiet)*pixel,pixel,pixel);
+   const data=surface.toDataURL('image/png');
+   ready={url,data,surface};
+   graphic.src=data;
+   window.ThinkFreelyI18n.dynamic(graphic,'QR code for {site}',{site:url.hostname},'alt');
+   linkText.textContent=url.href;output.hidden=false;
+   say('QR code ready. Add it to the board or save it as an image.');
+  }catch(e){if(version===inputVersion)report(e,'Could not create a QR code.')}
+  finally{generate.disabled=false}
+ };
+ const add=B('Add QR code to board',async()=>{
+  const selected=ready;if(!selected)return;
+  add.disabled=true;
+  try{
+   await board.readyImage(selected.data);
+   if(ready!==selected)return;
+   panel.hidden=true;toggle.setAttribute('aria-expanded','false');
+   board.add(center('image',{data:selected.data,label:'QR code',labelType:'qr-code',description:selected.url.href,width:400,ratio:1}));
+  }catch{say('Could not add the QR code to the board.')}
+  finally{add.disabled=false}
+ });
+ const save=B('Save QR code as PNG',()=>{
+  const selected=ready;if(!selected)return;
+  selected.surface.toBlob(blob=>{if(blob)download(blob,'qr-code.png');else say('Could not save the QR code.')},'image/png');
+ });
+ const actions=E('div',{class:'actions'});actions.append(add,save);
+ form.append(F('Web link for the QR code','qrLink',field),generate);
+ output.append(graphic,linkText,actions);
+ d.append(form,output,E('p',{class:'muted'},'The QR code is created on your device. Share only links you want others to open.'));
+});
 entry('Worksheet paper','mediaWorksheet',d=>{
  const title=E('input',{id:'worksheetTitle',type:'text',maxlength:'120',placeholder:'Title (optional)'}),prompt=E('textarea',{id:'worksheetPrompt',rows:'2',maxlength:'300',placeholder:'Question or instructions (optional)'});
  d.append(F('Title','worksheetTitle',title),F('Instructions','worksheetPrompt',prompt),B('Add writing sheet',async()=>{

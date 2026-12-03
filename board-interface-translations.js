@@ -116,4 +116,17 @@ Original angle restored.|Původní úhel byl obnoven.|Початковий ку�
 Drawing piece recoloured.|Barva části kresby byla změněna.|Колір фрагмента малюнка змінено.|Couleur du fragment modifiée.|Farbe des Zeichnungsteils geändert.
 Original colours restored.|Původní barvy byly obnoveny.|Початкові кольори відновлено.|Couleurs d’origine rétablies.|Ursprüngliche Farben wiederhergestellt.
 First corner set. Choose the opposite corner.|První roh je vybraný. Zvol protilehlý roh.|Перший кут вибрано. Вибери протилежний кут.|Premier coin choisi. Sélectionne le coin opposé.|Erste Ecke gewählt. Wähle die gegenüberliegende Ecke.
+QR code|QR kód|QR-код|Code QR|QR-Code
+Web link for the QR code|Odkaz pro QR kód|Посилання для QR-коду|Lien web pour le code QR|Weblink für den QR-Code
+Create QR code|Vytvořit QR kód|Створити QR-код|Créer le code QR|QR-Code erstellen
+Enter an HTTP or HTTPS web link.|Zadej webový odkaz s HTTP nebo HTTPS.|Введи вебпосилання з HTTP або HTTPS.|Saisis un lien web HTTP ou HTTPS.|Gib einen HTTP- oder HTTPS-Weblink ein.
+This link is too long for a clear QR code. Try a shorter link.|Odkaz je pro dobře čitelný QR kód příliš dlouhý. Zkus kratší odkaz.|Посилання надто довге для чіткого QR-коду. Спробуй коротше.|Le lien est trop long pour obtenir un code QR facile à lire. Essaie un lien plus court.|Dieser Link ist zu lang für einen gut lesbaren QR-Code. Versuche es mit einem kürzeren Link.
+QR code for {site}|QR kód pro {site}|QR-код для {site}|Code QR pour {site}|QR-Code für {site}
+QR code ready. Add it to the board or save it as an image.|QR kód je připravený. Vlož ho na tabuli nebo ulož jako obrázek.|QR-код готовий. Додай його на дошку або збережи як зображення.|Le code QR est prêt. Ajoute-le au tableau ou enregistre-le comme image.|Der QR-Code ist fertig. Füge ihn zur Tafel hinzu oder speichere ihn als Bild.
+Could not create a QR code.|QR kód se nepodařilo vytvořit.|Не вдалося створити QR-код.|Impossible de créer le code QR.|Der QR-Code konnte nicht erstellt werden.
+Add QR code to board|Vložit QR kód na tabuli|Додати QR-код на дошку|Ajouter le code QR au tableau|QR-Code zur Tafel hinzufügen
+Save QR code as PNG|Stáhnout QR kód jako PNG|Завантажити QR-код як PNG|Télécharger le code QR en PNG|QR-Code als PNG herunterladen
+Could not add the QR code to the board.|QR kód se nepodařilo vložit na tabuli.|Не вдалося додати QR-код на дошку.|Impossible d’ajouter le code QR au tableau.|Der QR-Code konnte nicht zur Tafel hinzugefügt werden.
+Could not save the QR code.|QR kód se nepodařilo uložit.|Не вдалося зберегти QR-код.|Impossible d’enregistrer le code QR.|Der QR-Code konnte nicht gespeichert werden.
+The QR code is created on your device. Share only links you want others to open.|QR kód vzniká v tvém zařízení. Sdílej jen odkazy, které mají ostatní otevřít.|QR-код створюється на твоєму пристрої. Ділися лише посиланнями, які можуть відкрити інші.|Le code QR est créé sur ton appareil. Ne partage que les liens que tu veux rendre accessibles aux autres.|Der QR-Code wird auf deinem Gerät erstellt. Teile nur Links, die andere öffnen sollen.
 `;

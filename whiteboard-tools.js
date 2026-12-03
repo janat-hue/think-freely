@@ -52,7 +52,7 @@ const itemLabel=(item,fallback='Picture')=>{
   const legacyNumber=/^Drawing piece (\d+)$/.exec(item.label||'')?.[1];
   if(legacyNumber)return t('Drawing piece {number}',{number:legacyNumber});
  }
- const defaults={linked:'Linked picture',pasted:'Pasted picture',worksheet:'Writing sheet',youtube:'YouTube video'};
+ const defaults={linked:'Linked picture',pasted:'Pasted picture',worksheet:'Writing sheet',youtube:'YouTube video','qr-code':'QR code'};
  const labelType=Object.hasOwn(defaults,item.labelType)?defaults[item.labelType]:null;
  if(labelType)return t(labelType);
  return item.label||t(fallback);
@@ -102,7 +102,7 @@ boardPanel.append(editor);
 // Use the original logical coordinates so existing drawings and projects remain compatible.
 // Canvas format changes intentionally scale the entire composition; export matches the chosen format.
 function textLayout(it){const font=clamp(finite(it.size,34),14,100);ctx.font=font+'px system-ui, sans-serif';const maxWidth=it.type==='note'?240:W*.84,lines=[];for(const paragraph of String(it.text||'').slice(0,2000).split('\n')){let part='';for(const word of paragraph.split(/\s+/)){let next=part?part+' '+word:word;if(part&&ctx.measureText(next).width>maxWidth){lines.push(part);part=word}else part=next}lines.push(part)}const height=font*1.25,width=Math.min(maxWidth,Math.max(font,...lines.map(t=>ctx.measureText(t).width)));return {font,lines,width,height,total:height*lines.length}}
-function baseBounds(it){if(it.type==='ink-group'&&window.ThinkFreelyLasso)return window.ThinkFreelyLasso.baseBounds(it);const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),h=w*clamp(finite(it.ratio,1),.05,20);return {x:x-w/2,y:y-h/2,w,h}}
+function baseBounds(it){if(it.type==='ink-group'&&window.ThinkFreelyLasso)return window.ThinkFreelyLasso.baseBounds(it);const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),format=formats[state.format]||formats.classic,ratio=it.labelType==='qr-code'?(format[0]/W)/(format[1]/H):finite(it.ratio,1),h=w*clamp(ratio,.05,20);return {x:x-w/2,y:y-h/2,w,h}}
 function bounds(it){const b=baseBounds(it),s=itemScale(it),x=finite(it.x,W/2),y=finite(it.y,H/2);return {x:x+(b.x-x)*s,y:y+(b.y-y)*s,w:b.w*s,h:b.h*s}}
 function drawBoardItem(it){
  if(!it||!['text','note','image','youtube','web'].includes(it.type))return;
@@ -111,7 +111,7 @@ function drawBoardItem(it){
   const l=textLayout(it);
   if(it.type==='note'){ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.fill)?it.fill:'#fff0af';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#8c805b';ctx.lineWidth=1;ctx.strokeRect(b.x,b.y,b.w,b.h)}
   ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';ctx.textAlign='center';ctx.textBaseline='middle';l.lines.forEach((t,i)=>ctx.fillText(t,b.x+b.w/2,b.y+(b.h-l.total)/2+l.height*(i+.5),it.type==='note'?240:W*.84));
- }else if(it.type==='image'){const img=getImage(it.data);if(img)ctx.drawImage(img,b.x,b.y,b.w,b.h)}
+ }else if(it.type==='image'){const img=getImage(it.data);if(it.labelType==='qr-code')ctx.imageSmoothingEnabled=false;if(img)ctx.drawImage(img,b.x,b.y,b.w,b.h)}
  else{
   ctx.fillStyle='#f0f1f8';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#4146a1';ctx.lineWidth=2;ctx.strokeRect(b.x,b.y,b.w,b.h);
   ctx.fillStyle='#22243a';ctx.textAlign='center';ctx.font='22px system-ui, sans-serif';ctx.fillText(t(it.type==='youtube'?'YouTube video':'Web / embed'),it.x,it.y-24,b.w-24);ctx.font='16px system-ui, sans-serif';ctx.fillText(String(itemLabel(it,'Media link')).slice(0,80),it.x,it.y+12,b.w-24);ctx.fillText(String(it.url||'').slice(0,110),it.x,it.y+42,b.w-24);
