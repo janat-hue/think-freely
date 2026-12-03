@@ -311,4 +311,5 @@ Charcoal|Uhlově šedá|Вугільно-сірий|Gris anthracite
 Copper|Měděná|Мідний|Cuivre
 Lavender|Levandulová|Лавандовий|Lavande
 French is also available for groups learning French.|Pro skupiny, které se učí francouzsky, je k dispozici také francouzština.|Для груп, які вивчають французьку, доступна також французька версія.|Le français est aussi disponible pour les groupes qui apprennent le français.
+If your interactive whiteboard supports touch in the browser, you can draw, erase and move objects directly on it in Think Freely.|Pokud interaktivní tabule podporuje dotykové ovládání v prohlížeči, můžeš na ní v Think Freely přímo kreslit, mazat a přesouvat objekty.|Якщо інтерактивна дошка підтримує дотик у браузері, ти можеш малювати, стирати й переміщувати об’єкти в Think Freely просто на дошці.|Si ton tableau interactif prend en charge le tactile dans le navigateur, tu peux y dessiner, gommer et déplacer des objets directement dans Think Freely.
 `;
