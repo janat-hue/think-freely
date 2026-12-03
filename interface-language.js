@@ -4,9 +4,9 @@
 const menu=document.getElementById('interfaceLanguage');
 if(!menu)return;
 const translations=new Map(window.ThinkFreelyInterfaceText.trim().split('\n').map(line=>{
- const [en,cs,uk,fr]=line.split('|');return [en,{cs,uk,fr}];
+ const [en,cs,uk,fr,de]=line.split('|');return [en,{cs,uk,fr,de}];
 }));
-const valid=lang=>lang==='en'||lang==='cs'||lang==='uk'||lang==='fr';
+const valid=lang=>lang==='en'||lang==='cs'||lang==='uk'||lang==='fr'||lang==='de';
 const key='think-freely-interface-language';
 let stored;
 try{stored=localStorage.getItem(key)}catch{}

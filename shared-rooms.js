@@ -45,7 +45,7 @@
   const otherRole = roomEntry === 'host' ? 'join' : 'host';
   const otherEntry = button('', () => {
     const url = new URL(location.href); url.search = ''; url.hash = ''; url.searchParams.set('rooms', otherRole);
-    if (['cs','uk','fr'].includes(document.documentElement.lang)) url.searchParams.set('lang', document.documentElement.lang);
+    if (['cs','uk','fr','de'].includes(document.documentElement.lang)) url.searchParams.set('lang', document.documentElement.lang);
     window.open(url.href, '_blank', 'noopener,noreferrer');
   });
   decorateEntry(otherEntry, otherRole);

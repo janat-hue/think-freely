@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const load=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
-test('every catalogue object and category has a Czech, Ukrainian and French name',()=>{
+test('every catalogue object and category has a Czech, Ukrainian, French and German name',()=>{
  const app=load('creative-tools.js');
  const context=vm.createContext({window:{},document:{documentElement:{lang:'en'}}});
  vm.runInContext(load('seasonal-objects.js'),context);
@@ -18,7 +18,7 @@ test('every catalogue object and category has a Czech, Ukrainian and French name
  assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
  assert.equal(rows.length,keys.length);
  for(const key of keys){
-  for(const lang of ['cs','uk','fr'])assert.ok(labels.label(key,'',lang),key+': '+lang);
+  for(const lang of ['cs','uk','fr','de'])assert.ok(labels.label(key,'',lang),key+': '+lang);
   assert.equal(labels.label(key,'Original','en'),'Original');
  }
 });

@@ -38,6 +38,7 @@ try{
   ['fr','Un lapin sous un arbre dans la forêt','Créer une scène','Animaux','Enfant','Ajout : Forêt, Lapin, Arbre'],
   ['cs','Králík pod stromem v lese','Sestav scénu','Zvířata','Dítě','Přidáno: Les, Králík, Strom'],
   ['uk','Кролик під деревом у лісі','Створи сцену','Тварини','Дитина','Додано: Ліс, Кролик, Дерево'],
+  ['de','Ein Hase unter einem Baum im Wald','Szene bauen','Tiere','Kind','Hinzugefügt: Wald, Kaninchen, Baum'],
   ['en','A rabbit under a tree in the forest','Build a scene','Animals','Child','Added: Forest, Rabbit, Tree']
  ]){
   await page.locator('#interfaceLanguage').selectOption(lang);
@@ -53,5 +54,5 @@ try{
   await page.locator('#undo').click();
  }
  assert.deepEqual(errors,[]);
- console.log('PASS 252 objects; localized gallery/filter/placed labels; FR, CS, UK and EN prompts build the right scene and can be undone');
+ console.log('PASS 252 objects; localized gallery/filter/placed labels; FR, CS, UK, DE and EN prompts build the right scene and can be undone');
 }finally{await b.close()}

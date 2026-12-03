@@ -74,7 +74,7 @@ const seasonalKinds=new Set(Object.values(seasonal?.groups||{}).flat().map(x=>x[
 const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
-const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{class:'muted',role:'status'});
+const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
 cat.append(new Option('All categories',''));Object.keys(groups).forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -83,7 +83,7 @@ const uiLocale=()=>document.documentElement.lang;
 const catalogueLabel=(key,fallback)=>window.ThinkFreelyObjectLocales?.label(key,fallback)||fallback;
 const objectLabel=kind=>catalogueLabel(kind,om[kind]?.[1]||kind.replaceAll('-',' '));
 const groupLabel=cat=>catalogueLabel('@'+cat,cat);
-const message=(en,cs,uk,fr)=>({cs,uk,fr})[uiLocale()]||en;
+const message=(en,cs,uk,fr,de)=>({cs,uk,fr,de})[uiLocale()]||en;
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
 function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value))}
 obj.addEventListener('change',syncGallery);
@@ -93,7 +93,7 @@ function populate(){
  const q=normaliseSearch(search.value.trim()),prev=obj.value,scroll=gallery.scrollTop;
  for(const o of cat.options){
   if(o.value)o.textContent=groupLabel(o.value);
-  else o.textContent=message('All categories','Všechny kategorie','Усі категорії','Toutes les catégories');
+  else o.textContent=message('All categories','Všechny kategorie','Усі категорії','Toutes les catégories','Alle Kategorien');
  }
  // Prepare the filters off-DOM. Only render previews after a search or a language change.
  const tiles=document.createDocumentFragment(), options=document.createDocumentFragment();
@@ -101,7 +101,7 @@ function populate(){
  for(const [category,items] of Object.entries(groups)){
   if(cat.value&&cat.value!==category)continue;
   const localGroup=groupLabel(category);
-  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0])].join(' ')).includes(q));
+  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...(uiLocale()==='de'?fromLocal(extraTerms[row[0]]):[])].join(' ')).includes(q));
   if(!found.length)continue;
   const og=E('optgroup',{label:localGroup});
   for(const [id,,glyph] of found){
@@ -113,7 +113,8 @@ function populate(){
      label+' selected. Choose Add, then drag it on the board.',
      'Vybráno: '+label+'. Klikni na Přidat a pak objekt přetáhni na tabuli.',
      'Вибрано: '+label+'. Натисни «Додати», а потім перетягни об’єкт на дошці.',
-     'Sélection : '+label+'. Clique sur « Ajouter », puis déplace l’objet sur le tableau.'
+     'Sélection : '+label+'. Clique sur « Ajouter », puis déplace l’objet sur le tableau.',
+     'Ausgewählt: '+label+'. Wähle „Hinzufügen“ und ziehe das Objekt dann an die gewünschte Stelle.'
     );
    });
    tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);
@@ -124,10 +125,10 @@ function populate(){
  obj.replaceChildren(options);gallery.replaceChildren(tiles);gallery.scrollTop=scroll;
  if([...obj.options].some(o=>o.value===prev))obj.value=prev;
  syncGallery();
- gallerySummary.textContent=message('Object gallery','Galerie objektů','Галерея об’єктів','Galerie d’objets')+' ('+count+')';
+ gallerySummary.textContent=message('Object gallery','Galerie objektů','Галерея об’єктів','Galerie d’objets','Objektgalerie')+' ('+count+')';
  $('addObject').disabled=!count;
- objStatus.textContent=count?message(count+' objects available','Dostupné objekty: '+count,'Доступні об’єкти: '+count,'Objets disponibles : '+count):
-  message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.');
+ objStatus.textContent=count?message(count+' objects available','Dostupné objekty: '+count,'Доступні об’єкти: '+count,'Objets disponibles : '+count,'Verfügbare Objekte: '+count):
+  message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.','Keine passenden Objekte. Versuch es mit einem anderen Wort.');
 }
 window.ThinkFreelyObjectLabel=objectLabel;
 function refreshPlacedObjectNames(){
@@ -135,14 +136,14 @@ function refreshPlacedObjectNames(){
   const item=state.objects[Number(opt.value)];if(!item)continue;
   const positionOption=[...$('position').options].find(o=>o.value===item.position);
   const x=Math.round(item.x/W*100), y=Math.round(item.y/H*100);
-  const location=Number.isFinite(x)&&Number.isFinite(y)?message(x+'% across, '+y+'% down',x+' % zleva, '+y+' % shora',x+' % зліва, '+y+' % згори',x+' % depuis la gauche, '+y+' % depuis le haut'):(positionOption?.textContent||objectLocation(item));
+  const location=Number.isFinite(x)&&Number.isFinite(y)?message(x+'% across, '+y+'% down',x+' % zleva, '+y+' % shora',x+' % зліва, '+y+' % згори',x+' % depuis la gauche, '+y+' % depuis le haut',x+' % von links, '+y+' % von oben'):(positionOption?.textContent||objectLocation(item));
   opt.textContent=objectLabel(item.kind)+' · '+location;
  }
 }
 const objectUpdate=update;
 update=function(){objectUpdate();refreshPlacedObjectNames()};
 document.addEventListener('thinkfreely:interface-language',()=>{populate();refreshPlacedObjectNames()});
-cat.onchange=populate;search.oninput=populate;populate();
+cat.onchange=populate;search.oninput=populate;
 // Optional differentiated vocabulary and discourse support.
 const wordButton=B('Words & sentences',()=>{panel('storyPanel');$('supportDetails').open=true;$('supportLevel').focus()});$('tellToggle').after(wordButton);
 const levels=[['none','No support'],['a1','A1'],['a2','A2'],['b1','B1'],['b2','B2'],['c1','C1+']];
@@ -177,10 +178,37 @@ const promptsFrench={
  b2:{describe:['Comment la composition influence-t-elle ta lecture ?','Distingue ce que tu observes de ce que tu déduis.','Quels détails appuient deux interprétations différentes ?'],story:['Raconte la même scène de deux points de vue différents.','Introduis un imprévu en déplaçant un seul objet.','Imagine une suite qui remet en question ta première lecture.'],respond:['Compare deux interprétations en citant des détails précis.','Qu’est-ce que la lecture de ton partenaire t’amène à revoir ?','Propose une autre lecture sans écarter celle de ton partenaire.']},
  c1:{describe:['Quel point de vue manque dans cette scène ? Que changerait-il à ta lecture ?','Sur quelles suppositions repose ton interprétation ?','Comment l’ambiguïté et la disposition des éléments façonnent-elles le sens de l’image ?'],story:['Raconte la scène depuis un point de vue qui bouscule ta première interprétation.','Explore une tension sans la réduire à une morale simple.','Que choisirais-tu de laisser implicite, et avec quel effet ?'],respond:['Quelle idée de ton partenaire remet en question une de tes suppositions ?','Propose une autre lecture en t’appuyant sur des éléments visuels précis.','Vos deux lectures peuvent-elles coexister ou faire naître une troisième interprétation ?']}
 };
+const promptsGerman={
+ a1:{
+  describe:['Was siehst du? Nenne drei Dinge.','Welche Farben siehst du?','Wo ist die Person? Benutze „auf“, „unter“ oder „neben“.'],
+  story:['Wer ist auf deinem Bild?','Was macht die Person?','Füge eine Sache hinzu. Was ist das?'],
+  respond:['Was fällt dir auf dem Bild auf?','Frag nach: Was ist das? Wo ist es?','Sag, was dir am Bild gefällt.']
+ },
+ a2:{
+  describe:['Beschreibe den Ort in zwei Sätzen.','Was machen die Menschen oder Tiere?','Wie fühlt sich jemand im Bild? Warum?'],
+  story:['Was ist kurz vorher passiert?','Was könnte danach passieren?','Stell dir vor, was eine Person sagt.'],
+  respond:['Woran erinnert dich dieses Bild?','Wähle ein Detail aus und erkläre, warum es wichtig ist.','Stelle der Person, die das Bild gestaltet hat, eine Frage.']
+ },
+ b1:{
+  describe:['Welche Stimmung hat das Bild? Nenne zwei Details.','Was ist im Vordergrund und was im Hintergrund? Wie hängen sie zusammen?','Was könnte in dieser Szene passieren? Woran erkennst du das?'],
+  story:['Erzähle die Szene aus der Sicht einer Figur.','Verschiebe ein Element. Wie verändert sich die Geschichte?','Überlege dir zwei mögliche Fortsetzungen.'],
+  respond:['Wie deutest du das Bild auf den ersten Blick? Begründe deine Antwort.','Was hat jemand anderes entdeckt, das dir zuerst entgangen ist?','Was würdest du an der Szene ändern und warum?']
+ },
+ b2:{
+  describe:['Wie beeinflusst die Anordnung der Dinge deine Deutung?','Unterscheide, was du siehst und was du daraus schließt.','Welche Details sprechen für zwei verschiedene Deutungen?'],
+  story:['Erzähle dieselbe Szene aus zwei verschiedenen Perspektiven.','Verschiebe nur ein Objekt, sodass etwas Unerwartetes passiert.','Erfinde eine Fortsetzung, die deinen ersten Eindruck infrage stellt.'],
+  respond:['Vergleiche zwei Deutungen anhand konkreter Bilddetails.','Was bringt dich an der anderen Deutung zum Umdenken?','Schlage eine weitere Deutung vor, ohne die andere auszuschließen.']
+ },
+ c1:{
+  describe:['Wessen Perspektive fehlt? Wie würde sie deine Deutung verändern?','Auf welchen Annahmen beruht deine Interpretation?','Wie beeinflussen Mehrdeutigkeit und die Anordnung der Elemente die Wirkung des Bildes?'],
+  story:['Erzähle die Szene aus einer Perspektive, die deine erste Deutung erschüttert.','Erkunde einen Konflikt, ohne ihn auf eine einfache Moral zu reduzieren.','Was würdest du bewusst unausgesprochen lassen? Welche Wirkung hätte das?'],
+  respond:['Welcher Gedanke einer anderen Person stellt eine deiner Annahmen infrage?','Entwickle eine Gegendeutung, die sich auf konkrete Bilddetails stützt.','Können beide Deutungen nebeneinander bestehen oder zu einer dritten führen?']
+ }
+};
 function renderPrompts(){
- const french=document.documentElement.lang==='fr';
- const bank=french?promptsFrench:picturePrompts;
- promptList.lang=french?'fr':'en';
+ const locale=document.documentElement.lang;
+ const bank={fr:promptsFrench,de:promptsGerman}[locale]||picturePrompts;
+ promptList.lang=bank===picturePrompts?'en':locale;
  promptList.replaceChildren(...bank[promptLevel.value][promptPurpose.value].map(t=>E('li',{},t)));
 }
 document.addEventListener('thinkfreely:interface-language',renderPrompts);
@@ -197,40 +225,41 @@ const result=E('p',{class:'status',role:'status'});
 const sceneWords={blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
 const words=t=>normaliseSearch(t.replace(/œ/gi,'oe')).match(/[\p{L}\p{N}]+/gu)||[];
 const sceneTerms={
- blank:['prázdná plocha','чиста дошка','page blanche'],
- coast:['pobřeží|moře','узбережжя|моря','côte|bord de mer'],
- forest:['les|lese|lesem','ліс|лісі|лісу','forêt|bois'],
- night:['noc|noci','ніч|ночі','nuit'],
- desert:['poušť|poušti','пустеля|пустелі','désert'],
- meadow:['louka|louce|louku|údolí','луг|лузі|долина|долині','prairie|vallée'],
- mountain:['hory|horách|horami','гори|горах','montagne|montagnes'],
- winter:['zima|zimě|zimní krajina','зима|взимку|зимовий пейзаж','hiver|paysage hivernal'],
- city:['město|městě','місто|місті','ville|rue'],
- room:['pokoj|pokoji|místnost','кімната|кімнаті','pièce|intérieur'],
- garden:['zahrada|zahradě','сад|саду','jardin'],
- ocean:['pod vodou','під водою','sous l’eau|sous la mer'],
- space:['vesmír|vesmíru','космос|космосі','espace'],
- paper:['sešit|sešitu','зошит|зошиті','cahier'],
- beach:['pláž|pláži','пляж|пляжі','plage'],
- park:['park|parku','парк|парку','parc'],
- classroom:['učebna|učebně|třídě','клас|класі','salle de classe']
+ blank:['prázdná plocha','чиста дошка','page blanche','leere tafel|leere zeichenfläche|weißes blatt'],
+ coast:['pobřeží|moře','узбережжя|моря','côte|bord de mer','küste|am meer|meeresküste'],
+ forest:['les|lese|lesem','ліс|лісі|лісу','forêt|bois','wald|wälder|wäldern'],
+ night:['noc|noci','ніч|ночі','nuit','nacht|nachts'],
+ desert:['poušť|poušti','пустеля|пустелі','désert','wüste'],
+ meadow:['louka|louce|louku|údolí','луг|лузі|долина|долині','prairie|vallée','wiese|wiesen|tal'],
+ mountain:['hory|horách|horami','гори|горах','montagne|montagnes','berge|gebirge|alpen'],
+ winter:['zima|zimě|zimní krajina','зима|взимку|зимовий пейзаж','hiver|paysage hivernal','winter|winterlandschaft'],
+ city:['město|městě','місто|місті','ville|rue','stadt|straße'],
+ room:['pokoj|pokoji|místnost','кімната|кімнаті','pièce|intérieur','zimmer|innenraum|wohnzimmer'],
+ garden:['zahrada|zahradě','сад|саду','jardin','garten|gärten'],
+ ocean:['pod vodou','під водою','sous l’eau|sous la mer','unter wasser|unter dem meer|meeresgrund'],
+ space:['vesmír|vesmíru','космос|космосі','espace','weltall|weltraum|all'],
+ paper:['sešit|sešitu','зошит|зошиті','cahier','notizbuch|heft'],
+ beach:['pláž|pláži','пляж|пляжі','plage','strand|sandstrand'],
+ park:['park|parku','парк|парку','parc','park|stadtpark'],
+ classroom:['učebna|učebně|třídě','клас|класі','salle de classe','klassenzimmer|schulzimmer|klassenraum']
 };
 const extraTerms={
- person:['postavu|postavou|člověk|dívka|chlapec','людина|людину|дівчина|хлопець','personne|fille|garçon|femme|homme'],
- child:['dítětem|děti','дитину|дитиною|діти','enfant|enfants'],
- tree:['stromem|stromu|stromy','деревом|дерева|дереві','arbre|arbres'],
- rabbit:['králíka|králíkem|králíci|zajíc','кролика|кроликом|кролики','lapin|lapins'],
- cat:['kočku|kočkou|kočky','кішку|кішка|котом|кота','chatte|chats'],
- dog:['psa|psem|psi|pejsek','собаку|собакою|пес|пса','chien|chiens'],
- fox:['lišku|liškou|lišky','лисицю|лисицею','renards|renarde'],
- bird:['ptáka|ptákem|ptáci|ptáček','птаха|птахом|птахи','oiseaux'],
- house:['domem|domu|domek','будинку|будинком|дім','maison|maisons'],
- cloud:['mrakem|mraky|oblaka','хмару|хмарою|хмари','nuages'],
- flower:['květinu|květiny|květinou|kytka','квітку|квіткою|квіти','fleurs'],
- car:['autem|auta','автомобілем|машина|машиною','voitures'],
- star:['hvězdu|hvězdy','зірку|зірки','étoiles']
+ person:['postavu|postavou|člověk|dívka|chlapec','людина|людину|дівчина|хлопець','personne|fille|garçon|femme|homme','mensch|menschen|mädchen|junge|jungen|frau|mann|figur'],
+ child:['dítětem|děti','дитину|дитиною|діти','enfant|enfants','kinder|kindern'],
+ tree:['stromem|stromu|stromy','деревом|дерева|дереві','arbre|arbres','bäume|bäumen'],
+ rabbit:['králíka|králíkem|králíci|zajíc','кролика|кроликом|кролики','lapin|lapins','hase|hasen'],
+ cat:['kočku|kočkou|kočky','кішку|кішка|котом|кота','chatte|chats','katzen|kater'],
+ dog:['psa|psem|psi|pejsek','собаку|собакою|пес|пса','chien|chiens','hunde|hunden'],
+ fox:['lišku|liškou|lišky','лисицю|лисицею','renards|renarde','füchse|füchsen'],
+ bird:['ptáka|ptákem|ptáci|ptáček','птаха|птахом|птахи','oiseaux','vögel|vögeln'],
+ house:['domem|domu|domek','будинку|будинком|дім','maison|maisons','häuser|häusern'],
+ cloud:['mrakem|mraky|oblaka','хмару|хмарою|хмари','nuages','wolken'],
+ flower:['květinu|květiny|květinou|kytka','квітку|квіткою|квіти','fleurs','blumen'],
+ car:['autem|auta','автомобілем|машина|машиною','voitures','autos|wagen'],
+ star:['hvězdu|hvězdy','зірку|зірки','étoiles','sterne|sternen']
 };
-const fromLocal=list=>list?.[{cs:0,uk:1,fr:2}[uiLocale()]]?.split('|')||[];
+const fromLocal=list=>list?.[{cs:0,uk:1,fr:2,de:3}[uiLocale()]]?.split('|')||[];
+populate();
 function spans(tokens,term){
  const n=words(term);if(!n.length)return [];
  const out=[];
@@ -254,19 +283,20 @@ function showWordResult(){
  if(!wordResult)return;
  if(wordResult==='empty'){result.textContent=message(
   'Write an idea first, or add objects yourself.','Nejdřív napiš nápad nebo přidej objekty přímo z galerie.',
-  'Спочатку напиши ідею або додай об’єкти з галереї.','Écris d’abord une idée ou ajoute toi-même des objets.');return}
+  'Спочатку напиши ідею або додай об’єкти з галереї.','Écris d’abord une idée ou ajoute toi-même des objets.','Schreib zuerst eine Idee auf oder füge selbst Objekte hinzu.');return}
  if(wordResult==='none'){result.textContent=message(
   'No matching picture elements yet. Keep your idea in words, search the library or add your own marks.',
   'Z popisu se nepodařilo najít žádné objekty ani pozadí. Zkus jiná slova nebo přidej něco z galerie.',
   'Не вдалося знайти об’єкти чи тло за описом. Спробуй інші слова або додай щось із галереї.',
-  'Aucun objet ni décor reconnu. Essaie d’autres mots ou ajoute des éléments de la galerie.');return}
+  'Aucun objet ni décor reconnu. Essaie d’autres mots ou ajoute des éléments de la galerie.','Keine passenden Objekte oder Hintergründe erkannt. Probiere andere Wörter oder füge etwas aus der Galerie hinzu.');return}
  const {scene,ids}=wordResult;
  const added=[...(scene?[document.querySelector('[data-scene="'+scene+'"]')?.textContent.trim()||scene]:[]),...ids.map(objectLabel)].join(', ');
  result.textContent=message(
   'Added: '+added+'. This tool recognises keywords; it does not generate an image. You can move the pieces or add your own.',
   'Přidáno: '+added+'. Nástroj rozpoznává klíčová slova, negeneruje obrázek. Objekty můžeš přesunout nebo doplnit.',
   'Додано: '+added+'. Інструмент розпізнає ключові слова, а не генерує зображення. Об’єкти можна перемістити або доповнити.',
-  'Ajout : '+added+'. L’outil reconnaît des mots-clés, il ne génère pas d’image. Tu peux déplacer les objets ou en ajouter.'
+  'Ajout : '+added+'. L’outil reconnaît des mots-clés, il ne génère pas d’image. Tu peux déplacer les objets ou en ajouter.',
+  'Hinzugefügt: '+added+'. Das Werkzeug erkennt Schlüsselwörter und erzeugt kein neues Bild. Du kannst die Objekte verschieben oder eigene hinzufügen.'
  );
 }
 function buildFromWords(){
@@ -293,8 +323,8 @@ function buildFromWords(){
  const ids=[...found];
  const placed=ids.map((kind,i)=>({kind,position:sky.has(kind)?['top-right','top-left','top-center'][i%3]:positions[i%positions.length]}));
  const has=terms=>terms.some(term=>spans(tokens,term).length);
- if(placed.length>1&&has(['under','beneath','below','pod','під','sous'])){placed[0].position='bottom-center';placed[1].position='middle-center'}
- if(placed.length>1&&has(['beside','next to','alongside','vedle','поруч','à côté de'])){placed[0].position='middle-left';placed[1].position='middle-center'}
+ if(placed.length>1&&has(['under','beneath','below','pod','під','sous','unter','unterhalb'])){placed[0].position='bottom-center';placed[1].position='middle-center'}
+ if(placed.length>1&&has(['beside','next to','alongside','vedle','поруч','à côté de','neben'])){placed[0].position='middle-left';placed[1].position='middle-center'}
  change(()=>{if(scene){state.scene=scene;delete state.reference}state.objects.push(...placed)},'Scene elements added. Undo restores your previous canvas.');
  $('visualNote').value=t;wordResult={scene,ids};showWordResult();
 }
