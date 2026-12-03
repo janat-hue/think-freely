@@ -116,7 +116,7 @@ function syncMedia(){
     const frame=E('iframe',{src:embed,title:it.label||'Embedded content',referrerpolicy:'strict-origin-when-cross-origin',sandbox:it.type==='youtube'?'allow-scripts allow-same-origin allow-presentation allow-popups':'allow-scripts allow-forms allow-popups',allow:'fullscreen; picture-in-picture',allowfullscreen:''});
     record.frame=frame;card.append(frame);load.hidden=true;close.hidden=false;
    }),close=B('Unload',()=>{record.frame?.remove();record.frame=null;load.hidden=false;close.hidden=true}),link=E('a',{href,target:'_blank',rel:'noopener noreferrer'},'Open in new tab');close.hidden=true;
-   bar.append(move,load,close,link);bar.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;board.drag(board.items().indexOf(it),e)});
+   move.classList.add('mediaMove');bar.append(move,load,close,link);bar.addEventListener('pointerdown',e=>{if(document.body.classList.contains('story-open')||e.target.closest('button,a'))return;board.drag(board.items().indexOf(it),e)});
    card.append(bar,E('p',{class:'mediaNotice'},'Drag the bar to move. If content is blocked, open it in a new tab.'));layer.append(card);record={card,frame:null,load,close};cards.set(it,record);
   }
   const b=board.bounds(it);Object.assign(record.card.style,{left:(b.x/960*100)+'%',top:(b.y/720*100)+'%',width:(b.w/960*100)+'%',height:(b.h/720*100)+'%'});

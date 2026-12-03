@@ -1,0 +1,57 @@
+.story-preview-tools { display: none; }
+@media screen {
+  .story-open #art > :not(.stage, .story-preview-tools) { display: none !important; }
+  .story-open #art {
+    position: sticky;
+    top: var(--story-visual-top, 0px);
+    z-index: 4;
+    align-self: start;
+  }
+  .story-open.story-text-only #art { display: none; }
+  body.story-open.story-text-only .layout { display: block; }
+  body.story-open.story-text-only .drawer { margin-inline: auto; }
+  .story-open .stage canvas {
+    width: min(100%, calc((var(--story-visible-height, 100dvh) - 30px) * 4 / 3));
+    cursor: default !important;
+    touch-action: auto !important;
+    pointer-events: none;
+  }
+  .story-open #stage { touch-action: auto !important; }
+  .story-open :is(#selectionLayer, #lassoGuide, #lassoDirections, .mediaMove) { display: none !important; }
+  .story-open .boardMediaCard .mediaBar { cursor: auto; touch-action: auto; }
+  #storyPanel .artbottom { padding-inline: 0; }
+  #storyHeading:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+}
+@media screen and (max-width: 820px) {
+  html.story-reading { scroll-padding-top: calc(var(--story-visual-top, 0px) + var(--story-picture-height, 110px) + 10px); }
+  .story-open #art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    grid-template-areas: "picture controls";
+    align-items: center;
+    box-shadow: 0 3px 10px #25254226;
+  }
+  .story-open #stage { grid-area: picture; align-self: stretch; }
+  .story-open .story-preview-tools {
+    display: block;
+    grid-area: controls;
+    padding: 5px 8px;
+    max-inline-size: 46vw;
+  }
+  #storyPictureSize { overflow-wrap: anywhere; }
+  .story-open .stage canvas {
+    width: min(100%, 138px, calc(var(--story-visible-height, 100dvh) * .23));
+  }
+  .story-open:not(.story-picture-expanded) #mediaLayer { display: none; }
+  .story-open.story-picture-expanded #art {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "picture" "controls";
+  }
+  .story-open.story-picture-expanded .stage canvas {
+    width: min(100%, calc(var(--story-visible-height, 100dvh) * .55));
+  }
+  .story-open.story-picture-expanded .story-preview-tools {
+    justify-self: center;
+    max-inline-size: 100%;
+  }
+}

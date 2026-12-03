@@ -29,14 +29,14 @@ try {
  const popup=await page.locator('.interface-language-support div').boundingBox();
  assert.ok(popup.x>=0&&popup.x+popup.width<=390);
  await page.locator('.interface-language-support summary').tap();
+ await page.locator('#canvas').scrollIntoViewIfNeeded();
+ await page.locator('#canvas').tap({position:{x:40,y:40}});
  await page.locator('#tellToggle').tap();
  await page.locator('#story').fill('Write in your own words');
  await page.locator('#supportDetails summary').tap();
  await page.locator('#supportLevel').selectOption('a1');
  const examples=await page.locator('#support').innerText();
  assert.match(examples,/[A-Za-z]/);
- await page.locator('#canvas').scrollIntoViewIfNeeded();
- await page.locator('#canvas').tap({position:{x:40,y:40}});
  const previous=await page.evaluate(()=>JSON.stringify(state));
  await page.locator('#interfaceLanguage').selectOption('uk');
  assert.equal(await page.locator('html').getAttribute('lang'),'uk');

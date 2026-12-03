@@ -322,4 +322,7 @@ Describe what you imagine|Popiš, co si představuješ|Опиши, що ти у�
 A rabbit under a tree in the forest…|Králík pod stromem v lese…|Кролик під деревом у лісі…|Un lapin sous un arbre dans la forêt…
 Build a scene|Sestav scénu|Створи сцену|Créer une scène
 Scene elements added. Undo restores your previous canvas.|Prvky scény přidány. Tlačítko Zpět vrátí původní tabuli.|Елементи сцени додано. Кнопка скасування відновить попередню дошку.|Éléments ajoutés. Le bouton Annuler rétablit le tableau précédent.
+Enlarge picture|Zvětšit obrázek|Збільшити зображення|Agrandir l’image
+Shrink picture|Zmenšit obrázek|Зменшити зображення|Réduire l’image
+Your picture|Tvůj obrázek|Твоє зображення|Ton image
 `;
