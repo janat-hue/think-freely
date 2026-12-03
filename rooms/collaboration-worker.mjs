@@ -1,3 +1,5 @@
+import {cloudRequest} from './word-cloud-worker.mjs';
+export {WordCloud} from './word-cloud-worker.mjs';
 import {DurableObject} from 'cloudflare:workers';
 import {RoomModel, RoomError, readJSON, roomCode, normalCode, validCode, token, digest} from './collaboration-core.mjs';
 const baseHeaders = {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer'};
@@ -16,7 +18,9 @@ export class CollaborativeRoom extends DurableObject {
   }
 }
 export async function handleRequest(request, env) {
-  const url = new URL(request.url), origin = request.headers.get('Origin');
+  const url = new URL(request.url);
+  if (url.pathname === '/api/clouds' || url.pathname.startsWith('/api/clouds/')) return cloudRequest(request, env);
+  const origin = request.headers.get('Origin');
   const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
   if (url.pathname === '/health' && request.method === 'GET') return json({service: 'Think Freely shared rooms', configured: (env.ROOM_CREATOR_KEY?.length >= 24) && allowed.length > 0});
   if (!origin || !allowed.includes(origin)) return json({error: 'Origin not allowed.'}, 403);

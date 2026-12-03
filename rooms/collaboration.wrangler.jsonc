@@ -4,8 +4,37 @@
   "compatibility_date": "2026-11-29",
   "workers_dev": true,
   "preview_urls": false,
-  "observability": {"enabled": false},
-  "vars": {"ALLOWED_ORIGINS": "https://janat-hue.github.io,https://www.yanalearning.cz,https://yanalearning.cz"},
-  "durable_objects": {"bindings": [{"name": "COLLAB_ROOMS", "class_name": "CollaborativeRoom"}]},
-  "migrations": [{"tag": "v1", "new_sqlite_classes": ["CollaborativeRoom"]}]
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://janat-hue.github.io,https://www.yanalearning.cz,https://yanalearning.cz",
+    "CLOUD_ORIGINS": "https://janat-hue.github.io"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COLLAB_ROOMS",
+        "class_name": "CollaborativeRoom"
+      },
+      {
+        "name": "WORD_CLOUDS",
+        "class_name": "WordCloud"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "CollaborativeRoom"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "WordCloud"
+      ]
+    }
+  ]
 }
