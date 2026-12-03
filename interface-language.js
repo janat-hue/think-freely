@@ -4,9 +4,9 @@
 const menu=document.getElementById('interfaceLanguage');
 if(!menu)return;
 const translations=new Map(window.ThinkFreelyInterfaceText.trim().split('\n').map(line=>{
- const [en,cs,uk]=line.split('|');return [en,{cs,uk}];
+ const [en,cs,uk,fr]=line.split('|');return [en,{cs,uk,fr}];
 }));
-const valid=lang=>lang==='en'||lang==='cs'||lang==='uk';
+const valid=lang=>lang==='en'||lang==='cs'||lang==='uk'||lang==='fr';
 const key='think-freely-interface-language';
 let stored;
 try{stored=localStorage.getItem(key)}catch{}
@@ -57,6 +57,7 @@ function apply(){
  const html=document.documentElement;
  html.lang=locale;menu.value=locale;
  scan(document.body);
+ document.dispatchEvent(new Event('thinkfreely:interface-language'));
 }
 apply();
 const observer=new MutationObserver(records=>{

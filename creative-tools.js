@@ -110,7 +110,21 @@ const picturePrompts={
 const promptPanel=E('details',{class:'picturePrompts',id:'picturePrompts'}),promptBody=E('div',{class:'content'}),promptLevel=E('select',{id:'picturePromptLevel'}),promptPurpose=E('select',{id:'picturePromptPurpose'}),promptList=E('ul');
 for(const [v,t] of levels.filter(([v])=>v!=='none'))promptLevel.append(new Option(t,v));
 for(const [v,t] of [['describe','Describe a picture'],['story','Imagine a story'],['respond','Respond to someone’s picture']])promptPurpose.append(new Option(t,v));
-function renderPrompts(){promptList.replaceChildren(...picturePrompts[promptLevel.value][promptPurpose.value].map(t=>E('li',{},t)))}
+// French picture activities mirror the existing difficulty and purpose choices.
+const promptsFrench={
+ a1:{describe:['Qu’est-ce que tu vois ?','Quelles couleurs vois-tu ?','Où est le personnage ?'],story:['Qui est le personnage ?','Où va le personnage ?','Que fait le personnage ?'],respond:['Qu’est-ce que tu remarques ?','Quelle partie préfères-tu ?','Pose une question sur l’image.']},
+ a2:{describe:['Décris le lieu en deux phrases.','Que font les personnages ?','Quel détail attire ton regard ?'],story:['Que s’est-il passé juste avant ?','Que pourrait-il se passer ensuite ?','Imagine ce qu’un personnage dit.'],respond:['Qu’imagines-tu en regardant cette image ?','Choisis un détail et dis pourquoi il est important.','Pose une question à la personne qui a créé l’image.']},
+ b1:{describe:['Quelle ambiance se dégage de l’image ? Appuie-toi sur deux détails.','Compare le premier plan et l’arrière-plan.','Qu’est-ce qui a pu se passer avant cette scène ?'],story:['Raconte la scène du point de vue d’un personnage.','Déplace un élément. Comment l’histoire change-t-elle ?','Imagine deux suites possibles.'],respond:['Quelle est ta première interprétation ? Explique-la à ton partenaire.','Quel détail ton partenaire a-t-il remarqué que tu n’avais pas vu ?','Que modifierais-tu dans la scène, et pourquoi ?']},
+ b2:{describe:['Comment la composition influence-t-elle ta lecture ?','Distingue ce que tu observes de ce que tu déduis.','Quels détails appuient deux interprétations différentes ?'],story:['Raconte la même scène de deux points de vue différents.','Introduis un imprévu en déplaçant un seul objet.','Imagine une suite qui remet en question ta première lecture.'],respond:['Compare deux interprétations en citant des détails précis.','Qu’est-ce que la lecture de ton partenaire t’amène à revoir ?','Propose une autre lecture sans écarter celle de ton partenaire.']},
+ c1:{describe:['Quel point de vue manque dans cette scène ? Que changerait-il à ta lecture ?','Sur quelles suppositions repose ton interprétation ?','Comment l’ambiguïté et la disposition des éléments façonnent-elles le sens de l’image ?'],story:['Raconte la scène depuis un point de vue qui bouscule ta première interprétation.','Explore une tension sans la réduire à une morale simple.','Que choisirais-tu de laisser implicite, et avec quel effet ?'],respond:['Quelle idée de ton partenaire remet en question une de tes suppositions ?','Propose une autre lecture en t’appuyant sur des éléments visuels précis.','Vos deux lectures peuvent-elles coexister ou faire naître une troisième interprétation ?']}
+};
+function renderPrompts(){
+ const french=document.documentElement.lang==='fr';
+ const bank=french?promptsFrench:picturePrompts;
+ promptList.lang=french?'fr':'en';
+ promptList.replaceChildren(...bank[promptLevel.value][promptPurpose.value].map(t=>E('li',{},t)));
+}
+document.addEventListener('thinkfreely:interface-language',renderPrompts);
 promptLevel.onchange=promptPurpose.onchange=renderPrompts;
 promptPanel.append(E('summary',{},'Picture prompts'),promptBody);
 promptBody.append(E('p',{class:'muted'},'Choose a question, adapt it or follow your own idea. Write, speak or draw.'),fieldForPrompt('Level',promptLevel),fieldForPrompt('What would you like to explore?',promptPurpose),promptList);
