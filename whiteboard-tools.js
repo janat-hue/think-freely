@@ -132,7 +132,7 @@ draw=function(){
 };
 const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();describeItems()};
 document.addEventListener('thinkfreely:interface-language',()=>{syncItemNames();describeItems();draw()});
-function objectBounds(o){const [x,y]=objectPoint(o),s=itemScale(o);if(o.kind==='tree')return {x:x-60*s,y:y-90*s,w:120*s,h:155*s};return {x:x-60*s,y:y-80*s,w:120*s,h:150*s}}
+function objectBounds(o){const [x,y]=objectPoint(o),s=itemScale(o);if(window.ThinkFreelyPond?.has(o.kind))return window.ThinkFreelyPond.bounds(o.kind,x,y,s);if(o.kind==='tree')return {x:x-60*s,y:y-90*s,w:120*s,h:155*s};return {x:x-60*s,y:y-80*s,w:120*s,h:150*s}}
 function target(ref){return ref?.kind==='object'?state.objects[ref.i]:ref?.kind==='board'?items()[ref.i]:null}
 function targetPoint(ref){const it=target(ref);return ref.kind==='object'?objectPoint(it):[it.x,it.y]}
 // A selected drawing has a forgiving, visible touch target, even between its strokes.

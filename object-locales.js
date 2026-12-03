@@ -273,6 +273,12 @@ eve-midnight|Hodiny ukazující půlnoc|Годинник на північ|Horlo
 eve-drink|Slavnostní nápoj|Святковий напій|Boisson de fête|Getränk
 eve-microphone|Mikrofon|Мікрофон|Microphone|Mikrofon
 eve-disco|Diskokoule|Дискокуля|Boule à facettes|Discokugel
+@Pond & camping|Rybník a táboření|Ставок і кемпінг|Étang et camping|Teich und Camping
+frog|Žába|Жаба|Grenouille|Frosch
+fisher|Rybář|Рибалка|Pêcheur|Angler
+pond-tent|Kempingový stan|Туристичний намет|Tente de camping|Campingzelt
+fishing-rod|Rybářský prut|Вудка|Canne à pêche|Angelrute
+landing-net|Podběrák|Підсак|Épuisette|Kescher
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de]=row.split('|');return [key,{cs,uk,fr,de}];

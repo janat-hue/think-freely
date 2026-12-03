@@ -77,4 +77,5 @@ Example: You paused before the last sentence. That helped me understand how the 
 Your listening note|Tvoje poznámka|Твоя нотатка|Ta note d’écoute|Deine Hörnotiz
 This note is not shared. Save it if you want to keep it for next time.|Poznámka se nikam neposílá. Pokud ji chceš mít i příště, ulož si ji.|Нотатка нікуди не надсилається. Збережи її, якщо вона знадобиться наступного разу.|Cette note n’est pas partagée. Enregistre-la si tu veux la retrouver la prochaine fois.|Diese Notiz wird nicht geteilt. Speichere sie, wenn du sie beim nächsten Mal noch haben möchtest.
 Save note|Uložit poznámku|Зберегти нотатку|Enregistrer la note|Notiz speichern
+A pond with reeds, trees and an open grassy bank.|Rybník s rákosím, stromy a volným travnatým břehem.|Ставок з очеретом, деревами та відкритим трав’янистим берегом.|Un étang avec des roseaux, des arbres et une berge herbeuse dégagée.|Ein Teich mit Schilf, Bäumen und einem offenen grasbewachsenen Ufer.
 `;

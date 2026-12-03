@@ -6,7 +6,7 @@ const source=readFileSync(new URL('../whiteboard-tools.js',import.meta.url),'utf
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 function harness(){
  const handlers={},nodes={},history=[];
- const c={W:960,H:720,mode:'boardMove',drag:null,active:null,selected:-1,state:{objects:[{kind:'moon',position:'middle-center'}],boardItems:[],strokes:[]},clone:structuredClone,finite:(v,fallback)=>Number.isFinite(Number(v))?Number(v):fallback,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),syncEditor(){},syncSelection(){},update(){},draw(){},notify(){},point:e=>[e.x,e.y],$:id=>nodes[id]||(nodes[id]={value:''}),items:()=>c.state.boardItems,bounds:it=>({x:it.x-50,y:it.y-20,w:100,h:40}),status:{},boardPanel:{},boardToggle:{},textInput:{},canvas:{style:{},setPointerCapture(){},focus(){},addEventListener(name,fn){handlers[name]=fn}}};
+ const c={window:{},W:960,H:720,mode:'boardMove',drag:null,active:null,selected:-1,state:{objects:[{kind:'moon',position:'middle-center'}],boardItems:[],strokes:[]},clone:structuredClone,finite:(v,fallback)=>Number.isFinite(Number(v))?Number(v):fallback,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),syncEditor(){},syncSelection(){},update(){},draw(){},notify(){},point:e=>[e.x,e.y],$:id=>nodes[id]||(nodes[id]={value:''}),items:()=>c.state.boardItems,bounds:it=>({x:it.x-50,y:it.y-20,w:100,h:40}),status:{},boardPanel:{},boardToggle:{},textInput:{},canvas:{style:{},setPointerCapture(){},focus(){},addEventListener(name,fn){handlers[name]=fn}}};
  c.change=fn=>{history.push(structuredClone(c.state));fn()};
  vm.createContext(c);
  vm.runInContext(html.slice(html.indexOf('const xy='),html.indexOf('function stamp(')),c);

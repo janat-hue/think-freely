@@ -9,6 +9,8 @@ test('every catalogue object and category has a Czech, Ukrainian, French and Ger
  const context=vm.createContext({window:{},document:{documentElement:{lang:'en'}}});
  vm.runInContext(load('seasonal-objects.js'),context);
  vm.runInContext(load('object-locales.js'),context);
+ vm.runInContext(load('pond-assets.js'),context);
+ context.pond=context.window.ThinkFreelyPond;
  const groups=vm.runInContext(app.slice(app.indexOf('const groups='),app.indexOf('const seasonal='))+'\n groups',context);
  const seasonal=context.window.ThinkFreelySeasonal;
  Object.assign(groups,seasonal.groups,{People:seasonal.people});
