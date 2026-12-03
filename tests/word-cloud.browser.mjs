@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const jsQR=require(process.env.JSQR_MODULE||'jsqr');
+const origin=process.env.TF_ORIGIN||'http://127.0.0.1:8797';
+const worker=process.env.TF_WORKER||'http://127.0.0.1:8798';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const errors=[];
+const context=()=>browser.newContext({...devices['iPhone 13'],defaultBrowserType:'chromium'});
+try{
+  const owner=await browser.newContext(), guest1=await context(), guest2=await context();
+  const host=await owner.newPage();
+  const first=await guest1.newPage(), second=await guest2.newPage();
+  for(const p of [host,first,second])p.on('pageerror',e=>errors.push(e.message));
+  await host.goto(origin+'/?lang=cs');
+  await host.locator('#shareToggle').click();
+  assert.equal(await host.locator('#openWordCloud').innerText(),'Mrak slov');
+  await host.goto(await host.locator('#openWordCloud').getAttribute('href').then(path=>new URL(path,origin).href));
+  await host.locator('#idea').click();
+  await host.locator('#create button[type="submit"]').click();
+  await host.locator('#qr').waitFor();
+  const invite=await host.locator('#guestLink').inputValue();
+  const payload=await host.locator('#qr').evaluate(async img=>{
+    await img.decode();const cn=document.createElement('canvas');
+    cn.width=img.naturalWidth;cn.height=img.naturalHeight;const ctx=cn.getContext('2d');
+    ctx.drawImage(img,0,0);const d=ctx.getImageData(0,0,cn.width,cn.height);
+    return {pixels:Array.from(d.data),w:d.width,h:d.height};
+  });
+  assert.equal(jsQR(new Uint8ClampedArray(payload.pixels),payload.w,payload.h).data,invite);
+  assert(!invite.includes('host')&&!invite.includes('#'));
+  await Promise.all([first.goto(invite),second.goto(invite)]);
+  await first.locator('#word').fill('dva výrazy');
+  await first.locator('#contribute button').click();
+  await first.waitForFunction(()=>document.querySelector('#status').textContent.includes('Napiš jedno slovo'));
+  for(const [p,w] of [[first,'Mlha'],[second,'mlha']]){
+    await p.locator('#word').fill(w);
+    await p.locator('#contribute button').click();
+  }
+  await host.waitForFunction(()=>document.querySelector('#words li')?.style.getPropertyValue('--steps')==='2.00');
+  assert.equal(await host.locator('#words li').count(),1);
+  assert.equal(await first.locator('#manage').isVisible(),false);
+  assert.equal(await first.locator('#shareCloud').isVisible(),false);
+  assert.equal(await first.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  const id=new URL(invite).searchParams.get('cloud');
+  const res=await fetch(worker+'/api/clouds/'+id+'/hide',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});
+  assert.equal(res.status,403);
+  await host.locator('#manage summary').click();
+  await host.locator('#moderate button').click();
+  await host.locator('#empty').waitFor();
+  await first.locator('#empty').waitFor({timeout:15000});
+  await host.locator('#stop').click();
+  await second.locator('#closed').waitFor({timeout:15000});
+  host.once('dialog',d=>d.accept());
+  await host.locator('#delete').click();
+  await host.locator('#setup').waitFor();
+  await second.waitForFunction(()=>document.querySelector('#status').textContent.includes('už skončil'),{},{timeout:15000});
+  assert.deepEqual(errors,[]);
+  console.log('Verified independent sessions, two mobile views, QR decoding, localization, word validation, merging, moderation, closing and deletion.');
+}finally{await browser.close();}
