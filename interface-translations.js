@@ -312,4 +312,14 @@ Copper|Měděná|Мідний|Cuivre
 Lavender|Levandulová|Лавандовий|Lavande
 French is also available for groups learning French.|Pro skupiny, které se učí francouzsky, je k dispozici také francouzština.|Для груп, які вивчають французьку, доступна також французька версія.|Le français est aussi disponible pour les groupes qui apprennent le français.
 If your interactive whiteboard supports touch in the browser, you can draw, erase and move objects directly on it in Think Freely.|Pokud interaktivní tabule podporuje dotykové ovládání v prohlížeči, můžeš na ní v Think Freely přímo kreslit, mazat a přesouvat objekty.|Якщо інтерактивна дошка підтримує дотик у браузері, ти можеш малювати, стирати й переміщувати об’єкти в Think Freely просто на дошці.|Si ton tableau interactif prend en charge le tactile dans le navigateur, tu peux y dessiner, gommer et déplacer des objets directement dans Think Freely.
+Object category|Kategorie objektů|Категорія об’єктів|Catégorie d’objets
+Search objects or related words|Hledej objekty nebo související slova|Шукай об’єкти або пов’язані слова|Cherche un objet ou un mot associé
+Search objects|Hledej objekty|Шукай об’єкти|Cherche un objet
+Choose an object|Vyber objekt|Обери об’єкт|Choisis un objet
+Place without dragging (optional)|Umístění bez přetahování (nepovinné)|Розміщення без перетягування (необов’язково)|Placer sans faire glisser (facultatif)
+Starting position|Výchozí poloha|Початкове розташування|Position de départ
+Describe what you imagine|Popiš, co si představuješ|Опиши, що ти уявляєш|Décris ce que tu imagines
+A rabbit under a tree in the forest…|Králík pod stromem v lese…|Кролик під деревом у лісі…|Un lapin sous un arbre dans la forêt…
+Build a scene|Sestav scénu|Створи сцену|Créer une scène
+Scene elements added. Undo restores your previous canvas.|Prvky scény přidány. Tlačítko Zpět vrátí původní tabuli.|Елементи сцени додано. Кнопка скасування відновить попередню дошку.|Éléments ajoutés. Le bouton Annuler rétablit le tableau précédent.
 `;

@@ -73,16 +73,75 @@ if(seasonal){Object.assign(groups,seasonal.groups);groups.People=seasonal.people
 const seasonalKinds=new Set(Object.values(seasonal?.groups||{}).flat().map(x=>x[0]));
 const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
-const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement,cat=E('select',{'aria-label':'Object category'}),search=E('input',{type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{class:'muted',role:'status'});cat.append(new Option('All categories',''));Object.keys(groups).forEach(k=>cat.append(new Option(k,k)));field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
+const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
+const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{class:'muted',role:'status'});
+cat.append(new Option('All categories',''));Object.keys(groups).forEach(k=>cat.append(new Option(k,k)));
+field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
 galleryDetails.append(gallerySummary,gallery);field.insertBefore(galleryDetails,tools);
+const uiLocale=()=>document.documentElement.lang;
+const catalogueLabel=(key,fallback)=>window.ThinkFreelyObjectLocales?.label(key,fallback)||fallback;
+const objectLabel=kind=>catalogueLabel(kind,om[kind]?.[1]||kind.replaceAll('-',' '));
+const groupLabel=cat=>catalogueLabel('@'+cat,cat);
+const message=(en,cs,uk,fr)=>({cs,uk,fr})[uiLocale()]||en;
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
 function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value))}
 obj.addEventListener('change',syncGallery);
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
 function objectPreview(id,glyph){if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
-function populate(){gallery.replaceChildren();let q=normaliseSearch(search.value.trim()),prev=obj.value;obj.replaceChildren();let count=0;for(let [category,items] of Object.entries(groups)){if(cat.value&&cat.value!==category)continue;let found=items.filter(x=>normaliseSearch(x.join(' ')+' '+category).includes(q));if(!found.length)continue;let og=E('optgroup',{label:category});for(let [id,label,glyph] of found){og.append(new Option(label+(glyph&&!glyph.startsWith('@')?' '+glyph:''),id));
-const tile=B('',()=>{obj.value=id;syncGallery();objStatus.textContent=label+' selected. Choose Add, then drag it on the board.'});tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);tile.setAttribute('aria-pressed','false');tile.append(objectPreview(id,glyph),E('span',{},label));gallery.append(tile);count++}obj.append(og)}if([...obj.options].some(o=>o.value===prev))obj.value=prev;syncGallery();gallerySummary.textContent='Object gallery ('+count+')';$('addObject').disabled=!count;objStatus.textContent=count?count+' objects available':'No matching objects. Try another word.'}
+function populate(){
+ const q=normaliseSearch(search.value.trim()),prev=obj.value,scroll=gallery.scrollTop;
+ for(const o of cat.options){
+  if(o.value)o.textContent=groupLabel(o.value);
+  else o.textContent=message('All categories','Všechny kategorie','Усі категорії','Toutes les catégories');
+ }
+ // Prepare the filters off-DOM. Only render previews after a search or a language change.
+ const tiles=document.createDocumentFragment(), options=document.createDocumentFragment();
+ let count=0;
+ for(const [category,items] of Object.entries(groups)){
+  if(cat.value&&cat.value!==category)continue;
+  const localGroup=groupLabel(category);
+  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0])].join(' ')).includes(q));
+  if(!found.length)continue;
+  const og=E('optgroup',{label:localGroup});
+  for(const [id,,glyph] of found){
+   const label=objectLabel(id);
+   og.append(new Option(label+(glyph&&!glyph.startsWith('@')?' '+glyph:''),id));
+   const tile=B('',()=>{
+    obj.value=id;syncGallery();
+    objStatus.textContent=message(
+     label+' selected. Choose Add, then drag it on the board.',
+     'Vybráno: '+label+'. Klikni na Přidat a pak objekt přetáhni na tabuli.',
+     'Вибрано: '+label+'. Натисни «Додати», а потім перетягни об’єкт на дошці.',
+     'Sélection : '+label+'. Clique sur « Ajouter », puis déplace l’objet sur le tableau.'
+    );
+   });
+   tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);
+   tile.append(objectPreview(id,glyph),E('span',{},label));tiles.append(tile);count++;
+  }
+  options.append(og);
+ }
+ obj.replaceChildren(options);gallery.replaceChildren(tiles);gallery.scrollTop=scroll;
+ if([...obj.options].some(o=>o.value===prev))obj.value=prev;
+ syncGallery();
+ gallerySummary.textContent=message('Object gallery','Galerie objektů','Галерея об’єктів','Galerie d’objets')+' ('+count+')';
+ $('addObject').disabled=!count;
+ objStatus.textContent=count?message(count+' objects available','Dostupné objekty: '+count,'Доступні об’єкти: '+count,'Objets disponibles : '+count):
+  message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.');
+}
+window.ThinkFreelyObjectLabel=objectLabel;
+function refreshPlacedObjectNames(){
+ for(const opt of $('placedObject').options){
+  const item=state.objects[Number(opt.value)];if(!item)continue;
+  const positionOption=[...$('position').options].find(o=>o.value===item.position);
+  const x=Math.round(item.x/W*100), y=Math.round(item.y/H*100);
+  const location=Number.isFinite(x)&&Number.isFinite(y)?message(x+'% across, '+y+'% down',x+' % zleva, '+y+' % shora',x+' % зліва, '+y+' % згори',x+' % depuis la gauche, '+y+' % depuis le haut'):(positionOption?.textContent||objectLocation(item));
+  opt.textContent=objectLabel(item.kind)+' · '+location;
+ }
+}
+const objectUpdate=update;
+update=function(){objectUpdate();refreshPlacedObjectNames()};
+document.addEventListener('thinkfreely:interface-language',()=>{populate();refreshPlacedObjectNames()});
 cat.onchange=populate;search.oninput=populate;populate();
 // Optional differentiated vocabulary and discourse support.
 const wordButton=B('Words & sentences',()=>{panel('storyPanel');$('supportDetails').open=true;$('supportLevel').focus()});$('tellToggle').after(wordButton);
@@ -130,14 +189,57 @@ promptPanel.append(E('summary',{},'Picture prompts'),promptBody);
 promptBody.append(E('p',{class:'muted'},'Choose a question, adapt it or follow your own idea. Write, speak or draw.'),fieldForPrompt('Level',promptLevel),fieldForPrompt('What would you like to explore?',promptPurpose),promptList);
 function fieldForPrompt(label,control){const f=E('div',{class:'field'});f.append(E('label',{for:control.id},label),control);return f}
 $('supportDetails').before(promptPanel);renderPrompts();
-// Word-based scene composition: a deliberately limited local language-to-object mapping.
+// Word-based scene composition: a deliberately limited local keyword-to-object mapping.
 const wordField=E('section',{class:'exchange','aria-labelledby':'wordCreateTitle'});
 wordField.append(E('h3',{id:'wordCreateTitle'},'Create with words'));
-const input=E('textarea',{rows:'3','aria-label':'Describe what you imagine in English',placeholder:'A solitary figure beneath a tree in a misty valley…'});
+const input=E('textarea',{rows:'3',id:'sceneWordsInput','aria-label':'Describe what you imagine',placeholder:'A rabbit under a tree in the forest…'});
 const result=E('p',{class:'status',role:'status'});
 const sceneWords={blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
-const tokenize=t=>t.toLowerCase().match(/[a-z]+(?:-[a-z]+)*/g)||[];
-function matches(t,phrase){return new RegExp('(?:^|[^a-z])'+phrase.replace(/[.*+?^\${}()|[\]\\]/g,'\\// Real-life creative exchange')+'(?:s|es)?(?=$|[^a-z])','i').test(t)}
+const words=t=>normaliseSearch(t.replace(/œ/gi,'oe')).match(/[\p{L}\p{N}]+/gu)||[];
+const sceneTerms={
+ blank:['prázdná plocha','чиста дошка','page blanche'],
+ coast:['pobřeží|moře','узбережжя|моря','côte|bord de mer'],
+ forest:['les|lese|lesem','ліс|лісі|лісу','forêt|bois'],
+ night:['noc|noci','ніч|ночі','nuit'],
+ desert:['poušť|poušti','пустеля|пустелі','désert'],
+ meadow:['louka|louce|louku|údolí','луг|лузі|долина|долині','prairie|vallée'],
+ mountain:['hory|horách|horami','гори|горах','montagne|montagnes'],
+ winter:['zima|zimě|zimní krajina','зима|взимку|зимовий пейзаж','hiver|paysage hivernal'],
+ city:['město|městě','місто|місті','ville|rue'],
+ room:['pokoj|pokoji|místnost','кімната|кімнаті','pièce|intérieur'],
+ garden:['zahrada|zahradě','сад|саду','jardin'],
+ ocean:['pod vodou','під водою','sous l’eau|sous la mer'],
+ space:['vesmír|vesmíru','космос|космосі','espace'],
+ paper:['sešit|sešitu','зошит|зошиті','cahier'],
+ beach:['pláž|pláži','пляж|пляжі','plage'],
+ park:['park|parku','парк|парку','parc'],
+ classroom:['učebna|učebně|třídě','клас|класі','salle de classe']
+};
+const extraTerms={
+ person:['postavu|postavou|člověk|dívka|chlapec','людина|людину|дівчина|хлопець','personne|fille|garçon|femme|homme'],
+ child:['dítětem|děti','дитину|дитиною|діти','enfant|enfants'],
+ tree:['stromem|stromu|stromy','деревом|дерева|дереві','arbre|arbres'],
+ rabbit:['králíka|králíkem|králíci|zajíc','кролика|кроликом|кролики','lapin|lapins'],
+ cat:['kočku|kočkou|kočky','кішку|кішка|котом|кота','chatte|chats'],
+ dog:['psa|psem|psi|pejsek','собаку|собакою|пес|пса','chien|chiens'],
+ fox:['lišku|liškou|lišky','лисицю|лисицею','renards|renarde'],
+ bird:['ptáka|ptákem|ptáci|ptáček','птаха|птахом|птахи','oiseaux'],
+ house:['domem|domu|domek','будинку|будинком|дім','maison|maisons'],
+ cloud:['mrakem|mraky|oblaka','хмару|хмарою|хмари','nuages'],
+ flower:['květinu|květiny|květinou|kytka','квітку|квіткою|квіти','fleurs'],
+ car:['autem|auta','автомобілем|машина|машиною','voitures'],
+ star:['hvězdu|hvězdy','зірку|зірки','étoiles']
+};
+const fromLocal=list=>list?.[{cs:0,uk:1,fr:2}[uiLocale()]]?.split('|')||[];
+function spans(tokens,term){
+ const n=words(term);if(!n.length)return [];
+ const out=[];
+ for(let i=0;i+n.length<=tokens.length;i++){
+  const match=n.every((v,j)=>tokens[i+j]===v||(j===n.length-1&&v.length>=3&&['en','fr'].includes(uiLocale())&&['s','es','x'].some(s=>tokens[i+j]===v+s)));
+  if(match)out.push([i,i+n.length]);
+ }
+ return out;
+}
 const positions=['middle-center','middle-left','middle-right','bottom-left','bottom-right','top-left','top-right','bottom-center','top-center'];
 const sky=new Set(['sun','moon','star','cloud','rain','snow','rainbow','bird']);
 function sceneObjectTerms(kind,label,aliases){
@@ -147,26 +249,56 @@ function sceneObjectTerms(kind,label,aliases){
  if(seasonalKinds.has(kind))return [label.toLowerCase(),kind];
  return [label.toLowerCase(),kind,...aliases.split(' ')].filter(Boolean);
 }
-function buildFromWords(){
- let t=input.value.trim();if(!t){result.textContent='Write an idea first, or add objects yourself.';return}
- let candidates=Object.entries(sceneWords).filter(([k,words])=>words.split(' ').some(w=>matches(t,w)));
- let scene=candidates[0]?.[0],found=[],recognized=new Set();
- for(let [kind,label,glyph,aliases] of Object.values(groups).flat()){
-  let terms=sceneObjectTerms(kind,label,aliases);
-  if(terms.some(w=>matches(t,w))){found.push({kind,label});for(let w of terms)if(matches(t,w))tokenize(w).forEach(x=>recognized.add(x))}
- }
- if(scene)for(let w of sceneWords[scene].split(' '))if(matches(t,w))tokenize(w).forEach(x=>recognized.add(x));
- // Prefer the selected background to an identical generic object only if no other explicit object request.
- if(!scene&&!found.length){result.textContent='No matching picture elements yet. Keep your idea in words, search the library or add your own marks.';return}
- const placed=found.map((o,i)=>({kind:o.kind,position:sky.has(o.kind)?['top-right','top-left','top-center'][i%3]:positions[i%positions.length]}));
- // A few spatial phrases can refine the position of the first matching subject.
- if(placed.length>1&&/\b(?:under|beneath|below)\b/i.test(t)){placed[0].position='bottom-center';placed[1].position='middle-center'}
- if(placed.length>1&&/\b(?:beside|next to|alongside)\b/i.test(t)){placed[0].position='middle-left';placed[1].position='middle-center'}
- change(()=>{if(scene){state.scene=scene;delete state.reference}state.objects.push(...placed)},'Scene elements added. Undo restores your previous canvas.');
- $('visualNote').value=t;
- let shown=[...(scene?[scene]:[]),...found.map(o=>o.label)];
- result.textContent='Added: '+shown.join(', ')+'. This is a starting point, not AI image generation. Actions, mood and details may not be represented; move or add objects to develop your idea.';
+let wordResult=null;
+function showWordResult(){
+ if(!wordResult)return;
+ if(wordResult==='empty'){result.textContent=message(
+  'Write an idea first, or add objects yourself.','Nejdřív napiš nápad nebo přidej objekty přímo z galerie.',
+  'Спочатку напиши ідею або додай об’єкти з галереї.','Écris d’abord une idée ou ajoute toi-même des objets.');return}
+ if(wordResult==='none'){result.textContent=message(
+  'No matching picture elements yet. Keep your idea in words, search the library or add your own marks.',
+  'Z popisu se nepodařilo najít žádné objekty ani pozadí. Zkus jiná slova nebo přidej něco z galerie.',
+  'Не вдалося знайти об’єкти чи тло за описом. Спробуй інші слова або додай щось із галереї.',
+  'Aucun objet ni décor reconnu. Essaie d’autres mots ou ajoute des éléments de la galerie.');return}
+ const {scene,ids}=wordResult;
+ const added=[...(scene?[document.querySelector('[data-scene="'+scene+'"]')?.textContent.trim()||scene]:[]),...ids.map(objectLabel)].join(', ');
+ result.textContent=message(
+  'Added: '+added+'. This tool recognises keywords; it does not generate an image. You can move the pieces or add your own.',
+  'Přidáno: '+added+'. Nástroj rozpoznává klíčová slova, negeneruje obrázek. Objekty můžeš přesunout nebo doplnit.',
+  'Додано: '+added+'. Інструмент розпізнає ключові слова, а не генерує зображення. Об’єкти можна перемістити або доповнити.',
+  'Ajout : '+added+'. L’outil reconnaît des mots-clés, il ne génère pas d’image. Tu peux déplacer les objets ou en ajouter.'
+ );
 }
+function buildFromWords(){
+ const t=input.value.trim();if(!t){wordResult='empty';showWordResult();return}
+ const tokens=words(t);
+ const scene=[...new Set([...Object.keys(sceneWords),...Object.keys(sceneTerms)])].find(k=>
+  [...(sceneWords[k]||'').split(' '),...fromLocal(sceneTerms[k])].some(w=>spans(tokens,w).length)
+ );
+ const matches=[];
+ for(const [kind,label,,aliases] of Object.values(groups).flat()){
+  const terms=[...sceneObjectTerms(kind,label,aliases),objectLabel(kind),...fromLocal(extraTerms[kind])];
+  for(const term of new Set(terms))for(const [start,end] of spans(tokens,term))matches.push({kind,start,end});
+ }
+ // Prefer the longest mention at a location (e.g. "snow cloud" over "cloud").
+ // Catalogue order breaks ties between a general item and a seasonal duplicate.
+ const claimed=new Set(),found=new Set();
+ matches.sort((a,b)=>(b.end-b.start)-(a.end-a.start)||a.start-b.start);
+ for(const {kind,start,end} of matches){
+  if(found.has(kind)||tokens.slice(start,end).some((_,j)=>claimed.has(start+j)))continue;
+  found.add(kind);
+  for(let i=start;i<end;i++)claimed.add(i);
+ }
+ if(!scene&&!found.size){wordResult='none';showWordResult();return}
+ const ids=[...found];
+ const placed=ids.map((kind,i)=>({kind,position:sky.has(kind)?['top-right','top-left','top-center'][i%3]:positions[i%positions.length]}));
+ const has=terms=>terms.some(term=>spans(tokens,term).length);
+ if(placed.length>1&&has(['under','beneath','below','pod','під','sous'])){placed[0].position='bottom-center';placed[1].position='middle-center'}
+ if(placed.length>1&&has(['beside','next to','alongside','vedle','поруч','à côté de'])){placed[0].position='middle-left';placed[1].position='middle-center'}
+ change(()=>{if(scene){state.scene=scene;delete state.reference}state.objects.push(...placed)},'Scene elements added. Undo restores your previous canvas.');
+ $('visualNote').value=t;wordResult={scene,ids};showWordResult();
+}
+document.addEventListener('thinkfreely:interface-language',showWordResult);
 wordField.append(input,B('Build a scene',buildFromWords),result);
 $('createPanel').insertBefore(wordField,$('createPanel').firstElementChild.nextSibling);
 const useWords=B('Use words',()=>{panel('createPanel');input.focus()});$('createToggle').before(useWords);
