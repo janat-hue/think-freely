@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Word cloud · Think Freely</title><link rel="stylesheet" href="word-cloud.css?v=1"></head>
+<body><main>
+<header><a id="back" href="./">‹ Think Freely</a><label class="sr" for="lang" data-wc="language">Language</label><select id="lang"><option lang="cs" value="cs">Čeština</option><option lang="en" value="en">English</option><option lang="de" value="de">Deutsch</option><option lang="fr" value="fr">Français</option><option lang="uk" value="uk">Українська</option></select></header>
+<p id="preview" class="notice" hidden>Soukromá zkouška: příspěvky se sdílí mezi kartami v tomto prohlížeči, ne mezi zařízeními. Nepoužívej údaje žáků.</p>
+<section id="setup" class="card" hidden>
+<p class="kicker">THINK FREELY</p><h1 data-wc="title">Word cloud</h1><p class="intro" data-wc="intro">One question. A cloud of ideas.</p>
+<form id="create"><label for="q" data-wc="question">What will you ask?</label><input id="q" maxlength="120" required autocomplete="off"><button type="submit" data-wc="create">Create cloud</button></form>
+<p data-wc="ideaLead">Try this after listening:</p><button class="idea" type="button" id="idea"></button>
+<p><button id="sample" type="button" data-wc="sample" hidden></button></p><p class="small" data-wc="privacy">No names. People with the link can see the words. The cloud is deleted after two hours.</p>
+</section>
+<section id="activity" hidden>
+<div class="card"><p class="kicker" data-wc="title">Word cloud</p><h1 id="question"></h1>
+<form id="contribute"><label for="word" data-wc="one">Add one word</label><div class="row"><input id="word" maxlength="48" autocomplete="off" required><button type="submit" data-wc="send">Add word</button></div><p class="small" data-wc="noNames">Leave out names and personal details.</p></form>
+<p id="recorded" class="notice" hidden data-wc="added">Your word is in the cloud.</p>
+<p id="closed" class="notice" hidden data-wc="closedLabel">This cloud is no longer taking words.</p>
+<details id="shareCloud" hidden><summary data-wc="share">Invite the class</summary><div class="share-body"><img id="qr" alt="" width="216" height="216" hidden><p id="qrError" hidden data-wc="qrError">Couldn't make the QR code. Use the link below.</p><label for="guestLink" data-wc="guestLink">Link for pupils</label><input id="guestLink" readonly><button type="button" id="copy" data-wc="copy">Copy link</button></div></details>
+</div>
+<section class="cloudcard" aria-labelledby="cloudtitle">
+<h2 id="cloudtitle" data-wc="cloudHeading">Our words</h2><p id="empty" data-wc="empty">The first word starts the cloud.</p><ul id="words" aria-label="Words"></ul>
+</section>
+<details id="manage" class="card" hidden><summary data-wc="manage">Manage cloud</summary><p class="small" data-wc="manageHelp">Keep this tab open to manage the cloud. The invite link never gives access to these controls.</p><div class="row"><button id="stop" type="button" data-wc="stop">Stop taking words</button><button id="delete" type="button" data-wc="delete">Delete cloud</button></div><ul id="moderate"></ul></details>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+</main><script src="rooms-config.js"></script><script type="module" src="word-cloud.mjs?v=1"></script></body></html>
