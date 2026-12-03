@@ -45,6 +45,7 @@
   const otherRole = roomEntry === 'host' ? 'join' : 'host';
   const otherEntry = button('', () => {
     const url = new URL(location.href); url.search = ''; url.hash = ''; url.searchParams.set('rooms', otherRole);
+    if (['cs','uk'].includes(document.documentElement.lang)) url.searchParams.set('lang', document.documentElement.lang);
     window.open(url.href, '_blank', 'noopener,noreferrer');
   });
   decorateEntry(otherEntry, otherRole);
@@ -80,7 +81,7 @@
   const planB = make('a', 'Explore silent debate topics in Plan B', {href: 'https://www.yanalearning.cz/lessons/talk-it-through/?mode=silent', target: '_blank', rel: 'noopener noreferrer'});
   createForm.append(make('h3', 'Host a room'), field('Room format', format), field('Topic from Plan B (optional)', presets), field('Topic or question', topic), moderationLabel, make('p', 'Turn approval off for a live written discussion. Participants can then see each other’s contributions immediately.', {class: 'muted'}), field('Private host access key', hostKey), make('p', 'Only the host needs this key. Participants join with the room code.', {class: 'muted'}), create, planB);
   setup.append(roomEntry === 'host' ? createForm : joinForm);
-  const live = make('section', '', {hidden: ''}), topicHeading = make('h3'), info = make('p', '', {class: 'muted'});
+  const live = make('section', '', {hidden: ''}), topicHeading = make('h3', '', {'data-ui-preserve':''}), info = make('p', '', {class: 'muted'});
   const codeDisplay = make('p', '', {class: 'room-code'}), hostControls = make('div', '', {class: 'actions'});
   const refreshButton = button('Refresh room', () => refresh(true));
   const copyCode = button('Copy guest invitation', async () => {
