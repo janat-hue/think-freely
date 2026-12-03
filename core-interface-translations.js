@@ -67,4 +67,14 @@ You can also talk in person or exchange a message. The other person does not nee
 German practice level|Úroveň pro procvičování němčiny|Рівень для практики німецької|Niveau pour pratiquer l’allemand|Niveau zum Deutschüben
 French practice level|Úroveň pro procvičování francouzštiny|Рівень для практики французької|Niveau pour pratiquer le français|Niveau zum Französischüben
 Sentence starters & questions|Začátky vět a otázky|Початки речень і запитання|Débuts de phrases et questions|Satzanfänge und Fragen
+Note after listening|Poznámka po poslechu|Нотатка після прослуховування|Note après l’écoute|Notiz nach dem Anhören
+Choose one prompt if it helps. One sentence is enough.|Jestli ti to pomůže, vyber si jednu otázku. Stačí jedna věta.|Якщо це допоможе, вибери одне запитання. Достатньо одного речення.|Si ça t’aide, choisis une question. Une phrase suffit.|Wenn es dir hilft, wähle eine Frage. Ein Satz reicht.
+What went well? Pick a moment you heard.|Co se povedlo? Vyber chvíli z nahrávky.|Що вдалося? Вибери один момент із запису.|Qu’est-ce qui a bien marché ? Choisis un moment de l’enregistrement.|Was ist gut gelungen? Such dir eine Stelle in der Aufnahme aus.
+What did you notice as you listened?|Čeho sis při poslechu všiml nebo všimla?|Що ти помітив або помітила під час прослуховування?|Qu’as-tu remarqué en écoutant ?|Was ist dir beim Zuhören aufgefallen?
+What could you try differently next time?|Co by šlo příště zkusit jinak?|Що можна наступного разу спробувати інакше?|Qu’est-ce que tu pourrais essayer de faire autrement la prochaine fois ?|Was könntest du beim nächsten Mal anders machen?
+What is still hard?|Co je pořád těžké?|Що досі дається важко?|Qu’est-ce qui est encore difficile ?|Was fällt dir noch schwer?
+Example: You paused before the last sentence. That helped me understand how the story ended.|Příklad: Před poslední větou jsi udělala krátkou pauzu. Díky tomu jsem dobře rozuměla, jak příběh skončil.|Наприклад: перед останнім реченням була коротка пауза. Це допомогло мені зрозуміти, чим закінчилася історія.|Par exemple : tu as fait une courte pause avant la dernière phrase. Ça m’a aidé à comprendre comment l’histoire se terminait.|Beispiel: Vor dem letzten Satz hast du kurz eine Pause gemacht. So konnte ich gut verstehen, wie die Geschichte endete.
+Your listening note|Tvoje poznámka|Твоя нотатка|Ta note d’écoute|Deine Hörnotiz
+This note is not shared. Save it if you want to keep it for next time.|Poznámka se nikam neposílá. Pokud ji chceš mít i příště, ulož si ji.|Нотатка нікуди не надсилається. Збережи її, якщо вона знадобиться наступного разу.|Cette note n’est pas partagée. Enregistre-la si tu veux la retrouver la prochaine fois.|Diese Notiz wird nicht geteilt. Speichere sie, wenn du sie beim nächsten Mal noch haben möchtest.
+Save note|Uložit poznámku|Зберегти нотатку|Enregistrer la note|Notiz speichern
 `;
