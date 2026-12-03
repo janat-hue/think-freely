@@ -1,0 +1,39 @@
+#pdfToolbar { border-block: 1px solid var(--line); padding: 8px 12px; display: grid; gap: 7px; }
+.pdfRow { align-items: center; }
+#pdfToolbar form { margin: 0; }
+#pdfDocumentTitle { font-weight: 650; overflow-wrap: anywhere; }
+#pdfPageStatus { font-weight: 650; }
+#pdfPageStatus:empty { display: none; }
+.pdfJump input { width: 5.2rem; min-height: 44px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+#pdfDocumentChoice { max-width: min(100%, 30rem); }
+#pdfZoomValue { min-width: 3.2em; text-align: center; }
+.pdfReadable { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media screen {
+ .pdf-present #stage { overflow: auto; }
+ body:not(.story-open) .pdf-present #stage { display: block; max-height: 72dvh; }
+ body:not(.story-open) .pdf-present #stage canvas { width: var(--pdf-board-width, 100%); max-width: none; margin-inline: auto; }
+ body:not(.story-open) .pdf-panning #stage { touch-action: pan-x pan-y; cursor: grab; }
+ body:not(.story-open) .pdf-panning #stage :is(canvas, #selectionLayer, #mediaLayer, #mediaLayer *) { pointer-events: none !important; }
+}
+@media print { #pdfToolbar { display: none !important; } .pdf-present #stage { overflow: visible; } }
+/* The paging controls are part of the canvas edge, independent of the scrollable zoom area. */
+#pdfNavigation {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  padding:7px 10px 0;
+  background:#d7dae5;
+}
+.contrast #pdfNavigation { background:#aaa; }
+.quiet #pdfNavigation { background:#ddd; }
+.pdfPageButtons { display:flex; align-items:center; justify-content:center; gap:8px; max-width:100%; }
+.pdfPageButtons button { min-width:48px; min-height:48px; }
+.pdfPageButtons :is(#pdfPrevious,#pdfNext) { font-size:2rem; line-height:1; padding:2px 8px 7px; }
+#pdfPageCounter { font-size:1em; font-weight:700; font-variant-numeric:tabular-nums; min-width:5ch; }
+.pdfPageButtons button[aria-disabled=true] { opacity:.5; cursor:default; }
+#pdfNavigationError { margin:0; text-align:center; }
+#pdfJumpDialog { max-width:min(28rem, calc(100vw - 28px)); padding:18px; border:1px solid var(--line); border-radius:14px; color:var(--ink); background:var(--paper); }
+#pdfJumpDialog::backdrop { background:#10132580; }
+#pdfJumpDialog form { margin-top:12px; }
+@media print { #pdfNavigation,#pdfJumpDialog { display:none !important; } }

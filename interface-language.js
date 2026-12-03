@@ -3,18 +3,42 @@
 'use strict';
 const menu=document.getElementById('interfaceLanguage');
 if(!menu)return;
-const translations=new Map(window.ThinkFreelyInterfaceText.trim().split('\n').map(line=>{
- const [en,cs,uk,fr,de]=line.split('|');return [en,{cs,uk,fr,de}];
-}));
+const translations=new Map();
+for(const table of [window.ThinkFreelyInterfaceText,window.ThinkFreelyCoreInterfaceText,window.ThinkFreelyBoardInterfaceText,window.ThinkFreelyRoomInterfaceText,window.ThinkFreelyPDFInterfaceText,window.ThinkFreelyCompactBoardText]){
+ if(!table)continue;
+ for(const line of table.trim().split('\n')){
+  const [en,cs,uk,fr,de]=line.split('|');translations.set(en,{cs,uk,fr,de});
+ }
+}
 const valid=lang=>lang==='en'||lang==='cs'||lang==='uk'||lang==='fr'||lang==='de';
 const key='think-freely-interface-language';
 let stored;
 try{stored=localStorage.getItem(key)}catch{}
 const fromURL=new URL(location.href).searchParams.get('lang');
 let locale=valid(fromURL)?fromURL:valid(stored)?stored:'en';
-const userContent='script,style,noscript,svg,[data-ui-preserve],#support,#picturePrompts li,#boardItemSelect,#selectedSizeLabel,#versionChoice,.room-meta,.room-post > p,.room-reply > p';
+const userContent='script,style,noscript,svg,[data-ui-preserve],#picturePrompts li';
 const attributes=['title','aria-label','placeholder','aria-description'];
 const textState=new WeakMap(), attributeState=new WeakMap();
+const bindings=new WeakMap(), bound=new Set();
+function t(english,vars={}){
+ const template=translations.get(english)?.[locale]||english;
+ return String(template??'').replace(/\{([a-zA-Z0-9_]+)\}/g,(token,key)=>
+  Object.hasOwn(vars,key)?String(vars[key]??''):token);
+}
+function render(el,attr,{english,vars}){
+ const value=t(english,typeof vars==='function'?vars():vars);
+ if(attr){if(el.getAttribute(attr)!==value)el.setAttribute(attr,value)}
+ else if(el.textContent!==value)el.textContent=value;
+}
+function dynamic(el,english,vars={},attribute=null){
+ let record=bindings.get(el);
+ if(!record){record=new Map();bindings.set(el,record)}
+ bound.add(el);
+ const binding={english,vars};
+ record.set(attribute,binding);render(el,attribute,binding);
+}
+window.ThinkFreelyI18n=Object.freeze({t,dynamic,locale:()=>locale});
+
 function translate(value,previous){
  if(!value)return null;
  const source=previous?.rendered===value?previous.source:value;
@@ -22,7 +46,7 @@ function translate(value,previous){
  return {source,rendered:replacement?source.replace(key,()=>replacement):source};
 }
 function textNode(node){
- if(!node.parentElement||node.parentElement.closest(userContent))return;
+ if(!node.parentElement||node.parentElement.closest(userContent)||bindings.get(node.parentElement)?.has(null))return;
  const prev=textState.get(node), current=node.data;
  const next=translate(current,prev);
  if(!next || (!prev && next.source===next.rendered))return;
@@ -33,7 +57,7 @@ function attributesOf(el){
  if(el.closest(userContent))return;
  let previous=attributeState.get(el);
  for(const attr of attributes){
-  if(el.matches('.boardMediaCard')&&attr==='aria-label')continue;
+  if(bindings.get(el)?.has(attr)||el.getAttribute('data-ui-preserve-attributes')?.split(/\s+/).includes(attr))continue;
   const current=el.getAttribute(attr);if(!current)continue;
   const before=previous?.[attr], next=translate(current,before);
   if(!next || (!before && next.source===next.rendered))continue;
@@ -57,10 +81,16 @@ function apply(){
  const html=document.documentElement;
  html.lang=locale;menu.value=locale;
  scan(document.body);
+ for(const el of bound){
+  if(!el.isConnected){bound.delete(el);continue}
+  for(const [attr,binding] of bindings.get(el))render(el,attr,binding);
+ }
  document.dispatchEvent(new Event('thinkfreely:interface-language'));
 }
 apply();
+let batches=0;
 const observer=new MutationObserver(records=>{
+ if(++batches%50===0)for(const el of bound)if(!el.isConnected)bound.delete(el);
  const changed=new Set();
  for(const r of records){
   if(r.type==='childList')r.addedNodes.forEach(n=>changed.add(n));

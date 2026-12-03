@@ -6,7 +6,7 @@
  const art = byId('art'), canvas = byId('canvas'), button = byId('storyPictureSize');
  const bottom = art.querySelector('.artbottom'), home = document.createComment('board description');
  const story = byId('storyPanel'), stage = byId('stage');
- const defaultLabel = canvas.getAttribute('aria-label');
+ const defaultLabel = 'Artwork. Choose Move items to drag objects, text or pictures. Arrow keys move the selected item. Placement controls are also available.';
  const viewport = window.visualViewport;
  const narrow = matchMedia('(max-width: 820px)');
  let active = false;

@@ -244,7 +244,8 @@ const extraLabel=el('summary',{},'Selection options');
 extras.append(extraLabel,selectBar,actions);
 stage.after(extras);
 
-let gesture=null,first=null,showKeys=false,missed=false;
+let gesture=null,first=null,showKeys=false,missed=false,previousHint='',previousExtraLabel='';
+function languageText(el,key){if(window.ThinkFreelyI18n)window.ThinkFreelyI18n.dynamic(el,key);else el.textContent=key}
 function positionGuide(){
  const a=canvas.getBoundingClientRect(),b=stage.getBoundingClientRect();
  Object.assign(overlay.style,{left:(a.left-b.left+stage.scrollLeft)+'px',top:(a.top-b.top+stage.scrollTop)+'px',width:a.width+'px',height:a.height+'px'});
@@ -271,7 +272,8 @@ function syncUI(){
  extras.hidden=textOnly||(!selecting&&!placing&&!editing);
  if(extras.hidden)extras.open=false;
  if(placing)extras.open=false;
- extraLabel.textContent=editing?'Edit drawing piece':'Selection options';
+ const extra=editing?'Edit drawing piece':'Selection options';
+ if(extra!==previousExtraLabel){previousExtraLabel=extra;languageText(extraLabel,extra)}
  directions.hidden=textOnly||(!selecting&&!placing&&!editing);
  stage.dataset.lassoSelecting=selecting||placing?'yes':'no';
  stage.dataset.lassoMoving=editing?'yes':'no';
@@ -283,7 +285,7 @@ function syncUI(){
  const resizeTools=$('itemScale')?.closest('.resizeTools');
  if(resizeTools)resizeTools.dataset.inkSelected=editing?'yes':'no';
  const hint=editing?'Drag to move':mode==='lassoTap'?(first?'Tap the opposite corner':'Tap one corner'):placing?'Tap to place':missed?'Circle around the whole drawing':'Draw a loop around your drawing';
- if(directions.textContent!==hint)directions.textContent=hint;
+ if(hint!==previousHint){previousHint=hint;languageText(directions,hint)}
  if(editing){
   const it=board.activeItem();if(document.activeElement!==color)color.value=it.inkColor||state.strokes.find(s=>s.lassoId===it.inkId)?.color||'#253c42';
   resetColor.hidden=!it.inkColor;

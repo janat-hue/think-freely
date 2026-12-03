@@ -24,7 +24,7 @@ Object.assign(bg,{
  courtyard:['Garden courtyard','A sheltered garden with a fence, raised beds and room to create.','#d9e9d2','#a2bd8b']
 });
 const sb=document.querySelector('.scenes');
-for(const [k,[name,desc,a,b]] of Object.entries(bg)){scenes[k]=desc;const btn=B('',()=>change(()=>{state.scene=k;delete state.reference},'Background changed.'));btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');let i=E('i',{'aria-hidden':'true'});i.style.background='linear-gradient(155deg,'+a+' 0 46%,'+b+' 47% 100%)';btn.append(i,document.createTextNode(name));sb.append(btn)}
+for(const [k,[name,desc,a,b]] of Object.entries(bg)){scenes[k]=desc;sceneNames[k]=name;const btn=B('',()=>change(()=>{state.scene=k;delete state.reference},'Background changed.'));btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');let i=E('i',{'aria-hidden':'true'});i.style.background='linear-gradient(155deg,'+a+' 0 46%,'+b+' 47% 100%)';btn.append(i,document.createTextNode(name));sb.append(btn)}
 sb.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>change(()=>{state.scene=b.dataset.scene;delete state.reference},'Background changed.'));
 const originalBackground=background,images=new Map(),pending=new Set();
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
@@ -82,6 +82,7 @@ galleryDetails.append(gallerySummary,gallery);field.insertBefore(galleryDetails,
 const uiLocale=()=>document.documentElement.lang;
 const catalogueLabel=(key,fallback)=>window.ThinkFreelyObjectLocales?.label(key,fallback)||fallback;
 const objectLabel=kind=>catalogueLabel(kind,om[kind]?.[1]||kind.replaceAll('-',' '));
+artworkObjectName=objectLabel;
 const groupLabel=cat=>catalogueLabel('@'+cat,cat);
 const message=(en,cs,uk,fr,de)=>({cs,uk,fr,de})[uiLocale()]||en;
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
@@ -103,7 +104,7 @@ function populate(){
   const localGroup=groupLabel(category);
   const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...(uiLocale()==='de'?fromLocal(extraTerms[row[0]]):[])].join(' ')).includes(q));
   if(!found.length)continue;
-  const og=E('optgroup',{label:localGroup});
+  const og=E('optgroup',{label:localGroup,'data-ui-preserve':''});
   for(const [id,,glyph] of found){
    const label=objectLabel(id);
    og.append(new Option(label+(glyph&&!glyph.startsWith('@')?' '+glyph:''),id));
@@ -117,7 +118,7 @@ function populate(){
      'Ausgewählt: '+label+'. Wähle „Hinzufügen“ und ziehe das Objekt dann an die gewünschte Stelle.'
     );
    });
-   tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);
+   tile.setAttribute('data-ui-preserve','');tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);
    tile.append(objectPreview(id,glyph),E('span',{},label));tiles.append(tile);count++;
   }
   options.append(og);
@@ -131,18 +132,7 @@ function populate(){
   message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.','Keine passenden Objekte. Versuch es mit einem anderen Wort.');
 }
 window.ThinkFreelyObjectLabel=objectLabel;
-function refreshPlacedObjectNames(){
- for(const opt of $('placedObject').options){
-  const item=state.objects[Number(opt.value)];if(!item)continue;
-  const positionOption=[...$('position').options].find(o=>o.value===item.position);
-  const x=Math.round(item.x/W*100), y=Math.round(item.y/H*100);
-  const location=Number.isFinite(x)&&Number.isFinite(y)?message(x+'% across, '+y+'% down',x+' % zleva, '+y+' % shora',x+' % зліва, '+y+' % згори',x+' % depuis la gauche, '+y+' % depuis le haut',x+' % von links, '+y+' % von oben'):(positionOption?.textContent||objectLocation(item));
-  opt.textContent=objectLabel(item.kind)+' · '+location;
- }
-}
-const objectUpdate=update;
-update=function(){objectUpdate();refreshPlacedObjectNames()};
-document.addEventListener('thinkfreely:interface-language',()=>{populate();refreshPlacedObjectNames()});
+document.addEventListener('thinkfreely:interface-language',populate);
 cat.onchange=populate;search.oninput=populate;
 // Optional differentiated vocabulary and discourse support.
 const wordButton=B('Words & sentences',()=>{panel('storyPanel');$('supportDetails').open=true;$('supportLevel').focus()});$('tellToggle').after(wordButton);
@@ -155,10 +145,46 @@ const bank={
  b2:[['Describe','secluded|desolate|tranquil|dimly lit|weathered|mist-covered|towering|fragmented|striking|concealed|vivid|subtle'],['Actions & feelings','contemplate|overhear|retrieve|reveal|withstand|reconcile|interpret|uneasy|apprehensive|intrigued|disheartened|ambivalent'],['Talk together','alternatively|to some extent|it could suggest|I see your point|what led you to|a different reading|regardless of|contrary to|supposing that|the implication is'],['Examples','Unaware of …, the traveller continues towards … .|What initially appeared to be … turns out to be … .|I interpreted the image differently. Your idea makes me reconsider … .|Tired and uncertain, she stayed. Curiosity won.']],
  c1:[['Describe','ephemeral|immersive|idyllic|foreboding|sombre|otherworldly|juxtaposed|intricate|pervasive|unassuming|evocative|liminal'],['Actions & feelings','discern|evoke|embody|undermine|subvert|unravel|grapple with|yearn for|disillusioned|introspective|wistful|conflicted'],['Talk together','on closer inspection|one plausible interpretation|this resonates with|the underlying assumption|an alternative lens|notwithstanding|by implication|to complicate matters|how might this translate to|what remains unresolved'],['Examples','A solitary figure, dwarfed by the landscape, seems immersed in contemplation.|The juxtaposition of … and … evokes a sense of … .|Your interpretation foregrounds …, whereas mine initially emphasised … .|Rather than treating the scene as a conclusion, we might consider how it could inform … .']]
 };
-const purpose=E('select',{'aria-label':'Language focus'});['All','Describe','Actions & feelings','Talk together','Examples'].forEach(x=>purpose.append(new Option(x,x)));$('support').before(purpose);purpose.hidden=true;
-function addWord(w){let t=$('story'),a=t.selectionStart,z=t.selectionEnd;let prefix=a>0&&!/\s/.test(t.value[a-1])?' ':'';t.setRangeText(prefix+w+' ',a,z,'end');t.focus()}
-function renderSupport(v){$('language').value=$('supportLevel').value=v;let box=$('support');box.hidden=purpose.hidden=v==='none';box.replaceChildren();if(!bank[v])return;for(let [name,items] of bank[v]){if(purpose.value!=='All'&&purpose.value!==name)continue;let group=E('section',{class:'wordGroup'});group.append(E('h3',{},name));let words=E('div',{class:name==='Examples'?'content':'words'});for(let w of items.split('|')){if(name==='Examples')words.append(E('p',{class:'supportExample'},w));else words.append(B(w,()=>addWord(w)))}group.append(words);box.append(group)}}
-$('language').onchange=e=>{renderSupport(e.target.value);$('supportDetails').open=e.target.value!=='none'};$('supportLevel').onchange=e=>renderSupport(e.target.value);purpose.onchange=()=>renderSupport($('supportLevel').value);
+const starterHeading='Sentence starters & questions';
+const purpose=E('select',{id:'languageFocus','aria-label':'Language focus'});
+['All','Describe','Actions & feelings',starterHeading,'Examples'].forEach(x=>purpose.append(new Option(x,x)));
+$('support').before(purpose);purpose.hidden=true;
+const practiceLanguage=()=>['de','fr'].includes(uiLocale())?uiLocale():'en';
+function addWord(w){
+ const field=$('story'),start=field.selectionStart,end=field.selectionEnd;
+ const prefix=start>0&&!/\s/.test(field.value[start-1])?' ':'';
+ field.setRangeText(prefix+w+' ',start,end,'end');field.focus();
+}
+function renderSupport(level){
+ $('language').value=$('supportLevel').value=level;
+ const box=$('support'),lang=practiceLanguage();
+ box.hidden=purpose.hidden=level==='none';box.removeAttribute('lang');box.replaceChildren();
+ const set=window.ThinkFreelyPracticeBanks?.[lang]?.[level];
+ const groups=set?[
+  ['Describe',set.describe.split('|')],
+  ['Actions & feelings',set.actions.split('|')],
+  [starterHeading,set.starters.split('|')],
+  ['Examples',set.examples]
+ ]:bank[level]?.map(([key,items])=>[key==='Talk together'?starterHeading:key,items.split('|')])||[];
+ for(const [name,items] of groups){
+  if(purpose.value!=='All'&&purpose.value!==name)continue;
+  const group=E('section',{class:'wordGroup'});group.append(E('h3',{},name));
+  const words=E('div',{class:name==='Examples'?'content':'words',lang,'data-ui-preserve':''});
+  for(const word of items)words.append(name==='Examples'?E('p',{class:'supportExample'},word):B(word,()=>addWord(word)));
+  group.append(words);box.append(group);
+ }
+}
+function refreshPracticeLanguage(){
+ const lang=practiceLanguage();
+ const label={de:'German practice level',fr:'French practice level',en:'English practice level'}[lang];
+ window.ThinkFreelyI18n.dynamic(document.querySelector('label[for=language]'),label);
+ renderSupport($('supportLevel').value);
+}
+$('language').onchange=e=>{renderSupport(e.target.value);$('supportDetails').open=e.target.value!=='none'};
+$('supportLevel').onchange=e=>renderSupport(e.target.value);
+purpose.onchange=()=>renderSupport($('supportLevel').value);
+document.addEventListener('thinkfreely:interface-language',refreshPracticeLanguage);
+refreshPracticeLanguage();
 // Optional picture prompts: learners choose their own level, purpose and response.
 const picturePrompts={
  a1:{describe:['What can you see? Name three things.','Where is one object? Use in, on, under or next to.','Choose a colour or a feeling for your picture.'],story:['Who is in your picture?','What is the person doing?','Add one thing. What is it?'],respond:['What do you notice in your partner’s picture?','Ask: What is this? Where is it?','Tell your partner one thing you like.']},
@@ -205,9 +231,96 @@ const promptsGerman={
   respond:['Welcher Gedanke einer anderen Person stellt eine deiner Annahmen infrage?','Entwickle eine Gegendeutung, die sich auf konkrete Bilddetails stützt.','Können beide Deutungen nebeneinander bestehen oder zu einer dritten führen?']
  }
 };
+const promptsCzech={
+ "a1": {
+  "describe": [
+   "Co vidíš? Vyjmenuj tři věci.",
+   "Jaké barvy vidíš?",
+   "Kde je postava? Použij slova „na“, „pod“ nebo „vedle“."
+  ],
+  "story": [
+   "Kdo je na tvém obrázku?",
+   "Co postava dělá?",
+   "Přidej jednu věc. Co to je?"
+  ],
+  "respond": [
+   "Čeho si na obrázku všímáš?",
+   "Zeptej se: Co je to? Kde to je?",
+   "Řekni, co se ti na obrázku líbí."
+  ]
+ },
+ "a2": {
+  "describe": [
+   "Popiš místo dvěma větami.",
+   "Co lidé nebo zvířata dělají?",
+   "Jak se asi někdo na obrázku cítí? Proč?"
+  ],
+  "story": [
+   "Co se stalo těsně předtím?",
+   "Co by se mohlo stát potom?",
+   "Představ si, co jedna z postav říká."
+  ],
+  "respond": [
+   "Co ti obrázek připomíná?",
+   "Vyber jeden detail a vysvětli, proč je důležitý.",
+   "Polož autorovi obrázku otázku."
+  ]
+ },
+ "b1": {
+  "describe": [
+   "Jaká je na obrázku nálada? Uveď dva detaily.",
+   "Co je v popředí a co v pozadí? Jak spolu souvisejí?",
+   "Co se asi právě děje? Podle čeho tak soudíš?"
+  ],
+  "story": [
+   "Vyprávěj scénu očima jedné z postav.",
+   "Přesuň jeden prvek. Jak se změní příběh?",
+   "Vymysli dvě možná pokračování."
+  ],
+  "respond": [
+   "Jak si obrázek vykládáš na první pohled? Vysvětli proč.",
+   "Čeho si někdo jiný všiml, ale tobě to zprvu uniklo?",
+   "Co bys ve scéně změnil/a a proč?"
+  ]
+ },
+ "b2": {
+  "describe": [
+   "Jak rozmístění prvků mění to, jak obrázku rozumíš?",
+   "Rozliš, co opravdu vidíš a co si z toho vyvozuješ.",
+   "Které detaily podporují dva různé výklady?"
+  ],
+  "story": [
+   "Vyprávěj stejnou scénu ze dvou různých pohledů.",
+   "Přesuň jen jeden objekt tak, aby se stalo něco nečekaného.",
+   "Vymysli pokračování, které zpochybní tvůj první dojem."
+  ],
+  "respond": [
+   "Porovnej dva výklady a ukaž konkrétní detaily.",
+   "Co tě na výkladu někoho jiného přimělo změnit názor?",
+   "Navrhni další výklad, aniž bys odmítl/a ten druhý."
+  ]
+ },
+ "c1": {
+  "describe": [
+   "Čí pohled ve scéně chybí? Jak by změnil tvůj výklad?",
+   "Z jakých předpokladů při výkladu vycházíš?",
+   "Jak víceznačnost a uspořádání prvků mění vyznění obrázku?"
+  ],
+  "story": [
+   "Vyprávěj scénu z pohledu, který naruší tvůj původní výklad.",
+   "Prozkoumej konflikt, aniž bys ho zjednodušil/a na ponaučení.",
+   "Co bys záměrně nevyřkl/a? Jaký by to mělo účinek?"
+  ],
+  "respond": [
+   "Která myšlenka druhého člověka zpochybňuje jeden z tvých předpokladů?",
+   "Navrhni opačný výklad opřený o konkrétní detaily.",
+   "Mohou oba výklady obstát vedle sebe nebo vést ke třetímu?"
+  ]
+ }
+};
 function renderPrompts(){
  const locale=document.documentElement.lang;
- const bank={fr:promptsFrench,de:promptsGerman}[locale]||picturePrompts;
+ const bank={fr:promptsFrench,de:promptsGerman,cs:promptsCzech}[locale]||picturePrompts;
  promptList.lang=bank===picturePrompts?'en':locale;
  promptList.replaceChildren(...bank[promptLevel.value][promptPurpose.value].map(t=>E('li',{},t)));
 }
@@ -290,7 +403,7 @@ function showWordResult(){
   'Не вдалося знайти об’єкти чи тло за описом. Спробуй інші слова або додай щось із галереї.',
   'Aucun objet ni décor reconnu. Essaie d’autres mots ou ajoute des éléments de la galerie.','Keine passenden Objekte oder Hintergründe erkannt. Probiere andere Wörter oder füge etwas aus der Galerie hinzu.');return}
  const {scene,ids}=wordResult;
- const added=[...(scene?[document.querySelector('[data-scene="'+scene+'"]')?.textContent.trim()||scene]:[]),...ids.map(objectLabel)].join(', ');
+ const added=[...(scene?[tfTranslate(sceneNames[scene]||scene)]:[]),...ids.map(objectLabel)].join(', ');
  result.textContent=message(
   'Added: '+added+'. This tool recognises keywords; it does not generate an image. You can move the pieces or add your own.',
   'Přidáno: '+added+'. Nástroj rozpoznává klíčová slova, negeneruje obrázek. Objekty můžeš přesunout nebo doplnit.',
@@ -345,6 +458,5 @@ const impBtn=B('Open someone’s picture',()=>imp.click());exchange.append(impBt
 imp.onchange=async()=>{let file=imp.files[0];imp.value='';if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>15*1024*1024){impStatus.textContent='Choose a PNG, JPEG or WebP under 15 MB.';return}try{const url=URL.createObjectURL(file),img=new Image();try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});let c=document.createElement('canvas'),scale=Math.min(1,960/img.width,720/img.height);c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);let data=c.toDataURL('image/png');let ready=new Image();await new Promise((ok,no)=>{ready.onload=ok;ready.onerror=no;ready.src=data});images.set(data,ready);change(()=>{state={scene:'blank',reference:data,objects:[],strokes:[]}},'Shared picture opened. Undo restores your previous canvas.');impStatus.textContent='Create a new interpretation. The original file is unchanged.';panel('createPanel')}finally{URL.revokeObjectURL(url)}}catch(e){impStatus.textContent='Unable to open this picture.'}};
 const reply=B('Continue with words or voice',()=>{panel('storyPanel');$('story').focus()});exchange.append(reply,E('p',{},'You can also talk in person or exchange a message. The other person does not need this app.'));
 $('sharePanel').insertBefore(exchange,$('sharePanel').querySelector('details'));
-const oldUpdate=update;update=function(){oldUpdate();if(state.reference){$('sceneLabel').textContent='Shared picture';$('description').textContent='An imported picture. Use a description supplied by its author or your own interpretation. '+$('description').textContent}};
 update();
 })();

@@ -56,7 +56,7 @@ try {
  await get('interfaceLanguage').selectOption('uk');
  await page.waitForFunction(()=>document.querySelector('#recordStatus').textContent==='Триває запис…');
  assert.equal(await get('story').inputValue(),'Ein Hase ruht unter einem Baum.');
- assert.equal(await list.getAttribute('lang'),'en','English practice content remains English in Ukrainian');
+ assert.equal(await list.getAttribute('lang'),'en','Picture prompts support English study in the Ukrainian interface');
  await get('stopRecord').tap();
  await get('voice').waitFor();
  await get('createToggle').tap();

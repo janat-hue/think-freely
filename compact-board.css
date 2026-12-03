@@ -1,0 +1,19 @@
+.compact-board .drawbar #brushTools { gap:6px; min-width:0; }
+.compact-board .drawbar #brushTools button { min-height:44px; overflow-wrap:anywhere; }
+.compact-board .drawbar #brushTools #colourToggle { display:inline-flex; align-items:center; gap:6px; }
+.boardColourChip { display:inline-block; flex:0 0 1.15em; height:1.15em; border:1px solid var(--ink); border-radius:50%; }
+.compactPalette { display:grid; gap:7px; padding:8px 12px; border-bottom:1px solid var(--line); }
+.compactPalette .paletteMore { padding:0; border-top:0; }
+.compactPalette .swatches,.compactPalette .extraPalette { gap:6px; }
+.compactSecondary { padding-bottom:9px; border-bottom:1px solid var(--line); }
+.compactBrushSize { flex-wrap:nowrap; max-inline-size:100%; min-width:0; }
+.compactBrushSize input { max-inline-size:38vw; min-inline-size:3rem; }
+.boardDeleteRow { padding:6px 12px; }
+#stage[data-erasing=yes] .mediaLayer,#stage[data-erasing=yes] .mediaLayer * { pointer-events:none !important; }
+@media screen and (max-width:820px) {
+  .compact-board .drawbar #brushTools button { font-size:.9em; max-width:100%; padding-inline:7px; }
+}
+@media print { .compactPalette,.boardDeleteRow { display:none !important; } }
+
+.compactQuickColours { display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; max-width:100%; }
+.compact-board .drawbar #brushTools .compactQuickColours .swatch { padding:5px; }

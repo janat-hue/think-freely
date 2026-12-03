@@ -24,7 +24,7 @@ boardPanel.append(formatRow,el('p',{class:'muted'},'Changing format scales exist
 const bgTypes={grid:['Squared paper','White paper with a light square grid.','#fff','#dce3eb'],dots:['Dot grid','White paper with small evenly spaced grey dots.','#fff','#aeb6c4'],ruled:['Ruled paper','White paper with horizontal guide lines.','#fff','#c8d6e5'],chalk:['Dark board','A deep charcoal drawing board.','#242c34','#242c34']};
 const sceneList=document.querySelector('.scenes');
 for(const [k,[name,desc,a,b]] of Object.entries(bgTypes)){
- scenes[k]=desc;const btn=button('',()=>{change(()=>{state.scene=k;delete state.reference},'Board background changed.');if(k==='chalk'&&colour==='#253c42')setColour('#ffffff')});btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');
+ scenes[k]=desc;sceneNames[k]=name;const btn=button('',()=>{change(()=>{state.scene=k;delete state.reference},'Board background changed.');if(k==='chalk'&&colour==='#253c42')setColour('#ffffff')});btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');
  const preview=el('i',{'aria-hidden':'true'});preview.style.background=k==='grid'?'repeating-linear-gradient(0deg,transparent 0 6px,#b6c4d2 6px 7px),repeating-linear-gradient(90deg,#fff 0 6px,#b6c4d2 6px 7px)':k==='dots'?'radial-gradient(circle,#9da9b7 1px,white 1.5px) 0 0/7px 7px':k==='ruled'?'repeating-linear-gradient(0deg,#fff 0 5px,#b6c4d2 5px 6px)':a;
  btn.append(preview,document.createTextNode(name));sceneList.append(btn)
 }
@@ -44,6 +44,19 @@ const textColour=el('input',{id:'boardTextColour',type:'color',value:'#253c42'})
 const position=el('select',{id:'boardPosition'});for(const [v,t] of [['middle-center','Centre'],['top-left','Top left'],['top-center','Top centre'],['top-right','Top right'],['middle-left','Middle left'],['middle-right','Middle right'],['bottom-left','Bottom left'],['bottom-center','Bottom centre'],['bottom-right','Bottom right']])position.append(new Option(t,v));
 const group=el('div',{class:'boardGrid'});group.append(field('Text size','boardTextSize',size),field('Text colour','boardTextColour',textColour),field('Placement','boardPosition',position));
 const status=el('p',{class:'status',role:'status'});
+const t=(source,vars)=>window.ThinkFreelyI18n?.t(source,vars)??source.replace(/\{(\w+)\}/g,(m,key)=>vars?.[key]??m);
+const itemLabel=(item,fallback='Picture')=>{
+ const vars=item.labelVariables;
+ if(item.labelType==='pdf-page'&&item.type==='image'&&vars&&typeof vars.file==='string'&&Number.isInteger(vars.page))return t('{file} · page {page}',vars);
+ if(item.type==='ink-group'){
+  const legacyNumber=/^Drawing piece (\d+)$/.exec(item.label||'')?.[1];
+  if(legacyNumber)return t('Drawing piece {number}',{number:legacyNumber});
+ }
+ const defaults={linked:'Linked picture',pasted:'Pasted picture',worksheet:'Writing sheet',youtube:'YouTube video'};
+ const labelType=Object.hasOwn(defaults,item.labelType)?defaults[item.labelType]:null;
+ if(labelType)return t(labelType);
+ return item.label||t(fallback);
+};
 position.onchange=()=>{textPoint=null};
 function addItem(item){change(()=>{if(!Array.isArray(state.boardItems))state.boardItems=[];state.boardItems.push(item);selected=state.boardItems.length-1;active={kind:'board',i:selected}},'Board item added.');setMode('boardMove');canvas.scrollIntoView({block:'nearest'});canvas.focus({preventScroll:true})}
 const addText=button('Add text to board',()=>{let t=textInput.value.trim();if(!t){status.textContent='Type something first.';return}const [x,y]=textPoint||xy(position.value);addItem({type:'text',text:t,x,y,size:clamp(finite(size.value,34),14,100),color:textColour.value});textInput.value='';status.textContent='Text added. Drag it on the board or use the item controls.'});
@@ -51,14 +64,14 @@ const file=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp',hidd
 const addImage=button('Add a picture / photo',()=>file.click());
 const imgCache=new Map(),loading=new Set();
 function getImage(data){if(typeof data!=='string'||!/^data:image\/(?:png|jpeg|webp);base64,/.test(data))return null;if(imgCache.has(data))return imgCache.get(data);if(!loading.has(data)){loading.add(data);const img=new Image();img.onload=()=>{loading.delete(data);imgCache.set(data,img);draw()};img.onerror=()=>loading.delete(data);img.src=data}return null}
-async function addLocalImage(f,at){
+async function addLocalImage(f,at,labelType=null){
  if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>15*1024*1024){status.textContent='Choose PNG, JPEG or WebP under 15 MB.';return false}
  const url=URL.createObjectURL(f);
  try{
   const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
   const c=document.createElement('canvas'),s=Math.min(1,960/img.width,720/img.height);c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   const data=c.toDataURL('image/png'),loaded=new Image();await new Promise((ok,no)=>{loaded.onload=ok;loaded.onerror=no;loaded.src=data});imgCache.set(data,loaded);
-  const [x,y]=at||xy(position.value);addItem({type:'image',data,label:(f.name||'Pasted picture').slice(0,120),x,y,width:Math.min(280,300*c.width/c.height),ratio:c.height/c.width});
+  const [x,y]=at||xy(position.value);addItem({type:'image',data,label:(f.name||'Pasted picture').slice(0,120),labelType:labelType||(!f.name?'pasted':null),x,y,width:Math.min(280,300*c.width/c.height),ratio:c.height/c.width});
   status.textContent='Picture added locally. Drag it on the board.';canvas.focus({preventScroll:true});return true;
  }catch(e){status.textContent='This picture could not be opened.';return false}finally{URL.revokeObjectURL(url)}
 }
@@ -67,7 +80,7 @@ canvas.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Fi
 canvas.addEventListener('drop',async e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();const files=[...e.dataTransfer.files];if(files.length>1){status.textContent='Add one picture at a time.';return}await addLocalImage(files[0],point(e))});
 document.addEventListener('paste',async e=>{
  if(e.target.closest?.('input,textarea,[contenteditable=true]'))return;
- const f=[...(e.clipboardData?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();if(!f)return;e.preventDefault();await addLocalImage(f);
+ const f=[...(e.clipboardData?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();if(!f)return;e.preventDefault();await addLocalImage(f,undefined,f.name?null:'pasted');
 });
 
 boardPanel.append(el('h3',{},'Text and pictures'),field('Text to add','boardText',textInput),group,addText,addImage,file,status);
@@ -77,7 +90,8 @@ const paper=el('input',{id:'boardPaperLayer',type:'checkbox'}),paperField=el('la
 const edits=el('div',{class:'boardGrid'});edits.append(field('Size','boardItemSize',scale),field('Horizontal position (%)','boardX',xInput),field('Vertical position (%)','boardY',yInput),colourField);
 function isText(it){return it.type==='text'||it.type==='note'}
 function selectedItem(){return items()[selected]}
-function syncEditor(){const a=items();editor.hidden=!a.length;if(!a.length){selected=-1;return}selected=clamp(selected,0,a.length-1);select.replaceChildren(...a.map((it,i)=>new Option((i+1)+'. '+(isText(it)?String(it.text).replace(/\s+/g,' ').slice(0,45):it.description||it.label||'Picture'),i)));select.value=String(selected);const it=selectedItem();scale.closest('.field').hidden=it.type==='ink-group';editField.hidden=colourField.hidden=!isText(it);descField.hidden=paperField.hidden=it.type!=='image';paper.checked=it.layer==='paper';edit.value=isText(it)?it.text:'';desc.value=it.description||'';scale.min=isText(it)?'14':'30';scale.max=isText(it)?'100':'900';scale.value=isText(it)?it.size:it.width;xInput.value=Math.round(it.x/W*100);yInput.value=Math.round(it.y/H*100);editColour.value=it.color||'#253c42'}
+function syncEditor(){const a=items();editor.hidden=!a.length;if(!a.length){selected=-1;return}selected=clamp(selected,0,a.length-1);syncItemNames();select.value=String(selected);const it=selectedItem();scale.closest('.field').hidden=it.type==='ink-group';editField.hidden=colourField.hidden=!isText(it);descField.hidden=paperField.hidden=it.type!=='image';paper.checked=it.layer==='paper';edit.value=isText(it)?it.text:'';desc.value=it.description||'';scale.min=isText(it)?'14':'30';scale.max=isText(it)?'100':'900';scale.value=isText(it)?it.size:it.width;xInput.value=Math.round(it.x/W*100);yInput.value=Math.round(it.y/H*100);editColour.value=it.color||'#253c42'}
+function syncItemNames(){select.replaceChildren(...items().map((it,i)=>new Option((i+1)+'. '+(isText(it)?String(it.text).replace(/\s+/g,' ').slice(0,45):it.description||itemLabel(it)),i)));if(selected>=0)select.value=String(selected)}
 select.onchange=()=>{selected=Number(select.value);syncEditor();setMode('boardMove')};
 function editItem(fn,msg){if(!selectedItem())return;change(()=>fn(selectedItem()),msg)}
 const apply=button('Apply changes',()=>editItem(it=>{it.x=clamp(finite(xInput.value,it.x/W*100),0,100)*W/100;it.y=clamp(finite(yInput.value,it.y/H*100),0,100)*H/100;if(it.type==='ink-group')return;if(isText(it)){it.text=edit.value.trim()||it.text;it.size=clamp(finite(scale.value,it.size),14,100);it.color=editColour.value}else{it.width=clamp(finite(scale.value,it.width),30,900);it.description=desc.value.trim();if(it.type==='image'){if(paper.checked)it.layer='paper';else delete it.layer}}},'Board item updated.'));
@@ -100,10 +114,12 @@ function drawBoardItem(it){
  }else if(it.type==='image'){const img=getImage(it.data);if(img)ctx.drawImage(img,b.x,b.y,b.w,b.h)}
  else{
   ctx.fillStyle='#f0f1f8';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#4146a1';ctx.lineWidth=2;ctx.strokeRect(b.x,b.y,b.w,b.h);
-  ctx.fillStyle='#22243a';ctx.textAlign='center';ctx.font='22px system-ui, sans-serif';ctx.fillText(it.type==='youtube'?'YouTube video':'Web / embed',it.x,it.y-24,b.w-24);ctx.font='16px system-ui, sans-serif';ctx.fillText(String(it.label||'Media link').slice(0,80),it.x,it.y+12,b.w-24);ctx.fillText(String(it.url||'').slice(0,110),it.x,it.y+42,b.w-24);
+  ctx.fillStyle='#22243a';ctx.textAlign='center';ctx.font='22px system-ui, sans-serif';ctx.fillText(t(it.type==='youtube'?'YouTube video':'Web / embed'),it.x,it.y-24,b.w-24);ctx.font='16px system-ui, sans-serif';ctx.fillText(String(itemLabel(it,'Media link')).slice(0,80),it.x,it.y+12,b.w-24);ctx.fillText(String(it.url||'').slice(0,110),it.x,it.y+42,b.w-24);
  }
  ctx.restore();
 }
+const boardDescription=el('p',{'aria-live':'polite','data-ui-preserve':''});$('description').after(boardDescription);
+function describeItems(){const a=items();boardDescription.textContent=a.length?t('Board items: {items}.',{items:a.map(it=>isText(it)?t('Text: {value}',{value:it.text}):it.description||itemLabel(it)).join('; ')}):''}
 const baseDraw=draw;
 draw=function(){
  const [w,h]=formats[state.format]||formats.classic;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -114,7 +130,8 @@ draw=function(){
  for(const it of items().filter(it=>it.layer!=='paper'))drawBoardItem(it);
  document.dispatchEvent(new Event('thinkfreely:boardrender'));
 };
-const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();if(items().length){$('description').textContent+=' Board items: '+items().map(it=>isText(it)?'Text: '+it.text:(it.description||it.label||'Picture')).join('; ')+'.'}};
+const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();describeItems()};
+document.addEventListener('thinkfreely:interface-language',()=>{syncItemNames();describeItems();draw()});
 function objectBounds(o){const [x,y]=objectPoint(o),s=itemScale(o);if(o.kind==='tree')return {x:x-60*s,y:y-90*s,w:120*s,h:155*s};return {x:x-60*s,y:y-80*s,w:120*s,h:150*s}}
 function target(ref){return ref?.kind==='object'?state.objects[ref.i]:ref?.kind==='board'?items()[ref.i]:null}
 function targetPoint(ref){const it=target(ref);return ref.kind==='object'?objectPoint(it):[it.x,it.y]}
@@ -137,6 +154,21 @@ function hit(p,placedOnly=false){
  if(placedOnly)return null;
  for(let i=items().length-1;i>=0;i--)if(items()[i].layer==='paper'&&contains(bounds(items()[i])))return {kind:'board',i};
  return null;
+}
+function deleteTarget(ref){
+ const it=target(ref);if(!it)return false;
+ active=null;
+ if(ref.kind==='board'&&it.type==='ink-group'&&window.ThinkFreelyLasso){window.ThinkFreelyLasso.remove(it);return true}
+ const list=ref.kind==='board'?items():state.objects;
+ change(()=>list.splice(ref.i,1),'Item deleted. Undo restores it.');
+ return true;
+}
+function eraseAt(p){
+ // Tapping removes a foreground item. Worksheet/background paper is only removed
+ // through the explicit selection command, so erasing a dot cannot remove it.
+ const ref=hit(p);
+ if(ref?.kind==='board'&&target(ref)?.layer==='paper')return false;
+ return deleteTarget(ref);
 }
 function selectTarget(ref){
  active=ref;
@@ -176,6 +208,7 @@ function endDrag(e){
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,endDrag,true);
 canvas.addEventListener('keydown',e=>{
  if(mode!=='boardMove'||!target(active)||drag||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteTarget(active);return}
  if(['+','=','-','_','0'].includes(e.key)){e.preventDefault();resizeTarget(active,e.key==='0'?1:itemScale(target(active))*(e.key==='-'||e.key==='_'?1/1.1:1.1));return}
  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();const [x,y]=targetPoint(active),step=e.shiftKey?1:10;moveTarget(active,x+delta[0]*step,y+delta[1]*step,'Item moved.');
 });
@@ -193,9 +226,12 @@ const selectionLayer=el('div',{id:'selectionLayer',class:'selectionLayer',hidden
 grip.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg>';
 selectionLayer.append(selectionFrame,grip,resizeHandle);$('stage').append(selectionLayer);
 const resizeCSS=el('style');resizeCSS.textContent='.resizeTools{padding:6px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.resizeTools #selectedSizeLabel{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resizeTools .field{display:flex;align-items:center;gap:6px;margin:0}.resizeTools input{width:85px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--paper)}.selectionLayer{position:absolute;pointer-events:none;overflow:hidden;z-index:3}.selectionFrame{position:absolute;border:2px dashed var(--accent);box-sizing:border-box;pointer-events:none}.selectionLayer[data-ink="yes"]{z-index:5}.selectionLayer[data-ink="yes"] .selectionFrame{border:3px solid var(--accent);border-radius:8px;box-shadow:0 0 0 2px var(--paper),inset 0 0 0 2px var(--paper)}.selectionGrip{position:absolute;width:24px;height:24px;padding:3px;border-radius:6px;background:var(--accent);color:white;box-shadow:0 0 0 2px var(--paper);pointer-events:none}.selectionGrip svg{display:block;width:100%;height:100%}.selectionLayer button{position:absolute;width:44px;height:44px;min-width:44px;padding:0;border:2px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--ink);font-size:.75rem;cursor:nwse-resize;touch-action:none;pointer-events:auto}.selectionLayer[hidden],.resizeTools[hidden]{display:none!important}@media print{.selectionLayer,.resizeTools{display:none!important}}';document.head.append(resizeCSS);
+const deleteRow=el('div',{class:'boardDeleteRow',hidden:''});
+const deleteSelection=button('Delete selection',()=>{if(deleteTarget(active))canvas.focus({preventScroll:true})});
+deleteSelection.id='deleteBoardSelection';deleteRow.append(deleteSelection);$('stage').after(deleteRow);
 function syncSelection(){
- const it=target(active),editing=mode==='boardMove'&&!$('textOnly').checked;resizeTools.hidden=!editing;selectionLayer.hidden=!editing||!it;for(const control of resizeTools.querySelectorAll('button,input'))control.disabled=!it;if(!editing)return;if(!it){sizeLabel.textContent='Select an item';percent.value='';return}
- if(document.activeElement!==percent)percent.value=String(Math.round(itemScale(it)*100));sizeLabel.textContent=active.kind==='object'?(window.ThinkFreelyObjectLabel?.(it.kind)||it.kind.replaceAll('-',' ')):(it.type==='text'||it.type==='note'?'Text / note':it.label||'Picture');
+ const it=target(active),editing=mode==='boardMove'&&!$('textOnly').checked;deleteRow.hidden=!editing||!it;resizeTools.hidden=!editing;selectionLayer.hidden=!editing||!it;for(const control of resizeTools.querySelectorAll('button,input'))control.disabled=!it;if(!editing)return;if(!it){sizeLabel.textContent=t('Select an item');percent.value='';return}
+ if(document.activeElement!==percent)percent.value=String(Math.round(itemScale(it)*100));sizeLabel.textContent=active.kind==='object'?(window.ThinkFreelyObjectLabel?.(it.kind)||it.kind.replaceAll('-',' ')):(it.type==='text'||it.type==='note'?t('Text / note'):itemLabel(it));
  const r=canvas.getBoundingClientRect(),stage=$('stage'),sr=stage.getBoundingClientRect();if(!r.width||!r.height){selectionLayer.hidden=true;return}
  const b=active.kind==='object'?objectBounds(it):bounds(it),sx=r.width/W,sy=r.height/H;
  const inkSelected=it.type==='ink-group',frame=inkSelected?inkTargetBox(it):{x:b.x*sx,y:b.y*sy,w:b.w*sx,h:b.h*sy};
@@ -207,11 +243,11 @@ function syncSelection(){
  Object.assign(resizeHandle.style,{left:clamp((b.x+b.w)*sx-22,0,Math.max(0,r.width-44))+'px',top:clamp((b.y+b.h)*sy-22,0,Math.max(0,r.height-44))+'px'});
 }
 document.addEventListener('thinkfreely:boardrender',syncSelection);document.addEventListener('thinkfreely:interface-language',syncSelection);new ResizeObserver(syncSelection).observe(canvas);
-const moveSetMode=setMode;setMode=function(m){moveSetMode(m);syncSelection()};
+const moveSetMode=setMode;setMode=function(m){moveSetMode(m);$('stage').dataset.erasing=m==='erase'?'yes':'no';syncSelection()};
 $('textOnly').addEventListener('change',syncSelection);
 $('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}});
 window.ThinkFreelyBoard=Object.freeze({
- add:addItem,items,bounds,redraw:()=>draw(),image:addLocalImage,
+ add:addItem,items,bounds,label:itemLabel,redraw:()=>draw(),image:addLocalImage,eraseAt,
  activeItem:()=>active?.kind==='board'?items()[active.i]:null,
  clearSelection:()=>{active=null;syncSelection()},
  select:(i,focus=true)=>{selectTarget({kind:'board',i});setMode('boardMove');if(focus)canvas.focus({preventScroll:true})},

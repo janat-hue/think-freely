@@ -69,7 +69,9 @@ try{
  await page.getByRole('button',{name:'Copy',exact:true}).click();
  assert.equal((await groups(page)).length,2);
  await page.locator('#undo').click();assert.equal((await groups(page)).length,1);
- await page.locator('#redo').click();assert.equal((await groups(page)).length,2);
+ await page.locator('#boardToggle').click();
+ await page.locator('#redo').click();
+ await page.locator('#boardToggle').click();assert.equal((await groups(page)).length,2);
  // Save and reopen through the existing project file controls.
  await page.locator('#shareToggle').click();
  await page.getByText('Continue another day',{exact:true}).click();
@@ -143,8 +145,10 @@ try{
  assert.ok(Math.abs(await touch.evaluate(()=>state.objects.at(-1).x)-650)<5);
  // A swipe on the page outside the board still scrolls normally.
  await touch.evaluate(()=>window.scrollTo(0,0));
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:6,y:650}]});
- for(let y=620;y>390;y-=35)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:6,y}]});
+ const margin=await touch.evaluate(()=>({x:innerWidth-5,y:Math.round(innerHeight*.44),scrollable:document.documentElement.scrollHeight>innerHeight}));
+ assert.equal(margin.scrollable,true);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:margin.x,y:margin.y}]});
+ for(let y=margin.y-25;y>margin.y-210;y-=25)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:margin.x,y}]});
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await touch.waitForFunction(()=>scrollY>0);
 

@@ -35,14 +35,14 @@ try {
  await page.locator('#story').fill('Write in your own words');
  await page.locator('#supportDetails summary').tap();
  await page.locator('#supportLevel').selectOption('a1');
- const examples=await page.locator('#support').innerText();
- assert.match(examples,/[A-Za-z]/);
+ const examples=await page.locator('#support [lang=en]').allTextContents();
+ assert.match(examples.join(' '),/[A-Za-z]/);
  const previous=await page.evaluate(()=>JSON.stringify(state));
  await page.locator('#interfaceLanguage').selectOption('uk');
  assert.equal(await page.locator('html').getAttribute('lang'),'uk');
  assert.equal(await text('#lassoTool'),'Ласо й переміщення');
  assert.equal(await page.locator('#story').inputValue(),'Write in your own words');
- assert.equal(await page.locator('#support').innerText(),examples);
+ assert.deepEqual(await page.locator('#support [lang=en]').allTextContents(),examples);
  assert.equal(await page.evaluate(()=>JSON.stringify(state)),previous);
  assert.match(page.url(),/[?]rooms=join&lang=uk/);
  await page.locator('#record').tap();
@@ -54,7 +54,8 @@ try {
  assert.match(await page.locator('.interface-language-support div').textContent(),/apprennent le français/);
  assert.equal(await page.locator('#picturePrompts ul').getAttribute('lang'),'fr');
  assert.match(await page.locator('#picturePrompts ul li').first().textContent(),/Qu’est-ce que tu vois/);
- assert.equal(await page.locator('#support').innerText(),examples);
+ assert.equal(await page.locator('#support [lang=en]').count(),0);
+ assert.match((await page.locator('#support [lang=fr]').allTextContents()).join(' '),/Sur l’image/);
  assert.equal(await page.locator('#story').inputValue(),'Write in your own words');
  await page.locator('#stopRecord').tap();
  await page.waitForFunction(()=>!document.querySelector('#voice').hidden&&document.querySelector('#recordStatus').textContent==='L’enregistrement est prêt.');
