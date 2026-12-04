@@ -11,8 +11,9 @@ const extras=[['Black','#101820'],['White','#ffffff'],['Grey','#81878b'],['Crims
 extras.forEach(([name,c])=>{let b=B('',()=>setColour(c));b.className='swatch';b.dataset.colour=c;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(c===colour));b.title=name;let v=E('span');v.style.background=c;b.append(v);sw.append(b)});
 $('textOnly').addEventListener('change',()=>more.hidden=$('textOnly').checked);
 const pond=window.ThinkFreelyPond;
+const photo=window.ThinkFreelyRealistic;
 // Built-in backgrounds.
-const bg={meadow:['Meadow','An open meadow with rolling hills and a path.','#b4d9e9','#d0dfa1'],mountain:['Mountains','A wide valley below snow-covered peaks.','#a8c6df','#6c8298'],winter:['Winter','Snowy hills and bare trees.','#bccfe0','#f0f5f8'],city:['City','A city street with buildings and pavement.','#b3c5df','#7a859c'],room:['Room','An interior with a window and wooden floor.','#f1e8d8','#b78e6c'],garden:['Garden','A garden with flower beds and a winding path.','#d7e9c2','#6f9970'],ocean:['Underwater','An underwater landscape with seaweed and light.','#83d5da','#1f627f'],space:['Space','A deep violet star field and distant planet.','#202b50','#78568c'],paper:['Notebook','Pale paper with horizontal lines.','#fffaf0','#e0d9ce']};
+const bg={...photo.scenes,meadow:['Meadow','An open meadow with rolling hills and a path.','#b4d9e9','#d0dfa1'],mountain:['Mountains','A wide valley below snow-covered peaks.','#a8c6df','#6c8298'],winter:['Winter','Snowy hills and bare trees.','#bccfe0','#f0f5f8'],city:['City','A city street with buildings and pavement.','#b3c5df','#7a859c'],room:['Room','An interior with a window and wooden floor.','#f1e8d8','#b78e6c'],garden:['Garden','A garden with flower beds and a winding path.','#d7e9c2','#6f9970'],ocean:['Underwater','An underwater landscape with seaweed and light.','#83d5da','#1f627f'],space:['Space','A deep violet star field and distant planet.','#202b50','#78568c'],paper:['Notebook','Pale paper with horizontal lines.','#fffaf0','#e0d9ce']};
 Object.assign(bg,{
  pond:['By the pond','A pond with reeds, trees and an open grassy bank.','#a3c4c0','#8ea668'],
  home:['House exterior','A house with a front door, windows and an open front garden.','#d3e6ed','#9fb990'],
@@ -26,7 +27,7 @@ Object.assign(bg,{
  courtyard:['Garden courtyard','A sheltered garden with a fence, raised beds and room to create.','#d9e9d2','#a2bd8b']
 });
 const sb=document.querySelector('.scenes');
-for(const [k,[name,desc,a,b]] of Object.entries(bg)){scenes[k]=desc;sceneNames[k]=name;const btn=B('',()=>change(()=>{state.scene=k;delete state.reference},'Background changed.'));btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');let i=E('i',{'aria-hidden':'true'});i.style.background=k==='pond'?"center/cover no-repeat url('assets/pond/bg.webp')":'linear-gradient(155deg,'+a+' 0 46%,'+b+' 47% 100%)';btn.append(i,document.createTextNode(name));sb.append(btn)}
+for(const [k,[name,desc,a,b]] of Object.entries(bg)){scenes[k]=desc;sceneNames[k]=name;const btn=B('',()=>change(()=>{state.scene=k;delete state.reference},'Background changed.'));btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');let i=E('i',{'aria-hidden':'true'});if(!photo.thumbnail(k,i))i.style.background=k==='pond'?"center/cover no-repeat url('assets/pond/bg.webp')":'linear-gradient(155deg,'+a+' 0 46%,'+b+' 47% 100%)';btn.append(i,document.createTextNode(name));sb.append(btn)}
 sb.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>change(()=>{state.scene=b.dataset.scene;delete state.reference},'Background changed.'));
 const originalBackground=background,images=new Map(),pending=new Set();
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
@@ -36,6 +37,7 @@ function line(c,w,pts){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.mov
 function reference(data){if(images.has(data))return images.get(data);if(!pending.has(data)&&typeof data==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/.test(data)){pending.add(data);let img=new Image();img.onload=()=>{pending.delete(data);images.set(data,img);if(state.reference===data)draw()};img.onerror=()=>pending.delete(data);img.src=data}return null}
 background=function(){const k=state.scene;if(!bg[k])originalBackground();else{ctx.save();ctx.clearRect(0,0,W,H);const [,,a,b]=bg[k];ctx.fillStyle=gradient(a,'#fbefd8');ctx.fillRect(0,0,W,H);
 switch(k){
+case'photo-classroom':case'photo-home':case'photo-town':case'photo-clearing':photo.background(ctx,k,W,H);break;
 case'pond':pond.background(ctx,W,H);break;
 case'meadow':case'garden':circle(730,145,67,'#fff4c6');hill('#a7be89',410,170,60);hill('#719d69',510,170,35);hill('#b0c58b',620,105,30);path('#e5d6ae');if(k==='garden'){for(let i=0;i<42;i++){let x=(i*173+31)%W,y=520+(i*61)%180;if(x>360&&x<710)continue;line('#456c54',3,[[x,y],[x,y-22]]);circle(x,y-24,7,['#e7a4aa','#eac55d','#ad90cc'][i%3]);circle(x,y-24,3,'#fff5ce')}}break;
 case'mountain':case'winter':circle(770,120,54,'#fff6df');poly('#9aafbe',[[0,460],[210,160],[350,340],[530,75],[790,400],[960,190],[960,720],[0,720]]);poly('#eff4f5',[[110,303],[210,160],[280,260],[235,242],[207,273],[185,230]]);poly('#f7f7f5',[[420,228],[530,75],[646,250],[570,197],[535,220],[505,180]]);hill(k==='winter'?'#dce8ee':'#76917c',490,90,35);hill(k==='winter'?'#f4f7fa':'#a3b18a',610,120,25);if(k==='winter'){for(let i=0;i<13;i++){let x=i*82,y=550+(i*17)%90;line('#6d7980',5,[[x,y],[x,y-85],[x-24,y-110]]);line('#6d7980',3,[[x,y-55],[x+28,y-88]])}}else path('#d2c1a0');break;
@@ -74,9 +76,10 @@ Object.assign(groups,{
 });
 const seasonal=window.ThinkFreelySeasonal;
 if(seasonal){Object.assign(groups,seasonal.groups);groups.People=seasonal.people}
+for(const [category,items] of Object.entries(photo.catalogue))groups[category].unshift(...items);
 const seasonalKinds=new Set(Object.values(seasonal?.groups||{}).flat().map(x=>x[0]));
 const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
-const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
+const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
 cat.append(new Option('All categories',''));Object.keys(groups).forEach(k=>cat.append(new Option(k,k)));
@@ -93,8 +96,9 @@ const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',doo
 function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value))}
 obj.addEventListener('change',syncGallery);
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
-function objectPreview(id,glyph){if(pond.has(id))return pond.preview(id);if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
+function objectPreview(id,glyph){if(photo.has(id))return photo.preview(id);if(pond.has(id))return pond.preview(id);if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
 function populate(){
+ photo.releasePreviews();
  const q=normaliseSearch(search.value.trim()),prev=obj.value,scroll=gallery.scrollTop;
  for(const o of cat.options){
   if(o.value)o.textContent=groupLabel(o.value);
@@ -106,7 +110,7 @@ function populate(){
  for(const [category,items] of Object.entries(groups)){
   if(cat.value&&cat.value!==category)continue;
   const localGroup=groupLabel(category);
-  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...(uiLocale()==='de'?fromLocal(extraTerms[row[0]]):[])].join(' ')).includes(q));
+  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]])].join(' ')).includes(q));
   if(!found.length)continue;
   const og=E('optgroup',{label:localGroup,'data-ui-preserve':''});
   for(const [id,,glyph] of found){
@@ -341,7 +345,12 @@ const input=E('textarea',{rows:'3',id:'sceneWordsInput','aria-label':'Describe w
 const result=E('p',{class:'status',role:'status'});
 const sceneWords={pond:'pond',blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
 const words=t=>normaliseSearch(t.replace(/œ/gi,'oe')).match(/[\p{L}\p{N}]+/gu)||[];
+const photoSceneWords={'photo-classroom':['realistic classroom'],'photo-home':['realistic living room'],'photo-town':['realistic town street'],'photo-clearing':['forest clearing','woodland clearing']};
 const sceneTerms={
+ 'photo-classroom':['realistická třída','реалістичний клас','salle de classe réaliste','realistisches klassenzimmer'],
+ 'photo-home':['realistický obývák','реалістична вітальня','salon réaliste','realistisches wohnzimmer'],
+ 'photo-town':['realistická ulice','реалістична вулиця','rue réaliste','realistische straße'],
+ 'photo-clearing':['lesní mýtina','лісова галявина','clairière','waldlichtung'],
  pond:['rybník|rybníka|rybníku|rybníkem','ставок|ставка|ставку','étang','teich|teiche'],
  blank:['prázdná plocha','чиста дошка','page blanche','leere tafel|leere zeichenfläche|weißes blatt'],
  coast:['pobřeží|moře','узбережжя|моря','côte|bord de mer','küste|am meer|meeresküste'],
@@ -362,6 +371,10 @@ const sceneTerms={
  classroom:['učebna|učebně|třídě','клас|класі','salle de classe','klassenzimmer|schulzimmer|klassenraum']
 };
 const extraTerms={
+ 'photo-dog':['pejsek|psa|psem','пес|песик','chien','hund'],
+ 'photo-domestic-cat':['kočička|kočku|kočkou','кішечка|кішку','chatte','kater'],
+ 'photo-duck':['kachna|kačenka|kachnu','качка','canard','ente'],
+
  frog:['žába|žábu|žábou|žáby','жаба|жабу','grenouille|grenouilles','frosch|frösche'],
  fisher:['rybář|rybáře|rybářem','рибалка|рибалку','pêcheur|pêcheuse','angler|anglerin|fischer'],
  'pond-tent':['stan|stany|stanu|stanem','намет|намети','tente|tentes','zelt|zelte'],
@@ -426,8 +439,8 @@ function showWordResult(){
 function buildFromWords(){
  const t=input.value.trim();if(!t){wordResult='empty';showWordResult();return}
  const tokens=words(t);
- const scene=[...new Set([...Object.keys(sceneWords),...Object.keys(sceneTerms)])].find(k=>
-  [...(sceneWords[k]||'').split(' '),...fromLocal(sceneTerms[k])].some(w=>spans(tokens,w).length)
+ const scene=[...new Set([...Object.keys(photo.scenes),...Object.keys(sceneWords),...Object.keys(sceneTerms)])].find(k=>
+  [...(photoSceneWords[k]||[]),...(sceneWords[k]||'').split(' '),...fromLocal(sceneTerms[k])].some(w=>spans(tokens,w).length)
  );
  const matches=[];
  for(const [kind,label,,aliases] of Object.values(groups).flat()){

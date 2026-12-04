@@ -279,6 +279,158 @@ fisher|Rybář|Рибалка|Pêcheur|Angler
 pond-tent|Kempingový stan|Туристичний намет|Tente de camping|Campingzelt
 fishing-rod|Rybářský prut|Вудка|Canne à pêche|Angelrute
 landing-net|Podběrák|Підсак|Épuisette|Kescher
+photo-desk|Školní lavice|Шкільна парта|Table d’élève|Schulbank
+photo-board|Tabule na stojanu|Дошка на підставці|Tableau sur pieds|Freistehende Tafel
+photo-notebook|Otevřený sešit|Відкритий зошит|Cahier ouvert|Offenes Heft
+photo-backpack|Školní batoh|Шкільний рюкзак|Sac à dos d’école|Schulrucksack
+photo-sofa|Dvoumístná pohovka|Двомісний диван|Canapé deux places|Zweisitziges Sofa
+photo-lamp|Stojací lampa|Торшер|Lampadaire|Stehlampe
+photo-table|Jídelní stůl|Обідній стіл|Table à manger|Esstisch
+photo-mug|Keramický hrnek|Керамічне горнятко|Tasse en céramique|Keramikbecher
+photo-bus|Městský autobus|Міський автобус|Bus urbain|Stadtbus
+photo-bike|Městské kolo|Міський велосипед|Vélo de ville|Stadtrad
+photo-bench|Městská lavička|Міська лавка|Banc public|Parkbank
+photo-crossing|Značka přechodu|Знак пішохідного переходу|Panneau de passage piéton|Verkehrsschild Fußgängerüberweg
+photo-fox|Liška (celá)|Лисиця (на повний зріст)|Renard (en entier)|Fuchs (Ganzkörper)
+photo-dog|Pes (celý)|Собака (на повний зріст)|Chien (en entier)|Hund (Ganzkörper)
+photo-rabbit|Králík (celý)|Кролик (на повний зріст)|Lapin (en entier)|Kaninchen (Ganzkörper)
+photo-duck|Kachna divoká|Крижень|Canard colvert|Stockente
+photo-school-chair|Školní židle|Шкільний стілець|Chaise d’école|Schulstuhl
+photo-pencil-case|Penál|Пенал|Trousse|Federmäppchen
+photo-pencil|Tužka|Олівець|Crayon à papier|Bleistift
+photo-ruler|Pravítko|Лінійка|Règle|Lineal
+photo-eraser|Guma|Гумка|Gomme|Radiergummi
+photo-scissors|Školní nůžky|Шкільні ножиці|Ciseaux d’écolier|Schulschere
+photo-glue-stick|Lepicí tyčinka|Клей-олівець|Bâton de colle|Klebestift
+photo-textbooks|Hromádka učebnic|Стос підручників|Pile de manuels scolaires|Stapel Schulbücher
+photo-ring-binder|Kroužkový pořadač|Папка на кільцях|Classeur à anneaux|Ringordner
+photo-calculator|Kalkulačka|Калькулятор|Calculatrice|Taschenrechner
+photo-globe|Glóbus|Глобус|Globe terrestre|Globus
+photo-school-clock|Hodiny do třídy|Настінний годинник для класу|Horloge de classe|Wanduhr fürs Klassenzimmer
+photo-paintbrush|Štětec|Пензель|Pinceau|Malpinsel
+photo-paint-palette|Malířská paleta|Палітра з фарбами|Palette de peinture|Farbpalette
+photo-felt-tip-pen|Fix|Фломастер|Feutre|Filzstift
+photo-water-bottle|Láhev na vodu|Пляшка для води|Gourde|Trinkflasche
+photo-single-bed|Jednolůžková postel|Односпальне ліжко|Lit simple|Einzelbett
+photo-dining-chair|Jídelní židle|Обідній стілець|Chaise de salle à manger|Esszimmerstuhl
+photo-bookshelf|Knihovna|Книжкова полиця|Bibliothèque|Bücherregal
+photo-bedside-cabinet|Noční stolek|Приліжкова тумбочка|Table de chevet|Nachttisch
+photo-bedside-lamp|Noční lampička|Приліжкова лампа|Lampe de chevet|Nachttischlampe
+photo-houseplant|Pokojová rostlina|Кімнатна рослина|Plante d’intérieur|Zimmerpflanze
+photo-laundry-basket|Koš na prádlo|Кошик для білизни|Panier à linge|Wäschekorb
+photo-vacuum|Vysavač|Пилосос|Aspirateur|Staubsauger
+photo-fridge|Lednice|Холодильник|Réfrigérateur|Kühlschrank
+photo-kettle|Rychlovarná konvice|Електрочайник|Bouilloire électrique|Wasserkocher
+photo-toaster|Topinkovač|Тостер|Grille-pain|Toaster
+photo-dinner-plate|Jídelní talíř|Обідня тарілка|Assiette plate|Essteller
+photo-cooking-pot|Hrnec s poklicí|Каструля з кришкою|Casserole avec couvercle|Kochtopf mit Deckel
+photo-wall-mirror|Nástěnné zrcadlo|Настінне дзеркало|Miroir mural|Wandspiegel
+photo-footstool|Podnožka|Підставка для ніг|Repose-pieds|Fußhocker
+photo-woven-rug|Tkaný koberec|Тканий килим|Tapis tissé|Gewebter Teppich
+photo-compact-car|Malé auto|Малий автомобіль|Petite voiture|Kleinwagen
+photo-delivery-van|Dodávka|Фургон для доставки|Camionnette de livraison|Lieferwagen
+photo-lorry|Nákladní auto|Вантажівка|Camion|Lastwagen
+photo-tram|Tramvaj|Трамвай|Tramway|Straßenbahn
+photo-kick-scooter|Koloběžka|Самокат|Trottinette|Tretroller
+photo-street-bin|Odpadkový koš na ulici|Вуличний смітник|Poubelle de rue|Straßenabfalleimer
+photo-bus-shelter|Přístřešek na zastávce|Павільйон автобусної зупинки|Abribus|Bushaltestellenhäuschen
+photo-streetlamp|Pouliční lampa|Вуличний ліхтар|Réverbère|Straßenlaterne
+photo-traffic-light|Semafor|Світлофор|Feu de circulation|Ampel
+photo-street-clock|Pouliční hodiny|Вуличний годинник|Horloge de rue|Straßenuhr
+photo-post-box|Poštovní schránka|Поштова скринька|Boîte aux lettres publique|Briefkasten
+photo-bike-rack|Stojan na kola|Велопарковка|Support à vélos|Fahrradständer
+photo-flower-planter|Květinový truhlík|Вулична клумба в контейнері|Bac à fleurs|Pflanzkübel mit Blumen
+photo-road-cone|Dopravní kužel|Дорожній конус|Cône de signalisation|Verkehrskegel
+photo-news-kiosk|Novinový stánek|Газетний кіоск|Kiosque à journaux|Zeitungskiosk
+photo-zebra-crossing|Přechod pro chodce|Пішохідний перехід|Passage piéton|Zebrastreifen
+photo-domestic-cat|Kočka|Кішка|Chat|Katze
+photo-white-horse|Kůň|Кінь|Cheval|Pferd
+photo-brown-cow|Kráva|Корова|Vache|Kuh
+photo-white-sheep|Ovce|Вівця|Mouton|Schaf
+photo-goat|Koza|Коза|Chèvre|Ziege
+photo-pig|Prase|Свиня|Cochon|Schwein
+photo-hen|Slepice|Курка|Poule|Henne
+photo-goose|Husa|Гуска|Oie|Gans
+photo-red-squirrel|Veverka|Білка|Écureuil|Eichhörnchen
+photo-hedgehog|Ježek|Їжак|Hérisson|Igel
+photo-roe-deer|Srnec|Козуля|Chevreuil|Reh
+photo-badger|Jezevec|Борсук|Blaireau|Dachs
+photo-blackbird|Kos|Чорний дрізд|Merle noir|Amsel
+photo-barn-owl|Sova pálená|Сипуха|Chouette effraie|Schleiereule
+photo-otter|Vydra|Видра|Loutre|Fischotter
+photo-wild-boar|Divoké prase|Дикий кабан|Sanglier|Wildschwein
+photo-child-girl-walking|Jdoucí dívka|Дівчинка йде|Fille qui marche|Gehendes Mädchen
+photo-child-boy-walking|Jdoucí chlapec|Хлопчик іде|Garçon qui marche|Gehender Junge
+photo-child-girl-book|Dívka s knihou|Дівчинка з книжкою|Fille avec un livre|Mädchen mit einem Buch
+photo-child-boy-backpack|Chlapec s batohem|Хлопчик із рюкзаком|Garçon avec un sac à dos|Junge mit Rucksack
+photo-child-seated-reading|Sedící dítě s knihou|Дитина сидить і читає|Enfant assis qui lit|Sitzendes Kind beim Lesen
+photo-child-waving|Mávající dítě|Дитина махає рукою|Enfant qui fait signe de la main|Winkendes Kind
+photo-child-running|Běžící dítě|Дитина біжить|Enfant qui court|Laufendes Kind
+photo-child-wheelchair|Dítě na vozíku|Дитина в кріслі колісному|Enfant en fauteuil roulant|Kind im Rollstuhl
+photo-child-crouching|Dítě v podřepu|Дитина присіла навпочіпки|Enfant accroupi|Hockendes Kind
+photo-child-girl-glasses|Dívka s brýlemi|Дівчинка в окулярах|Fille à lunettes|Mädchen mit Brille
+photo-child-boy-ball|Chlapec s míčem|Хлопчик із м’ячем|Garçon avec un ballon|Junge mit Ball
+photo-child-seated-floor|Dítě sedící na zemi|Дитина сидить на підлозі|Enfant assis par terre|Kind, das auf dem Boden sitzt
+photo-teen-girl-standing|Dospívající dívka|Дівчина-підліток|Adolescente|Teenagerin
+photo-teen-boy-glasses|Dospívající chlapec s brýlemi|Хлопець-підліток в окулярах|Adolescent à lunettes|Teenager mit Brille
+photo-teen-girl-reading|Dospívající dívka při čtení|Дівчина-підліток читає|Adolescente qui lit|Lesende Teenagerin
+photo-teen-boy-backpack|Dospívající chlapec s batohem|Хлопець-підліток із рюкзаком|Adolescent avec un sac à dos|Teenager mit Rucksack
+photo-teacher-woman|Učitelka|Учителька|Enseignante|Lehrerin
+photo-teacher-man|Učitel|Учитель|Enseignant|Lehrer
+photo-older-woman-bag|Starší žena s taškou|Літня жінка із сумкою|Femme âgée avec un sac|Ältere Frau mit Tasche
+photo-older-man-cane|Starší muž s holí|Літній чоловік із палицею|Homme âgé avec une canne|Älterer Mann mit Gehstock
+photo-wooden-sled|Dřevěné sáňky|Дерев’яні санчата|Luge en bois|Holzschlitten
+photo-downhill-skis|Sjezdové lyže s hůlkami|Гірські лижі з палицями|Skis alpins et bâtons|Abfahrtsski mit Skistöcken
+photo-winter-boots|Zimní boty|Зимові чоботи|Bottes d’hiver|Winterstiefel
+photo-snow-shovel|Lopata na sníh|Лопата для снігу|Pelle à neige|Schneeschaufel
+photo-snowman|Sněhulák|Сніговик|Bonhomme de neige|Schneemann
+photo-ice-skates|Brusle na led|Ковзани|Patins à glace|Schlittschuhe
+photo-wool-hat|Vlněná čepice|Вовняна шапка|Bonnet en laine|Wollmütze
+photo-knitted-mittens|Pletené palčáky|В’язані рукавиці|Moufles tricotées|Gestrickte Fäustlinge
+photo-christmas-tree|Vánoční stromek|Різдвяна ялинка|Sapin de Noël|Weihnachtsbaum
+photo-pine-wreath|Vánoční věnec na dveře|Різдвяний вінок на двері|Couronne de Noël pour la porte|Weihnachtlicher Türkranz
+photo-wrapped-red-gift|Dárek v červeném obalu|Подарунок у червоній обгортці|Cadeau emballé en rouge|Rot verpacktes Geschenk
+photo-glass-bauble|Skleněná vánoční koule|Скляна ялинкова кулька|Boule de Noël en verre|Weihnachtskugel aus Glas
+photo-christmas-cookies|Talíř vánočního cukroví|Тарілка різдвяного печива|Assiette de biscuits de Noël|Teller mit Weihnachtsplätzchen
+photo-brass-candle-lantern|Mosazná lucerna se svíčkou|Латунний ліхтар зі свічкою|Lanterne en laiton avec bougie|Messinglaterne mit Kerze
+photo-christmas-stocking|Vánoční punčocha|Різдвяна панчоха|Chaussette de Noël|Weihnachtsstrumpf
+photo-gingerbread-house|Perníková chaloupka|Пряниковий будиночок|Maison en pain d’épices|Lebkuchenhaus
+photo-easter-egg-basket|Košík s kraslicemi|Кошик із писанками|Panier d’œufs de Pâques|Korb mit Ostereiern
+photo-painted-easter-egg|Ručně malovaná kraslice|Розписане вручну великоднє яйце|Œuf de Pâques peint à la main|Handbemaltes Osterei
+photo-knitted-easter-chick|Pletené velikonoční kuřátko|В’язане великоднє курчатко|Poussin de Pâques tricoté|Gestricktes Osterküken
+photo-easter-willow-braid|Velikonoční pomlázka|Великодня плетінка з вербових гілочок|Tresse de rameaux de saule de Pâques|Geflochtene Osterrute aus Weidenzweigen
+photo-bunch-of-daffodils|Kytice narcisů|Букет нарцисів|Bouquet de jonquilles|Strauß Narzissen
+photo-pussy-willow-vase|Váza s kočičkami|Ваза з вербовими котиками|Vase de branches de saule à chatons|Vase mit Weidenkätzchen
+photo-easter-sweet-bread|Velikonoční mazanec|Чеська великодня здоба|Brioche tchèque de Pâques|Böhmisches Osterbrot
+photo-woven-spring-wreath|Pletený jarní věnec|Плетений весняний вінок|Couronne printanière tressée|Geflochtener Frühlingskranz
+photo-midnight-clock|Hodiny ukazující půlnoc|Годинник, що показує північ|Horloge indiquant minuit|Uhr, die Mitternacht zeigt
+photo-balloon-cluster|Svazek balónků|Зв’язка повітряних кульок|Bouquet de ballons|Bündel Luftballons
+photo-party-hat|Papírová párty čepice|Святковий ковпачок|Chapeau de fête|Partyhut
+photo-party-blower|Papírová frkačka|Святкова дудочка|Sans-gêne de fête|Luftrüssel
+photo-juice-glasses-tray|Podnos se sklenicemi jablečného džusu|Таця зі склянками яблучного соку|Plateau de verres de jus de pomme|Tablett mit Gläsern Apfelsaft
+photo-gold-star-centerpiece|Zlatá hvězda na stůl|Золота зірка для оздоблення столу|Étoile dorée décorative pour la table|Goldener Stern als Tischdeko
+photo-paper-streamers|Papírové serpentiny|Паперовий серпантин|Serpentins en papier|Papierluftschlangen
+photo-confetti-popper|Konfetový vystřelovač|Хлопавка з конфеті|Canon à confettis|Konfettikanone
+photo-oak-tree|Dub|Дуб|Chêne|Eiche
+photo-apple-tree|Jabloň s jablky|Яблуня з яблуками|Pommier avec des pommes|Apfelbaum mit Äpfeln
+photo-birch-tree|Bříza|Береза|Bouleau|Birke
+photo-clipped-shrub|Zastřižený keř|Підстрижений кущ|Arbuste taillé|Geschnittener Strauch
+photo-rose-bush|Růžový keř|Кущ троянд|Rosier|Rosenstrauch
+photo-garden-sunflowers|Slunečnice|Соняшники|Tournesols|Sonnenblumen
+photo-lavender-clump|Trs levandule|Кущик лаванди|Touffe de lavande|Lavendelbusch
+photo-tulip-clump|Trs tulipánů|Група тюльпанів|Touffe de tulipes|Tulpenbüschel
+photo-daisy-clump|Trs kopretin|Куртинка ромашок|Touffe de marguerites|Margeritenbüschel
+photo-watering-can|Zahradní konev|Садова лійка|Arrosoir|Gießkanne
+photo-garden-trowel|Zahradní lopatka|Садова лопатка|Transplantoir|Pflanzkelle
+photo-garden-wheelbarrow|Zahradní kolečko|Садова тачка|Brouette de jardin|Gartenschubkarre
+photo-raised-vegetable-bed|Vyvýšený záhon se zeleninou|Висока грядка з овочами|Potager surélevé|Hochbeet mit Gemüse
+photo-glass-greenhouse|Skleněný skleník|Скляна теплиця|Serre en verre|Glasgewächshaus
+photo-wooden-tool-shed|Dřevěný zahradní domek|Дерев’яний садовий будиночок|Abri de jardin en bois|Gartenhaus aus Holz
+photo-picket-fence|Krátký laťkový plůtek|Низький штахетник|Petite clôture à lattes|Niedriger Lattenzaun
+photo-garden-birdhouse|Ptačí budka na sloupku|Шпаківня на стовпчику|Nichoir sur un poteau|Nistkasten auf einem Pfosten
+photo-honeybee|Včela medonosná|Медоносна бджола|Abeille domestique|Honigbiene
+photo-garden-butterfly|Motýl|Метелик|Papillon|Schmetterling
+photo-garden-snail|Šnek|Равлик|Escargot|Schnecke
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de]=row.split('|');return [key,{cs,uk,fr,de}];

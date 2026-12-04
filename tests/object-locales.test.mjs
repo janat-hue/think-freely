@@ -11,10 +11,13 @@ test('every catalogue object and category has a Czech, Ukrainian, French and Ger
  vm.runInContext(load('object-locales.js'),context);
  vm.runInContext(load('pond-assets.js'),context);
  context.pond=context.window.ThinkFreelyPond;
- const groups=vm.runInContext(app.slice(app.indexOf('const groups='),app.indexOf('const seasonal='))+'\n groups',context);
- const seasonal=context.window.ThinkFreelySeasonal;
- Object.assign(groups,seasonal.groups,{People:seasonal.people});
+ vm.runInContext(load('realistic-catalogue.js'),context);
+ vm.runInContext(load('realistic-library.js'),context);
+ context.photo=context.window.ThinkFreelyRealistic;
+ const groups=vm.runInContext(app.slice(app.indexOf('const groups='),app.indexOf('const seasonalKinds='))+'\n groups',context);
+
  const labels=context.window.ThinkFreelyObjectLocales;
+ for(const category of ['School & making','Home & furniture','Places & transport','Animals','People','Garden & beach'])assert.equal(groups[category].filter(([id])=>id.startsWith('photo-')).length,20);
  const keys=Object.entries(groups).flatMap(([g,items])=>['@'+g,...items.map(x=>x[0])]);
  const rows=load('object-locales.js').split('`')[1].trim().split('\n').map(l=>l.split('|'));
  assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);

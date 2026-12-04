@@ -1,0 +1,117 @@
+/* Optional photo-style scenes and individually editable objects. Stable original IDs are unchanged. */
+(()=>{
+'use strict';
+const base='assets/realistic/';
+const scenes={
+ 'photo-classroom':['Classroom (realistic)','A classroom with side windows, a chalkboard and open floor space.','#beb29e','#c3aa89'],
+ 'photo-home':['Living room (realistic)','A room with windows and an open wooden floor.','#ded3c0','#bd9770'],
+ 'photo-town':['Town street (realistic)','A quiet town street with buildings, a pavement and an open road.','#becfdb','#a4a8a2'],
+ 'photo-clearing':['Forest clearing (realistic)','A grassy clearing in a wooded area.','#c2d0ad','#78875f']
+};
+const photos={
+ 'photo-desk':['School desk','School & making',[42,15,263,296],130],
+ 'photo-board':['Freestanding chalkboard','School & making',[325,44,292,264],174],
+ 'photo-notebook':['Open notebook','School & making',[629,62,307,211],85],
+ 'photo-backpack':['School backpack','School & making',[964,10,269,302],105],
+ 'photo-sofa':['Two-seat sofa','Home & furniture',[0,392,356,214],174],
+ 'photo-lamp':['Floor lamp','Home & furniture',[419,318,117,293],152],
+ 'photo-table':['Dining table','Home & furniture',[613,394,349,219],156],
+ 'photo-mug':['Ceramic mug','Home & furniture',[980,367,265,233],60],
+ 'photo-bus':['City bus','Places & transport',[0,692,326,188],186],
+ 'photo-bike':['City bicycle','Places & transport',[328,684,325,214],140],
+ 'photo-bench':['Town bench','Places & transport',[658,706,320,198],150],
+ 'photo-crossing':['Pedestrian crossing sign','Places & transport',[1049,635,119,300],133],
+ 'photo-fox':['Whole fox','Animals',[0,953,321,291],119],
+ 'photo-dog':['Whole dog','Animals',[334,949,285,295],135],
+ 'photo-rabbit':['Whole rabbit','Animals',[645,953,283,282],96],
+ 'photo-duck':['Mallard duck','Animals',[949,952,302,284],94],
+ ...window.ThinkFreelyGalleryCatalogue
+};
+const catalogue={};
+for(const [id,[label,category]] of Object.entries(photos)){(catalogue[category]??=[]).push([id,label,'','']);}
+const sourceIndex=Object.fromEntries(Object.keys(scenes).map((id,i)=>[id,i]));
+const assets=new Map();
+const fileFor=id=>photos[id][4]||'object.webp';
+const alphaFloor={'garden.webp':125,'holidays.webp':80};
+function renderedImage(img,file){
+ const floor=alphaFloor[file];
+ if(!floor)return img;
+ // Neutralize faint alpha halos in these atlases while retaining antialiasing.
+ const out=document.createElement('canvas');
+ out.width=img.naturalWidth;out.height=img.naturalHeight;
+ const ctx=out.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+ const d=ctx.getImageData(0,0,out.width,out.height);
+ for(let i=3;i<d.data.length;i+=4)d.data[i]=Math.max(0,Math.min(255,(d.data[i]-floor)*255/(226-floor)));
+ ctx.putImageData(d,0,0);return out;
+}
+const previewObserver=typeof IntersectionObserver==='function'
+ ?new IntersectionObserver(entries=>{
+   for(const {isIntersecting,target} of entries)if(isIntersecting){previewObserver.unobserve(target);target.dataset.photoActive='yes';paintPreview(target);}
+  },{rootMargin:'90px'})
+ :null;
+function releasePreviews(){previewObserver?.disconnect();}
+
+function request(file){
+ if(assets.has(file))return assets.get(file);
+ const img=new Image(),entry={img,display:img,ready:false,promise:null};assets.set(file,entry);
+ entry.promise=new Promise(resolve=>{
+  img.onload=()=>{
+   try{entry.display=renderedImage(img,file);}catch{/* Same-origin image still works without the cleanup pass. */}
+   entry.ready=true;resolve();
+   if(file!=='scene.webp')for(const el of document.querySelectorAll('canvas[data-photo-active="yes"]')){
+    if(fileFor(el.dataset.photoPreview)===file)paintPreview(el);
+   }
+   if(relevant(state))draw();
+  };
+  img.onerror=()=>resolve();
+  img.src=base+file;
+ });
+ return entry;
+}
+const has=id=>Object.hasOwn(photos,id);
+const hasScene=id=>Object.hasOwn(scenes,id);
+const relevant=s=>hasScene(s.scene)||s.objects.some(o=>has(o.kind));
+function thumbnail(id,el){
+ if(!hasScene(id))return false;
+ const i=sourceIndex[id];
+ el.style.backgroundImage="url('"+base+"scene.webp')";
+ el.style.backgroundSize='200% 200%';
+ el.style.backgroundPosition=(i%2?'100%':'0%')+' '+(i>=2?'100%':'0%');
+ return true;
+}
+function background(c,id,w,h){
+ if(!hasScene(id))return false;
+ const item=request('scene.webp');
+ if(item.ready){
+  const i=sourceIndex[id],sw=item.img.naturalWidth/2,sh=item.img.naturalHeight/2;
+  c.drawImage(item.img,(i%2)*sw,Math.floor(i/2)*sh,sw,sh,0,0,w,h);
+ }
+ return true;
+}
+function size(id){const [,,[, ,w,h],max]=photos[id];return [max*w/Math.max(w,h),max*h/Math.max(w,h)];}
+function bounds(id,x,y,scale){const [w,h]=size(id).map(v=>v*scale);return {x:x-w/2,y:y-h/2,w,h};}
+function stamp(c,id,x,y,scale){
+ const image=request(fileFor(id));if(!image.ready)return;
+ const b=bounds(id,x,y,scale);
+ c.drawImage(image.display,...photos[id][2],b.x,b.y,b.w,b.h);
+}
+function paintPreview(el){
+ const ctx=el.getContext('2d');ctx.clearRect(0,0,el.width,el.height);
+ const id=el.dataset.photoPreview,[w,h]=size(id);
+ stamp(ctx,id,el.width/2,el.height/2,Math.min(86/w,88/h));
+}
+function preview(id){
+ const el=document.createElement('canvas');el.dataset.photoPreview=id;
+ el.className='objectFigure';el.width=96;el.height=102;el.style.width='54px';el.style.height='58px';
+ el.setAttribute('aria-hidden','true');
+ if(previewObserver)previewObserver.observe(el);else{el.dataset.photoActive='yes';paintPreview(el);}
+ return el;
+}
+async function readyFor(s){
+ const pending=[];
+ if(hasScene(s.scene))pending.push(request('scene.webp').promise);
+ for(const file of new Set(s.objects.filter(o=>has(o.kind)).map(o=>fileFor(o.kind))))pending.push(request(file).promise);
+ if(pending.length){await Promise.all(pending);draw();}
+}
+window.ThinkFreelyRealistic=Object.freeze({scenes,catalogue,has,hasScene,thumbnail,background,bounds,stamp,preview,releasePreviews,readyFor});
+})();

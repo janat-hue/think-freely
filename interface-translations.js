@@ -328,4 +328,8 @@ Your picture|Tvůj obrázek|Твоє зображення|Ton image|Dein Bild
 German is also available for groups learning German.|Němčina je k dispozici také pro skupiny, které se učí německy.|Німецька також доступна для груп, які її вивчають.|L’allemand est aussi disponible pour les groupes qui apprennent l’allemand.|Deutsch steht auch für Gruppen zur Verfügung, die Deutsch lernen.
 Project opened.|Projekt byl otevřen.|Проєкт відкрито.|Projet ouvert.|Projekt geöffnet.
 By the pond|U rybníka|Біля ставка|Au bord de l’étang|Am Teich
+Classroom (realistic)|Třída (realistická)|Клас (реалістичний)|Salle de classe (réaliste)|Klassenzimmer (realistisch)
+Living room (realistic)|Obývák (realistický)|Вітальня (реалістична)|Salon (réaliste)|Wohnzimmer (realistisch)
+Town street (realistic)|Městská ulice (realistická)|Міська вулиця (реалістична)|Rue en ville (réaliste)|Stadtstraße (realistisch)
+Forest clearing (realistic)|Lesní mýtina (realistická)|Лісова галявина (реалістична)|Clairière (réaliste)|Waldlichtung (realistisch)
 `;
