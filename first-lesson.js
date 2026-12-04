@@ -61,10 +61,19 @@ const text={
 const keys='toggle title subtitle purpose buildTitle build writeTitle write example noticeTitle notice shareTitle share parentsTitle parents teachersTitle teachers nextTitle next back'.split(' ');
 const root=document.getElementById('first-lesson');
 const nodes=new Map([...root.querySelectorAll('[data-lesson]')].map(el=>[el.dataset.lesson,el]));
+const privacyLink=document.getElementById("dataPrivacyLink");
+const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje rozpracovaná tabule zůstane otevřená.","data-privacy.cs.html"],"en":["Data & Privacy","Opens in a new tab so your board stays open.","data-privacy.html"],"de":["Daten und Datenschutz","Öffnet einen neuen Tab. Deine Tafel bleibt geöffnet.","data-privacy.de.html"],"fr":["Données et vie privée","S’ouvre dans un nouvel onglet pour que ton tableau reste ouvert.","data-privacy.fr.html"],"uk":["Дані та приватність","Відкриється в новій вкладці, а твоя дошка залишиться відкритою.","data-privacy.uk.html"]};
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
  nodes.get('example').lang=lang==='fr'||lang==='de'?lang:'en';
+ if(privacyLink){
+  const [title,note,href]=privacyText[lang]||privacyText.en;
+  privacyLink.href=href;
+  privacyLink.firstElementChild.textContent=title;
+  privacyLink.lastElementChild.textContent=' '+note;
+ }
+
 }
 document.addEventListener('thinkfreely:interface-language',localize);
 nodes.get('back').addEventListener('click',()=>{
