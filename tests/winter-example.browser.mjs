@@ -19,18 +19,35 @@ try {
  await image.waitFor({state:'visible'});
  await p.waitForFunction(()=>document.querySelector('#winterExampleImage').naturalWidth===960);
  assert.match(await image.getAttribute('alt'),/sněhulák/);
- const names={cs:'Na sněhu',en:'Winter playground',uk:'На снігу',fr:'Dans la neige',de:'Im Schnee',es:'En la nieve'};
+ const names={cs:'Na sněhu',en:'Winter:',uk:'На снігу',fr:'Dans la neige',de:'Im Schnee',es:'En la nieve'};
  for(const [lang,title] of Object.entries(names)){
   await p.locator('#interfaceLanguage').selectOption(lang);
-  assert.ok((await card.locator('summary').innerText()).startsWith(title));
+  assert.ok((await p.locator('#starterPictureTitle').innerText()).startsWith(title));
   assert.equal(new URL(await p.locator('#openWinterBoard').getAttribute('href')).searchParams.get('lang'),lang);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false,lang);
  }
  await p.locator('#interfaceLanguage').selectOption('cs');
+ const scenes={spring:'Jaro na zahradě',summer:'Léto u rybníka',autumn:'Podzim v lese',classroom:'Ve třídě',bedroom:'Můj pokoj'};
+ for(const [key,title] of Object.entries(scenes)){
+  await p.locator('#starterPicture').selectOption(key);
+  await p.waitForFunction(key=>{const img=document.getElementById('winterExampleImage');return img.currentSrc.includes(key+'-board.webp')&&img.complete&&img.naturalWidth===960;},key);
+  assert.equal(await p.locator('#starterPictureTitle').textContent(),title);
+  const u=new URL(await p.locator('#openWinterBoard').getAttribute('href'));
+  assert.equal(u.searchParams.get('example'),key);
+  const b=await ctx.newPage();await b.goto(u.href);
+  await b.waitForFunction(title=>document.getElementById('winterBoardNote')?.textContent.includes(title),title);
+  assert.ok(await b.evaluate(()=>state.reference.startsWith('data:image/webp;base64,')));
+  await b.close();
+ }
+ await p.locator('#starterPicture').selectOption('autumn');
  await ctx.grantPermissions(['clipboard-read','clipboard-write']);
  await p.locator('#copyWinterLink').tap();
  await p.waitForFunction(()=>!document.querySelector('#winterCopyStatus').hidden);
- assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),base+'?lang=cs#winter-example');
+ const shared=await p.evaluate(()=>navigator.clipboard.readText());
+ assert.equal(shared,base+'?lang=cs&sample=autumn#winter-example');
+ const opened=await ctx.newPage();await opened.goto(shared);
+ assert.equal(await opened.locator('#starterPicture').inputValue(),'autumn');await opened.close();
+ await p.locator('#starterPicture').selectOption('winter');
  const [working]=await Promise.all([ctx.waitForEvent('page'),p.locator('#openWinterBoard').tap()]);
  working.on('pageerror',e=>error.push(e.message));
  await working.waitForFunction(()=>document.getElementById('winterBoardNote')?.textContent.startsWith('Ukázka: Na sněhu'),null,{timeout:6000});
@@ -57,5 +74,5 @@ try {
  const [png]=await Promise.all([working.waitForEvent('download'),working.locator('#saveImage').tap()]);
  assert.match(png.suggestedFilename(),/\.png$/);
  assert.deepEqual(error,[]);
- console.log('PASS winter image at 320px, six languages, safe copy link, fresh canvas, picture/text exports');
+ console.log('PASS six built-in pictures at 320px, five new canvas links, six languages, safe example link, drawing and exports');
 }finally{await browser.close();}
