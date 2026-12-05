@@ -1,4 +1,4 @@
-import {languages} from './word-cloud-languages.mjs?v=1';
+import {languages} from './word-cloud-languages.mjs?v=es-1';
 const link=document.getElementById('openWordCloud');
 const select=document.getElementById('interfaceLanguage');
 function update(){

@@ -4,13 +4,13 @@ import {readFileSync} from 'node:fs';
 
 const files=['interface-translations.js','core-interface-translations.js','board-interface-translations.js','room-interface-translations.js','pdf-interface-translations.js','compact-board-translations.js'];
 const fields=value=>[...value.matchAll(/\{(\w+)\}/g)].map(match=>match[1]).sort();
-test('the interface catalogues contain unique keys and five complete locales with the same placeholders',()=>{
+test('the interface catalogues contain unique keys and six complete locales with the same placeholders',()=>{
  const keys=new Set();
  for(const file of files){
   const rows=readFileSync(new URL('../'+file,import.meta.url),'utf8').split('`')[1].trim().split('\n');
   for(const row of rows){
    const parts=row.split('|');
-   assert.equal(parts.length,5,row);
+   assert.equal(parts.length,6,row);
    assert.ok(parts.every(s=>s.trim()),row);
    const [key,...translations]=parts;
    assert.ok(!keys.has(key),'Duplicate interface key: '+key);

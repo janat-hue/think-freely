@@ -91,7 +91,7 @@ const catalogueLabel=(key,fallback)=>window.ThinkFreelyObjectLocales?.label(key,
 const objectLabel=kind=>catalogueLabel(kind,om[kind]?.[1]||kind.replaceAll('-',' '));
 artworkObjectName=objectLabel;
 const groupLabel=cat=>catalogueLabel('@'+cat,cat);
-const message=(en,cs,uk,fr,de)=>({cs,uk,fr,de})[uiLocale()]||en;
+const message=(en,cs,uk,fr,de,es)=>({cs,uk,fr,de,es})[uiLocale()]||en;
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
 function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value))}
 obj.addEventListener('change',syncGallery);
@@ -102,7 +102,7 @@ function populate(){
  const q=normaliseSearch(search.value.trim()),prev=obj.value,scroll=gallery.scrollTop;
  for(const o of cat.options){
   if(o.value)o.textContent=groupLabel(o.value);
-  else o.textContent=message('All categories','Všechny kategorie','Усі категорії','Toutes les catégories','Alle Kategorien');
+  else o.textContent=message('All categories','Všechny kategorie','Усі категорії','Toutes les catégories','Alle Kategorien','Todas las categorías');
  }
  // Prepare the filters off-DOM. Only render previews after a search or a language change.
  const tiles=document.createDocumentFragment(), options=document.createDocumentFragment();
@@ -111,7 +111,7 @@ function populate(){
   if(cat.value&&cat.value!==category)continue;
   const items=groups[category];
   const localGroup=groupLabel(category);
-  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]])].join(' ')).includes(q));
+  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]])].join(' ')).includes(q));
   if(!found.length)continue;
   const og=E('optgroup',{label:localGroup,'data-ui-preserve':''});
   for(const [id,,glyph] of found){
@@ -124,7 +124,8 @@ function populate(){
      'Vybráno: '+label+'. Klikni na Přidat a pak objekt přetáhni na tabuli.',
      'Вибрано: '+label+'. Натисни «Додати», а потім перетягни об’єкт на дошці.',
      'Sélection : '+label+'. Clique sur « Ajouter », puis déplace l’objet sur le tableau.',
-     'Ausgewählt: '+label+'. Wähle „Hinzufügen“ und ziehe das Objekt dann an die gewünschte Stelle.'
+     'Ausgewählt: '+label+'. Wähle „Hinzufügen“ und ziehe das Objekt dann an die gewünschte Stelle.',
+     'Has seleccionado '+label+'. Pulsa Añadir y arrástralo por la pizarra.'
     );
    });
    tile.setAttribute('data-ui-preserve','');tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);
@@ -135,10 +136,10 @@ function populate(){
  obj.replaceChildren(options);gallery.replaceChildren(tiles);gallery.scrollTop=scroll;
  if([...obj.options].some(o=>o.value===prev))obj.value=prev;
  syncGallery();
- gallerySummary.textContent=message('Object gallery','Galerie objektů','Галерея об’єктів','Galerie d’objets','Objektgalerie')+' ('+count+')';
+ gallerySummary.textContent=message('Object gallery','Galerie objektů','Галерея об’єктів','Galerie d’objets','Objektgalerie','Galería de objetos')+' ('+count+')';
  $('addObject').disabled=!count;
- objStatus.textContent=count?message(count+' objects available','Dostupné objekty: '+count,'Доступні об’єкти: '+count,'Objets disponibles : '+count,'Verfügbare Objekte: '+count):
-  message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.','Keine passenden Objekte. Versuch es mit einem anderen Wort.');
+ objStatus.textContent=count?message(count+' objects available','Dostupné objekty: '+count,'Доступні об’єкти: '+count,'Objets disponibles : '+count,'Verfügbare Objekte: '+count,'Objetos disponibles: '+count):
+  message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.','Keine passenden Objekte. Versuch es mit einem anderen Wort.','No hay objetos que coincidan. Prueba otra palabra.');
 }
 window.ThinkFreelyObjectLabel=objectLabel;
 document.addEventListener('thinkfreely:interface-language',populate);
@@ -158,7 +159,7 @@ const starterHeading='Sentence starters & questions';
 const purpose=E('select',{id:'languageFocus','aria-label':'Language focus'});
 ['All','Describe','Actions & feelings',starterHeading,'Examples'].forEach(x=>purpose.append(new Option(x,x)));
 $('support').before(purpose);purpose.hidden=true;
-const practiceLanguage=()=>['de','fr'].includes(uiLocale())?uiLocale():'en';
+const practiceLanguage=()=>['de','fr','es'].includes(uiLocale())?uiLocale():'en';
 function addWord(w){
  const field=$('story'),start=field.selectionStart,end=field.selectionEnd;
  const prefix=start>0&&!/\s/.test(field.value[start-1])?' ':'';
@@ -185,7 +186,7 @@ function renderSupport(level){
 }
 function refreshPracticeLanguage(){
  const lang=practiceLanguage();
- const label={de:'German practice level',fr:'French practice level',en:'English practice level'}[lang];
+ const label={de:'German practice level',fr:'French practice level',es:'Spanish practice level',en:'English practice level'}[lang];
  window.ThinkFreelyI18n.dynamic(document.querySelector('label[for=language]'),label);
  renderSupport($('supportLevel').value);
 }
@@ -329,7 +330,7 @@ const promptsCzech={
 };
 function renderPrompts(){
  const locale=document.documentElement.lang;
- const bank={fr:promptsFrench,de:promptsGerman,cs:promptsCzech}[locale]||picturePrompts;
+ const bank={fr:promptsFrench,de:promptsGerman,cs:promptsCzech,es:window.ThinkFreelySpanishPrompts}[locale]||picturePrompts;
  promptList.lang=bank===picturePrompts?'en':locale;
  promptList.replaceChildren(...bank[promptLevel.value][promptPurpose.value].map(t=>E('li',{},t)));
 }
@@ -347,6 +348,20 @@ const result=E('p',{class:'status',role:'status'});
 const sceneWords={pond:'pond',blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
 const words=t=>normaliseSearch(t.replace(/œ/gi,'oe')).match(/[\p{L}\p{N}]+/gu)||[];
 const photoSceneWords={'photo-kitchen':['kitchen'],'photo-garden':['realistic garden'],'photo-winter-scene':['realistic winter','winter landscape'],'photo-bedroom':['my room','bedroom'],'photo-bathroom':['bathroom'],'photo-classroom':['realistic classroom'],'photo-home':['realistic living room'],'photo-town':['realistic town street'],'photo-clearing':['forest clearing','woodland clearing']};
+const esSceneTerms={
+ 'photo-kitchen':'cocina|cocina realista','photo-garden':'jardín realista',
+ 'photo-winter-scene':'paisaje invernal realista|invierno realista','photo-bedroom':'mi cuarto|mi habitación|dormitorio','photo-bathroom':'cuarto de baño|baño',
+ 'photo-classroom':'aula realista','photo-home':'salón realista|sala de estar realista','photo-town':'calle realista','photo-clearing':'claro del bosque',
+ pond:'estanque',blank:'pizarra en blanco',coast:'costa|orilla del mar',forest:'bosque',night:'noche',desert:'desierto',meadow:'prado|valle',
+ mountain:'montaña|montañas',winter:'invierno|paisaje nevado',city:'ciudad',room:'habitación|cuarto',garden:'jardín',ocean:'bajo el agua|fondo del mar',
+ space:'espacio exterior|universo',paper:'cuaderno',beach:'playa',park:'parque',classroom:'aula'
+};
+const esObjectTerms={
+ 'photo-food-czech-roll':'rohlík|panecillo checo', 'photo-kitchen-fridge':'frigorífico|refrigerador|nevera',
+ 'photo-kitchen-dishwasher':'lavavajillas|lavaplatos', 'photo-domestic-cat':'gatito|gato|gata',
+ 'photo-dog':'perrito|perro', 'photo-bedroom-bed':'cama', 'photo-winter2-ice-skates':'patines'
+};
+const fromSpanish=terms=>uiLocale()==='es'?(terms?.split('|')||[]):[];
 const sceneTerms={
  'photo-kitchen':['kuchyň|kuchyně|kuchyni','кухня|кухні','cuisine','küche'],
  'photo-garden':['realistická zahrada','реалістичний сад','jardin réaliste','realistischer garten'],
@@ -407,7 +422,7 @@ function spans(tokens,term){
  const n=words(term);if(!n.length)return [];
  const out=[];
  for(let i=0;i+n.length<=tokens.length;i++){
-  const match=n.every((v,j)=>tokens[i+j]===v||(j===n.length-1&&v.length>=3&&['en','fr'].includes(uiLocale())&&['s','es','x'].some(s=>tokens[i+j]===v+s)));
+  const match=n.every((v,j)=>tokens[i+j]===v||(j===n.length-1&&v.length>=3&&['en','fr','es'].includes(uiLocale())&&['s','es','x'].some(s=>tokens[i+j]===v+s)));
   if(match)out.push([i,i+n.length]);
  }
  return out;
@@ -426,12 +441,12 @@ function showWordResult(){
  if(!wordResult)return;
  if(wordResult==='empty'){result.textContent=message(
   'Write an idea first, or add objects yourself.','Nejdřív napiš nápad nebo přidej objekty přímo z galerie.',
-  'Спочатку напиши ідею або додай об’єкти з галереї.','Écris d’abord une idée ou ajoute toi-même des objets.','Schreib zuerst eine Idee auf oder füge selbst Objekte hinzu.');return}
+  'Спочатку напиши ідею або додай об’єкти з галереї.','Écris d’abord une idée ou ajoute toi-même des objets.','Schreib zuerst eine Idee auf oder füge selbst Objekte hinzu.','Primero escribe una idea o añade objetos tú mismo.');return}
  if(wordResult==='none'){result.textContent=message(
   'No matching picture elements yet. Keep your idea in words, search the library or add your own marks.',
   'Z popisu se nepodařilo najít žádné objekty ani pozadí. Zkus jiná slova nebo přidej něco z galerie.',
   'Не вдалося знайти об’єкти чи тло за описом. Спробуй інші слова або додай щось із галереї.',
-  'Aucun objet ni décor reconnu. Essaie d’autres mots ou ajoute des éléments de la galerie.','Keine passenden Objekte oder Hintergründe erkannt. Probiere andere Wörter oder füge etwas aus der Galerie hinzu.');return}
+  'Aucun objet ni décor reconnu. Essaie d’autres mots ou ajoute des éléments de la galerie.','Keine passenden Objekte oder Hintergründe erkannt. Probiere andere Wörter oder füge etwas aus der Galerie hinzu.','No se han encontrado objetos ni fondos. Prueba otras palabras o añade algo de la galería.');return}
  const {scene,ids}=wordResult;
  const added=[...(scene?[tfTranslate(sceneNames[scene]||scene)]:[]),...ids.map(objectLabel)].join(', ');
  result.textContent=message(
@@ -439,19 +454,20 @@ function showWordResult(){
   'Přidáno: '+added+'. Nástroj rozpoznává klíčová slova, negeneruje obrázek. Objekty můžeš přesunout nebo doplnit.',
   'Додано: '+added+'. Інструмент розпізнає ключові слова, а не генерує зображення. Об’єкти можна перемістити або доповнити.',
   'Ajout : '+added+'. L’outil reconnaît des mots-clés, il ne génère pas d’image. Tu peux déplacer les objets ou en ajouter.',
-  'Hinzugefügt: '+added+'. Das Werkzeug erkennt Schlüsselwörter und erzeugt kein neues Bild. Du kannst die Objekte verschieben oder eigene hinzufügen.'
+  'Hinzugefügt: '+added+'. Das Werkzeug erkennt Schlüsselwörter und erzeugt kein neues Bild. Du kannst die Objekte verschieben oder eigene hinzufügen.',
+  'Elementos añadidos: '+added+'. Esta herramienta reconoce palabras clave; no genera imágenes. Puedes mover los objetos o añadir otros.'
  );
 }
 function buildFromWords(){
  const t=input.value.trim();if(!t){wordResult='empty';showWordResult();return}
  const tokens=words(t);
  const scene=[...new Set([...Object.keys(photo.scenes),...Object.keys(sceneWords),...Object.keys(sceneTerms)])].find(k=>
-  [...(photoSceneWords[k]||[]),...(sceneWords[k]||'').split(' '),...fromLocal(sceneTerms[k])].some(w=>spans(tokens,w).length)
+  [...(photoSceneWords[k]||[]),...(sceneWords[k]||'').split(' '),...fromLocal(sceneTerms[k]),...fromSpanish(esSceneTerms[k])].some(w=>spans(tokens,w).length)
  );
  const matches=[];
  for(const [kind,label,,aliases] of Object.values(groups).flat()){
   const pondAliases={ 'pond-tent':['tent'], 'fishing-rod':['rod'], 'landing-net':['landing net'] };
-  const terms=[...sceneObjectTerms(kind,label,aliases),...(pondAliases[kind]||[]),objectLabel(kind),...fromLocal(extraTerms[kind])];
+  const terms=[...sceneObjectTerms(kind,label,aliases),...(pondAliases[kind]||[]),objectLabel(kind),...fromLocal(extraTerms[kind]),...fromSpanish(esObjectTerms[kind])];
   for(const term of new Set(terms))for(const [start,end] of spans(tokens,term))matches.push({kind,start,end});
  }
  // Prefer the longest mention at a location (e.g. "snow cloud" over "cloud").
@@ -467,8 +483,8 @@ function buildFromWords(){
  const ids=[...found];
  const placed=ids.map((kind,i)=>({kind,position:sky.has(kind)?['top-right','top-left','top-center'][i%3]:positions[i%positions.length]}));
  const has=terms=>terms.some(term=>spans(tokens,term).length);
- if(placed.length>1&&has(['under','beneath','below','pod','під','sous','unter','unterhalb'])){placed[0].position='bottom-center';placed[1].position='middle-center'}
- if(placed.length>1&&has(['beside','next to','alongside','vedle','поруч','à côté de','neben'])){placed[0].position='middle-left';placed[1].position='middle-center'}
+ if(placed.length>1&&has(['under','beneath','below','pod','під','sous','unter','unterhalb','debajo de','bajo'])){placed[0].position='bottom-center';placed[1].position='middle-center'}
+ if(placed.length>1&&has(['beside','next to','alongside','vedle','поруч','à côté de','neben','al lado de','junto a'])){placed[0].position='middle-left';placed[1].position='middle-center'}
  change(()=>{if(scene){state.scene=scene;delete state.reference}state.objects.push(...placed)},'Scene elements added. Undo restores your previous canvas.');
  $('visualNote').value=t;wordResult={scene,ids};showWordResult();
 }

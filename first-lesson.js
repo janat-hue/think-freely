@@ -56,17 +56,39 @@ const text={
 'Обери, чим хочеш поділитися.','Можеш зберегти малюнок і нікому не надсилати запис. Якщо ваша група відкрила Хмару слів, можеш додати одне слово про настрій історії. До хмари потрапить тільки це слово, а не твій малюнок чи голос.',
 'Для батьків та опікунів','Разом уявіть, що сталося біля ставка. Замість того, щоб виправляти малюнок, запитайте: «Чому ти посадив чи посадила жабу саме сюди?» або «Що змінилося б, якби вона сховалася за наметом?»',
 'Для вчителів','Одного пристрою на пару достатньо. Одна дитина говорить, інша називає деталь, яка допомогла уявити сцену. Потім вони міняються ролями. Запросіть клас до Хмари слів за QR-кодом. Запитання англійською: «One word for the mood by the pond?» З одного браузера можна додати одне слово. Якщо відповіді різні, запитайте, що діти побачили чи почули.',
-'Що можна спробувати далі','Додай власне зображення або PDF, малюй поверх сторінки, збережи незавершений проєкт або в меню Доступність збільш розмір шрифту й увімкни підвищену контрастність.','Назад до дошки']
+'Що можна спробувати далі','Додай власне зображення або PDF, малюй поверх сторінки, збережи незавершений проєкт або в меню Доступність збільш розмір шрифту й увімкни підвищену контрастність.','Назад до дошки'],
+ es:[
+  "Prueba la pizarra (10 minutos)",
+  "¿Dónde pondrás la rana?",
+  "Crea tu historia y pregunta: «¿Y tú cómo lo ves?»",
+  "Think Freely es una pizarra en la que puedes mostrar cómo piensas. Una imagen puede ayudarte a encontrar palabras, cambiar una idea o contar una historia. No hace falta dibujar mejor que nadie ni dar con una única respuesta correcta.",
+  "Crea una escena.",
+  "En Fondos y objetos, elige Junto al estanque. Añade la tienda de campaña y la rana. Cambia la rana de sitio. ¿Cambia lo que podría pasar después? Si quieres, dibuja un rastro en la hierba o añade una nota.",
+  "Escribe o graba dos frases.",
+  "Abre Escribe o habla. Primero di lo que ves y luego imagina qué pasa después. Usa el idioma que prefieras o el que estés aprendiendo. Por ejemplo:",
+  "Veo una rana al lado de la tienda de campaña. Todavía nadie la ha visto.",
+  "Fíjate en un detalle.",
+  "Lee tus frases o escucha tu grabación. ¿Qué detalle ayuda a otra persona a imaginar la escena? ¿Puedes explicar algo mejor? Pregunta a alguien: «¿Y tú cómo lo ves? ¿En qué te fijaste primero?». Debajo de la grabación puedes abrir la Nota después de escuchar.",
+  "Decide qué quieres compartir.",
+  "Puedes guardar la imagen sin enviar tu grabación. Si tu grupo ha abierto una Nube de palabras, puedes añadir una palabra sobre el ambiente de tu historia. Solo se envía esa palabra, no tu dibujo ni tu voz.",
+  "Para familias y personas cuidadoras",
+  "Imaginad qué pasó junto al estanque. En vez de corregir el dibujo, pregunta: «¿Por qué pusiste la rana ahí?» o «¿Qué cambiaría si se escondiera detrás de la tienda?».",
+  "Para docentes",
+  "Basta un dispositivo por pareja. Una persona habla y la otra señala un detalle que le ayudó a imaginar la escena. Después cambian de papel. Para terminar, invita al grupo a una Nube de palabras con un código QR: «¿Qué palabra describe el ambiente junto al estanque?». Cada navegador puede añadir una palabra. Si hay respuestas distintas, pregunta en qué se fijaron o qué oyeron.",
+  "Qué puedes probar después",
+  "Añade una imagen propia o un PDF, dibuja encima de una página, guarda tu proyecto para seguir más tarde o abre Accesibilidad para aumentar el tamaño del texto y el contraste.",
+  "Volver a la pizarra"
+]
 };
 const keys='toggle title subtitle purpose buildTitle build writeTitle write example noticeTitle notice shareTitle share parentsTitle parents teachersTitle teachers nextTitle next back'.split(' ');
 const root=document.getElementById('first-lesson');
 const nodes=new Map([...root.querySelectorAll('[data-lesson]')].map(el=>[el.dataset.lesson,el]));
 const privacyLink=document.getElementById("dataPrivacyLink");
-const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje rozpracovaná tabule zůstane otevřená.","data-privacy.cs.html"],"en":["Data & Privacy","Opens in a new tab so your board stays open.","data-privacy.html"],"de":["Daten und Datenschutz","Öffnet einen neuen Tab. Deine Tafel bleibt geöffnet.","data-privacy.de.html"],"fr":["Données et vie privée","S’ouvre dans un nouvel onglet pour que ton tableau reste ouvert.","data-privacy.fr.html"],"uk":["Дані та приватність","Відкриється в новій вкладці, а твоя дошка залишиться відкритою.","data-privacy.uk.html"]};
+const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje rozpracovaná tabule zůstane otevřená.","data-privacy.cs.html"],"en":["Data & Privacy","Opens in a new tab so your board stays open.","data-privacy.html"],"de":["Daten und Datenschutz","Öffnet einen neuen Tab. Deine Tafel bleibt geöffnet.","data-privacy.de.html"],"fr":["Données et vie privée","S’ouvre dans un nouvel onglet pour que ton tableau reste ouvert.","data-privacy.fr.html"],"uk":["Дані та приватність","Відкриється в новій вкладці, а твоя дошка залишиться відкритою.","data-privacy.uk.html"],"es":["Datos y privacidad","Se abre en otra pestaña para que tu pizarra siga abierta.","data-privacy.es.html"]};
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
- nodes.get('example').lang=lang==='fr'||lang==='de'?lang:'en';
+ nodes.get('example').lang=['fr','de','es'].includes(lang)?lang:'en';
  if(privacyLink){
   const [title,note,href]=privacyText[lang]||privacyText.en;
   privacyLink.href=href;

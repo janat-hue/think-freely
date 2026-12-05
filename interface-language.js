@@ -7,10 +7,10 @@ const translations=new Map();
 for(const table of [window.ThinkFreelyInterfaceText,window.ThinkFreelyCoreInterfaceText,window.ThinkFreelyBoardInterfaceText,window.ThinkFreelyRoomInterfaceText,window.ThinkFreelyPDFInterfaceText,window.ThinkFreelyCompactBoardText]){
  if(!table)continue;
  for(const line of table.trim().split('\n')){
-  const [en,cs,uk,fr,de]=line.split('|');translations.set(en,{cs,uk,fr,de});
+  const [en,cs,uk,fr,de,es]=line.split('|');translations.set(en,{cs,uk,fr,de,es});
  }
 }
-const valid=lang=>lang==='en'||lang==='cs'||lang==='uk'||lang==='fr'||lang==='de';
+const valid=lang=>lang==='en'||lang==='cs'||lang==='uk'||lang==='fr'||lang==='de'||lang==='es';
 const key='think-freely-interface-language';
 let stored;
 try{stored=localStorage.getItem(key)}catch{}

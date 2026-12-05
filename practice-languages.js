@@ -63,5 +63,149 @@ window.ThinkFreelyPracticeBanks = Object.freeze({
    starters: 'À y regarder de plus près …|Une lecture possible suppose que …|Ce qui reste implicite, c’est …|Si l’on part plutôt du principe que …|Cette interprétation soulève la question de …|Qu’est-ce qui demeure volontairement ambigu ?',
    examples: ['La juxtaposition de la proximité et de la distance rend la scène à la fois familière et troublante.', 'Le fait que la silhouette soit à peine visible ne la rend pas nécessairement secondaire.', 'Ta lecture met l’espace au premier plan, alors que la mienne partait du regard du personnage.', 'La tension demeure sans qu’une interprétation unique s’impose.']
   }
- }
+ },
+ es: {
+  "a1": {
+    "describe": "grande|pequeño|claro|oscuro|tranquilo|colorido|al lado de|debajo de|delante de|detrás de",
+    "actions": "caminar|sentarse|estar de pie|mirar|esperar|ayudar|contento|triste|cansado|solo",
+    "starters": "Veo …|En la imagen hay …|Al lado de la mesa hay …|Creo que …|Quizá …|¿Qué ves?|¿Dónde está …?|¿Y después?",
+    "examples": [
+      "Hay un árbol al lado de la casa.",
+      "La niña está cansada.",
+      "Creo que espera a alguien.",
+      "¿Dónde está el perro?"
+    ]
+  },
+  "a2": {
+    "describe": "el camino|la sombra|el paisaje|vacío|animado|acogedor|familiar|entre|enfrente de|a lo lejos",
+    "actions": "explorar|descubrir|fijarse en|acordarse de|elegir|seguir|aliviado|preocupado|curioso|sorprendido",
+    "starters": "Parece que …|Me pregunto si …|¿Y si …?|Me recuerda a …|¿Quieres decir que …?|Estoy de acuerdo porque …|Después, podría …",
+    "examples": [
+      "Un niño camina por el sendero.",
+      "La chica parece aliviada porque ha encontrado las llaves.",
+      "La imagen me recuerda a un paseo por el bosque.",
+      "¿Qué pasó justo antes?"
+    ]
+  },
+  "b1": {
+    "describe": "apartado|abandonado|cubierto de plantas|disperso|rodeado de|en primer plano|al fondo|al borde de|más allá de|a lo largo de",
+    "actions": "dudar|acercarse|alcanzar a ver|encontrarse con alguien|consolar|reconsiderar|inquieto|seguro de sí mismo|agobiado|decidido",
+    "starters": "Desde mi punto de vista …|Puede que …|Un detalle que apunta a eso es …|¿Qué te hace pensar eso?|Otra posibilidad sería …|A diferencia de …",
+    "examples": [
+      "Al borde del camino hay una figura rodeada de árboles altos.",
+      "Quizá esté esperando a alguien: no deja de mirar la puerta.",
+      "¿Qué detalle hizo que interpretaras así la escena?",
+      "En vez de marcharse, el personaje decide quedarse."
+    ]
+  },
+  "b2": {
+    "describe": "recóndito|desgastado por el tiempo|envuelto en niebla|poco iluminado|llamativo|oculto|en marcado contraste|aparentemente inmóvil|matizado",
+    "actions": "dar a entender|hacer frente a|reconciliarse|poner en duda|revelar|sentir recelo|debatirse entre dos opciones|desanimarse",
+    "starters": "Por un lado …; por otro …|Esto podría indicar que …|Siempre que …|Tu interpretación me convence en la medida en que …|Lo que pone en duda esa idea es …|¿Qué cambiaría si …?",
+    "examples": [
+      "Lo que parecía una entrada podría ser en realidad un espejo.",
+      "Al quedarse en la sombra, el personaje cambia la impresión que nos causa.",
+      "Tu observación me lleva a replantearme mi primera interpretación.",
+      "Aunque está agotada, se queda: le puede la curiosidad."
+    ]
+  },
+  "c1": {
+    "describe": "efímero|equívoco|amenazante|irreal|sutil|apenas perceptible|en suspenso|en el umbral|yuxtapuesto|evocador",
+    "actions": "cuestionar una premisa|encarnar|subvertir un motivo|lidiar con|anhelar|desentrañar|desencantarse|oscilar entre dos posturas",
+    "starters": "Si nos fijamos bien …|Una lectura posible parte de la idea de que …|Lo que queda implícito es …|Si, en cambio, damos por hecho que …|Esta interpretación plantea si …|¿Qué se deja deliberadamente abierto?",
+    "examples": [
+      "La contraposición entre cercanía y distancia hace que la escena resulte familiar e inquietante a la vez.",
+      "Que la silueta apenas se distinga no implica que sea un elemento secundario.",
+      "Tu lectura pone el espacio en primer plano, mientras que la mía partía de la mirada del personaje.",
+      "La tensión se mantiene sin que se imponga una interpretación única."
+    ]
+  }
+}
+});
+window.ThinkFreelySpanishPrompts=Object.freeze({
+  "a1": {
+    "describe": [
+      "¿Qué ves? Nombra tres cosas.",
+      "¿Dónde está un objeto? Usa «en», «sobre», «debajo de» o «al lado de».",
+      "Elige un color o un sentimiento para tu imagen."
+    ],
+    "story": [
+      "¿Quién aparece en tu imagen?",
+      "¿Qué hace el personaje?",
+      "Añade una cosa. ¿Qué es?"
+    ],
+    "respond": [
+      "¿Qué ves en la imagen de tu compañero o compañera?",
+      "Pregunta: «¿Qué es esto? ¿Dónde está?».",
+      "Di qué te gusta de la imagen."
+    ]
+  },
+  "a2": {
+    "describe": [
+      "¿Qué hacen las personas o los animales?",
+      "Describe el lugar y el tiempo que hace.",
+      "¿Cómo crees que se siente alguien en la imagen? ¿Por qué?"
+    ],
+    "story": [
+      "¿Qué pasó justo antes?",
+      "¿Qué podría pasar después?",
+      "Añade un objeto inesperado. ¿Cómo cambia la historia?"
+    ],
+    "respond": [
+      "Elige un detalle que te dé curiosidad y haz una pregunta sobre él.",
+      "¿A qué te recuerda esta imagen?",
+      "Propón otro final y pregunta qué le parece a tu compañero o compañera."
+    ]
+  },
+  "b1": {
+    "describe": [
+      "Describe el primer plano y el fondo. ¿Qué relación hay entre ellos?",
+      "¿Qué puede estar pasando? ¿En qué detalles te basas?",
+      "¿Qué no queda claro o qué falta en la escena?"
+    ],
+    "story": [
+      "¿Qué podría haber pasado antes de este momento?",
+      "Haz que un personaje elija entre dos opciones. ¿Qué podría pasar en cada caso?",
+      "Cuenta la escena desde el punto de vista de otro personaje."
+    ],
+    "respond": [
+      "¿Qué te lleva a interpretar así la imagen?",
+      "Propón otra explicación para uno de los detalles.",
+      "¿En qué se fijó la otra persona que a ti se te había pasado por alto?"
+    ]
+  },
+  "b2": {
+    "describe": [
+      "¿Qué detalles respaldan tu interpretación? ¿Qué más podrían sugerir?",
+      "¿Cómo influyen los colores, el espacio y la posición de los elementos en el ambiente de la escena?",
+      "Distingue lo que observas de lo que deduces."
+    ],
+    "story": [
+      "Inventa dos historias verosímiles a partir de la misma escena.",
+      "¿Qué conflicto o dilema podría esconder la imagen?",
+      "Cambia un solo detalle sin tocar lo demás. ¿Cómo cambia el significado?"
+    ],
+    "respond": [
+      "Compara vuestras interpretaciones. ¿En qué se basa cada una?",
+      "Haz una pregunta que abra otra posibilidad.",
+      "Desarrolla la idea de la otra persona sin perder lo que para ella es importante."
+    ]
+  },
+  "c1": {
+    "describe": [
+      "¿Qué punto de vista falta? ¿Cómo cambiaría tu lectura de la imagen?",
+      "¿De qué supuestos partes al interpretar la escena?",
+      "¿Qué aporta al significado de la imagen la ambigüedad y el hecho de que ciertos elementos aparezcan juntos?"
+    ],
+    "story": [
+      "Cuenta la escena desde otro punto de vista que ponga en duda tu primera lectura.",
+      "Explora un conflicto sin reducirlo a una moraleja.",
+      "¿Qué podrías dejar deliberadamente sin decir y con qué efecto?"
+    ],
+    "respond": [
+      "¿Qué aspecto de la interpretación ajena pone en duda uno de tus supuestos?",
+      "Propón una lectura alternativa que se apoye en detalles visuales concretos.",
+      "¿Pueden coexistir las dos lecturas o dar lugar a una tercera?"
+    ]
+  }
 });
