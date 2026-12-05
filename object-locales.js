@@ -659,6 +659,115 @@ photo-lab-mortar|Třecí miska s tloučkem|Ступка з товкачиком|
 photo-lab-evaporating-dish|Odpařovací miska|Випарювальна чашка|Capsule d’évaporation|Abdampfschale|Cápsula de evaporación
 photo-lab-tripod|Laboratorní trojnožka|Лабораторна тринога|Trépied de laboratoire|Labordreifuß|Trípode de laboratorio
 photo-lab-spatula|Laboratorní špachtle|Лабораторний шпатель|Spatule de laboratoire|Laborspatel|Espátula de laboratorio
+@Math & geometry|Matematika a geometrie|Математика й геометрія|Mathématiques et géométrie|Mathematik und Geometrie|Matemáticas y geometría
+photo-geo-point|Bod|Точка|Point|Punkt|Punto
+photo-geo-segment|Úsečka|Відрізок|Segment|Strecke|Segmento
+photo-geo-ray|Polopřímka|Промінь|Demi-droite|Halbgerade|Semirrecta
+photo-geo-line|Přímka|Пряма|Droite|Gerade|Recta
+photo-geo-parallel|Rovnoběžky|Паралельні прямі|Droites parallèles|Parallele Geraden|Rectas paralelas
+photo-geo-perpendicular|Kolmice|Перпендикулярні прямі|Droites perpendiculaires|Senkrechte Geraden|Rectas perpendiculares
+photo-geo-acute|Ostrý úhel|Гострий кут|Angle aigu|Spitzer Winkel|Ángulo agudo
+photo-geo-right|Pravý úhel|Прямий кут|Angle droit|Rechter Winkel|Ángulo recto
+photo-geo-obtuse|Tupý úhel|Тупий кут|Angle obtus|Stumpfer Winkel|Ángulo obtuso
+photo-geo-straight|Přímý úhel|Розгорнутий кут|Angle plat|Gestreckter Winkel|Ángulo llano
+photo-geo-square|Čtverec|Квадрат|Carré|Quadrat|Cuadrado
+photo-geo-rectangle|Obdélník|Прямокутник|Rectangle|Rechteck|Rectángulo
+photo-geo-equilateral|Rovnostranný trojúhelník|Рівносторонній трикутник|Triangle équilatéral|Gleichseitiges Dreieck|Triángulo equilátero
+photo-geo-isosceles|Rovnoramenný trojúhelník|Рівнобедрений трикутник|Triangle isocèle|Gleichschenkliges Dreieck|Triángulo isósceles
+photo-geo-right-triangle|Pravoúhlý trojúhelník|Прямокутний трикутник|Triangle rectangle|Rechtwinkliges Dreieck|Triángulo rectángulo
+photo-geo-parallelogram|Rovnoběžník|Паралелограм|Parallélogramme|Parallelogramm|Paralelogramo
+photo-geo-trapezoid|Lichoběžník|Трапеція|Trapèze|Trapez|Trapecio
+photo-geo-hexagon|Pravidelný šestiúhelník|Правильний шестикутник|Hexagone régulier|Regelmäßiges Sechseck|Hexágono regular
+photo-geo-circle|Kružnice se středem|Коло з центром|Cercle avec son centre|Kreislinie mit Mittelpunkt|Circunferencia con centro
+photo-geo-symmetry|Osa souměrnosti|Вісь симетрії|Axe de symétrie|Symmetrieachse|Eje de simetría
+photo-geo-half-disk|Polovina kruhu|Половина круга|Demi-disque|Halbkreisfläche|Semicírculo
+photo-geo-quarter-disk|Čtvrtina kruhu|Чверть круга|Quart de disque|Viertelkreisfläche|Cuarto de círculo
+photo-geo-fraction-strip|Proužek rozdělený na čtvrtiny|Смужка, поділена на чверті|Bande divisée en quarts|In Viertel unterteilter Bruchstreifen|Tira dividida en cuartos
+photo-geo-number-line|Číselná osa|Числова пряма|Droite graduée|Zahlengerade|Recta numérica
+@Physics equipment|Fyzikální pomůcky|Обладнання для фізики|Matériel de physique|Physikgeräte|Material de física
+photo-physics-bar-magnet|Tyčový magnet|Стержневий магніт|Aimant droit|Stabmagnet|Imán de barra
+photo-physics-spring|Pružina|Гвинтова пружина|Ressort hélicoïdal|Schraubenfeder|Muelle helicoidal
+photo-physics-force-meter|Siloměr|Динамометр|Dynamomètre|Federkraftmesser|Dinamómetro
+photo-physics-wooden-block|Dřevěný kvádr|Дерев’яний брусок|Bloc de bois|Holzklotz|Bloque de madera
+photo-physics-pulley|Kladka|Шків|Poulie|Umlenkrolle|Polea
+photo-physics-glass-prism|Skleněný hranol|Скляна призма|Prisme en verre|Glasprisma|Prisma de vidrio
+photo-physics-mirror|Rovinné zrcadlo|Плоске дзеркало|Miroir plan|Planspiegel|Espejo plano
+photo-physics-flashlight|Svítilna|Ліхтарик|Lampe de poche|Taschenlampe|Linterna
+photo-physics-small-bulb|Malá žárovka|Маленька лампочка|Petite ampoule|Kleine Glühlampe|Bombilla pequeña
+photo-physics-battery|Baterie|Батарейка|Pile|Batterie|Pila
+photo-physics-test-lead|Vodič se svorkami|Провід із затискачами|Cordon à pinces|Messleitung mit Klemmen|Cable con pinzas
+photo-physics-switch|Vypínač|Електричний вимикач|Interrupteur électrique|Elektrischer Schalter|Interruptor eléctrico
+photo-physics-lens|Lupa|Лупа|Loupe|Lupe|Lupa
+photo-physics-ball|Gumový míček|Гумовий м’ячик|Balle en caoutchouc|Gummiball|Pelota de goma
+photo-physics-hooked-mass|Závaží s háčkem|Тягарець із гачком|Masse à crochet|Hakengewicht|Pesa con gancho
+photo-physics-ramp|Nakloněná rovina|Похила площина|Plan incliné|Schiefe Ebene|Plano inclinado
+photo-physics-cart|Pokusný vozík|Лабораторний візок|Chariot de laboratoire|Versuchswagen|Carrito de laboratorio
+photo-physics-tuning-fork|Ladička|Камертон|Diapason|Stimmgabel|Diapasón
+photo-physics-stopwatch|Stopky|Секундомір|Chronomètre|Stoppuhr|Cronómetro
+photo-physics-ruler|Pravítko|Лінійка|Règle graduée|Lineal|Regla graduada
+@Historical objects|Dobové předměty|Історичні предмети|Objets d’époque|Historische Gegenstände|Objetos de época
+photo-history-bucket|Dřevěné vědro|Дерев’яне відро|Seau en bois|Holzeimer|Cubo de madera
+photo-history-wicker-basket|Proutěný koš|Плетений кошик|Panier en osier|Weidenkorb|Cesta de mimbre
+photo-history-wagon-wheel|Dřevěné kolo od vozu|Дерев’яне колесо від воза|Roue de chariot en bois|Hölzernes Wagenrad|Rueda de carro de madera
+photo-history-jug|Hliněný džbán|Глиняний глечик|Cruche en terre cuite|Tonkrug|Jarra de barro
+photo-history-book|Kniha s kovovými sponami|Книга з металевими застібками|Livre à fermoirs|Buch mit Metallschließen|Libro con cierres
+photo-history-canvas|Složené plátno|Складене полотно|Toile pliée|Gefaltetes Tuch|Lona doblada
+photo-history-scale|Rovnoramenné váhy|Рівноплечі терези|Balance à deux plateaux|Balkenwaage|Balanza de dos platos
+photo-history-grain-scoop|Dřevěná naběračka|Дерев’яний совок|Pelle à grain en bois|Hölzerne Getreideschaufel|Pala de madera para grano
+photo-history-chest|Dřevěná truhla|Дерев’яна скриня|Coffre en bois|Holztruhe|Arcón de madera
+photo-history-bowl|Dřevěná mísa|Дерев’яна миска|Bol en bois|Holzschale|Cuenco de madera
+photo-history-cap|Bekovka|Кепка|Casquette plate|Schiebermütze|Boina con visera
+photo-history-street-lantern|Dobová pouliční lucerna|Старовинний вуличний ліхтар|Réverbère ancien|Historische Straßenlaterne|Farol antiguo
+photo-history-pram|Dobový kočárek|Старовинна дитяча коляска|Landau ancien|Historischer Kinderwagen|Cochecito antiguo
+photo-history-suitcase|Kožený kufr|Шкіряна валіза|Valise en cuir|Lederkoffer|Maleta de cuero
+photo-history-telephone|Dobový telefon|Старовинний телефон|Téléphone ancien|Historisches Telefon|Teléfono antiguo
+photo-history-slate|Břidlicová školní tabulka|Грифельна дошка для письма|Ardoise d’écolier|Schiefertafel|Pizarra escolar de mano
+photo-history-ink|Pero a kalamář|Перо й чорнильниця|Porte-plume et encrier|Federhalter und Tintenfass|Plumilla y tintero
+photo-history-abacus|Školní počítadlo|Шкільна рахівниця|Boulier d’écolier|Schulrechenrahmen|Ábaco escolar
+photo-history-desk|Dobová školní lavice|Старовинна шкільна парта|Pupitre d’écolier ancien|Historische Schulbank|Pupitre antiguo con banco
+photo-history-satchel|Kožená školní aktovka|Шкіряний шкільний ранець|Cartable en cuir|Lederschulranzen|Cartera escolar de cuero
+@Nature & ecosystems|Příroda a ekosystémy|Природа й екосистеми|Nature et écosystèmes|Natur und Ökosysteme|Naturaleza y ecosistemas
+photo-bio-water-lily|Leknín|Латаття|Nénuphar|Seerose|Nenúfar
+photo-bio-cattails|Orobinec|Рогіз|Massette|Rohrkolben|Espadaña
+photo-bio-duckweed|Okřehek|Ряска|Lentilles d’eau|Wasserlinsen|Lenteja de agua
+photo-bio-pond-snail|Vodní plž|Водяний равлик|Escargot d’eau douce|Wasserschnecke|Caracol de agua dulce
+photo-bio-dragonfly|Vážka|Бабка|Libellule|Libelle|Libélula
+photo-bio-tadpole|Pulec|Пуголовок|Têtard|Kaulquappe|Renacuajo
+photo-bio-freshwater-fish|Sladkovodní ryba|Прісноводна риба|Poisson d’eau douce|Süßwasserfisch|Pez de agua dulce
+photo-bio-crayfish|Rak|Річковий рак|Écrevisse|Flusskrebs|Cangrejo de río
+photo-bio-oak-leaf|Dubový list|Дубовий листок|Feuille de chêne|Eichenblatt|Hoja de roble
+photo-bio-acorn|Žalud|Жолудь|Gland|Eichel|Bellota
+photo-bio-pine-cone|Borová šiška|Соснова шишка|Pomme de pin|Kiefernzapfen|Piña de pino
+photo-bio-moss|Mech|Мох|Mousse|Moos|Musgo
+photo-bio-fern|List kapradiny|Листок папороті|Fronde de fougère|Farnwedel|Fronda de helecho
+photo-bio-mushroom|Hřib|Боровик|Bolet|Röhrling|Boleto
+photo-bio-earthworm|Žížala|Дощовий черв’як|Ver de terre|Regenwurm|Lombriz de tierra
+photo-bio-germinating-seed|Klíčící semeno|Проростаюча насінина|Graine en germination|Keimender Samen|Semilla germinando
+photo-bio-dandelion|Pampeliška|Кульбаба|Pissenlit|Löwenzahn|Diente de león
+photo-bio-ladybird|Beruška|Сонечко|Coccinelle|Marienkäfer|Mariquita
+photo-bio-bumblebee|Čmelák|Джміль|Bourdon|Hummel|Abejorro
+photo-bio-daisy|Sedmikráska|Стокротка|Pâquerette|Gänseblümchen|Margarita
+@Health & wellbeing|Zdraví a pohoda|Здоров’я й добробут|Santé et bien-être|Gesundheit und Wohlbefinden|Salud y bienestar
+photo-wellbeing-water-bottle|Láhev s vodou|Пляшка з водою|Gourde d’eau|Wasserflasche|Botella de agua
+photo-wellbeing-pillow|Polštář|Подушка|Oreiller|Kissen|Almohada
+photo-wellbeing-alarm-clock|Budík|Будильник|Réveil|Wecker|Despertador
+photo-wellbeing-blanket|Složená deka|Складена ковдра|Couverture pliée|Gefaltete Decke|Manta doblada
+photo-wellbeing-sleep-mask|Maska na spaní|Маска для сну|Masque de sommeil|Schlafmaske|Antifaz para dormir
+photo-wellbeing-soap|Tuhé mýdlo|Брускове мило|Savon solide|Stück Seife|Pastilla de jabón
+photo-wellbeing-toothbrush-set|Zubní kartáček a pasta|Зубна щітка й паста|Brosse à dents et dentifrice|Zahnbürste und Zahnpasta|Cepillo y pasta de dientes
+photo-wellbeing-hand-towel|Ručník na ruce|Рушник для рук|Essuie-mains|Handtuch|Toalla de manos
+photo-wellbeing-tissues|Krabička kapesníků|Коробка серветок|Boîte de mouchoirs|Taschentuchbox|Caja de pañuelos
+photo-wellbeing-liquid-soap|Tekuté mýdlo s pumpičkou|Рідке мило з дозатором|Savon liquide à pompe|Flüssigseife mit Spender|Jabón líquido con dispensador
+photo-wellbeing-trainers|Běžecké boty|Бігові кросівки|Chaussures de course|Laufschuhe|Zapatillas para correr
+photo-wellbeing-exercise-mat|Podložka na cvičení|Килимок для вправ|Tapis de sport|Gymnastikmatte|Esterilla de ejercicio
+photo-wellbeing-jump-rope|Švihadlo|Скакалка|Corde à sauter|Springseil|Cuerda para saltar
+photo-wellbeing-american-football|Míč na americký fotbal|М’яч для американського футболу|Ballon de football américain|Football für American Football|Balón de fútbol americano
+photo-wellbeing-helmet|Cyklistická helma|Велосипедний шолом|Casque de vélo|Fahrradhelm|Casco de bicicleta
+photo-wellbeing-book|Rozevřená kniha|Розгорнута книжка|Livre ouvert|Aufgeschlagenes Buch|Libro abierto
+photo-wellbeing-board-game|Desková hra|Настільна гра|Jeu de société|Brettspiel|Juego de mesa
+photo-wellbeing-ear-defenders|Chrániče sluchu|Протишумні навушники|Casque antibruit|Gehörschutz|Orejeras antirruido
+photo-wellbeing-phone|Chytrý telefon|Смартфон|Smartphone|Smartphone|Teléfono inteligente
+photo-wellbeing-wheelchair|Mechanický vozík|Механічне крісло колісне|Fauteuil roulant manuel|Manueller Rollstuhl|Silla de ruedas manual
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];

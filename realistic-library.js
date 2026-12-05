@@ -3,6 +3,11 @@
 'use strict';
 const base='assets/realistic/';
 const scenes={
+ "photo-geometry-coordinates":["Coordinate grid","A square grid with numbered x and y axes crossing at zero.","#e6e9e9","#d5dfe0","geometry-coordinates.webp"],
+ "photo-physics-classroom":["Physics classroom","A physics classroom with an empty workbench for arranging your equipment.","#e6e9e9","#d5dfe0","physics-classroom-bg.webp"],
+ "photo-medieval-market":["Medieval marketplace (reconstruction)","A recreated Central European market square around 1450 with cobbles and stalls along the sides.","#e6e9e9","#d5dfe0","history-market-bg.webp"],
+ "photo-street-1900":["Street around 1900 (reconstruction)","A recreated Central European street around 1900 with cobblestones, street lamps and shopfronts.","#e6e9e9","#d5dfe0","history-street-bg.webp"],
+ "photo-classroom-1925":["Classroom around 1925 (reconstruction)","A recreated Central European classroom around 1925 with wooden school desks and an empty chalkboard.","#e6e9e9","#d5dfe0","history-classroom-bg.webp"],
  "photo-chemistry-lab":["Chemistry lab","A school chemistry lab with an empty workbench for arranging your equipment.","#e8e9e9","#cbd3d2","chemistry-lab-bg.webp"],
  "photo-kitchen":["Kitchen (realistic)", "A kitchen with a fridge, a dishwasher, a sink and room to arrange things.", "#ece8df", "#c4b197", "kitchen-bg.webp"],
  "photo-garden":["Garden (realistic)", "A garden with flower beds, trees and an open lawn.", "#d7e5cd", "#788d56", "garden-bg.webp"],

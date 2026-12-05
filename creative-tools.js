@@ -3,7 +3,7 @@
 'use strict';
 const E=(tag,attrs={},text='')=>{let n=document.createElement(tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;return n};
 const B=(text,fn)=>{let b=E('button',{type:'button'},text);b.onclick=fn;return b};
-const css=E('style');css.textContent='.extraPalette,.exchangeActions{display:flex;flex-wrap:wrap;gap:6px}.paletteMore{border:0;padding:0}.paletteMore summary{font-size:.85em}.librarySearch{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.wordGroup{display:grid;gap:7px}.wordGroup h3{margin:0;font-size:1em}.supportExample{border-left:3px solid var(--accent);padding-left:10px}.words button{text-align:left}.scene{flex:1 1 88px}.drawbar label[for=customColor]{font-size:.85em}.exchange{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}.exchange h3{margin:0;font-size:1.05em}.exchange textarea{min-height:80px}.exchange p{font-size:.9em}.contrast .scene i{border:2px solid #222}.objectGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-height:340px;overflow:auto;padding:5px}.objectTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:80px;padding:7px 4px;font-size:.85em;line-height:1.3;overflow-wrap:anywhere}.objectGlyph{font-size:1.8rem;line-height:1.2}.objectTile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}.objectGalleryDetails summary{margin-block:8px}.picturePrompts{padding:12px;border:1px solid var(--line);border-radius:12px}.picturePrompts .content{padding:10px 0 0}.picturePrompts ul{padding-left:1.3em}.picturePrompts li{margin-block:10px}.picturePrompts select{max-width:100%}';document.head.append(css);
+const css=E('style');css.textContent='.extraPalette,.exchangeActions{display:flex;flex-wrap:wrap;gap:6px}.paletteMore{border:0;padding:0}.paletteMore summary{font-size:.85em}.librarySearch{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.wordGroup{display:grid;gap:7px}.wordGroup h3{margin:0;font-size:1em}.supportExample{border-left:3px solid var(--accent);padding-left:10px}.words button{text-align:left}#createPanel{grid-template-columns:minmax(0,1fr);min-width:0}#createPanel select,#createPanel textarea{min-width:0;max-width:100%}.scene{flex:1 1 88px;overflow-wrap:anywhere}.drawbar label[for=customColor]{font-size:.85em}.exchange{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}.exchange h3{margin:0;font-size:1.05em}.exchange textarea{min-height:80px}.exchange p{font-size:.9em}.contrast .scene i{border:2px solid #222}.objectGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-height:340px;overflow:auto;padding:5px}.objectTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:80px;padding:7px 4px;font-size:.85em;line-height:1.3;overflow-wrap:anywhere}.objectGlyph{font-size:1.8rem;line-height:1.2}.objectTile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}.objectGalleryDetails summary{margin-block:8px}.picturePrompts{padding:12px;border:1px solid var(--line);border-radius:12px}.picturePrompts .content{padding:10px 0 0}.picturePrompts ul{padding-left:1.3em}.picturePrompts li{margin-block:10px}.picturePrompts select{max-width:100%}';document.head.append(css);
 // Expanded colour choices; keep full native colour picker.
 const cp=document.querySelector('label[for=customColor]');cp.classList.remove('screenreader');cp.textContent='Custom colour';
 const more=E('details',{class:'paletteMore'}),sw=E('div',{class:'extraPalette','aria-label':'Additional colours'});more.append(E('summary',{},'More colours'),sw);$('swatches').after(more);
@@ -81,7 +81,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment','Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical objects","Nature & ecosystems","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -347,8 +347,20 @@ const input=E('textarea',{rows:'3',id:'sceneWordsInput','aria-label':'Describe w
 const result=E('p',{class:'status',role:'status'});
 const sceneWords={pond:'pond',blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
 const words=t=>normaliseSearch(t.replace(/œ/gi,'oe')).match(/[\p{L}\p{N}]+/gu)||[];
-const photoSceneWords={'photo-chemistry-lab':['chemistry lab','laboratory'],'photo-kitchen':['kitchen'],'photo-garden':['realistic garden'],'photo-winter-scene':['realistic winter','winter landscape'],'photo-bedroom':['my room','bedroom'],'photo-bathroom':['bathroom'],'photo-classroom':['realistic classroom'],'photo-home':['realistic living room'],'photo-town':['realistic town street'],'photo-clearing':['forest clearing','woodland clearing']};
+const photoSceneWords={
+ "photo-geometry-coordinates":["Coordinate grid"],
+ "photo-physics-classroom":["Physics classroom"],
+ "photo-medieval-market":["Medieval marketplace"],
+ "photo-street-1900":["Street around 1900"],
+ "photo-classroom-1925":["Classroom around 1925"],
+'photo-chemistry-lab':['chemistry lab','laboratory'],'photo-kitchen':['kitchen'],'photo-garden':['realistic garden'],'photo-winter-scene':['realistic winter','winter landscape'],'photo-bedroom':['my room','bedroom'],'photo-bathroom':['bathroom'],'photo-classroom':['realistic classroom'],'photo-home':['realistic living room'],'photo-town':['realistic town street'],'photo-clearing':['forest clearing','woodland clearing']};
 const esSceneTerms={
+ "photo-geometry-coordinates":"Plano cartesiano",
+ "photo-physics-classroom":"Aula de física",
+ "photo-medieval-market":"Mercado medieval",
+ "photo-street-1900":"Calle hacia 1900",
+ "photo-classroom-1925":"Aula hacia 1925",
+
  'photo-chemistry-lab':'laboratorio de química|laboratorio',
  'photo-kitchen':'cocina|cocina realista','photo-garden':'jardín realista',
  'photo-winter-scene':'paisaje invernal realista|invierno realista','photo-bedroom':'mi cuarto|mi habitación|dormitorio','photo-bathroom':'cuarto de baño|baño',
@@ -366,6 +378,12 @@ const esObjectTerms={
 };
 const fromSpanish=terms=>uiLocale()==='es'?(terms?.split('|')||[]):[];
 const sceneTerms={
+ "photo-geometry-coordinates":["Souřadnicová síť","Координатна сітка","Repère cartésien","Koordinatensystem"],
+ "photo-physics-classroom":["Učebna fyziky","Кабінет фізики","Salle de physique","Physikraum"],
+ "photo-medieval-market":["Středověké tržiště","Середньовічна ринкова площа","Marché médiéval","Mittelalterlicher Marktplatz"],
+ "photo-street-1900":["Ulice kolem roku 1900","Вулиця близько 1900 року","Rue vers 1900","Straße um 1900"],
+ "photo-classroom-1925":["Školní třída kolem roku 1925","Шкільний клас близько 1925 року","Salle de classe vers 1925","Klassenzimmer um 1925"],
+
  'photo-chemistry-lab':['chemická laboratoř|laboratoř|laboratoři','хімічна лабораторія|лабораторія','laboratoire de chimie|laboratoire','chemielabor|labor'],
  'photo-kitchen':['kuchyň|kuchyně|kuchyni','кухня|кухні','cuisine','küche'],
  'photo-garden':['realistická zahrada','реалістичний сад','jardin réaliste','realistischer garten'],
