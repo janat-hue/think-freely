@@ -88,6 +88,10 @@ const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje 
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
+ const translate=window.ThinkFreelyI18n.t;
+ document.getElementById('lessonDigitalHeading').textContent=translate("Digital culture and hygiene");
+ document.getElementById('lessonDigitalWarning').textContent=translate("Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.");
+ document.getElementById('lessonDigitalOthers').textContent=translate("Ask before sharing someone else’s work or photo, too.");
  nodes.get('example').lang=['fr','de','es'].includes(lang)?lang:'en';
  if(privacyLink){
   const [title,note,href]=privacyText[lang]||privacyText.en;
