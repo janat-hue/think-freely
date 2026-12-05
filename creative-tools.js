@@ -607,6 +607,20 @@ exchange.append(act);
 const imp=E('input',{type:'file',accept:'image/png,image/jpeg,image/webp',hidden:''}),impStatus=E('p',{role:'status',class:'muted'});
 const impBtn=B('Open someone’s picture',()=>imp.click());exchange.append(impBtn,imp,impStatus);
 imp.onchange=async()=>{let file=imp.files[0];imp.value='';if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>15*1024*1024){impStatus.textContent='Choose a PNG, JPEG or WebP under 15 MB.';return}try{const url=URL.createObjectURL(file),img=new Image();try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});let c=document.createElement('canvas'),scale=Math.min(1,960/img.width,720/img.height);c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);let data=c.toDataURL('image/png');let ready=new Image();await new Promise((ok,no)=>{ready.onload=ok;ready.onerror=no;ready.src=data});images.set(data,ready);change(()=>{state={scene:'blank',reference:data,objects:[],strokes:[]}},'Shared picture opened. Undo restores your previous canvas.');impStatus.textContent='Create a new interpretation. The original file is unchanged.';panel('createPanel')}finally{URL.revokeObjectURL(url)}}catch(e){impStatus.textContent='Unable to open this picture.'}};
+// Only the built-in example uses this path; the existing file import is unchanged.
+window.ThinkFreelyWinterReference=async function(){
+ const result=await fetch('assets/examples/winter-board.webp');
+ if(!result.ok)throw Error('Example unavailable');
+ const blob=await result.blob();
+ const data=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob)});
+ const img=new Image();
+ await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=data});
+ // Do not change a board the learner already started while the image loaded.
+ if(past.length||future.length||current||state.scene!=='blank'||state.reference||state.objects.length||state.strokes.length||window.ThinkFreelyPDF?.hasDocuments())return false;
+ images.set(data,img);
+ change(()=>{state.reference=data});
+ return true;
+};
 const reply=B('Continue with words or voice',()=>{panel('storyPanel');$('story').focus()});exchange.append(reply,E('p',{},'You can also talk in person or exchange a message. The other person does not need this app.'));
 $('sharePanel').insertBefore(exchange,$('sharePanel').querySelector('details'));
 update();
