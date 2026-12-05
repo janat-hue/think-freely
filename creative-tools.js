@@ -81,7 +81,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Jobs','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical objects","Nature & ecosystems","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Jobs','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical objects","Nature & ecosystems","Freshwater fish","Marine animals","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -111,7 +111,7 @@ function populate(){
   if(cat.value&&cat.value!==category)continue;
   const items=groups[category];
   const localGroup=groupLabel(category);
-  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]])].join(' ')).includes(q));
+  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
   if(!found.length)continue;
   const og=E('optgroup',{label:localGroup,'data-ui-preserve':''});
   for(const [id,,glyph] of found){
@@ -348,6 +348,12 @@ const result=E('p',{class:'status',role:'status'});
 const sceneWords={pond:'pond',blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
 const words=t=>normaliseSearch(t.replace(/œ/gi,'oe')).match(/[\p{L}\p{N}]+/gu)||[];
 const photoSceneWords={
+ "photo-sea-coast":["Sea coast","sea"],
+ "photo-open-ocean":["Open ocean","ocean"],
+ "photo-freshwater-river":["Freshwater river","river"],
+ "photo-reservoir":["Freshwater reservoir","reservoir"],
+ "photo-mountain-stream":["Mountain stream","stream"],
+
  "photo-geometry-coordinates":["Coordinate grid"],
  "photo-physics-classroom":["Physics classroom"],
  "photo-medieval-market":["Medieval marketplace"],
@@ -355,6 +361,12 @@ const photoSceneWords={
  "photo-classroom-1925":["Classroom around 1925"],
 'photo-chemistry-lab':['chemistry lab','laboratory'],'photo-kitchen':['kitchen'],'photo-garden':['realistic garden'],'photo-winter-scene':['realistic winter','winter landscape'],'photo-bedroom':['my room','bedroom'],'photo-bathroom':['bathroom'],'photo-classroom':['realistic classroom'],'photo-home':['realistic living room'],'photo-town':['realistic town street'],'photo-clearing':['forest clearing','woodland clearing']};
 const esSceneTerms={
+ "photo-sea-coast":"Costa marina",
+ "photo-open-ocean":"Océano bajo la superficie",
+ "photo-freshwater-river":"Río",
+ "photo-reservoir":"Embalse",
+ "photo-mountain-stream":"Arroyo de montaña",
+
  "photo-geometry-coordinates":"Plano cartesiano",
  "photo-physics-classroom":"Aula de física",
  "photo-medieval-market":"Mercado medieval",
@@ -401,6 +413,12 @@ const esObjectTerms={
 };
 const fromSpanish=terms=>uiLocale()==='es'?(terms?.split('|')||[]):[];
 const sceneTerms={
+ "photo-sea-coast":["moře|pobřeží moře|mořské pobřeží","Морське узбережжя","Côte marine","Meeresküste"],
+ "photo-open-ocean":["oceán|oceánu","Відкритий океан під водою","Pleine mer sous la surface","Unter der Oberfläche im offenen Ozean"],
+ "photo-freshwater-river":["řeka|řece|řeky|řekou","Прісноводна річка","Rivière","Fluss"],
+ "photo-reservoir":["vodní nádrž|přehrada|nádrži","Прісноводне водосховище","Lac de retenue","Stausee"],
+ "photo-mountain-stream":["horský potok|horském potoce|potok","Гірський потік","Ruisseau de montagne","Gebirgsbach"],
+
  "photo-geometry-coordinates":["Souřadnicová síť","Координатна сітка","Repère cartésien","Koordinatensystem"],
  "photo-physics-classroom":["Učebna fyziky","Кабінет фізики","Salle de physique","Physikraum"],
  "photo-medieval-market":["Středověké tržiště","Середньовічна ринкова площа","Marché médiéval","Mittelalterlicher Marktplatz"],
@@ -437,6 +455,16 @@ const sceneTerms={
  classroom:['učebna|učebně|třídě','клас|класі','salle de classe','klassenzimmer|schulzimmer|klassenraum']
 };
 const extraTerms={
+ "photo-fish-common-carp":["kapr|kapra|kapři|kaprem"],
+ "photo-fish-northern-pike":["štika|štiku|štiky"],
+ "photo-fish-european-perch":["okoun|okouna"],
+ "photo-fish-wels-catfish":["sumec|sumce"],
+ "photo-fish-zander":["candát|candáta"],
+ "photo-fish-brown-trout":["pstruh|pstruha"],
+ "photo-fish-european-eel":["úhoř|úhoře"],
+ "photo-sea-seahorse":["koník"],
+ "photo-sea-ray":["rejnok|rejnoka"],
+
  "photo-job-firefighter":["hasič","пожежник","pompier","Feuerwehrmann"],
  "photo-job-nurse":["zdravotník","медпрацівник","","Krankenpfleger"],
  "photo-job-doctor":["lékař|doktorka|doktor","лікар","docteur|docteure","Arzt"],
@@ -491,6 +519,7 @@ const extraTerms={
  car:['autem|auta','автомобілем|машина|машиною','voitures','autos|wagen'],
  star:['hvězdu|hvězdy','зірку|зірки','étoiles','sterne|sternen']
 };
+const waterSearchTags={"photo-sea-shark":["sea fish cartilaginous fish","mořské ryby paryby","морські риби хрящові риби","poissons marins poissons cartilagineux","Meeresfische Knorpelfische","peces marinos peces cartilaginosos"],"photo-sea-ray":["sea fish cartilaginous fish","mořské ryby paryby","морські риби хрящові риби","poissons marins poissons cartilagineux","Meeresfische Knorpelfische","peces marinos peces cartilaginosos"],"photo-sea-cod":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-clownfish":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-seahorse":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-tuna":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-blue-tang":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-moray":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-mackerel":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-lionfish":["sea fish","mořské ryby","морські риби","poissons marins","Meeresfische","peces marinos"],"photo-sea-dolphin":["marine mammals","mořští savci","морські ссавці","mammifères marins","Meeressäugetiere","mamíferos marinos"],"photo-sea-humpback-whale":["marine mammals","mořští savci","морські ссавці","mammifères marins","Meeressäugetiere","mamíferos marinos"],"photo-sea-seal":["marine mammals","mořští savci","морські ссавці","mammifères marins","Meeressäugetiere","mamíferos marinos"],"photo-sea-turtle":["reptiles","plazi","плазуни","reptiles","Reptilien","reptiles"],"photo-sea-octopus":["molluscs cephalopods","měkkýši hlavonožci","молюски головоногі","mollusques céphalopodes","Weichtiere Kopffüßer","moluscos cefalópodos"],"photo-sea-squid":["molluscs cephalopods","měkkýši hlavonožci","молюски головоногі","mollusques céphalopodes","Weichtiere Kopffüßer","moluscos cefalópodos"],"photo-sea-crab":["crustaceans","korýši","ракоподібні","crustacés","Krebstiere","crustáceos"],"photo-sea-lobster":["crustaceans","korýši","ракоподібні","crustacés","Krebstiere","crustáceos"],"photo-sea-jellyfish":["cnidarians","žahavci","жалкі","cnidaires","Nesseltiere","cnidarios"],"photo-sea-starfish":["echinoderms","ostnokožci","голкошкірі","échinodermes","Stachelhäuter","equinodermos"]};
 const fromLocal=list=>list?.[{cs:0,uk:1,fr:2,de:3}[uiLocale()]]?.split('|')||[];
 populate();
 function spans(tokens,term){

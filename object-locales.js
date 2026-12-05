@@ -792,6 +792,48 @@ photo-job-musician|Hudebník|Музикант|Musicien|Musiker|Músico
 photo-job-auto-mechanic|Automechanik|Автомеханік|Mécanicien automobile|Automechaniker|Mecánico de coches
 photo-job-scientist|Vědec|Науковець|Scientifique|Wissenschaftler|Científico
 photo-job-hospital-nurse|Zdravotní sestra|Медсестра|Infirmière|Krankenpflegerin|Enfermera
+@Freshwater fish|Sladkovodní ryby|Прісноводні риби|Poissons d’eau douce|Süßwasserfische|Peces de agua dulce
+photo-fish-common-carp|Kapr obecný|Короп звичайний|Carpe commune|Karpfen|Carpa común
+photo-fish-northern-pike|Štika obecná|Щука звичайна|Grand brochet|Hecht|Lucio europeo
+photo-fish-wels-catfish|Sumec velký|Сом європейський|Silure glane|Europäischer Wels|Siluro europeo
+photo-fish-european-perch|Okoun říční|Окунь звичайний|Perche commune|Flussbarsch|Perca europea
+photo-fish-zander|Candát obecný|Судак звичайний|Sandre|Zander|Lucioperca
+photo-fish-tench|Lín obecný|Лин звичайний|Tanche|Schleie|Tenca
+photo-fish-european-eel|Úhoř říční|Вугор європейський|Anguille européenne|Europäischer Aal|Anguila europea
+photo-fish-common-bream|Cejn velký|Лящ звичайний|Brème commune|Brachse|Brema común
+photo-fish-common-roach|Plotice obecná|Плітка звичайна|Gardon commun|Rotauge|Rutilo
+photo-fish-common-rudd|Perlín ostrobřichý|Краснопірка звичайна|Rotengle|Rotfeder|Escardinio
+photo-fish-brown-trout|Pstruh obecný|Форель струмкова|Truite commune|Bachforelle|Trucha común
+photo-fish-rainbow-trout|Pstruh duhový|Форель райдужна|Truite arc-en-ciel|Regenbogenforelle|Trucha arcoíris
+photo-fish-grayling|Lipan podhorní|Харіус європейський|Ombre commun|Europäische Äsche|Tímalo europeo
+photo-fish-barbel|Parma obecná|Марена звичайна|Barbeau fluviatile|Flussbarbe|Barbo común europeo
+photo-fish-chub|Jelec tloušť|Головень європейський|Chevesne|Döbel|Cacho europeo
+photo-fish-bullhead|Vranka obecná|Бабець європейський|Chabot commun|Groppe|Cavilat
+photo-fish-burbot|Mník jednovousý|Минь річковий|Lotte de rivière|Quappe|Lota
+photo-fish-crucian-carp|Karas obecný|Карась звичайний|Carassin commun|Karausche|Carpín cruciano
+photo-fish-bitterling|Hořavka duhová|Гірчак європейський|Bouvière|Europäischer Bitterling|Amarguillo europeo
+photo-fish-stickleback|Koljuška tříostná|Колючка триголкова|Épinoche à trois épines|Dreistachliger Stichling|Espinoso
+@Marine animals|Mořští živočichové|Морські тварини|Animaux marins|Meerestiere|Animales marinos
+photo-sea-shark|Žralok|Акула|Requin|Hai|Tiburón
+photo-sea-ray|Trnucha|Хвостокол|Raie pastenague|Stechrochen|Raya látigo
+photo-sea-cod|Treska|Тріска|Morue|Kabeljau|Bacalao
+photo-sea-clownfish|Klaun očkatý|Риба-клоун|Poisson-clown|Clownfisch|Pez payaso
+photo-sea-seahorse|Mořský koník|Морський коник|Hippocampe|Seepferdchen|Caballito de mar
+photo-sea-tuna|Tuňák|Тунець|Thon|Thunfisch|Atún
+photo-sea-blue-tang|Bodlok pestrý|Риба-хірург блакитна|Poisson-chirurgien bleu|Paletten-Doktorfisch|Pez cirujano azul
+photo-sea-moray|Muréna|Мурена|Murène|Muräne|Morena
+photo-sea-mackerel|Makrela|Скумбрія|Maquereau|Makrele|Caballa
+photo-sea-lionfish|Perutýn|Крилатка|Poisson-lion|Feuerfisch|Pez león
+photo-sea-dolphin|Delfín|Дельфін|Dauphin|Delfin|Delfín
+photo-sea-humpback-whale|Keporkak|Горбатий кит|Baleine à bosse|Buckelwal|Ballena jorobada
+photo-sea-seal|Tuleň|Тюлень|Phoque|Seehund|Foca
+photo-sea-turtle|Mořská želva|Морська черепаха|Tortue marine|Meeresschildkröte|Tortuga marina
+photo-sea-octopus|Chobotnice|Восьминіг|Pieuvre|Krake|Pulpo
+photo-sea-squid|Oliheň|Кальмар|Calmar|Kalmar|Calamar
+photo-sea-crab|Krab|Краб|Crabe|Krabbe|Cangrejo
+photo-sea-lobster|Humr|Омар|Homard|Hummer|Bogavante
+photo-sea-jellyfish|Medúza|Медуза|Méduse|Qualle|Medusa
+photo-sea-starfish|Hvězdice|Морська зірка|Étoile de mer|Seestern|Estrella de mar
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];

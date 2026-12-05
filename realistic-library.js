@@ -3,6 +3,11 @@
 'use strict';
 const base='assets/realistic/';
 const scenes={
+ "photo-sea-coast":["Sea coast","Rocky coastline above the surface and sunlit shallow seawater below.","#e6e9e9","#d5dfe0","water-sea-coast.webp"],
+ "photo-open-ocean":["Open ocean","Open blue water below the ocean surface, with light filtering down from above.","#e6e9e9","#d5dfe0","water-open-ocean.webp"],
+ "photo-freshwater-river":["Freshwater river","A lowland river seen above and below the surface, with plants and stones on its bed.","#e6e9e9","#d5dfe0","water-river.webp"],
+ "photo-reservoir":["Freshwater reservoir","A calm freshwater reservoir with wooded banks and open water below the surface.","#e6e9e9","#d5dfe0","water-reservoir.webp"],
+ "photo-mountain-stream":["Mountain stream","A shallow mountain stream with clear water and rounded pebbles.","#e6e9e9","#d5dfe0","water-mountain-stream.webp"],
  "photo-geometry-coordinates":["Coordinate grid","A square grid with numbered x and y axes crossing at zero.","#e6e9e9","#d5dfe0","geometry-coordinates.webp"],
  "photo-physics-classroom":["Physics classroom","A physics classroom with an empty workbench for arranging your equipment.","#e6e9e9","#d5dfe0","physics-classroom-bg.webp"],
  "photo-medieval-market":["Medieval marketplace (reconstruction)","A recreated Central European market square around 1450 with cobbles and stalls along the sides.","#e6e9e9","#d5dfe0","history-market-bg.webp"],
