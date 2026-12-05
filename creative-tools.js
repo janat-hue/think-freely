@@ -26,8 +26,9 @@ Object.assign(bg,{
  park:['Park','A park with trees, a path and a bench beside an open lawn.','#d0e4e6','#8eae7f'],
  courtyard:['Garden courtyard','A sheltered garden with a fence, raised beds and room to create.','#d9e9d2','#a2bd8b']
 });
-const sb=document.querySelector('.scenes');
-for(const [k,[name,desc,a,b]] of Object.entries(bg)){scenes[k]=desc;sceneNames[k]=name;const btn=B('',()=>change(()=>{state.scene=k;delete state.reference},'Background changed.'));btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');let i=E('i',{'aria-hidden':'true'});if(!photo.thumbnail(k,i))i.style.background=k==='pond'?"center/cover no-repeat url('assets/pond/bg.webp')":'linear-gradient(155deg,'+a+' 0 46%,'+b+' 47% 100%)';btn.append(i,document.createTextNode(name));sb.append(btn)}
+const sb=document.querySelector('.scenes:not(#schoolMapChoices)');
+const maps=$('schoolMapChoices');
+for(const [k,[name,desc,a,b]] of Object.entries(bg)){scenes[k]=desc;sceneNames[k]=name;const btn=B('',()=>change(()=>{state.scene=k;delete state.reference},'Background changed.'));btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');let i=E('i',{'aria-hidden':'true'});if(!photo.thumbnail(k,i))i.style.background=k==='pond'?"center/cover no-repeat url('assets/pond/bg.webp')":'linear-gradient(155deg,'+a+' 0 46%,'+b+' 47% 100%)';btn.append(i,document.createTextNode(name));(k.startsWith('map-')?maps:sb).append(btn)}
 sb.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>change(()=>{state.scene=b.dataset.scene;delete state.reference},'Background changed.'));
 const originalBackground=background,images=new Map(),pending=new Set();
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
@@ -693,3 +694,11 @@ if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',op
 else openCellGuide();
 
 })();
+// The public link opens only the map chooser; it does not share or overwrite any board.
+if(new URL(location.href).searchParams.get('maps')==='1'){
+ window.addEventListener('DOMContentLoaded',()=>{
+  $('school-maps').open=true;
+  panel('createPanel');
+  $('school-maps').querySelector('summary').focus();
+ },{once:true});
+}

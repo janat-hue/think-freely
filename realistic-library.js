@@ -3,6 +3,12 @@
 'use strict';
 const base='assets/realistic/';
 const scenes={
+ "map-czechia":["Czechia · rivers","Outline of Czechia with four rivers, without labels. The Vltava joins the Elbe; the Morava and Oder are in the east.","#ecf5f8","#fbf7ea","map-czechia.webp"],
+ "map-europe-now":["Europe · today","Present-day European borders without names, at the same scale as Europe in 1914.","#ecf5f8","#fbf7ea","map-europe-now.webp"],
+ "map-europe-1914":["Europe · 1914","Europe at the start of 1914. Austria-Hungary is shaded ochre. It included the Czech lands and what is now Slovakia.","#ecf5f8","#fbf7ea","map-europe-1914.webp"],
+ "map-world-outline":["World · continents","Outline world map with continents and oceans, without names or state borders.","#ecf5f8","#fbf7ea","map-world-outline.webp"],
+ "map-world-now":["World · today","Present-day world borders without names, at the same scale as the 1914 world map.","#ecf5f8","#fbf7ea","map-world-now.webp"],
+ "map-world-1914":["World · 1914","World at the start of 1914. The map shows borders of states and dependent territories, including colonial territories.","#ecf5f8","#fbf7ea","map-world-1914.webp"],
  "photo-sea-coast":["Sea coast","Rocky coastline above the surface and sunlit shallow seawater below.","#e6e9e9","#d5dfe0","water-sea-coast.webp"],
  "photo-open-ocean":["Open ocean","Open blue water below the ocean surface, with light filtering down from above.","#e6e9e9","#d5dfe0","water-open-ocean.webp"],
  "photo-freshwater-river":["Freshwater river","A lowland river seen above and below the surface, with plants and stones on its bed.","#e6e9e9","#d5dfe0","water-river.webp"],

@@ -24,7 +24,7 @@ format.onchange=()=>change(()=>{state.format=format.value},'Canvas format change
 const formatRow=el('div',{class:'boardGrid'});formatRow.append(field('Canvas format','boardFormat',format));
 boardPanel.append(formatRow,el('p',{class:'muted'},'Changing format scales existing artwork to fit.'));
 const bgTypes={grid:['Squared paper','White paper with a light square grid.','#fff','#dce3eb'],dots:['Dot grid','White paper with small evenly spaced grey dots.','#fff','#aeb6c4'],ruled:['Ruled paper','White paper with horizontal guide lines.','#fff','#c8d6e5'],chalk:['Dark board','A deep charcoal drawing board.','#242c34','#242c34']};
-const sceneList=document.querySelector('.scenes');
+const sceneList=document.querySelector('.scenes:not(#schoolMapChoices)');
 for(const [k,[name,desc,a,b]] of Object.entries(bgTypes)){
  scenes[k]=desc;sceneNames[k]=name;const btn=button('',()=>{change(()=>{state.scene=k;delete state.reference},'Board background changed.');if(k==='chalk'&&colour==='#253c42')setColour('#ffffff')});btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');
  const preview=el('i',{'aria-hidden':'true'});preview.style.background=k==='grid'?'repeating-linear-gradient(0deg,transparent 0 6px,#b6c4d2 6px 7px),repeating-linear-gradient(90deg,#fff 0 6px,#b6c4d2 6px 7px)':k==='dots'?'radial-gradient(circle,#9da9b7 1px,white 1.5px) 0 0/7px 7px':k==='ruled'?'repeating-linear-gradient(0deg,#fff 0 5px,#b6c4d2 5px 6px)':a;
