@@ -129,4 +129,46 @@ Save QR code as PNG|Stáhnout QR kód jako PNG|Завантажити QR-код 
 Could not add the QR code to the board.|QR kód se nepodařilo vložit na tabuli.|Не вдалося додати QR-код на дошку.|Impossible d’ajouter le code QR au tableau.|Der QR-Code konnte nicht zur Tafel hinzugefügt werden.|No se pudo añadir el código QR a la pizarra.
 Could not save the QR code.|QR kód se nepodařilo uložit.|Не вдалося зберегти QR-код.|Impossible d’enregistrer le code QR.|Der QR-Code konnte nicht gespeichert werden.|No se pudo guardar el código QR.
 The QR code is created on your device. Share only links you want others to open.|QR kód vzniká v tvém zařízení. Sdílej jen odkazy, které mají ostatní otevřít.|QR-код створюється на твоєму пристрої. Ділися лише посиланнями, які можуть відкрити інші.|Le code QR est créé sur ton appareil. Ne partage que les liens que tu veux rendre accessibles aux autres.|Der QR-Code wird auf deinem Gerät erstellt. Teile nur Links, die andere öffnen sollen.|El código QR se crea en tu dispositivo. Comparte solo enlaces que quieras que otras personas abran.
+Notation|Zápis|Запис формул|Notation|Formelschreibweise|Notación
+Notation symbols|Znaky pro zápis|Знаки для формул|Symboles de notation|Formelzeichen|Símbolos de notación
+Write an expression|Napiš výraz nebo vzorec|Напиши вираз або формулу|Écris une expression ou une formule|Schreib einen Ausdruck oder eine Formel|Escribe una expresión o una fórmula
+Type or tap symbols. For example: ½ + ¼ = ¾ or H₂O. Edit it later in Board tools.|Piš nebo klepni na znaky. Například ½ + ¼ = ¾ nebo H₂O. Zápis později upravíš v Nástrojích tabule.|Пиши або торкайся знаків. Наприклад: ½ + ¼ = ¾ або H₂O. Запис можна змінити в інструментах дошки.|Écris ou touche les symboles. Par exemple : ½ + ¼ = ¾ ou H₂O. Tu pourras modifier la notation dans les outils du tableau.|Tippe oder wähle Zeichen aus. Zum Beispiel: ½ + ¼ = ¾ oder H₂O. Du kannst den Ausdruck später in den Tafelwerkzeugen bearbeiten.|Escribe o pulsa los símbolos. Por ejemplo: ½ + ¼ = ¾ o H₂O. Puedes editarlo más tarde en las herramientas de la pizarra.
+Type or choose a symbol first.|Nejdřív něco napiš nebo vyber znak.|Спочатку напиши щось або вибери знак.|Écris ou choisis d’abord un symbole.|Schreib zuerst etwas oder wähle ein Zeichen.|Primero escribe algo o elige un símbolo.
+Add notation to board|Přidat zápis na tabuli|Додати запис на дошку|Ajouter la notation au tableau|Formel zur Tafel hinzufügen|Añadir notación a la pizarra
+Basic symbols|Základní znaky|Основні знаки|Symboles de base|Grundzeichen|Símbolos básicos
+More symbols|Další znaky|Інші знаки|Autres symboles|Weitere Zeichen|Más símbolos
+Plus|Plus|Плюс|Plus|Plus|Más
+Minus|Minus|Мінус|Moins|Minus|Menos
+Multiply|Krát|Помножити|Multiplié par|Mal|Por
+Divide|Děleno|Поділити|Divisé par|Geteilt durch|Dividido por
+Equals|Rovná se|Дорівнює|Égal à|Gleich|Igual a
+Less than|Menší než|Менше ніж|Inférieur à|Kleiner als|Menor que
+Greater than|Větší než|Більше ніж|Supérieur à|Größer als|Mayor que
+Not equal|Nerovná se|Не дорівнює|Différent de|Ungleich|Distinto de
+Approximately equal|Přibližně rovno|Приблизно дорівнює|Environ égal à|Ungefähr gleich|Aproximadamente igual a
+Less than or equal|Menší nebo rovno|Менше або дорівнює|Inférieur ou égal à|Kleiner oder gleich|Menor o igual que
+Greater than or equal|Větší nebo rovno|Більше або дорівнює|Supérieur ou égal à|Größer oder gleich|Mayor o igual que
+Square root|Druhá odmocnina|Квадратний корінь|Racine carrée|Quadratwurzel|Raíz cuadrada
+Plus or minus|Plus nebo minus|Плюс або мінус|Plus ou moins|Plus oder minus|Más o menos
+Right arrow|Šipka vpravo|Стрілка праворуч|Flèche vers la droite|Pfeil nach rechts|Flecha a la derecha
+Left arrow|Šipka vlevo|Стрілка ліворуч|Flèche vers la gauche|Pfeil nach links|Flecha a la izquierda
+Reversible reaction|Vratná reakce|Оборотна реакція|Réaction réversible|Umkehrbare Reaktion|Reacción reversible
+Delta|Delta|Дельта|Delta|Delta|Delta
+Degree|Stupeň|Градус|Degré|Grad|Grado
+Middle dot|Tečka uprostřed|Середня крапка|Point médian|Mittelpunkt|Punto medio
+Percent|Procento|Відсоток|Pourcentage|Prozent|Porcentaje
+Pi|Pí|Пі|Pi|Pi|Pi
+Fractions|Zlomky|Дроби|Fractions|Brüche|Fracciones
+One half|Jedna polovina|Одна друга|Un demi|Ein Halb|Un medio
+One quarter|Jedna čtvrtina|Одна четверта|Un quart|Ein Viertel|Un cuarto
+Three quarters|Tři čtvrtiny|Три четверті|Trois quarts|Drei Viertel|Tres cuartos
+One third|Jedna třetina|Одна третя|Un tiers|Ein Drittel|Un tercio
+Two thirds|Dvě třetiny|Дві треті|Deux tiers|Zwei Drittel|Dos tercios
+Fraction slash|Zlomkové lomítko|Дробова риска|Barre oblique de fraction|Bruchschrägstrich|Barra de fracción
+Superscripts|Horní indexy|Верхні індекси|Exposants|Hochgestellte Zeichen|Superíndices
+Subscripts|Dolní indexy|Нижні індекси|Indices|Tiefgestellte Zeichen|Subíndices
+Superscript {value}|Horní index {value}|Верхній індекс {value}|Exposant {value}|Hochgestellte {value}|Superíndice {value}
+Subscript {value}|Dolní index {value}|Нижній індекс {value}|Indice {value}|Tiefgestellte {value}|Subíndice {value}
+Chemistry lab|Chemická laboratoř|Хімічна лабораторія|Laboratoire de chimie|Chemielabor|Laboratorio de química
+A school chemistry lab with an empty workbench for arranging your equipment.|Školní chemická laboratoř s volným stolem pro tvé pomůcky.|Шкільна хімічна лабораторія з вільним столом для твого обладнання.|Un laboratoire scolaire avec une paillasse libre pour y placer ton matériel.|Ein Schulchemielabor mit freiem Arbeitstisch für deine Geräte.|Un laboratorio escolar con una mesa libre para colocar tu material.
 `;

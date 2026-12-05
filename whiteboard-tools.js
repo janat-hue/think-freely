@@ -43,6 +43,40 @@ const size=el('input',{id:'boardTextSize',type:'number',min:'14',max:'100',value
 const textColour=el('input',{id:'boardTextColour',type:'color',value:'#253c42'});
 const position=el('select',{id:'boardPosition'});for(const [v,t] of [['middle-center','Centre'],['top-left','Top left'],['top-center','Top centre'],['top-right','Top right'],['middle-left','Middle left'],['middle-right','Middle right'],['bottom-left','Bottom left'],['bottom-center','Bottom centre'],['bottom-right','Bottom right']])position.append(new Option(t,v));
 const group=el('div',{class:'boardGrid'});group.append(field('Text size','boardTextSize',size),field('Text colour','boardTextColour',textColour),field('Placement','boardPosition',position));
+
+function notationKeys(input, compact=false){
+ const wrap=el('div',{class:'notationKeys'});
+ const basic=[['+','Plus'],['−','Minus'],['×','Multiply'],['÷','Divide'],['=','Equals'],['<','Less than'],['>','Greater than']];
+ const more=[['≠','Not equal'],['≈','Approximately equal'],['≤','Less than or equal'],['≥','Greater than or equal'],['√','Square root'],['±','Plus or minus'],['→','Right arrow'],['←','Left arrow'],['⇌','Reversible reaction'],['Δ','Delta'],['°','Degree'],['·','Middle dot'],['%','Percent'],['π','Pi']];
+ function row(name,symbols,pattern){
+  const toolbar=el('div',{class:'notationRow',role:'group','aria-label':name});
+  for(const [symbol,label] of symbols){
+   const b=button(symbol,()=>{
+    const start=input.selectionStart,end=input.selectionEnd;
+    if(input.value.length-end+start+symbol.length>input.maxLength)return;
+    input.setRangeText(symbol,start,end,'end');
+    input.focus({preventScroll:true});
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+   });
+   if(pattern&&window.ThinkFreelyI18n)window.ThinkFreelyI18n.dynamic(b,pattern,{value:label},'aria-label');
+   else b.setAttribute('aria-label',label);
+   toolbar.append(b);
+  }
+  return toolbar;
+ }
+ const digits=s=>[...s].map((n,i)=>[n,String(i)]);
+ const moreDetails=el('details');moreDetails.append(el('summary',{},compact?'Notation symbols':'More symbols'));
+ if(compact)moreDetails.append(row('Basic symbols',basic));
+ else wrap.append(row('Basic symbols',basic));
+ const caption=name=>el('p',{class:'muted notationCaption'},name);
+ moreDetails.append(row('More symbols',more),
+  caption('Fractions'),row('Fractions',[['½','One half'],['¼','One quarter'],['¾','Three quarters'],['⅓','One third'],['⅔','Two thirds'],['⁄','Fraction slash']]),
+  caption('Superscripts'),row('Superscripts',digits('⁰¹²³⁴⁵⁶⁷⁸⁹'),'Superscript {value}'),
+  caption('Subscripts'),row('Subscripts',digits('₀₁₂₃₄₅₆₇₈₉'),'Subscript {value}'));
+ wrap.append(moreDetails);return wrap;
+}
+const notationStyle=el('style');notationStyle.textContent='.notationKeys{display:grid;gap:6px;min-width:0}.notationRow{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.notationRow button{min-width:44px;min-height:44px;padding:4px 8px;font-size:1.04em}.notationKeys .notationCaption{margin:10px 0 0;font-weight:600}.notationKeys details{margin:0;padding:5px 8px}.notationKeys summary{min-height:40px;padding-top:6px}.notationForm{display:grid;gap:8px}.notationForm p{margin:0;font-size:.92em}';document.head.append(notationStyle);
+
 const status=el('p',{class:'status',role:'status'});
 const t=(source,vars)=>window.ThinkFreelyI18n?.t(source,vars)??source.replace(/\{(\w+)\}/g,(m,key)=>vars?.[key]??m);
 const itemLabel=(item,fallback='Picture')=>{
@@ -88,6 +122,7 @@ boardPanel.append(el('h3',{},'Text and pictures'),field('Text to add','boardText
 const editor=el('section',{class:'content',hidden:'','aria-label':'Edit board items'}),select=el('select',{id:'boardItemSelect'}),edit=el('textarea',{id:'boardEditText',rows:'2',maxlength:'2000'}),editField=field('Edit text','boardEditText',edit),scale=el('input',{type:'number',id:'boardItemSize',min:'14',max:'900',step:'2'}),xInput=el('input',{type:'number',id:'boardX',min:'0',max:'100',step:'1'}),yInput=el('input',{type:'number',id:'boardY',min:'0',max:'100',step:'1'}),desc=el('input',{id:'boardImageDescription',type:'text',maxlength:'300'}),descField=field('Picture description (optional)','boardImageDescription',desc),editColour=el('input',{type:'color',id:'boardEditColour'}),colourField=field('Text colour','boardEditColour',editColour);
 const paper=el('input',{id:'boardPaperLayer',type:'checkbox'}),paperField=el('label',{class:'check'});paperField.append(paper,document.createTextNode(' Draw over this picture (worksheet)'));
 const edits=el('div',{class:'boardGrid'});edits.append(field('Size','boardItemSize',scale),field('Horizontal position (%)','boardX',xInput),field('Vertical position (%)','boardY',yInput),colourField);
+const editNotation=notationKeys(edit,true);editField.append(editNotation);
 function isText(it){return it.type==='text'||it.type==='note'}
 function selectedItem(){return items()[selected]}
 function syncEditor(){const a=items();editor.hidden=!a.length;if(!a.length){selected=-1;return}selected=clamp(selected,0,a.length-1);syncItemNames();select.value=String(selected);const it=selectedItem();scale.closest('.field').hidden=it.type==='ink-group';editField.hidden=colourField.hidden=!isText(it);descField.hidden=paperField.hidden=it.type!=='image';paper.checked=it.layer==='paper';edit.value=isText(it)?it.text:'';desc.value=it.description||'';scale.min=isText(it)?'14':'30';scale.max=isText(it)?'100':'900';scale.value=isText(it)?it.size:it.width;xInput.value=Math.round(it.x/W*100);yInput.value=Math.round(it.y/H*100);editColour.value=it.color||'#253c42'}
@@ -247,7 +282,7 @@ const moveSetMode=setMode;setMode=function(m){moveSetMode(m);$('stage').dataset.
 $('textOnly').addEventListener('change',syncSelection);
 $('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}});
 window.ThinkFreelyBoard=Object.freeze({
- add:addItem,items,bounds,label:itemLabel,redraw:()=>draw(),image:addLocalImage,eraseAt,
+ add:addItem,notationKeys,items,bounds,label:itemLabel,redraw:()=>draw(),image:addLocalImage,eraseAt,
  activeItem:()=>active?.kind==='board'?items()[active.i]:null,
  clearSelection:()=>{active=null;syncSelection()},
  select:(i,focus=true)=>{selectTarget({kind:'board',i});setMode('boardMove');if(focus)canvas.focus({preventScroll:true})},

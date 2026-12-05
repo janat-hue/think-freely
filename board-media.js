@@ -36,6 +36,21 @@ const say=(key,vars)=>message(msg,key,vars);
 function report(e,key='This item could not be opened.'){say(e instanceof MediaInputError?e.message:key)}
 function center(type,more){const [x,y]=board.position();return {type,x,y,...more}}
 entry('Picture / photo','mediaPicture',d=>{d.append(E('p',{},'Choose a PNG, JPEG or WebP picture from your device.'),B('Choose picture',()=>$('boardPanel').querySelector('input[type=file]').click()))});
+
+entry('Notation','mediaNotation',d=>{
+ const input=E('textarea',{id:'notationInput',rows:'2',maxlength:'2000',spellcheck:'false',autocapitalize:'none','aria-describedby':'notationHelp'});
+ const add=B('Add notation to board',()=>{
+  const text=input.value.trim();
+  if(!text){say('Type or choose a symbol first.');input.focus();return}
+  panel.hidden=true;toggle.setAttribute('aria-expanded','false');
+  board.add(center('text',{text,size:38,color:colour}));
+  input.value='';say('');
+ });add.id='addNotation';add.classList.add('primary');
+ d.classList.add('notationForm');
+ d.append(F('Write an expression','notationInput',input),
+  E('p',{class:'muted',id:'notationHelp'},'Type or tap symbols. For example: ½ + ¼ = ¾ or H₂O. Edit it later in Board tools.'),
+  board.notationKeys(input),add);
+});
 entry('Image link','mediaImageLink',d=>{
  const input=E('input',{id:'imageLink',type:'url',placeholder:'https://…',autocomplete:'off'}),add=B('Add linked image',async()=>{
   let timeout;add.disabled=true;const abort=new AbortController();

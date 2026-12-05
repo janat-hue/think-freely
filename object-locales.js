@@ -638,6 +638,27 @@ photo-services-pool|Plavecký bazén|Басейн|Piscine municipale|Hallenbad|P
 photo-services-recycling|Sběrné místo|Пункт приймання вторсировини|Point de recyclage|Recyclingstation|Punto de reciclaje
 photo-services-petrol-station|Čerpací stanice|Заправна станція|Station-service|Tankstelle|Gasolinera
 photo-services-cafe|Kavárna|Кав’ярня|Café|Café|Cafetería
+@Lab equipment|Laboratorní pomůcky|Лабораторне обладнання|Matériel de laboratoire|Laborgeräte|Material de laboratorio
+photo-lab-beaker|Kádinka|Хімічний стакан|Bécher|Becherglas|Vaso de precipitados
+photo-lab-flask|Erlenmeyerova baňka|Колба Ерленмеєра|Fiole Erlenmeyer|Erlenmeyerkolben|Matraz Erlenmeyer
+photo-lab-cylinder|Odměrný válec|Мірний циліндр|Éprouvette graduée|Messzylinder|Probeta graduada
+photo-lab-rack|Stojánek na zkumavky|Штатив для пробірок|Porte-éprouvettes|Reagenzglasständer|Gradilla para tubos de ensayo
+photo-lab-test-tube|Zkumavka|Пробірка|Tube à essai|Reagenzglas|Tubo de ensayo
+photo-lab-pipette|Kapací pipeta|Піпетка-крапельниця|Pipette compte-gouttes|Tropfpipette|Pipeta cuentagotas
+photo-lab-funnel|Nálevka|Лійка|Entonnoir|Trichter|Embudo
+photo-lab-stirring-rod|Skleněná tyčinka|Скляна паличка|Baguette en verre|Glasrührstab|Varilla de vidrio
+photo-lab-petri-dish|Petriho miska|Чашка Петрі|Boîte de Petri|Petrischale|Placa de Petri
+photo-lab-wash-bottle|Střička|Промивалка|Pissette|Spritzflasche|Frasco lavador
+photo-lab-balance|Laboratorní váhy|Лабораторні ваги|Balance de laboratoire|Laborwaage|Balanza de laboratorio
+photo-lab-goggles|Ochranné brýle|Захисні окуляри|Lunettes de protection|Schutzbrille|Gafas de protección
+photo-lab-gloves|Ochranné rukavice|Захисні рукавички|Gants de protection|Schutzhandschuhe|Guantes de protección
+photo-lab-coat|Laboratorní plášť|Лабораторний халат|Blouse de laboratoire|Laborkittel|Bata de laboratorio
+photo-lab-clamp|Držák na zkumavku|Тримач для пробірки|Pince à tube à essai|Reagenzglashalter|Pinza para tubo de ensayo
+photo-lab-stand|Laboratorní stojan|Лабораторний штатив|Support de laboratoire|Stativ|Soporte de laboratorio
+photo-lab-mortar|Třecí miska s tloučkem|Ступка з товкачиком|Mortier et pilon|Mörser mit Stößel|Mortero con mano
+photo-lab-evaporating-dish|Odpařovací miska|Випарювальна чашка|Capsule d’évaporation|Abdampfschale|Cápsula de evaporación
+photo-lab-tripod|Laboratorní trojnožka|Лабораторна тринога|Trépied de laboratoire|Labordreifuß|Trípode de laboratorio
+photo-lab-spatula|Laboratorní špachtle|Лабораторний шпатель|Spatule de laboratoire|Laborspatel|Espátula de laboratorio
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];

@@ -3,6 +3,7 @@
 'use strict';
 const base='assets/realistic/';
 const scenes={
+ "photo-chemistry-lab":["Chemistry lab","A school chemistry lab with an empty workbench for arranging your equipment.","#e8e9e9","#cbd3d2","chemistry-lab-bg.webp"],
  "photo-kitchen":["Kitchen (realistic)", "A kitchen with a fridge, a dishwasher, a sink and room to arrange things.", "#ece8df", "#c4b197", "kitchen-bg.webp"],
  "photo-garden":["Garden (realistic)", "A garden with flower beds, trees and an open lawn.", "#d7e5cd", "#788d56", "garden-bg.webp"],
  "photo-winter-scene":["Winter landscape (realistic)", "A snowy landscape with trees and open space in the foreground.", "#dce6f1", "#eff4f9", "winter-scene-bg.webp"],
