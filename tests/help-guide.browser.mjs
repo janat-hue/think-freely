@@ -14,6 +14,14 @@ const words={
  de:['So funktioniert Think Freely','historische Rekonstruktionen','vor einer Bäckerei','Quelle aus der Zeit','Stromkreis','Frosch'],
  es:['Cómo usar Think Freely','reconstrucciones históricas','delante de una panadería','fuente de la época','circuito eléctrico','rana'],
 };
+const subjects={
+ en:['Physics','Maths and geometry','Chemistry','Biology','Geography','History','Health and wellbeing'],
+ cs:['Fyzika','Matematika a geometrie','Chemie','Přírodopis','Zeměpis','Dějepis','Výchova ke zdraví'],
+ uk:['Фізика','Математика й геометрія','Хімія','Біологія','Географія','Історія','Здоров’я і добробут'],
+ fr:['Physique','Mathématiques et géométrie','Chimie','Biologie','Géographie','Histoire','Santé et bien-être'],
+ de:['Physik','Mathematik und Geometrie','Chemie','Biologie','Geografie','Geschichte','Gesundheit und Wohlbefinden'],
+ es:['Física','Matemáticas y geometría','Química','Biología','Geografía','Historia','Salud y bienestar'],
+};
 const noteWords={
  en:['illustrated notes','voice comment','picture dictionary'],
  cs:['obrázkové poznámky','hlasový komentář','obrázkový slovníček'],
@@ -60,8 +68,15 @@ try{
   assert.ok((await text('next').textContent()).includes(dictionary),lang+' own dictionary');
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false,lang+' fits 320px');
   assert.equal(await id('story').inputValue(),'My own story.');
+  assert.deepEqual((await id('pupilIdeaList').locator('li strong').allTextContents()).map(x=>x.trim().slice(0,-1)),subjects[lang]);
+  assert.match(await id('pupilIdeaList').locator('li').nth(1).textContent(),/3 × 3.+2 × 4/);
+
  }
- assert.deepEqual(errors,[]);
  assert.equal(await p.evaluate(()=>JSON.stringify(state)),original);
+ const direct=new URL(url.href);direct.hash='pupil-ideas';
+ await p.goto(direct.href);
+ assert.equal(await id('pupil-ideas').evaluate(e=>e.open),true);
+ assert.equal(await id('first-lesson').evaluate(e=>e.open),true);
+ assert.deepEqual(errors,[]);
  console.log('PASS short board guide and pupil, teacher, parent/carer notes in six languages, mobile fit and no artwork changes');
 }finally{await browser.close();}

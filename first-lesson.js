@@ -80,6 +80,62 @@ const text={
   "Volver a la pizarra"
 ]
 };
+const pupilIdeas={
+en:[
+ ['Physics','Draw a battery, a bulb and a switch. Make two versions: one with the switch open and one with it closed. In which drawing could the bulb light up? Show why.'],
+ ['Maths and geometry','On a square grid, draw a 3 × 3 square and a 2 × 4 rectangle. Compare their perimeters and areas. Mark how you worked each one out.'],
+ ['Chemistry','Draw an ice cube and a glass of water. Add a third box for water vapour, which you cannot see. Label the three states. What changes and what stays the same?'],
+ ['Biology','Sketch a mountain stream and a pond side by side. Add a trout and a carp. Where would you put each fish? Draw or label a clue that helped you decide.'],
+ ['Geography','Sketch a river from its source to a reservoir. Use arrows to show which way the water flows. Where might a smaller stream join it?'],
+ ['History','Open the street from around 1900. Circle two details you can see. Choose one detail you would check in a photograph from the time. What would you look for?'],
+ ['Health and wellbeing','Draw an imaginary pupil’s afternoon. Make room for one thing they need to do and one thing that helps them rest. Why did you put them in that order?']
+],
+cs:[
+ ['Fyzika','Nakresli baterii, žárovku a vypínač. Udělej dvě verze obvodu: s rozpojeným a se sepnutým vypínačem. Ve které může žárovka svítit? Ukaž proč.'],
+ ['Matematika a geometrie','Na čtvercovou síť nakresli čtverec 3 × 3 a obdélník 2 × 4. Porovnej jejich obvody a obsahy. V obrázku vyznač, jak jsi je zjistil/a.'],
+ ['Chemie','Nakresli kostku ledu a sklenici vody. Přidej třetí políčko pro vodní páru, která není vidět. Pojmenuj tři skupenství. Co se mění a co zůstává stejné?'],
+ ['Přírodopis','Načrtni vedle sebe horský potok a rybník. Přidej pstruha a kapra. Kam bys dal/a každou rybu? Nakresli nebo popiš, co ti při rozhodování pomohlo.'],
+ ['Zeměpis','Načrtni řeku od pramene k vodní nádrži. Šipkami ukaž směr proudění. Kde by se do řeky mohl vlévat menší potok?'],
+ ['Dějepis','Otevři scénu Ulice kolem roku 1900. Zakroužkuj dva detaily. Jeden si vyber k ověření na dobové fotce. Co bys na ní hledal/a?'],
+ ['Výchova ke zdraví','Nakresli odpoledne vymyšlené postavy. Najdi místo pro jednu povinnost a jednu věc, při které si odpočine. Proč jsi zvolil/a právě tohle pořadí?']
+],
+uk:[
+ ['Фізика','Намалюй батарейку, лампочку й вимикач. Зроби два варіанти кола: з розімкненим і замкненим вимикачем. У якому лампочка може світитися? Покажи чому.'],
+ ['Математика й геометрія','На сітці намалюй квадрат 3 × 3 і прямокутник 2 × 4. Порівняй їхні периметри й площі. Познач на малюнку, як ти їх визначив чи визначила.'],
+ ['Хімія','Намалюй кубик льоду й склянку води. Додай третє поле для водяної пари, якої не видно. Назви три стани. Що змінюється, а що залишається тим самим?'],
+ ['Біологія','Намалюй поруч гірський струмок і ставок. Додай форель і коропа. Де місце кожної риби? Намалюй або підпиши підказку, яка допомогла вирішити.'],
+ ['Географія','Намалюй річку від джерела до водосховища. Стрілками покажи, куди тече вода. Де в річку міг би впадати менший струмок?'],
+ ['Історія','Відкрий сцену вулиці приблизно 1900 року. Обведи дві деталі. Обери одну, щоб перевірити її за фотографією того часу. Що ти шукатимеш?'],
+ ['Здоров’я і добробут','Намалюй другу половину дня вигаданого героя. Знайди місце для однієї справи, яку треба зробити, і одного заняття для відпочинку. Чому саме в такому порядку?']
+],
+fr:[
+ ['Physique','Dessine une pile, une ampoule et un interrupteur. Fais deux versions du circuit : interrupteur ouvert puis fermé. Dans quel dessin l’ampoule pourrait-elle s’allumer ? Montre pourquoi.'],
+ ['Mathématiques et géométrie','Sur un quadrillage, dessine un carré de 3 × 3 et un rectangle de 2 × 4. Compare leurs périmètres et leurs aires. Indique sur ton dessin comment tu les as trouvés.'],
+ ['Chimie','Dessine un glaçon et un verre d’eau. Ajoute une case pour la vapeur d’eau, qui est invisible. Nomme les trois états. Qu’est-ce qui change ? Qu’est-ce qui reste identique ?'],
+ ['Biologie','Dessine côte à côte un torrent de montagne et un étang. Ajoute une truite et une carpe. Où mettrais-tu chaque poisson ? Dessine ou note un indice qui t’a aidé à choisir.'],
+ ['Géographie','Dessine une rivière de sa source à une retenue d’eau. Indique avec des flèches dans quel sens l’eau coule. Où un ruisseau pourrait-il rejoindre la rivière ?'],
+ ['Histoire','Ouvre la scène d’une rue vers 1900. Entoure deux détails. Choisis-en un à vérifier sur une photo de l’époque. Qu’y chercherais-tu ?'],
+ ['Santé et bien-être','Dessine l’après-midi d’un personnage inventé. Prévois une chose qu’il doit faire et une autre qui l’aide à se reposer. Pourquoi dans cet ordre ?']
+],
+de:[
+ ['Physik','Zeichne eine Batterie, eine Glühlampe und einen Schalter. Zeichne zwei Stromkreise: einen mit offenem und einen mit geschlossenem Schalter. In welcher Zeichnung könnte die Lampe leuchten? Zeig, warum.'],
+ ['Mathematik und Geometrie','Zeichne auf einem Kästchenraster ein Quadrat mit 3 × 3 und ein Rechteck mit 2 × 4 Kästchen. Vergleiche Umfang und Flächeninhalt. Markiere, wie du beides herausgefunden hast.'],
+ ['Chemie','Zeichne einen Eiswürfel und ein Glas Wasser. Lass ein drittes Feld für unsichtbaren Wasserdampf frei. Benenne die drei Aggregatzustände. Was ändert sich, was bleibt gleich?'],
+ ['Biologie','Skizziere einen Bergbach und einen Teich nebeneinander. Füge eine Forelle und einen Karpfen hinzu. Welcher Fisch passt wohin? Zeichne oder beschrifte einen Hinweis, der dir beim Entscheiden geholfen hat.'],
+ ['Geografie','Skizziere einen Fluss von der Quelle bis zum Stausee. Zeige mit Pfeilen, in welche Richtung das Wasser fließt. Wo könnte ein kleiner Bach in den Fluss münden?'],
+ ['Geschichte','Öffne die Straßenszene um 1900. Kreise zwei Details ein. Wähle eines aus, das du auf einem Foto aus jener Zeit prüfen würdest. Wonach würdest du suchen?'],
+ ['Gesundheit und Wohlbefinden','Zeichne den Nachmittag einer erfundenen Figur. Plane eine Aufgabe ein, die sie erledigen muss, und etwas, das ihr beim Ausruhen hilft. Warum in dieser Reihenfolge?']
+],
+es:[
+ ['Física','Dibuja una pila, una bombilla y un interruptor. Haz dos versiones del circuito: una con el interruptor abierto y otra con el interruptor cerrado. ¿En cuál podría encenderse la bombilla? Muestra por qué.'],
+ ['Matemáticas y geometría','En una cuadrícula, dibuja un cuadrado de 3 × 3 y un rectángulo de 2 × 4. Compara sus perímetros y áreas. Marca en el dibujo cómo los has calculado.'],
+ ['Química','Dibuja un cubito de hielo y un vaso de agua. Añade un tercer recuadro para el vapor de agua, que no se ve. Nombra los tres estados. ¿Qué cambia y qué sigue igual?'],
+ ['Biología','Dibuja un arroyo de montaña y un estanque uno al lado del otro. Añade una trucha y una carpa. ¿Dónde pondrías cada pez? Dibuja o anota una pista que te haya ayudado a decidir.'],
+ ['Geografía','Dibuja un río desde su nacimiento hasta un embalse. Usa flechas para señalar hacia dónde corre el agua. ¿Dónde podría desembocar en el río un arroyo más pequeño?'],
+ ['Historia','Abre la escena de una calle hacia 1900. Rodea dos detalles. Elige uno para comprobarlo en una foto de la época. ¿Qué buscarías?'],
+ ['Salud y bienestar','Dibuja la tarde de un personaje imaginario. Incluye una tarea que tiene que hacer y algo que le ayude a descansar. ¿Por qué lo has colocado en ese orden?']
+]
+};
 const keys='toggle title subtitle purpose buildTitle build writeTitle write example noticeTitle notice shareTitle share parentsTitle parents teachersTitle teachers nextTitle next back'.split(' ');
 const root=document.getElementById('first-lesson');
 const nodes=new Map([...root.querySelectorAll('[data-lesson]')].map(el=>[el.dataset.lesson,el]));
@@ -88,6 +144,13 @@ const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje 
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
+ const ideas=(pupilIdeas[lang]||pupilIdeas.en).map(([name,instruction])=>{
+  const item=document.createElement('li'),label=document.createElement('strong');
+  label.textContent=name+'. ';
+  item.append(label,document.createTextNode(instruction));
+  return item;
+ });
+ document.getElementById('pupilIdeaList').replaceChildren(...ideas);
  const translate=window.ThinkFreelyI18n.t;
  document.getElementById('lessonDigitalHeading').textContent=translate("Digital culture and hygiene");
  document.getElementById('lessonDigitalWarning').textContent=translate("Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.");
@@ -107,9 +170,12 @@ nodes.get('back').addEventListener('click',()=>{
  document.getElementById('createToggle').focus();
 });
 function openLinkedLesson(){
- if(location.hash!=='#first-lesson')return;
+ const isIdeas=location.hash==='#pupil-ideas';
+ if(!isIdeas&&location.hash!=='#first-lesson')return;
  root.open=true;
- requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
+ const target=isIdeas?document.getElementById('pupil-ideas'):root;
+ target.open=true;
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 window.addEventListener('hashchange',openLinkedLesson);
 localize();

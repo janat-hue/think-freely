@@ -16,7 +16,7 @@
 .firstLesson article h2{margin:.65rem 0 .25rem}
 .firstLessonSubtitle{font-weight:700;margin:.15rem 0 .6rem}
 .firstLesson li+li{margin-block-start:.55rem}
-.firstLesson ol{padding-inline-start:1.55em}
+.firstLesson ol,.firstLessonIdeas{padding-inline-start:1.55em}#pupil-ideas{scroll-margin-block-start:12px}
 .firstLessonExample{display:block;margin-block-start:.24rem;color:var(--sub)}
 .firstLesson article details{border-top:1px solid var(--line)}
 .firstLesson article details summary{padding-inline-start:.3rem}
@@ -65,7 +65,7 @@
     <input id="winterCopyFallback" type="url" readonly hidden aria-label="Example link">
    </div>
   </details>
-  <details><summary data-lesson="nextTitle"></summary><p data-lesson="next"></p></details>
+  <details id="pupil-ideas"><summary data-lesson="nextTitle"></summary><p data-lesson="next"></p><ul class="firstLessonIdeas" id="pupilIdeaList"></ul></details>
   <button type="button" class="firstLessonBack" data-lesson="back"></button>
  </article>
 </details>
@@ -166,4 +166,4 @@ $('projectFile').onchange=async e=>{
  finally{button.disabled=false}
 };
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('story-open')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});update();$('runtime').textContent='Interactive tools ready.';
-</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=waters-1"></script><script src="practice-languages.js?v=es-1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=waters-1"></script><script src="realistic-library.js?v=waters-1"></script><script src="creative-tools.js?v=starter-pictures-2"></script><script src="whiteboard-tools.js?v=guide-2"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=es-1"></script><script src="first-lesson.js?v=digi-1"></script><script src="starter-pictures.js?v=2"></script></body></html>
+</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=waters-1"></script><script src="practice-languages.js?v=es-1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=waters-1"></script><script src="realistic-library.js?v=waters-1"></script><script src="creative-tools.js?v=starter-pictures-2"></script><script src="whiteboard-tools.js?v=guide-2"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=es-1"></script><script src="first-lesson.js?v=pupil-ideas-1"></script><script src="starter-pictures.js?v=2"></script></body></html>
