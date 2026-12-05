@@ -834,6 +834,40 @@ photo-sea-crab|Krab|Краб|Crabe|Krabbe|Cangrejo
 photo-sea-lobster|Humr|Омар|Homard|Hummer|Bogavante
 photo-sea-jellyfish|Medúza|Медуза|Méduse|Qualle|Medusa
 photo-sea-starfish|Hvězdice|Морська зірка|Étoile de mer|Seestern|Estrella de mar
+@Cells, viruses & genetics|Buňky, viry a genetika|Клітини, віруси й генетика|Cellules, virus et génétique|Zellen, Viren und Genetik|Células, virus y genética
+photo-cell-human|Lidská buňka (eukaryotická)|Клітина людини (еукаріотична)|Cellule humaine (eucaryote)|Menschliche Zelle (eukaryotisch)|Célula humana (eucariota)
+photo-cell-plant|Rostlinná buňka (eukaryotická)|Рослинна клітина (еукаріотична)|Cellule végétale (eucaryote)|Pflanzenzelle (eukaryotisch)|Célula vegetal (eucariota)
+photo-cell-bacterium|Bakteriální buňka (prokaryotická)|Бактеріальна клітина (прокаріотична)|Cellule bactérienne (procaryote)|Bakterienzelle (prokaryotisch)|Célula bacteriana (procariota)
+photo-cell-virus|Obalený virus (schéma)|Вірус з оболонкою (схема)|Virus enveloppé (schéma)|Behülltes Virus (Schema)|Virus con envoltura (esquema)
+photo-cell-phage|Bakteriofág (virus bakterií)|Бактеріофаг (вірус бактерій)|Bactériophage (virus de bactéries)|Bakteriophage (Virus von Bakterien)|Bacteriófago (virus de bacterias)
+photo-cell-dna|DNA (dvojitá šroubovice)|ДНК (подвійна спіраль)|ADN (double hélice)|DNA (Doppelhelix)|ADN (doble hélice)
+photo-cell-rna|RNA (příklad jednoho vlákna)|РНК (приклад одного ланцюга)|ARN (exemple simple brin)|RNA (einzelsträngiges Beispiel)|ARN (ejemplo de cadena sencilla)
+photo-cell-nucleus|Buněčné jádro|Клітинне ядро|Noyau cellulaire|Zellkern|Núcleo celular
+photo-cell-mito|Mitochondrie|Мітохондрія|Mitochondrie|Mitochondrium|Mitocondria
+photo-cell-chloro|Chloroplast|Хлоропласт|Chloroplaste|Chloroplast|Cloroplasto
+photo-cell-ribosome|Ribozom|Рибосома|Ribosome|Ribosom|Ribosoma
+photo-cell-membrane|Buněčná membrána (detail)|Клітинна мембрана (деталь)|Membrane cellulaire (détail)|Zellmembran (Ausschnitt)|Membrana celular (detalle)
+@Human body|Lidské tělo|Тіло людини|Corps humain|Menschlicher Körper|Cuerpo humano
+photo-anatomy-body|Lidské tělo (zepředu)|Тіло людини (вигляд спереду)|Corps humain (vue de face)|Menschlicher Körper (Vorderansicht)|Cuerpo humano (vista frontal)
+photo-anatomy-skeleton|Lidská kostra (schéma)|Скелет людини (схема)|Squelette humain (schéma)|Menschliches Skelett (Schema)|Esqueleto humano (esquema)
+photo-anatomy-skull|Lidská lebka (zepředu)|Череп людини (вигляд спереду)|Crâne humain (vue de face)|Menschlicher Schädel (Vorderansicht)|Cráneo humano (vista frontal)
+photo-anatomy-heart|Srdce|Серце|Cœur|Herz|Corazón
+photo-anatomy-lungs|Plíce|Легені|Poumons|Lunge|Pulmones
+photo-anatomy-brain|Mozek|Мозок|Cerveau|Gehirn|Cerebro
+photo-anatomy-stomach|Žaludek|Шлунок|Estomac|Magen|Estómago
+photo-anatomy-intestines|Střeva|Кишківник|Intestins|Darm|Intestinos
+photo-anatomy-liver|Játra|Печінка|Foie|Leber|Hígado
+photo-anatomy-kidneys|Ledviny|Нирки|Reins|Nieren|Riñones
+photo-anatomy-eye|Oko|Око|Œil|Auge|Ojo
+photo-anatomy-ear|Ušní boltec|Вушна раковина|Pavillon de l’oreille|Ohrmuschel|Pabellón auricular
+photo-anatomy-hand-bones|Kosti ruky|Кістки кисті|Os de la main|Handknochen|Huesos de la mano
+photo-anatomy-spine|Páteř|Хребет|Colonne vertébrale|Wirbelsäule|Columna vertebral
+photo-anatomy-ribcage|Hrudní koš|Грудна клітка|Cage thoracique|Brustkorb|Caja torácica
+photo-anatomy-pelvis|Pánev|Таз|Bassin|Becken|Pelvis
+photo-anatomy-femur|Stehenní kost|Стегнова кістка|Fémur|Oberschenkelknochen|Fémur
+photo-anatomy-tooth|Zub|Зуб|Dent|Zahn|Diente
+photo-anatomy-tongue|Jazyk|Язик|Langue|Zunge|Lengua
+photo-anatomy-muscle|Kosterní sval (schéma)|Скелетний м’яз (схема)|Muscle squelettique (schéma)|Skelettmuskel (Schema)|Músculo esquelético (esquema)
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];

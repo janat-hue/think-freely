@@ -81,7 +81,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Jobs','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical objects","Nature & ecosystems","Freshwater fish","Marine animals","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Jobs','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical objects","Nature & ecosystems","Cells, viruses & genetics","Human body","Freshwater fish","Marine animals","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -92,12 +92,68 @@ const objectLabel=kind=>catalogueLabel(kind,om[kind]?.[1]||kind.replaceAll('-','
 artworkObjectName=objectLabel;
 const groupLabel=cat=>catalogueLabel('@'+cat,cat);
 const message=(en,cs,uk,fr,de,es)=>({cs,uk,fr,de,es})[uiLocale()]||en;
+const cellGroup='Cells, viruses & genetics';
+const cellComparison=E('details',{id:'cellComparison','data-ui-preserve':'',hidden:''});
+const cellComparisonTitle=E('summary');
+const cellComparisonText=E('p');
+const cellComparisonAdd=B('',()=>{
+ change(()=>state.objects.push(
+  {kind:'photo-cell-human',x:170,y:365,scale:1,position:'middle-left'},
+  {kind:'photo-cell-bacterium',x:480,y:365,scale:1,position:'middle-center'},
+  {kind:'photo-cell-virus',x:790,y:365,scale:1,position:'middle-right'}
+ ),'Scene elements added. Undo restores your previous canvas.');
+});
+cellComparisonAdd.id='addCellComparison';
+cellComparisonAdd.type='button';
+cellComparison.append(cellComparisonTitle,cellComparisonText,cellComparisonAdd);
+field.insertBefore(cellComparison,galleryDetails);
+const openStax=E('details',{id:'biologySources','data-ui-preserve':'',hidden:''});
+const openStaxSummary=E('summary');
+const openStaxLinks=E('ul');
+openStax.append(openStaxSummary,openStaxLinks);
+field.insertBefore(openStax,galleryDetails);
+const bioResources={
+ [cellGroup]:[
+  ['https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells',['Prokaryotic cells','Prokaryotické buňky','Прокаріотичні клітини','Cellules procaryotes','Prokaryotische Zellen','Células procariotas']],
+  ['https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells',['Eukaryotic cells','Eukaryotické buňky','Еукаріотичні клітини','Cellules eucaryotes','Eukaryotische Zellen','Células eucariotas']],
+  ['https://openstax.org/books/biology-2e/pages/21-chapter-summary',['Viruses','Viry','Віруси','Virus','Viren','Virus']]
+ ],
+ 'Human body':[
+  ['https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system',['Skeleton','Kostra','Скелет','Squelette','Skelett','Esqueleto']],
+  ['https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull',['Skull','Lebka','Череп','Crâne','Schädel','Cráneo']],
+  ['https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body',['Human body and organ systems','Lidské tělo a orgánové soustavy','Тіло людини й системи органів','Corps humain et systèmes d’organes','Menschlicher Körper und Organsysteme','Cuerpo humano y sistemas de órganos']]
+ ]
+};
+function localizeBioSources(){
+ const refs=Object.hasOwn(bioResources,cat.value)?bioResources[cat.value]:null;
+ openStax.hidden=!refs;
+ if(!refs)return;
+ openStaxSummary.textContent=message('More diagrams at OpenStax (English)','Podrobnější obrázky na OpenStax (anglicky)','Докладніші ілюстрації OpenStax (англійською)','Schémas détaillés chez OpenStax (en anglais)','Genauere Abbildungen bei OpenStax (Englisch)','Más ilustraciones en OpenStax (en inglés)');
+ openStaxLinks.replaceChildren(...refs.map(([href,title])=>{
+  const li=E('li');li.append(E('a',{href,target:'_blank',rel:'noopener noreferrer'},message(...title)));return li;
+ }));
+}
+
+function localizeCellComparison(){
+ cellComparison.hidden=cat.value!==cellGroup;
+ if(cellComparison.hidden)return;
+ cellComparisonTitle.textContent=message('Compare a human cell, a bacterium and a virus','Porovnej lidskou buňku, bakterii a virus','Порівняй клітину людини, бактерію та вірус','Compare une cellule humaine, une bactérie et un virus','Vergleiche eine menschliche Zelle, ein Bakterium und ein Virus','Compara una célula humana, una bacteria y un virus');
+ cellComparisonAdd.textContent=message('Add all three to the board','Přidat všechny tři na tabuli','Додати всі три на дошку','Ajouter les trois au tableau','Alle drei zur Tafel hinzufügen','Añadir los tres a la pizarra');
+ cellComparisonText.textContent=message(
+  'A typical human cell has a nucleus. A bacterium is a cell without a nucleus. A virus is not a cell: it has genetic material (DNA or RNA) and a protein coat. A bacteriophage is a virus that infects bacteria. These diagrams are not to scale.',
+  'Typická lidská buňka má jádro. Bakterie je buňka bez jádra. Virus není buňka: obsahuje genetickou informaci (DNA nebo RNA) a bílkovinný obal. Bakteriofág je virus, který napadá bakterie. Schémata nejsou ve stejném měřítku.',
+  'Типова клітина людини має ядро. Бактерія — клітина без ядра. Вірус не є клітиною: він має генетичний матеріал (ДНК або РНК) і білкову оболонку. Бактеріофаг — вірус, який заражає бактерії. Схеми не в одному масштабі.',
+  'Une cellule humaine typique a un noyau. Une bactérie est une cellule sans noyau. Un virus n’est pas une cellule : il contient du matériel génétique (ADN ou ARN) et une coque protéique. Un bactériophage est un virus qui infecte les bactéries. Les schémas ne sont pas à la même échelle.',
+  'Eine typische menschliche Zelle hat einen Zellkern. Ein Bakterium ist eine Zelle ohne Zellkern. Ein Virus ist keine Zelle: Es enthält Erbmaterial (DNA oder RNA) und eine Proteinhülle. Ein Bakteriophage ist ein Virus, das Bakterien infiziert. Die Zeichnungen sind nicht maßstabsgetreu.',
+  'Una célula humana típica tiene núcleo. Una bacteria es una célula sin núcleo. Un virus no es una célula: contiene material genético (ADN o ARN) y una cubierta de proteínas. Un bacteriófago es un virus que infecta bacterias. Los esquemas no están a escala.');
+}
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
 function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value))}
 obj.addEventListener('change',syncGallery);
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
 function objectPreview(id,glyph){if(photo.has(id))return photo.preview(id);if(pond.has(id))return pond.preview(id);if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
 function populate(){
+ localizeCellComparison();localizeBioSources();
  photo.releasePreviews();
  const q=normaliseSearch(search.value.trim()),prev=obj.value,scroll=gallery.scrollTop;
  for(const o of cat.options){
@@ -625,4 +681,15 @@ window.ThinkFreelyStarterReference=async function(key){
 const reply=B('Continue with words or voice',()=>{panel('storyPanel');$('story').focus()});exchange.append(reply,E('p',{},'You can also talk in person or exchange a message. The other person does not need this app.'));
 $('sharePanel').insertBefore(exchange,$('sharePanel').querySelector('details'));
 update();
+function openCellGuide(){
+ const topic=location.hash==='#cell-basics'?cellGroup:location.hash==='#human-anatomy'?'Human body':'';
+ if(!topic)return;
+ cat.value=topic;search.value='';
+ populate();panel('createPanel');if(topic===cellGroup)cellComparison.open=true;
+ requestAnimationFrame(()=>cat.scrollIntoView({block:'nearest'}));
+}
+window.addEventListener('hashchange',openCellGuide);
+if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',openCellGuide,{once:true});
+else openCellGuide();
+
 })();

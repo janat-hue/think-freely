@@ -1,0 +1,22 @@
+.create-board-preview { display:none; }
+@media screen and (min-width:821px) {
+  .create-open #art { position:sticky; top:.5rem; align-self:start; }
+  body.create-open.drawerOpen #art:not(.pdf-present) #stage > canvas {
+    width:min(100%,calc(max(128px,100dvh - var(--create-board-chrome,145px) - 24px) * 4 / 3));
+  }
+}
+@media screen and (max-width:820px) {
+  html.create-browsing { scroll-padding-top:calc(var(--create-preview-height,100px) + 10px); }
+  .create-open .create-board-preview {
+    position:sticky; top:max(.2rem,env(safe-area-inset-top)); z-index:6;
+    display:flex; align-items:center; justify-content:space-between; gap:.45rem;
+    padding:.3rem .5rem; margin:.25rem 0 .45rem;
+    background:var(--paper); border:1px solid var(--line); border-radius:.6rem;
+    box-shadow:0 2px 6px #22243a22;
+  }
+  .create-board-preview canvas {
+    display:block; flex:none; width:min(35vw,144px,26dvh);
+    height:auto; border:1px solid var(--line); background:white; border-radius:.35rem;
+  }
+  .create-board-preview button { min-width:0; max-width:58%; padding-inline:.55rem; overflow-wrap:anywhere; }
+}

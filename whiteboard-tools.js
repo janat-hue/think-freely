@@ -219,7 +219,10 @@ const placementHelp=el('details',{class:'boardPlacementHelp'});placementHelp.app
 $('addObject').parentElement.after(placementHelp);
 $('addObject').onclick=()=>{
  change(()=>state.objects.push({kind:$('object').value,position:$('position').value}),'Object added. Drag it on the board.');
- selectTarget({kind:'object',i:state.objects.length-1});setMode('boardMove');canvas.scrollIntoView({block:'nearest'});canvas.focus({preventScroll:true});
+ selectTarget({kind:'object',i:state.objects.length-1});setMode('boardMove');
+ if(!document.body.classList.contains('create-open')){
+  canvas.scrollIntoView({block:'nearest'});canvas.focus({preventScroll:true});
+ }
 };
 $('moveObject').onclick=()=>{const it=state.objects[Number($('placedObject').value)];if(!it)return;change(()=>{it.position=$('position').value;delete it.x;delete it.y},'Object moved.');selectTarget({kind:'object',i:Number($('placedObject').value)});setMode('boardMove')};
 $('placedObject').addEventListener('change',()=>{selectTarget({kind:'object',i:Number($('placedObject').value)});setMode('boardMove')});
