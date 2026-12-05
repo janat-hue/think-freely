@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=fileURLToPath(new URL('../',import.meta.url));
+const base=process.env.TF_LIVE_URL||'https://think-freely-help.test/';
+const live=!!process.env.TF_LIVE_URL;
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox',...(live&&process.env.HTTPS_PROXY?['--proxy-server='+process.env.HTTPS_PROXY]:[])]});
+const words={
+ en:['How to use Think Freely','historical reconstructions','outside a bakery','source from the period','circuit','frog'],
+ cs:['Jak používat Think Freely','dobové rekonstrukce','před pekárnou','dobovým pramenem','elektrického obvodu','žábu'],
+ uk:['Як користуватися Think Freely','історичні реконструкції','біля пекарні','джерелом тієї доби','електричного кола','жабу'],
+ fr:['Comment utiliser Think Freely','reconstitutions historiques','devant une boulangerie','source d’époque','circuit électrique','grenouille'],
+ de:['So funktioniert Think Freely','historische Rekonstruktionen','vor einer Bäckerei','Quelle aus der Zeit','Stromkreis','Frosch'],
+ es:['Cómo usar Think Freely','reconstrucciones históricas','delante de una panadería','fuente de la época','circuito eléctrico','rana'],
+};
+try{
+ const ctx=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:320,height:780},ignoreHTTPSErrors:live});
+ if(!live)await ctx.route('**/*',route=>{
+  const u=new URL(route.request().url());if(u.origin!==new URL(base).origin)return route.abort();
+  return route.fulfill({path:root+(u.pathname==='/'?'index.html':u.pathname.slice(1))});
+ });
+ const p=await ctx.newPage(),id=n=>p.locator('#'+n);
+ p.setDefaultTimeout(9000);
+ const errors=[];p.on('pageerror',err=>errors.push(err.message));
+ const url=new URL(base);url.searchParams.set('lang','cs');if(live)url.searchParams.set('verify','guide-1');url.hash='first-lesson';
+ await p.goto(url.href);
+ await id('story').evaluate(e=>e.value='My own story.');
+ const original=await p.evaluate(()=>JSON.stringify(state));
+ const guide=p.locator('.boardHelp'),lesson=id('first-lesson');
+ const text=k=>lesson.locator('[data-lesson="'+k+'"]');
+ assert.equal(await lesson.evaluate(el=>el.open),true);
+ assert.equal(await guide.evaluate(el=>el.open),false);
+ for(const k of ['parentsTitle','teachersTitle','nextTitle']){
+  await text(k).scrollIntoViewIfNeeded();
+  await text(k).press('Enter');
+ }
+ await guide.locator('summary').scrollIntoViewIfNeeded();
+ await guide.locator('summary').tap();
+ for(const [lang,[heading,tools,parents,teachers,pupils,frog]] of Object.entries(words)){
+  await id('interfaceLanguage').selectOption(lang);
+  assert.equal(await guide.locator('summary').textContent(),heading);
+  const items=guide.locator('li');assert.equal(await items.count(),3);
+  assert.ok((await items.first().innerText()).includes(tools),lang+' uses guide words');
+  for(const [k,q] of [['parents',parents],['teachers',teachers],['next',pupils],['title',frog]]){
+   assert.ok(await text(k).isVisible(),lang+': '+k);
+   assert.ok((await text(k).textContent()).toLowerCase().includes(q.toLowerCase()),lang+': '+k);
+  }
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false,lang+' fits 320px');
+  assert.equal(await id('story').inputValue(),'My own story.');
+ }
+ assert.deepEqual(errors,[]);
+ assert.equal(await p.evaluate(()=>JSON.stringify(state)),original);
+ console.log('PASS short board guide and pupil, teacher, parent/carer notes in six languages, mobile fit and no artwork changes');
+}finally{await browser.close();}
