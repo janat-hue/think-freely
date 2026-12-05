@@ -136,6 +136,12 @@ es:[
  ['Salud y bienestar','Dibuja la tarde de un personaje imaginario. Incluye una tarea que tiene que hacer y algo que le ayude a descansar. ¿Por qué lo has colocado en ese orden?']
 ]
 };
+const ideaResources=[
+ {href:'https://openstax.org/books/physics/pages/19-2-series-circuits',text:{
+  en:'Circuit diagrams · OpenStax',cs:'Schémata obvodů · OpenStax (anglicky)',uk:'Схеми кіл · OpenStax (англійською)',fr:'Schémas de circuits · OpenStax (en anglais)',de:'Schaltbilder · OpenStax (Englisch)',es:'Esquemas de circuitos · OpenStax (en inglés)'}},
+ {href:'https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids',text:{
+  en:'Perimeter and area · OpenStax',cs:'Obvod a obsah · OpenStax (anglicky)',uk:'Периметр і площа · OpenStax (англійською)',fr:'Périmètre et aire · OpenStax (en anglais)',de:'Umfang und Flächeninhalt · OpenStax (Englisch)',es:'Perímetro y área · OpenStax (en inglés)'}}
+];
 const keys='toggle title subtitle purpose buildTitle build writeTitle write example noticeTitle notice shareTitle share parentsTitle parents teachersTitle teachers nextTitle next back'.split(' ');
 const root=document.getElementById('first-lesson');
 const nodes=new Map([...root.querySelectorAll('[data-lesson]')].map(el=>[el.dataset.lesson,el]));
@@ -144,10 +150,16 @@ const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje 
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
- const ideas=(pupilIdeas[lang]||pupilIdeas.en).map(([name,instruction])=>{
+ const ideas=(pupilIdeas[lang]||pupilIdeas.en).map(([name,instruction],i)=>{
   const item=document.createElement('li'),label=document.createElement('strong');
   label.textContent=name+'. ';
   item.append(label,document.createTextNode(instruction));
+  if(ideaResources[i]){
+   const {href,text}=ideaResources[i],wrap=document.createElement('div'),link=document.createElement('a');
+   link.className='ideaSource';link.href=href;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent=text[lang]||text.en;
+   wrap.append(link);item.append(wrap);
+  }
   return item;
  });
  document.getElementById('pupilIdeaList').replaceChildren(...ideas);

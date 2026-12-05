@@ -70,6 +70,12 @@ try{
   assert.equal(await id('story').inputValue(),'My own story.');
   assert.deepEqual((await id('pupilIdeaList').locator('li strong').allTextContents()).map(x=>x.trim().slice(0,-1)),subjects[lang]);
   assert.match(await id('pupilIdeaList').locator('li').nth(1).textContent(),/3 × 3.+2 × 4/);
+  const references=id('pupilIdeaList').getByRole('link');
+  assert.equal(await references.count(),2);
+  assert.match(await references.nth(0).getAttribute('href'),/openstax.org\/books\/physics\//);
+  assert.match(await references.nth(1).getAttribute('href'),/openstax.org\/books\/prealgebra-2e\//);
+  assert.equal(await references.nth(0).getAttribute('target'),'_blank');
+
 
  }
  assert.equal(await p.evaluate(()=>JSON.stringify(state)),original);
