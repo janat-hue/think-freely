@@ -12,7 +12,7 @@ const text={
 'Decide what to share.','You can save the picture without sending your recording. If your group has opened a Word cloud, you can contribute one word about the mood. The cloud gets the word, not your picture or voice.',
 "For parents and carers","Let your child build a scene, for example outside a bakery, and add a character. Ask: “What’s happening here?” or “What would change if this person arrived late?” Listen to their explanation rather than correcting the picture.",
 'For teachers',"Start with a question pupils can answer with a picture and a short explanation: “How can you tell it’s a right angle?” or “What does a frog need by the pond?” In history, compare a reconstruction with a source from the period. In pairs, one pupil builds and the other asks why.",
-"For pupils: what to try next","Build and draw a circuit, or plan a fictional character’s day. Add arrows, numbers or words to show what matters and explain why.",'Back to the board'],
+"For pupils: what to try next","Build and draw a circuit, or plan a fictional character’s day. Add arrows, numbers or words to show what matters and explain why. Or start a picture dictionary: add a new word next to a picture and record yourself using it in a sentence.",'Back to the board'],
  cs:[
 'Vyzkoušej si tabuli (10 minut)','Kam dáš žábu?','Poskládej svůj příběh a zeptej se: „Jak to vidíš ty?“',
 'Think Freely je tabule, na které můžeš ukázat, jak přemýšlíš. Obrázek ti může pomoct najít slova, změnit nápad nebo vyprávět příběh. Nejde o nejhezčí obrázek ani o jednu správnou odpověď.',
@@ -23,7 +23,7 @@ const text={
 'Vyber, co chceš sdílet.','Obrázek si můžeš uložit a nahrávku nikomu posílat nemusíš. Pokud někdo otevřel společný Mrak slov, můžeš přidat jedno slovo pro náladu svého příběhu. Do mraku se pošle jen to slovo, ne tvůj obrázek ani hlas.',
 "Pro rodiče a další pečující","Nechte dítě poskládat scénu, třeba před pekárnou, a přidat postavu. Zeptejte se: „Co se tu děje?“ nebo „Co by se změnilo, kdyby postava přišla pozdě?“ Poslechněte si jeho vysvětlení, místo abyste obrázek opravovali.",
 'Pro učitele',"Začněte otázkou, na kterou žáci odpoví obrázkem a krátkým vysvětlením: „Jak poznáš pravý úhel?“ nebo „Co potřebuje žába u rybníka?“ V dějepise porovnejte rekonstrukci s dobovým pramenem. Ve dvojici jeden žák tvoří, druhý se ptá na důvod.",
-"Pro žáky: co zkusit dál","Sestav nákres elektrického obvodu nebo vymysli den fiktivní postavy. Přidej šipky, čísla nebo slova, aby bylo jasné, co je důležité a proč.",'Zpět k tabuli'],
+"Pro žáky: co zkusit dál","Sestav nákres elektrického obvodu nebo vymysli den fiktivní postavy. Přidej šipky, čísla nebo slova, aby bylo jasné, co je důležité a proč. Nebo začni vlastní obrázkový slovníček: k obrázku připiš nové slovo a nahraj větu, ve které ho použiješ.",'Zpět k tabuli'],
  de:[
 'Probiere die Tafel aus (10 Minuten)','Wohin setzt du den Frosch?','Baue deine Geschichte und frag: „Wie siehst du das?“',
 'Auf der Tafel von Think Freely kannst du zeigen, wie du denkst. Ein Bild kann dir helfen, Worte zu finden, eine Idee zu ändern oder eine Geschichte zu erzählen. Es geht weder um das schönste Bild noch um eine einzige richtige Antwort.',
@@ -34,7 +34,7 @@ const text={
 'Entscheide, was du teilen möchtest.','Du kannst dein Bild speichern, ohne jemandem die Aufnahme zu schicken. Wenn deine Gruppe eine Wortwolke geöffnet hat, kannst du ein Wort zur Stimmung deiner Geschichte beitragen. Nur dieses Wort gelangt in die Wolke, nicht dein Bild oder deine Stimme.',
 "Für Eltern und Bezugspersonen","Lassen Sie Ihr Kind eine Szene gestalten, etwa vor einer Bäckerei, und eine Figur hinzufügen. Fragen Sie: „Was passiert hier?“ oder „Was wäre anders, wenn die Figur zu spät käme?“ Hören Sie sich lieber die Erklärung an, statt das Bild zu korrigieren.",
 'Für Lehrkräfte',"Beginnen Sie mit einer Frage, die sich mit einem Bild und einer kurzen Erklärung beantworten lässt: „Woran erkennst du einen rechten Winkel?“ oder „Was braucht ein Frosch am Teich?“ Vergleichen Sie im Geschichtsunterricht eine Rekonstruktion mit einer Quelle aus der Zeit. Zu zweit gestaltet ein Kind, das andere fragt nach dem Warum.",
-"Für Schülerinnen und Schüler: Was du als Nächstes ausprobieren kannst","Zeichne einen Stromkreis oder plane den Tag einer erfundenen Figur. Zeig mit Pfeilen, Zahlen oder Wörtern, worauf es ankommt und warum.",'Zurück zur Tafel'],
+"Für Schülerinnen und Schüler: Was du als Nächstes ausprobieren kannst","Zeichne einen Stromkreis oder plane den Tag einer erfundenen Figur. Zeig mit Pfeilen, Zahlen oder Wörtern, worauf es ankommt und warum. Oder beginne ein eigenes Bildwörterbuch: Schreib ein neues Wort neben ein Bild und nimm einen Satz mit dem Wort auf.",'Zurück zur Tafel'],
  fr:[
 'Essaie le tableau (10 minutes)','Où vas-tu mettre la grenouille ?','Compose ton histoire et demande : « Et toi, comment tu vois les choses ? »',
 'Think Freely est un tableau où tu peux montrer comment tu réfléchis. Une image peut t’aider à trouver les mots, à changer d’idée ou à raconter une histoire. Pas besoin de faire le plus beau dessin ni de trouver une seule bonne réponse.',
@@ -45,7 +45,7 @@ const text={
 'Choisis ce que tu veux partager.','Tu peux garder ton image sans envoyer ton enregistrement. Si ton groupe a ouvert un Nuage de mots, tu peux y ajouter un mot pour décrire l’ambiance. Seul ce mot est envoyé au nuage, pas ton image ni ta voix.',
 "Pour les parents et les proches","Laissez votre enfant composer une scène, par exemple devant une boulangerie, et y placer un personnage. Demandez : « Que se passe-t-il ici ? » ou « Qu’est-ce qui changerait si le personnage arrivait en retard ? » Écoutez son explication plutôt que de corriger l’image.",
 'Pour les enseignants',"Commencez par une question à laquelle les élèves peuvent répondre avec un dessin et une courte explication : « Comment reconnais-tu un angle droit ? » ou « De quoi une grenouille a-t-elle besoin près de l’étang ? » En histoire, comparez une reconstitution à une source d’époque. En binôme, un élève crée et l’autre demande pourquoi.",
-"Pour les élèves : à essayer ensuite","Compose le schéma d’un circuit électrique ou imagine la journée d’un personnage fictif. Ajoute des flèches, des nombres ou des mots pour montrer ce qui compte et pourquoi.",'Retour au tableau'],
+"Pour les élèves : à essayer ensuite","Compose le schéma d’un circuit électrique ou imagine la journée d’un personnage fictif. Ajoute des flèches, des nombres ou des mots pour montrer ce qui compte et pourquoi. Ou commence ton dictionnaire illustré : écris un mot nouveau à côté d’une image et enregistre une phrase où tu l’utilises.",'Retour au tableau'],
  uk:[
 'Спробуй дошку (10 хвилин)','Куди ти посадиш жабу?','Склади свою історію й запитай: «А як це бачиш ти?»',
 'На дошці Think Freely можна показати, як ти думаєш. Малюнок може допомогти знайти слова, змінити задум або розповісти історію. Тут не треба створювати найкращий малюнок чи шукати одну правильну відповідь.',
@@ -56,7 +56,7 @@ const text={
 'Обери, чим хочеш поділитися.','Можеш зберегти малюнок і нікому не надсилати запис. Якщо ваша група відкрила Хмару слів, можеш додати одне слово про настрій історії. До хмари потрапить тільки це слово, а не твій малюнок чи голос.',
 "Для батьків та опікунів","Нехай дитина складе сцену, наприклад біля пекарні, і додасть персонажа. Запитайте: «Що тут відбувається?» або «Що змінилося б, якби персонаж запізнився?» Послухайте пояснення дитини, замість того щоб виправляти малюнок.",
 'Для вчителів',"Почніть із запитання, на яке можна відповісти малюнком і коротким поясненням: «Як розпізнати прямий кут?» або «Що потрібно жабі біля ставка?» На уроці історії порівняйте реконструкцію з джерелом тієї доби. У парі одна дитина створює сцену, а інша запитує, чому саме так.",
-"Для учнів: що спробувати далі","Створи схему електричного кола або придумай день вигаданого персонажа. Додай стрілки, числа чи слова, щоб показати, що важливо й чому.",'Назад до дошки'],
+"Для учнів: що спробувати далі","Створи схему електричного кола або придумай день вигаданого персонажа. Додай стрілки, числа чи слова, щоб показати, що важливо й чому. Або почни власний ілюстрований словничок: підпиши зображення новим словом і запиши речення з ним.",'Назад до дошки'],
  es:[
   "Prueba la pizarra (10 minutos)",
   "¿Dónde pondrás la rana?",
@@ -76,7 +76,7 @@ const text={
   "Para docentes",
   "Empieza con una pregunta que pueda responderse con un dibujo y una explicación breve: «¿Cómo reconoces un ángulo recto?» o «¿Qué necesita una rana junto al estanque?». En historia, compara una reconstrucción con una fuente de la época. Por parejas, una persona crea y la otra pregunta por qué.",
   "Para el alumnado: qué puedes probar después",
-  "Dibuja un circuito eléctrico o imagina el día de un personaje ficticio. Añade flechas, números o palabras para mostrar qué importa y por qué.",
+  "Dibuja un circuito eléctrico o imagina el día de un personaje ficticio. Añade flechas, números o palabras para mostrar qué importa y por qué. O empieza tu diccionario ilustrado: escribe una palabra nueva junto a una imagen y graba una frase en la que la uses.",
   "Volver a la pizarra"
 ]
 };

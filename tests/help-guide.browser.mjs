@@ -14,6 +14,14 @@ const words={
  de:['So funktioniert Think Freely','historische Rekonstruktionen','vor einer Bäckerei','Quelle aus der Zeit','Stromkreis','Frosch'],
  es:['Cómo usar Think Freely','reconstrucciones históricas','delante de una panadería','fuente de la época','circuito eléctrico','rana'],
 };
+const noteWords={
+ en:['illustrated notes','voice comment','picture dictionary'],
+ cs:['obrázkové poznámky','hlasový komentář','obrázkový slovníček'],
+ uk:['нотатки з малюнками','голосовий коментар','ілюстрований словничок'],
+ fr:['notes en images','commentaire oral','dictionnaire illustré'],
+ de:['Notizen mit Bildern','gesprochenen Kommentar','Bildwörterbuch'],
+ es:['apuntes con dibujos','comentario de voz','diccionario ilustrado'],
+};
 try{
  const ctx=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:320,height:780},ignoreHTTPSErrors:live});
  if(!live)await ctx.route('**/*',route=>{
@@ -23,7 +31,7 @@ try{
  const p=await ctx.newPage(),id=n=>p.locator('#'+n);
  p.setDefaultTimeout(9000);
  const errors=[];p.on('pageerror',err=>errors.push(err.message));
- const url=new URL(base);url.searchParams.set('lang','cs');if(live)url.searchParams.set('verify','guide-1');url.hash='first-lesson';
+ const url=new URL(base);url.searchParams.set('lang','cs');if(live)url.searchParams.set('verify','guide-2');url.hash='first-lesson';
  await p.goto(url.href);
  await id('story').evaluate(e=>e.value='My own story.');
  const original=await p.evaluate(()=>JSON.stringify(state));
@@ -46,6 +54,10 @@ try{
    assert.ok(await text(k).isVisible(),lang+': '+k);
    assert.ok((await text(k).textContent()).toLowerCase().includes(q.toLowerCase()),lang+': '+k);
   }
+  const [note,voice,dictionary]=noteWords[lang];
+  assert.ok((await guide.innerText()).includes(note),lang+' illustrated notes');
+  assert.ok((await guide.innerText()).includes(voice),lang+' voice comment');
+  assert.ok((await text('next').textContent()).includes(dictionary),lang+' own dictionary');
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false,lang+' fits 320px');
   assert.equal(await id('story').inputValue(),'My own story.');
  }
