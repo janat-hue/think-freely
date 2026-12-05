@@ -768,6 +768,30 @@ photo-wellbeing-board-game|Desková hra|Настільна гра|Jeu de sociét
 photo-wellbeing-ear-defenders|Chrániče sluchu|Протишумні навушники|Casque antibruit|Gehörschutz|Orejeras antirruido
 photo-wellbeing-phone|Chytrý telefon|Смартфон|Smartphone|Smartphone|Teléfono inteligente
 photo-wellbeing-wheelchair|Mechanický vozík|Механічне крісло колісне|Fauteuil roulant manuel|Manueller Rollstuhl|Silla de ruedas manual
+@Jobs|Povolání|Професії|Métiers|Berufe|Profesiones
+photo-job-firefighter|Hasička|Пожежниця|Pompière|Feuerwehrfrau|Bombera
+photo-job-nurse|Zdravotní bratr|Медбрат|Infirmier|Krankenpfleger|Enfermero
+photo-job-doctor|Lékařka|Лікарка|Médecin|Ärztin|Médica
+photo-job-teacher|Učitel|Учитель|Professeur des écoles|Grundschullehrer|Maestro de primaria
+photo-job-railway-dispatcher|Výpravčí|Чергова по станції|Agente de circulation ferroviaire|Fahrdienstleiterin|Agente de circulación ferroviaria
+photo-job-baker|Pekař|Пекар|Boulanger|Bäcker|Panadero
+photo-job-chef|Kuchařka|Кухарка|Cuisinière|Köchin|Cocinera
+photo-job-postal-worker|Pošťák|Листоноша|Facteur|Postbote|Cartero
+photo-job-plumber|Instalatérka|Сантехнікиня|Plombière|Installateurin|Fontanera
+photo-job-librarian|Knihovnice|Бібліотекарка|Bibliothécaire|Bibliothekarin|Bibliotecaria
+photo-job-photographer|Fotografka|Фотографка|Photographe|Fotografin|Fotógrafa
+photo-job-gardener|Zahradník|Садівник|Jardinier|Gärtner|Jardinero
+photo-job-cycle-mechanic|Opravářka kol|Майстриня з ремонту велосипедів|Mécanicienne vélo|Fahrradmechanikerin|Mecánica de bicicletas
+photo-job-hairdresser|Kadeřník|Перукар|Coiffeur|Friseur|Peluquero
+photo-job-electrician|Elektrikářka|Електрикиня|Électricienne|Elektrikerin|Electricista
+photo-job-bus-driver|Řidič autobusu|Водій автобуса|Conducteur de bus|Busfahrer|Conductor de autobús
+photo-job-shop-assistant|Prodavačka|Продавчиня|Vendeuse|Verkäuferin|Dependienta
+photo-job-vet|Veterinář|Ветеринар|Vétérinaire|Tierarzt|Veterinario
+photo-job-builder|Stavební dělnice|Будівельниця|Ouvrière du bâtiment|Bauarbeiterin|Trabajadora de la construcción
+photo-job-musician|Hudebník|Музикант|Musicien|Musiker|Músico
+photo-job-auto-mechanic|Automechanik|Автомеханік|Mécanicien automobile|Automechaniker|Mecánico de coches
+photo-job-scientist|Vědec|Науковець|Scientifique|Wissenschaftler|Científico
+photo-job-hospital-nurse|Zdravotní sestra|Медсестра|Infirmière|Krankenpflegerin|Enfermera
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];

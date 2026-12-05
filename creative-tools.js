@@ -3,7 +3,7 @@
 'use strict';
 const E=(tag,attrs={},text='')=>{let n=document.createElement(tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;return n};
 const B=(text,fn)=>{let b=E('button',{type:'button'},text);b.onclick=fn;return b};
-const css=E('style');css.textContent='.extraPalette,.exchangeActions{display:flex;flex-wrap:wrap;gap:6px}.paletteMore{border:0;padding:0}.paletteMore summary{font-size:.85em}.librarySearch{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.wordGroup{display:grid;gap:7px}.wordGroup h3{margin:0;font-size:1em}.supportExample{border-left:3px solid var(--accent);padding-left:10px}.words button{text-align:left}#createPanel{grid-template-columns:minmax(0,1fr);min-width:0}#createPanel select,#createPanel textarea{min-width:0;max-width:100%}.scene{flex:1 1 88px;overflow-wrap:anywhere}.drawbar label[for=customColor]{font-size:.85em}.exchange{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}.exchange h3{margin:0;font-size:1.05em}.exchange textarea{min-height:80px}.exchange p{font-size:.9em}.contrast .scene i{border:2px solid #222}.objectGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-height:340px;overflow:auto;padding:5px}.objectTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:80px;padding:7px 4px;font-size:.85em;line-height:1.3;overflow-wrap:anywhere}.objectGlyph{font-size:1.8rem;line-height:1.2}.objectTile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}.objectGalleryDetails summary{margin-block:8px}.picturePrompts{padding:12px;border:1px solid var(--line);border-radius:12px}.picturePrompts .content{padding:10px 0 0}.picturePrompts ul{padding-left:1.3em}.picturePrompts li{margin-block:10px}.picturePrompts select{max-width:100%}';document.head.append(css);
+const css=E('style');css.textContent='.extraPalette,.exchangeActions{display:flex;flex-wrap:wrap;gap:6px}.paletteMore{border:0;padding:0}.paletteMore summary{font-size:.85em}.librarySearch{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.wordGroup{display:grid;gap:7px}.wordGroup h3{margin:0;font-size:1em}.supportExample{border-left:3px solid var(--accent);padding-left:10px}.words button{text-align:left}#createPanel,#createPanel .field{grid-template-columns:minmax(0,1fr);min-width:0}#createPanel select,#createPanel textarea{min-width:0;max-width:100%}.scene{flex:1 1 88px;overflow-wrap:anywhere}.drawbar label[for=customColor]{font-size:.85em}.exchange{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}.exchange h3{margin:0;font-size:1.05em}.exchange textarea{min-height:80px}.exchange p{font-size:.9em}.contrast .scene i{border:2px solid #222}.objectGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-height:340px;overflow:auto;padding:5px}.objectTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:80px;padding:7px 4px;font-size:.85em;line-height:1.3;overflow-wrap:anywhere}.objectGlyph{font-size:1.8rem;line-height:1.2}.objectTile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}.objectGalleryDetails summary{margin-block:8px}.picturePrompts{padding:12px;border:1px solid var(--line);border-radius:12px}.picturePrompts .content{padding:10px 0 0}.picturePrompts ul{padding-left:1.3em}.picturePrompts li{margin-block:10px}.picturePrompts select{max-width:100%}';document.head.append(css);
 // Expanded colour choices; keep full native colour picker.
 const cp=document.querySelector('label[for=customColor]');cp.classList.remove('screenreader');cp.textContent='Custom colour';
 const more=E('details',{class:'paletteMore'}),sw=E('div',{class:'extraPalette','aria-label':'Additional colours'});more.append(E('summary',{},'More colours'),sw);$('swatches').after(more);
@@ -81,7 +81,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical objects","Nature & ecosystems","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Jobs','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical objects","Nature & ecosystems","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -370,6 +370,29 @@ const esSceneTerms={
  space:'espacio exterior|universo',paper:'cuaderno',beach:'playa',park:'parque',classroom:'aula'
 };
 const esObjectTerms={
+ "photo-job-firefighter":"bombero",
+ "photo-job-nurse":"enfermero",
+ "photo-job-doctor":"médico|doctora|doctor",
+ "photo-job-teacher":"maestro|maestra|docente",
+ "photo-job-railway-dispatcher":"agente ferroviario",
+ "photo-job-baker":"panadera",
+ "photo-job-chef":"cocinero|chef",
+ "photo-job-postal-worker":"cartera",
+ "photo-job-plumber":"fontanero|plomera|plomero",
+ "photo-job-librarian":"bibliotecario",
+ "photo-job-photographer":"fotógrafo",
+ "photo-job-gardener":"jardinera",
+ "photo-job-cycle-mechanic":"mecánico de bicicletas",
+ "photo-job-hairdresser":"peluquera",
+ "photo-job-bus-driver":"conductora de autobús|chofer",
+ "photo-job-shop-assistant":"dependiente|vendedora",
+ "photo-job-vet":"veterinaria",
+ "photo-job-builder":"trabajador de la construcción|obrera",
+ "photo-job-musician":"música|guitarrista",
+ "photo-job-auto-mechanic":"mecánica de coches|mecánico de autos",
+ "photo-job-scientist":"científica|investigador",
+ "photo-job-hospital-nurse":"enfermera de hospital",
+
  'photo-bath-toilet':'wc|retrete|váter',
  'photo-appliances-smartphone':'celular|móvil',
  'photo-food-czech-roll':'rohlík|panecillo checo', 'photo-kitchen-fridge':'frigorífico|refrigerador|nevera',
@@ -414,6 +437,30 @@ const sceneTerms={
  classroom:['učebna|učebně|třídě','клас|класі','salle de classe','klassenzimmer|schulzimmer|klassenraum']
 };
 const extraTerms={
+ "photo-job-firefighter":["hasič","пожежник","pompier","Feuerwehrmann"],
+ "photo-job-nurse":["zdravotník","медпрацівник","","Krankenpfleger"],
+ "photo-job-doctor":["lékař|doktorka|doktor","лікар","docteur|docteure","Arzt"],
+ "photo-job-teacher":["učitelka","учителька","instituteur|institutrice","Lehrer|Lehrerin"],
+ "photo-job-railway-dispatcher":["výpravčí na nádraží","черговий по станції","agent de circulation ferroviaire","Fahrdienstleiter"],
+ "photo-job-baker":["pekařka","пекарка","boulangère","Bäckerin"],
+ "photo-job-chef":["kuchař","кухар","cuisinier|chef","Koch"],
+ "photo-job-postal-worker":["pošťačka|poštovní doručovatel","поштар","factrice","Postbotin"],
+ "photo-job-plumber":["instalatér","сантехнік","plombier","Installateur"],
+ "photo-job-librarian":["knihovník","бібліотекар","","Bibliothekar"],
+ "photo-job-photographer":["fotograf","фотограф","","Fotograf"],
+ "photo-job-gardener":["zahradnice","садівниця","jardinière","Gärtnerin"],
+ "photo-job-cycle-mechanic":["opravář kol|mechanik kol","майстер з ремонту велосипедів","mécanicien vélo","Fahrradmechaniker"],
+ "photo-job-hairdresser":["kadeřnice","перукарка","coiffeuse","Friseurin"],
+ "photo-job-electrician":["elektrikář","електрик","électricien","Elektriker"],
+ "photo-job-bus-driver":["řidička autobusu","водійка автобуса","conductrice de bus","Busfahrerin"],
+ "photo-job-shop-assistant":["prodavač","продавець","vendeur","Verkäufer"],
+ "photo-job-vet":["veterinářka|zvěrolékař","ветеринарка","","Tierärztin"],
+ "photo-job-builder":["stavařka|stavař|stavební dělník","будівельник","ouvrier du bâtiment","Bauarbeiter"],
+ "photo-job-musician":["hudebnice|kytarista|kytaristka","музикантка","musicienne","Musikerin"],
+ "photo-job-auto-mechanic":["automechanička|mechanik aut","автомеханікиня","mécanicienne automobile|garagiste","Automechanikerin|Kfz-Mechatroniker"],
+ "photo-job-scientist":["vědkyně|výzkumník","науковиця|учений","chercheur|chercheuse","Wissenschaftlerin|Forscher"],
+ "photo-job-hospital-nurse":["sestra|zdravotnice","медична сестра","infirmière hospitalière","Krankenschwester|Pflegefachfrau"],
+
  'photo-bath-toilet':['wc|záchod','туалет|wc','wc','wc|klo'],
  'photo-appliances-landline':['pevná linka|stolní telefon','домашній телефон','téléphone de maison','Festnetz'],
  'photo-appliances-smartphone':['mobil|smartphone','смартфон','smartphone','Smartphone'],
