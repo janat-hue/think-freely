@@ -431,6 +431,129 @@ photo-garden-birdhouse|Ptačí budka na sloupku|Шпаківня на стовп
 photo-honeybee|Včela medonosná|Медоносна бджола|Abeille domestique|Honigbiene
 photo-garden-butterfly|Motýl|Метелик|Papillon|Schmetterling
 photo-garden-snail|Šnek|Равлик|Escargot|Schnecke
+photo-food-czech-roll|rohlík|чеський рогалик|petit pain tchèque|Hörnchen (tschechisches Brötchen)
+photo-food-vegetable-soup|zeleninová polévka|овочевий суп|soupe de légumes|Gemüsesuppe
+photo-food-breakfast-plate|snídaně|сніданок|petit-déjeuner|Frühstück
+photo-food-lunch-plate|oběd|обід|déjeuner|Mittagessen
+photo-food-dinner-plate|večeře|вечеря|dîner|Abendessen
+photo-food-snack-plate|svačina|перекус|goûter|Zwischenmahlzeit
+photo-food-bread-slice|krajíc chleba|скибка хліба|tranche de pain|Scheibe Brot
+photo-food-butter-dish|máslo|вершкове масло|beurre|Butter
+photo-food-cheese-wedge|sýr|сир|fromage|Käse
+photo-food-bowl-yogurt|bílý jogurt|йогурт без добавок|yaourt nature|Naturjoghurt
+photo-food-red-apple|jablko|яблуко|pomme|Apfel
+photo-food-yellow-banana|banán|банан|banane|Banane
+photo-food-whole-orange|pomeranč|апельсин|orange|Orange
+photo-food-green-pear|hruška|груша|poire|Birne
+photo-food-strawberries|jahody|полуниця|fraises|Erdbeeren
+photo-food-whole-carrot|mrkev|морква|carotte|Karotte
+photo-food-whole-cucumber|okurka|огірок|concombre|Gurke
+photo-food-red-tomato|rajče|помідор|tomate|Tomate
+photo-food-green-salad|zelený salát|зелений салат|salade verte|grüner Salat
+photo-food-bowl-rice|rýže|рис|riz|Reis
+photo-food-spaghetti-plate|špagety|спагеті|spaghettis|Spaghetti
+photo-food-fish-fillet|rybí filet|рибне філе|filet de poisson|Fischfilet
+photo-food-chicken-drumsticks|kuřecí paličky|курячі гомілки|pilons de poulet|Hähnchenunterkeulen
+photo-food-glass-water|sklenice vody|склянка води|verre d’eau|Glas Wasser
+@Kitchen & cooking|Kuchyň a vaření|Кухня й готування|Cuisine et ustensiles|Küche und Kochen
+photo-kitchen-fridge|Lednička|Холодильник|Réfrigérateur|Kühlschrank
+photo-kitchen-dishwasher|Myčka nádobí|Посудомийна машина|Lave-vaisselle|Geschirrspüler
+photo-kitchen-oven|Trouba|Духовка|Four|Backofen
+photo-kitchen-microwave|Mikrovlnná trouba|Мікрохвильова піч|Four à micro-ondes|Mikrowelle
+photo-kitchen-sink|Kuchyňský dřez|Кухонна мийка|Évier de cuisine|Küchenspüle
+photo-kitchen-kettle|Rychlovarná konvice|Електрочайник|Bouilloire électrique|Wasserkocher
+photo-kitchen-frying-pan|Pánev|Сковорідка|Poêle|Bratpfanne
+photo-kitchen-saucepan|Rendlík|Ківш|Casserole|Stieltopf
+photo-kitchen-cooking-pot|Hrnec|Каструля|Marmite|Kochtopf
+photo-kitchen-wooden-spoon|Vařečka|Дерев’яна ложка|Cuillère en bois|Kochlöffel
+photo-kitchen-rolling-pin|Váleček na těsto|Качалка|Rouleau à pâtisserie|Nudelholz
+photo-kitchen-chopping-board|Krájecí prkénko|Обробна дошка|Planche à découper|Schneidebrett
+photo-kitchen-grater|Struhadlo|Тертка|Râpe|Küchenreibe
+photo-kitchen-colander|Cedník|Друшляк|Passoire|Küchensieb
+photo-kitchen-whisk|Metlička|Вінчик|Fouet|Schneebesen
+photo-kitchen-spatula|Obracečka|Кухонна лопатка|Spatule de cuisine|Pfannenwender
+photo-kitchen-ladle|Naběračka|Ополоник|Louche|Schöpfkelle
+photo-kitchen-measuring-jug|Odměrka|Мірний глечик|Verre doseur|Messbecher
+photo-kitchen-red-mug|Červený hrnek|Червона чашка|Tasse rouge|Roter Becher
+photo-kitchen-plate|Mělký talíř|Мілка тарілка|Assiette plate|Flacher Teller
+photo-kitchen-bowl|Miska|Миска|Bol|Schüssel
+photo-kitchen-fork|Vidlička|Виделка|Fourchette|Gabel
+photo-kitchen-table-knife|Příborový nůž|Столовий ніж|Couteau de table|Tafelmesser
+photo-kitchen-teaspoon|Čajová lžička|Чайна ложка|Petite cuillère|Teelöffel
+@My room|Můj pokoj|Моя кімната|Ma chambre|Mein Zimmer
+photo-bedroom-bed|Jednolůžko|Односпальне ліжко|Lit simple|Einzelbett
+photo-bedroom-pillow|Polštář|Подушка|Oreiller|Kopfkissen
+photo-bedroom-duvet|Složená přikrývka|Складена ковдра|Couette pliée|Gefaltete Bettdecke
+photo-bedroom-nightstand|Noční stolek|Приліжкова тумбочка|Table de chevet|Nachttisch
+photo-bedroom-lamp|Stolní lampička|Настільна лампа|Lampe de bureau|Schreibtischlampe
+photo-bedroom-desk|Psací stůl|Письмовий стіл|Bureau|Schreibtisch
+photo-bedroom-desk-chair|Otočná židle|Обертовий стілець|Chaise de bureau|Schreibtischstuhl
+photo-bedroom-wardrobe|Šatní skříň|Шафа для одягу|Armoire|Kleiderschrank
+photo-bedroom-drawers|Komoda|Комод|Commode|Kommode
+photo-bedroom-bookcase|Knihovna|Книжкова шафа|Bibliothèque|Bücherregal
+photo-bedroom-alarm|Budík|Будильник|Réveil|Wecker
+photo-bedroom-slippers|Pantofle|Капці|Paire de chaussons|Paar Hausschuhe
+photo-bedroom-backpack|Batoh|Рюкзак|Sac à dos|Rucksack
+photo-bedroom-book|Kniha v pevné vazbě|Книжка у твердій палітурці|Livre relié|Gebundenes Buch
+photo-bedroom-notebook|Otevřený sešit|Відкритий зошит|Cahier ouvert|Offenes Heft
+photo-bedroom-pencil-case|Penál|Пенал|Trousse|Federmäppchen
+photo-bedroom-teddy|Plyšový medvídek|Плюшевий ведмедик|Ours en peluche|Teddybär
+photo-bedroom-plant|Pokojová rostlina v květináči|Кімнатна рослина в горщику|Plante en pot|Zimmerpflanze im Topf
+photo-bedroom-basket|Koš na prádlo|Кошик для білизни|Panier à linge|Wäschekorb
+photo-bedroom-headphones|Sluchátka|Навушники|Casque audio|Kopfhörer
+photo-bedroom-guitar|Akustická kytara|Акустична гітара|Guitare acoustique|Akustikgitarre
+photo-bedroom-ball|Fotbalový míč|Футбольний м’яч|Ballon de football|Fußball
+photo-bedroom-poster|Plakát s horami|Плакат із горами|Affiche de montagne|Bergposter
+photo-bedroom-mirror|Stojací zrcadlo|Підлогове дзеркало|Miroir sur pied|Standspiegel
+@Bathroom|Koupelna|Ванна кімната|Salle de bains|Badezimmer
+photo-bath-bathtub|Vana|Ванна|Baignoire|Badewanne
+photo-bath-shower|Sprchový kout|Душова кабіна|Cabine de douche|Duschkabine
+photo-bath-toilet|Toaleta|Унітаз|Toilettes|Toilette
+photo-bath-sink|Umyvadlo|Умивальник|Lavabo|Waschbecken
+photo-bath-tap|Vodovodní baterie|Змішувач|Robinet|Wasserhahn
+photo-bath-mirror|Koupelnové zrcadlo|Дзеркало у ванній|Miroir de salle de bain|Badezimmerspiegel
+photo-bath-towel|Osuška|Банний рушник|Serviette de bain|Badetuch
+photo-bath-bathrobe|Župan|Халат|Peignoir de bain|Bademantel
+photo-bath-laundry-hamper|Koš na prádlo|Кошик для білизни|Panier à linge|Wäschekorb
+photo-bath-washing-machine|Pračka|Пральна машина|Lave-linge|Waschmaschine
+photo-bath-scale|Osobní váha|Підлогові ваги|Pèse-personne|Personenwaage
+photo-bath-bathmat|Koupelnová předložka|Килимок для ванної|Tapis de bain|Badematte
+photo-bath-toothbrush|Zubní kartáček|Зубна щітка|Brosse à dents|Zahnbürste
+photo-bath-toothpaste|Zubní pasta|Зубна паста|Dentifrice|Zahnpasta
+photo-bath-bar-soap|Mýdlo|Мило|Savon solide|Seife
+photo-bath-liquid-soap|Tekuté mýdlo|Рідке мило|Savon liquide|Flüssigseife
+photo-bath-shampoo|Šampon|Шампунь|Shampoing|Shampoo
+photo-bath-hairdryer|Fén|Фен|Sèche-cheveux|Haartrockner
+photo-bath-comb|Hřeben|Гребінець|Peigne|Kamm
+photo-bath-toilet-paper|Toaletní papír|Туалетний папір|Papier toilette|Toilettenpapier
+photo-bath-tissues|Krabička s kapesníky|Коробка серветок|Boîte de mouchoirs|Taschentuchbox
+photo-bath-sponge|Mycí houba|Губка для купання|Éponge de bain|Badeschwamm
+photo-bath-bucket|Kbelík|Відро|Seau|Eimer
+photo-bath-showerhead|Ruční sprcha|Ручна душова лійка|Douchette|Handbrause
+photo-winter2-ice-skates|Brusle|Ковзани|Patins à glace|Schlittschuhe
+photo-winter2-skis|Lyže|Лижі|Skis|Skier
+photo-winter2-mittens|Modré palčáky|Сині рукавиці|Moufles bleues|Blaue Fäustlinge
+photo-winter2-boots|Zimní boty|Зимові черевики|Bottes d’hiver|Winterstiefel
+photo-winter2-shovel|Lopata na sníh|Лопата для снігу|Pelle à neige|Schneeschaufel
+photo-winter2-sled|Dřevěné sáňky|Дерев’яні санчата|Luge en bois|Holzschlitten
+photo-winter2-hat|Pletená čepice|В’язана шапка|Bonnet en laine|Wollmütze
+photo-winter2-thermos|Termoska|Термос|Bouteille isotherme|Thermosflasche
+photo-winter2-snowman|Sněhulák se šálou|Сніговик із шарфом|Bonhomme de neige avec écharpe|Schneemann mit Schal
+photo-winter2-snowball|Sněhová koule|Сніжка|Boule de neige|Schneeball
+photo-winter2-scarf|Pletená šála|В’язаний шарф|Écharpe tricotée|Strickschal
+photo-winter2-jacket|Zimní bunda|Зимова куртка|Veste d’hiver|Winterjacke
+photo-winter2-earmuffs|Klapky na uši|Навушники від холоду|Cache-oreilles|Ohrenschützer
+photo-winter2-goggles|Lyžařské brýle|Лижні окуляри|Masque de ski|Skibrille
+photo-winter2-snowboard|Snowboard|Сноуборд|Snowboard|Snowboard
+photo-winter2-ski-helmet|Lyžařská helma|Лижний шолом|Casque de ski|Skihelm
+photo-winter2-ski-poles|Lyžařské hůlky|Лижні палиці|Bâtons de ski|Skistöcke
+photo-winter2-puck|Hokejový puk|Хокейна шайба|Palet de hockey|Eishockeypuck
+photo-winter2-grit-bucket|Kbelík s posypovou solí|Відро з протиожеледною сіллю|Seau de sel de déneigement|Eimer mit Streusalz
+photo-winter2-ice-scraper|Škrabka na led|Скребок для льоду|Grattoir à glace|Eiskratzer
+photo-winter2-pine-branch|Zasněžená borová větvička|Засніжена соснова гілка|Branche de pin enneigée|Verschneiter Kiefernzweig
+photo-winter2-lantern|Lucerna|Ліхтар|Lanterne|Laterne
+photo-winter2-hot-cocoa|Hrnek horkého kakaa|Горнятко гарячого какао|Tasse de chocolat chaud|Tasse heißer Kakao
+photo-winter2-blanket|Vlněná deka|Вовняна ковдра|Couverture en laine|Wolldecke
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de]=row.split('|');return [key,{cs,uk,fr,de}];

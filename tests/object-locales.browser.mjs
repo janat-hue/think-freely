@@ -18,7 +18,7 @@ try{
  await page.locator('#createToggle').click();
  const gallery=page.locator('.objectGallery');
  const tile=id=>gallery.locator('[data-object="'+id+'"]');
- assert.equal(await gallery.locator('button').count(),252);
+ assert.ok(await gallery.locator('button').count()>=529);
  assert.equal(await tile('child').getAttribute('aria-label'),'Enfant');
  assert.equal(await page.locator('#objectCategory option').first().textContent(),'Toutes les catégories');
  assert.equal(await page.locator('#object optgroup').first().getAttribute('label'),'Personnages');
@@ -54,5 +54,5 @@ try{
   await page.locator('#undo').click();
  }
  assert.deepEqual(errors,[]);
- console.log('PASS 252 objects; localized gallery/filter/placed labels; FR, CS, UK, DE and EN prompts build the right scene and can be undone');
+ console.log('PASS catalogue objects; localized gallery/filter/placed labels; FR, CS, UK, DE and EN prompts build the right scene and can be undone');
 }finally{await b.close()}

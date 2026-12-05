@@ -3,6 +3,11 @@
 'use strict';
 const base='assets/realistic/';
 const scenes={
+ "photo-kitchen":["Kitchen (realistic)", "A kitchen with a fridge, a dishwasher, a sink and room to arrange things.", "#ece8df", "#c4b197", "kitchen-bg.webp"],
+ "photo-garden":["Garden (realistic)", "A garden with flower beds, trees and an open lawn.", "#d7e5cd", "#788d56", "garden-bg.webp"],
+ "photo-winter-scene":["Winter landscape (realistic)", "A snowy landscape with trees and open space in the foreground.", "#dce6f1", "#eff4f9", "winter-scene-bg.webp"],
+ "photo-bedroom":["My room (realistic)", "A bedroom with a bed, a desk and room for your own things.", "#e0d9cd", "#b49a7c", "bedroom-bg.webp"],
+ "photo-bathroom":["Bathroom (realistic)", "A bathroom with a washbasin and room to add your own things.", "#e1e9e9", "#bfc9cc", "bathroom-bg.webp"],
  'photo-classroom':['Classroom (realistic)','A classroom with side windows, a chalkboard and open floor space.','#beb29e','#c3aa89'],
  'photo-home':['Living room (realistic)','A room with windows and an open wooden floor.','#ded3c0','#bd9770'],
  'photo-town':['Town street (realistic)','A quiet town street with buildings, a pavement and an open road.','#becfdb','#a4a8a2'],
@@ -29,9 +34,10 @@ const photos={
 };
 const catalogue={};
 for(const [id,[label,category]] of Object.entries(photos)){(catalogue[category]??=[]).push([id,label,'','']);}
-const sourceIndex=Object.fromEntries(Object.keys(scenes).map((id,i)=>[id,i]));
+const sourceIndex=Object.fromEntries(Object.keys(scenes).filter(id=>!scenes[id][4]).map((id,i)=>[id,i]));
 const assets=new Map();
-const fileFor=id=>photos[id][4]||'object.webp';
+const fileFor=id=>photos[id]?.[4]||'object.webp';
+const sceneFile=id=>scenes[id]?.[4]||'scene.webp';
 const alphaFloor={'garden.webp':125,'holidays.webp':80};
 function renderedImage(img,file){
  const floor=alphaFloor[file];
@@ -73,6 +79,13 @@ const hasScene=id=>Object.hasOwn(scenes,id);
 const relevant=s=>hasScene(s.scene)||s.objects.some(o=>has(o.kind));
 function thumbnail(id,el){
  if(!hasScene(id))return false;
+ const file=sceneFile(id);
+ if(file!=='scene.webp'){
+  el.style.backgroundImage="url('"+base+file+"')";
+  el.style.backgroundSize='cover';
+  el.style.backgroundPosition='center';
+  return true;
+ }
  const i=sourceIndex[id];
  el.style.backgroundImage="url('"+base+"scene.webp')";
  el.style.backgroundSize='200% 200%';
@@ -81,10 +94,13 @@ function thumbnail(id,el){
 }
 function background(c,id,w,h){
  if(!hasScene(id))return false;
- const item=request('scene.webp');
+ const file=sceneFile(id),item=request(file);
  if(item.ready){
-  const i=sourceIndex[id],sw=item.img.naturalWidth/2,sh=item.img.naturalHeight/2;
-  c.drawImage(item.img,(i%2)*sw,Math.floor(i/2)*sh,sw,sh,0,0,w,h);
+  if(file!=='scene.webp')c.drawImage(item.img,0,0,w,h);
+  else{
+   const i=sourceIndex[id],sw=item.img.naturalWidth/2,sh=item.img.naturalHeight/2;
+   c.drawImage(item.img,(i%2)*sw,Math.floor(i/2)*sh,sw,sh,0,0,w,h);
+  }
  }
  return true;
 }
@@ -109,7 +125,7 @@ function preview(id){
 }
 async function readyFor(s){
  const pending=[];
- if(hasScene(s.scene))pending.push(request('scene.webp').promise);
+ if(hasScene(s.scene))pending.push(request(sceneFile(s.scene)).promise);
  for(const file of new Set(s.objects.filter(o=>has(o.kind)).map(o=>fileFor(o.kind))))pending.push(request(file).promise);
  if(pending.length){await Promise.all(pending);draw();}
 }
