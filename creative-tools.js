@@ -81,7 +81,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Food & drink','Kitchen & cooking','My room','Bathroom','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Food & drink','Kitchen & cooking','My room','Bathroom','Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -357,6 +357,8 @@ const esSceneTerms={
  space:'espacio exterior|universo',paper:'cuaderno',beach:'playa',park:'parque',classroom:'aula'
 };
 const esObjectTerms={
+ 'photo-bath-toilet':'wc|retrete|váter',
+ 'photo-appliances-smartphone':'celular|móvil',
  'photo-food-czech-roll':'rohlík|panecillo checo', 'photo-kitchen-fridge':'frigorífico|refrigerador|nevera',
  'photo-kitchen-dishwasher':'lavavajillas|lavaplatos', 'photo-domestic-cat':'gatito|gato|gata',
  'photo-dog':'perrito|perro', 'photo-bedroom-bed':'cama', 'photo-winter2-ice-skates':'patines'
@@ -392,6 +394,12 @@ const sceneTerms={
  classroom:['učebna|učebně|třídě','клас|класі','salle de classe','klassenzimmer|schulzimmer|klassenraum']
 };
 const extraTerms={
+ 'photo-bath-toilet':['wc|záchod','туалет|wc','wc','wc|klo'],
+ 'photo-appliances-landline':['pevná linka|stolní telefon','домашній телефон','téléphone de maison','Festnetz'],
+ 'photo-appliances-smartphone':['mobil|smartphone','смартфон','smartphone','Smartphone'],
+ 'photo-transit-hatchback':['osobní auto|automobil','легковик|машина','automobile','Pkw'],
+ 'photo-services-post-office':['poštu|poště','поштове відділення','la poste','Postamt'],
+ 'photo-services-hospital':['nemocnici','лікарні','hôpital','Klinik'],
  'photo-dog':['pejsek|psa|psem','пес|песик','chien','hund'],
  'photo-domestic-cat':['kočička|kočku|kočkou','кішечка|кішку','chatte','kater'],
  'photo-duck':['kachna|kačenka|kachnu','качка','canard','ente'],

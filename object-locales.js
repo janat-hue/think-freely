@@ -554,6 +554,90 @@ photo-winter2-pine-branch|Zasněžená borová větvička|Засніжена с�
 photo-winter2-lantern|Lucerna|Ліхтар|Lanterne|Laterne|Farol
 photo-winter2-hot-cocoa|Hrnek horkého kakaa|Горнятко гарячого какао|Tasse de chocolat chaud|Tasse heißer Kakao|Taza de chocolate caliente
 photo-winter2-blanket|Vlněná deka|Вовняна ковдра|Couverture en laine|Wolldecke|Manta de lana
+@Birds|Ptáci|Птахи|Oiseaux|Vögel|Aves
+photo-birds-sparrow|Vrabec|Горобець|Moineau|Spatz|Gorrión
+photo-birds-robin|Červenka|Вільшанка|Rougegorge|Rotkehlchen|Petirrojo
+photo-birds-great-tit|Sýkora koňadra|Велика синиця|Mésange charbonnière|Kohlmeise|Carbonero común
+photo-birds-blue-tit|Sýkora modřinka|Блакитна синиця|Mésange bleue|Blaumeise|Herrerillo común
+photo-birds-goldfinch|Stehlík|Щиглик|Chardonneret|Stieglitz|Jilguero
+photo-birds-chaffinch|Pěnkava|Зяблик|Pinson des arbres|Buchfink|Pinzón vulgar
+photo-birds-magpie|Straka|Сорока|Pie|Elster|Urraca
+photo-birds-jay|Sojka|Сойка|Geai des chênes|Eichelhäher|Arrendajo
+photo-birds-pigeon|Holub|Голуб|Pigeon|Taube|Paloma
+photo-birds-woodpecker|Žluna zelená|Зелена жовна|Pic vert|Grünspecht|Pito real
+photo-birds-stork|Čáp bílý|Білий лелека|Cigogne blanche|Weißstorch|Cigüeña blanca
+photo-birds-heron|Volavka popelavá|Сіра чапля|Héron cendré|Graureiher|Garza real
+photo-birds-swan|Labuť|Лебідь|Cygne|Schwan|Cisne
+photo-birds-gull|Racek|Мартин|Mouette|Möwe|Gaviota
+photo-birds-kingfisher|Ledňáček|Рибалочка|Martin-pêcheur|Eisvogel|Martín pescador
+photo-birds-starling|Špaček|Шпак|Étourneau|Star|Estornino
+photo-birds-swallow|Vlaštovka|Ластівка|Hirondelle|Schwalbe|Golondrina
+photo-birds-swift|Rorýs|Серпокрилець|Martinet|Mauersegler|Vencejo
+photo-birds-eagle|Orel|Орел|Aigle|Adler|Águila
+photo-birds-eagle-owl|Výr|Пугач|Grand-duc|Uhu|Búho real
+@Vehicles|Dopravní prostředky|Транспортні засоби|Véhicules|Fahrzeuge|Vehículos
+photo-transit-hatchback|Auto|Автомобіль|Voiture|Auto|Coche
+photo-transit-taxi|Taxi|Таксі|Taxi|Taxi|Taxi
+photo-transit-van|Dodávka|Фургон|Camionnette|Lieferwagen|Furgoneta
+photo-transit-articulated-bus|Kloubový autobus|Зчленований автобус|Bus articulé|Gelenkbus|Autobús articulado
+photo-transit-school-bus|Školní autobus|Шкільний автобус|Bus scolaire|Schulbus|Autobús escolar
+photo-transit-tram|Tramvaj|Трамвай|Tramway|Straßenbahn|Tranvía
+photo-transit-passenger-train|Osobní vlak|Пасажирський поїзд|Train de voyageurs|Personenzug|Tren de pasajeros
+photo-transit-steam-locomotive|Parní lokomotiva|Паротяг|Locomotive à vapeur|Dampflokomotive|Locomotora de vapor
+photo-transit-metro|Metro|Потяг метро|Métro|U-Bahn|Metro
+photo-transit-trolleybus|Trolejbus|Тролейбус|Trolleybus|Oberleitungsbus|Trolebús
+photo-transit-motor-scooter|Skútr|Моторолер|Scooter|Motorroller|Ciclomotor
+photo-transit-electric-scooter|Elektrokoloběžka|Електросамокат|Trottinette électrique|E-Scooter|Patinete eléctrico
+photo-transit-motorcycle|Motorka|Мотоцикл|Moto|Motorrad|Moto
+photo-transit-mobility-scooter|Elektrický vozík|Електроскутер для людей з інвалідністю|Scooter de mobilité|Elektromobil|Scooter de movilidad
+photo-transit-cargo-bike|Nákladní kolo|Вантажний велосипед|Vélo cargo|Lastenrad|Bicicleta de carga
+photo-transit-ambulance|Sanitka|Швидка допомога|Ambulance|Krankenwagen|Ambulancia
+photo-transit-fire-engine|Hasičské auto|Пожежна машина|Camion de pompiers|Feuerwehrauto|Camión de bomberos
+photo-transit-recycling-truck|Popelářské auto|Сміттєвоз|Camion de collecte|Müllwagen|Camión de reciclaje
+photo-transit-airplane|Letadlo|Пасажирський літак|Avion de ligne|Passagierflugzeug|Avión de pasajeros
+photo-transit-ferry|Trajekt|Пором|Ferry|Fähre|Ferri
+@Devices & appliances|Technika a spotřebiče|Техніка й побутові прилади|Appareils et électroménager|Technik und Haushaltsgeräte|Tecnología y electrodomésticos
+photo-appliances-landline|Pevný telefon|Стаціонарний телефон|Téléphone fixe|Festnetztelefon|Teléfono fijo
+photo-appliances-smartphone|Mobilní telefon|Мобільний телефон|Téléphone portable|Handy|Teléfono móvil
+photo-appliances-canister-vacuum|Vysavač s hadicí|Пилосос зі шлангом|Aspirateur traîneau|Bodenstaubsauger|Aspiradora de trineo
+photo-appliances-robot-vacuum|Robotický vysavač|Робот-пилосос|Aspirateur robot|Saugroboter|Robot aspirador
+photo-appliances-stick-vacuum|Tyčový vysavač|Вертикальний пилосос|Aspirateur balai|Akku-Staubsauger|Aspiradora escoba
+photo-appliances-dryer|Sušička prádla|Сушильна машина|Sèche-linge|Wäschetrockner|Secadora
+photo-appliances-iron|Žehlička|Праска|Fer à repasser|Bügeleisen|Plancha
+photo-appliances-toaster|Topinkovač|Тостер|Grille-pain|Toaster|Tostadora
+photo-appliances-blender|Stolní mixér|Стаціонарний блендер|Blender|Standmixer|Batidora de vaso
+photo-appliances-stand-mixer|Stolní šlehač|Планетарний міксер|Robot pâtissier|Standrührgerät|Batidora amasadora
+photo-appliances-coffee-machine|Kávovar|Кавомашина|Machine à café|Kaffeemaschine|Cafetera
+photo-appliances-air-fryer|Horkovzdušná fritéza|Аерофритюрниця|Friteuse à air|Heißluftfritteuse|Freidora de aire
+photo-appliances-rice-cooker|Rýžovar|Рисоварка|Cuiseur à riz|Reiskocher|Arrocera
+photo-appliances-food-processor|Kuchyňský robot|Кухонний комбайн|Robot multifonction|Küchenmaschine|Procesador de alimentos
+photo-appliances-sandwich-press|Sendvičovač|Сендвічниця|Appareil à croque-monsieur|Sandwichmaker|Sandwichera
+photo-appliances-hairdryer|Fén na vlasy|Фен для волосся|Sèche-cheveux|Haartrockner|Secador de pelo
+photo-appliances-electric-toothbrush|Elektrický kartáček|Електрична зубна щітка|Brosse à dents électrique|Elektrische Zahnbürste|Cepillo de dientes eléctrico
+photo-appliances-fan|Ventilátor|Вентилятор|Ventilateur|Ventilator|Ventilador
+photo-appliances-air-purifier|Čistička vzduchu|Очищувач повітря|Purificateur d’air|Luftreiniger|Purificador de aire
+photo-appliances-tv|Televize|Телевізор|Téléviseur|Fernseher|Televisor
+@Shops & services|Obchody a služby|Магазини й послуги|Commerces et services|Geschäfte und Dienstleistungen|Comercios y servicios
+photo-services-post-office|Pošta|Пошта|Bureau de poste|Postfiliale|Oficina de correos
+photo-services-hospital|Nemocnice|Лікарня|Hôpital|Krankenhaus|Hospital
+photo-services-pharmacy|Lékárna|Аптека|Pharmacie|Apotheke|Farmacia
+photo-services-library|Knihovna|Бібліотека|Bibliothèque|Bibliothek|Biblioteca
+photo-services-fire-station|Hasičská stanice|Пожежна частина|Caserne de pompiers|Feuerwache|Parque de bomberos
+photo-services-police-station|Policejní stanice|Відділок поліції|Commissariat|Polizeiwache|Comisaría
+photo-services-train-station|Vlakové nádraží|Залізничний вокзал|Gare|Bahnhof|Estación de tren
+photo-services-town-hall|Radnice|Ратуша|Mairie|Rathaus|Ayuntamiento
+photo-services-bakery|Pekárna|Пекарня|Boulangerie|Bäckerei|Panadería
+photo-services-grocery|Potraviny|Продуктовий магазин|Épicerie|Lebensmittelladen|Tienda de alimentación
+photo-services-hardware-shop|Železářství|Магазин інструментів|Quincaillerie|Eisenwarenladen|Ferretería
+photo-services-bike-repair|Opravna kol|Майстерня з ремонту велосипедів|Atelier de réparation de vélos|Fahrradwerkstatt|Taller de bicicletas
+photo-services-hairdresser|Kadeřnictví|Перукарня|Salon de coiffure|Friseursalon|Peluquería
+photo-services-vet|Veterina|Ветеринарна клініка|Clinique vétérinaire|Tierarztpraxis|Clínica veterinaria
+photo-services-dentist|Zubní ordinace|Стоматологічний кабінет|Cabinet dentaire|Zahnarztpraxis|Clínica dental
+photo-services-cinema|Kino|Кінотеатр|Cinéma|Kino|Cine
+photo-services-pool|Plavecký bazén|Басейн|Piscine municipale|Hallenbad|Piscina municipal
+photo-services-recycling|Sběrné místo|Пункт приймання вторсировини|Point de recyclage|Recyclingstation|Punto de reciclaje
+photo-services-petrol-station|Čerpací stanice|Заправна станція|Station-service|Tankstelle|Gasolinera
+photo-services-cafe|Kavárna|Кав’ярня|Café|Café|Cafetería
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];
