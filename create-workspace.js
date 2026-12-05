@@ -3,7 +3,8 @@
 'use strict';
 const byId=id=>document.getElementById(id);
 const art=byId('art'),board=byId('canvas'),drawer=byId('drawer');
-const narrow=matchMedia('(max-width: 820px)');
+// Match the Create-only column breakpoint in create-workspace.css.
+const columns=matchMedia('(min-width: 740px)');
 const dock=document.createElement('div'),image=document.createElement('canvas'),jump=document.createElement('button');
 dock.className='create-board-preview';dock.id='createBoardPreview';dock.setAttribute('data-ui-preserve','');
 image.width=240;image.height=180;image.setAttribute('aria-hidden','true');
@@ -14,9 +15,9 @@ const words={en:'Go to the board',cs:'Přejít na tabuli',uk:'Перейти д�
 let active=false,frame=0;
 function localize(){jump.textContent=words[document.documentElement.lang]||words.en;}
 function refresh(){
- if(!active||!narrow.matches||frame)return;
+ if(!active||columns.matches||frame)return;
  frame=requestAnimationFrame(()=>{
-  frame=0;if(!active||!narrow.matches)return;
+  frame=0;if(!active||columns.matches)return;
   thumb.clearRect(0,0,image.width,image.height);
   thumb.drawImage(board,0,0,image.width,image.height);
  });
@@ -38,7 +39,7 @@ jump.addEventListener('click',()=>{
  board.focus({preventScroll:true});
  board.scrollIntoView({block:'center'});
 });
-narrow.addEventListener('change',()=>{measure();refresh();});
+columns.addEventListener('change',()=>{measure();refresh();});
 const resize=new ResizeObserver(measure);resize.observe(art);resize.observe(dock);
 document.addEventListener('thinkfreely:interface-language',localize);
 const paint=draw;draw=function(...arguments_){const result=paint.apply(this,arguments_);refresh();return result;};

@@ -1,11 +1,22 @@
 .create-board-preview { display:none; }
-@media screen and (min-width:821px) {
-  .create-open #art { position:sticky; top:.5rem; align-self:start; }
+@media screen and (min-width:740px) {
+  .create-open #art { position:sticky; top:max(.5rem,env(safe-area-inset-top)); align-self:start; }
   body.create-open.drawerOpen #art:not(.pdf-present) #stage > canvas {
     width:min(100%,calc(max(128px,100dvh - var(--create-board-chrome,145px) - 24px) * 4 / 3));
   }
 }
-@media screen and (max-width:820px) {
+/* The shared layout still stacks at 820px in other modes. In Create, an
+   iPad in portrait has enough room for both the canvas and the gallery. */
+@media screen and (min-width:740px) and (max-width:820px) {
+  body.create-open.drawerOpen .layout {
+    display:grid; align-items:start;
+    grid-template-columns:minmax(0,1.3fr) minmax(336px,1fr);
+    gap:12px;
+  }
+  .create-open #drawer #placedObject { width:100%; min-width:0; max-width:100%; }
+  body.create-open.drawerOpen #drawer { margin-block-start:0; width:100%; min-width:0; }
+}
+@media screen and (max-width:739.98px) {
   html.create-browsing { scroll-padding-top:calc(var(--create-preview-height,100px) + 10px); }
   .create-open .create-board-preview {
     position:sticky; top:max(.2rem,env(safe-area-inset-top)); z-index:6;
