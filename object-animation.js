@@ -7,7 +7,7 @@ const galleryGroup=new Map(Object.entries(window.ThinkFreelyRealistic?.catalogue
 function manner(kind){
  const group=galleryGroup.get(kind);
  if(group==='Birds'&&!/(penguin|ostrich|hen|chicken|turkey)/.test(kind)||kind==='bird')return 'fly';
- if(group==='Animals'||group==='People'||group==='Jobs'||group==='Historical people'||/^(person|dog|cat|rabbit|frog|horse)$/.test(kind)){
+ if(group==='Animals'||group==='People'||group==='Jobs'||group==='Historical people'||kind.startsWith('photo-clinic-person-')||/^(person|dog|cat|rabbit|frog|horse)$/.test(kind)){
   return /wheelchair|seated/.test(kind)?'roll':'step'
  }
  if(group==='Vehicles'||kind==='car'||kind==='bicycle'||kind==='boat'||kind==='train'||kind==='photo-compact-car')return 'roll';

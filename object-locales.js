@@ -769,6 +769,27 @@ photo-bio-dandelion|Pampeliška|Кульбаба|Pissenlit|Löwenzahn|Diente de 
 photo-bio-ladybird|Beruška|Сонечко|Coccinelle|Marienkäfer|Mariquita
 photo-bio-bumblebee|Čmelák|Джміль|Bourdon|Hummel|Abejorro
 photo-bio-daisy|Sedmikráska|Стокротка|Pâquerette|Gänseblümchen|Margarita
+@At the doctor’s|U lékaře|У лікаря|Chez le médecin|Beim Arzt|En la consulta médica
+photo-clinic-stethoscope|Fonendoskop|Стетоскоп|Stéthoscope|Stethoskop|Estetoscopio
+photo-clinic-thermometer|Digitální teploměr|Цифровий термометр|Thermomètre numérique|Digitales Thermometer|Termómetro digital
+photo-clinic-blood-pressure|Tlakoměr|Тонометр|Tensiomètre|Blutdruckmessgerät|Tensiómetro
+photo-clinic-oximeter|Pulzní oxymetr na prst|Пальцевий пульсоксиметр|Oxymètre de pouls au doigt|Finger-Pulsoximeter|Pulsioxímetro de dedo
+photo-clinic-otoscope|Otoskop (na vyšetření ucha)|Отоскоп|Otoscope|Otoskop|Otoscopio
+photo-clinic-tongue-depressor|Dřevěná špátle|Шпатель для язика|Abaisse-langue en bois|Holz-Zungenspatel|Bajalenguas de madera
+photo-clinic-reflex-hammer|Reflexní kladívko|Рефлекторний молоточок|Marteau à réflexes|Reflexhammer|Martillo de reflejos
+photo-clinic-tape|Měřicí páska|Вимірювальна стрічка|Ruban à mesurer|Maßband|Cinta métrica
+photo-clinic-scales|Osobní váha|Медичні ваги|Balance médicale|Personenwaage|Báscula médica
+photo-clinic-clipboard|Desky s papírem a tužkou|Планшет із папером та олівцем|Porte-bloc avec papier et crayon|Klemmbrett mit Papier und Stift|Portapapeles con papel y lápiz
+photo-clinic-mask|Rouška|Медична маска|Masque chirurgical|Medizinische Maske|Mascarilla quirúrgica
+photo-clinic-gloves|Vyšetřovací rukavice|Медичні рукавички|Gants d’examen|Untersuchungshandschuhe|Guantes de exploración
+photo-clinic-gauze|Gázové obinadlo|Марлевий бинт|Bande de gaze|Mullbinde|Venda de gasa
+photo-clinic-plaster|Náplast|Пластир|Pansement adhésif|Pflaster|Tirita
+photo-clinic-kit|Lékárnička|Аптечка|Trousse de premiers secours|Erste-Hilfe-Kasten|Botiquín
+photo-clinic-sanitizer|Dezinfekce na ruce|Антисептик для рук|Gel désinfectant pour les mains|Händedesinfektionsmittel|Gel desinfectante de manos
+photo-clinic-person-doctor|Lékařka|Лікарка|Médecin|Ärztin|Médica
+photo-clinic-person-nurse|Zdravotní bratr|Медбрат|Infirmier|Krankenpfleger|Enfermero
+photo-clinic-person-child|Dítě na vyšetření|Дитина на огляді|Enfant en consultation|Kind bei der Untersuchung|Paciente infantil
+photo-clinic-person-parent|Rodič jako doprovod|Батько, який супроводжує дитину|Parent accompagnant|Begleitender Elternteil|Padre acompañante
 @Health & wellbeing|Zdraví a pohoda|Здоров’я й добробут|Santé et bien-être|Gesundheit und Wohlbefinden|Salud y bienestar
 photo-wellbeing-water-bottle|Láhev s vodou|Пляшка з водою|Gourde d’eau|Wasserflasche|Botella de agua
 photo-wellbeing-pillow|Polštář|Подушка|Oreiller|Kissen|Almohada

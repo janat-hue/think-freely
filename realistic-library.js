@@ -3,6 +3,7 @@
 'use strict';
 const base='assets/realistic/';
 const scenes={
+ "photo-doctor-office":["Doctor’s office","A doctor’s office with an examination couch, a desk and space to arrange your own figures.","#e6efee","#cdd9d7","doctor-office-bg.webp"],
  "map-czechia":["Czechia · rivers","Outline of Czechia with four rivers, without labels. The Vltava joins the Elbe; the Morava and Oder are in the east.","#ecf5f8","#fbf7ea","map-czechia.webp"],
  "map-europe-now":["Europe · today","Present-day European borders without names, at the same scale as Europe in 1914.","#ecf5f8","#fbf7ea","map-europe-now.webp"],
  "map-europe-1914":["Europe · 1914","Europe at the start of 1914. Austria-Hungary is shaded ochre. It included the Czech lands and what is now Slovakia.","#ecf5f8","#fbf7ea","map-europe-1914.webp"],

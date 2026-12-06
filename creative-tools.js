@@ -29,7 +29,10 @@ Object.assign(bg,{
 const sb=document.querySelector('.scenes:not(#schoolMapChoices)');
 const maps=$('schoolMapChoices');
 for(const [k,[name,desc,a,b]] of Object.entries(bg)){scenes[k]=desc;sceneNames[k]=name;const btn=B('',()=>change(()=>{state.scene=k;delete state.reference},'Background changed.'));btn.className='scene';btn.dataset.scene=k;btn.setAttribute('aria-pressed','false');let i=E('i',{'aria-hidden':'true'});if(!photo.thumbnail(k,i))i.style.background=k==='pond'?"center/cover no-repeat url('assets/pond/bg.webp')":'linear-gradient(155deg,'+a+' 0 46%,'+b+' 47% 100%)';btn.append(i,document.createTextNode(name));(k.startsWith('map-')?maps:sb).append(btn)}
-sb.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>change(()=>{state.scene=b.dataset.scene;delete state.reference},'Background changed.'));
+sb.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{
+ change(()=>{state.scene=b.dataset.scene;delete state.reference},'Background changed.');
+ if(b.dataset.scene==='photo-doctor-office'){cat.value='At the doctor’s';search.value='';populate();}
+});
 const originalBackground=background,images=new Map(),pending=new Set();
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function hill(c,y,a,b){curve(c,p=>{p.moveTo(0,y);p.bezierCurveTo(250,y-a,620,y+b,960,y-35);p.lineTo(960,H);p.lineTo(0,H)})}
@@ -82,7 +85,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Jobs','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical people","Historical objects","Nature & ecosystems","Cells, viruses & genetics","Human body","Freshwater fish","Marine animals","Health & wellbeing",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Jobs','Food & drink','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical people","Historical objects","Nature & ecosystems","Cells, viruses & genetics","Human body","Freshwater fish","Marine animals","Health & wellbeing","At the doctor’s",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -418,6 +421,7 @@ const result=E('p',{class:'status',role:'status'});
 const sceneWords={pond:'pond',blank:'blank white paper',coast:'coast coastal beach seaside shore cliff oceanfront',forest:'forest woodland woods grove',night:'night nocturnal twilight moonlit',desert:'desert dunes arid',meadow:'meadow field pasture countryside valley',mountain:'mountain mountains alpine peaks summit',winter:'winter snowy snow-covered frost',city:'city urban metropolis street',room:'room interior indoors living-room',garden:'garden flowerbed courtyard',ocean:'underwater seabed aquatic reef',space:'space galaxy cosmos outer-space',paper:'notebook ruled-paper'};
 const words=t=>normaliseSearch(t.replace(/œ/gi,'oe')).match(/[\p{L}\p{N}]+/gu)||[];
 const photoSceneWords={
+ "photo-doctor-office":["doctor’s office","doctor office","medical examination room"],
  "photo-sea-coast":["Sea coast","sea"],
  "photo-open-ocean":["Open ocean","ocean"],
  "photo-freshwater-river":["Freshwater river","river"],
@@ -431,6 +435,7 @@ const photoSceneWords={
  "photo-classroom-1925":["Classroom around 1925"],
 'photo-chemistry-lab':['chemistry lab','laboratory'],'photo-kitchen':['kitchen'],'photo-garden':['realistic garden'],'photo-winter-scene':['realistic winter','winter landscape'],'photo-bedroom':['my room','bedroom'],'photo-bathroom':['bathroom'],'photo-classroom':['realistic classroom'],'photo-home':['realistic living room'],'photo-town':['realistic town street'],'photo-clearing':['forest clearing','woodland clearing']};
 const esSceneTerms={
+ "photo-doctor-office":"consulta médica|consultorio médico",
  "photo-sea-coast":"Costa marina",
  "photo-open-ocean":"Océano bajo la superficie",
  "photo-freshwater-river":"Río",
@@ -483,6 +488,7 @@ const esObjectTerms={
 };
 const fromSpanish=terms=>uiLocale()==='es'?(terms?.split('|')||[]):[];
 const sceneTerms={
+ "photo-doctor-office":["ordinace|u lékaře|u doktora","кабінет лікаря|у лікаря","cabinet médical|chez le médecin","Arztpraxis|beim Arzt"],
  "photo-sea-coast":["moře|pobřeží moře|mořské pobřeží","Морське узбережжя","Côte marine","Meeresküste"],
  "photo-open-ocean":["oceán|oceánu","Відкритий океан під водою","Pleine mer sous la surface","Unter der Oberfläche im offenen Ozean"],
  "photo-freshwater-river":["řeka|řece|řeky|řekou","Прісноводна річка","Rivière","Fluss"],
@@ -726,11 +732,11 @@ const reply=B('Continue with words or voice',()=>{panel('storyPanel');$('story')
 $('sharePanel').insertBefore(exchange,$('sharePanel').querySelector('details'));
 update();
 function openCellGuide(){
- const topic=location.hash==='#cell-basics'?cellGroup:location.hash==='#human-anatomy'?'Human body':location.hash==='#history-people'?'Historical people':'';
+ const topic=location.hash==='#cell-basics'?cellGroup:location.hash==='#human-anatomy'?'Human body':location.hash==='#history-people'?'Historical people':location.hash==='#doctor-office'?'At the doctor’s':'';
  if(!topic)return;
  cat.value=topic;search.value='';
  populate();panel('createPanel');if(topic===cellGroup)cellComparison.open=true;
- requestAnimationFrame(()=>cat.scrollIntoView({block:'nearest'}));
+ requestAnimationFrame(()=>(topic==='At the doctor’s'?sb.querySelector('[data-scene=photo-doctor-office]'):cat).scrollIntoView({block:'nearest'}));
 }
 window.addEventListener('hashchange',openCellGuide);
 if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',openCellGuide,{once:true});
