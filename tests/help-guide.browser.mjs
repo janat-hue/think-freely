@@ -22,6 +22,14 @@ const subjects={
  de:['Physik','Mathematik und Geometrie','Chemie','Biologie','Geografie','Geschichte','Gesundheit und Wohlbefinden'],
  es:['Física','Matemáticas y geometría','Química','Biología','Geografía','Historia','Salud y bienestar'],
 };
+const motionLabels={
+ en:['Animate an object','Move to a spot'],
+ cs:['Rozhýbat objekt','Přesuň sem'],
+ uk:['Оживити об’єкт','Рух до цілі'],
+ fr:['Animer un objet','Aller à un endroit'],
+ de:['Ein Objekt animieren','Zum Ziel bewegen'],
+ es:['Animar un objeto','Mover a un lugar'],
+};
 const noteWords={
  en:['illustrated notes','voice comment','picture dictionary'],
  cs:['obrázkové poznámky','hlasový komentář','obrázkový slovníček'],
@@ -56,7 +64,8 @@ try{
  for(const [lang,[heading,tools,parents,teachers,pupils,frog]] of Object.entries(words)){
   await id('interfaceLanguage').selectOption(lang);
   assert.equal(await guide.locator('summary').textContent(),heading);
-  const items=guide.locator('li');assert.equal(await items.count(),3);
+  const items=guide.locator('li');assert.equal(await items.count(),4);
+  for(const name of motionLabels[lang]) assert.ok((await items.nth(1).innerText()).includes(name),lang+': '+name);
   assert.ok((await items.first().innerText()).includes(tools),lang+' uses guide words');
   for(const [k,q] of [['parents',parents],['teachers',teachers],['next',pupils],['title',frog]]){
    assert.ok(await text(k).isVisible(),lang+': '+k);
