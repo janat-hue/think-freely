@@ -391,6 +391,8 @@ $('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;bo
 window.ThinkFreelyBoard=Object.freeze({
  add:addItem,notationKeys,items,bounds,label:itemLabel,redraw:()=>draw(),image:addLocalImage,eraseAt,
  activeItem:()=>active?.kind==='board'?items()[active.i]:null,
+ activeGalleryObject:()=>active?.kind==='object'?target(active):null,
+ galleryObjectAt:p=>{const ref=hit(p);return ref?.kind==='object'?target(ref):null},
  clearSelection:()=>{active=null;syncSelection()},
  select:(i,focus=true)=>{selectTarget({kind:'board',i});setMode('boardMove');if(focus)canvas.focus({preventScroll:true})},
  dragPlaced:e=>{const ref=hit(point(e),true);if(!ref)return false;setMode('boardMove');beginDrag(ref,e);return true},
