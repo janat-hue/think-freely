@@ -163,6 +163,62 @@ const oceanCopy={
   "Miren los diagramas: ¿qué parece tener un tamaño parecido aquí, pero no en la realidad?"
  ]
 };
+const marketCopy={
+ "cs": [
+  "Kdo chybí na tržišti?",
+  "Na středověkém tržišti stojí pět postav: trhovkyně, učeň, dívka s košíkem, loutnista a hrnčíř.",
+  "Prohlédněte si tržiště kolem roku 1450. Je to dobová rekonstrukce, ne historická fotografie.",
+  "Najdi pět postav. Co podle tebe každá na tržišti dělá?",
+  "Jeden se nedívá. Druhý klepne na postavu a pod tabulí zvolí „Smazat výběr“.",
+  "Kdo chybí a kde předtím stál? Po odpovědi vrať postavu tlačítkem Zpět.",
+  "Vyměňte si role. Příště místo smazání jednu postavu přesuňte. Kdo změnil místo?"
+ ],
+ "en": [
+  "Who’s missing from the market?",
+  "Five people stand in a medieval marketplace: a market seller, an apprentice, a girl with a basket, a lute player and a potter.",
+  "Take a look at the market around 1450. This is a reconstruction, not a historical photograph.",
+  "Find the five people. What do you think each one is doing at the market?",
+  "One person looks away. The other taps a figure and chooses “Delete selection” below the board.",
+  "Who is missing, and where were they standing? Use Undo to bring them back after the guess.",
+  "Swap roles. Next time, move one person instead of deleting them. Who changed places?"
+ ],
+ "uk": [
+  "Кого бракує на ринку?",
+  "На середньовічному ринку п’ятеро людей: продавчиня, учень майстра, дівчина з кошиком, лютніст і гончар.",
+  "Розгляньте ринок близько 1450 року. Це реконструкція, а не історична фотографія.",
+  "Знайди п’ятьох людей. Як думаєш, що кожен робить на ринку?",
+  "Один відвертається. Інший торкається персонажа та обирає «Видалити вибране» під дошкою.",
+  "Кого бракує і де ця людина стояла? Після відповіді скасуй видалення, щоб повернути її.",
+  "Поміняйтеся ролями. Наступного разу не видаляйте персонажа, а перемістіть його. Хто змінив місце?"
+ ],
+ "fr": [
+  "Qui manque au marché ?",
+  "Cinq personnes se tiennent sur un marché médiéval : une marchande, un apprenti, une fille avec un panier, un joueur de luth et un potier.",
+  "Observez le marché vers 1450. C’est une reconstitution, pas une photographie historique.",
+  "Repère les cinq personnes. À ton avis, que fait chacune au marché ?",
+  "Une personne détourne les yeux. L’autre touche un personnage et choisit « Effacer la sélection » sous le tableau.",
+  "Qui manque et où se trouvait cette personne ? Après la réponse, annule la suppression pour la faire revenir.",
+  "Échangez les rôles. La prochaine fois, déplacez un personnage au lieu de le supprimer. Qui a changé de place ?"
+ ],
+ "de": [
+  "Wer fehlt auf dem Markt?",
+  "Fünf Personen stehen auf einem mittelalterlichen Markt: eine Händlerin, ein Lehrling, ein Mädchen mit Korb, ein Lautenspieler und ein Töpfer.",
+  "Schaut euch den Markt um 1450 an. Das ist eine Rekonstruktion, kein historisches Foto.",
+  "Finde die fünf Personen. Was machen sie deiner Meinung nach auf dem Markt?",
+  "Eine Person schaut weg. Die andere tippt auf eine Figur und wählt unter der Tafel „Auswahl löschen“.",
+  "Wer fehlt, und wo stand die Person? Mach das Löschen nach der Antwort rückgängig.",
+  "Tauscht die Rollen. Verschiebt beim nächsten Mal eine Figur, statt sie zu löschen. Wer hat den Platz gewechselt?"
+ ],
+ "es": [
+  "¿Quién falta en el mercado?",
+  "En el mercado medieval hay cinco personas: una vendedora, un aprendiz, una niña con una cesta, un músico con un laúd y un alfarero.",
+  "Observen el mercado hacia 1450. Es una reconstrucción, no una fotografía histórica.",
+  "Encuentra a las cinco personas. ¿Qué crees que hace cada una en el mercado?",
+  "Una persona mira hacia otro lado. La otra toca un personaje y elige «Borrar selección» debajo de la pizarra.",
+  "¿Quién falta y dónde estaba? Después de la respuesta, deshaz el borrado para que vuelva.",
+  "Cambien de papel. La próxima vez, muevan un personaje en lugar de borrarlo. ¿Quién se ha cambiado de sitio?"
+ ]
+};
 const keys='title alt lead words draw tell ask open copy privacy copied fallback link error busy badge'.split(' ');
 const root=document.getElementById('winter-example');
 const img=document.getElementById('winterExampleImage');
@@ -177,7 +233,7 @@ tag.hidden=true;
 tag.setAttribute('role','status');
 document.getElementById('stage').before(tag);
 const params=new URLSearchParams(location.search);
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean'];
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market'];
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -189,7 +245,8 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- if(id==='ocean'){const [name,alt]=oceanCopy[locale]||oceanCopy.en;return {prefix,error,name,alt};}
+ const special=id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
 let message='',boardMessage='';
@@ -204,14 +261,14 @@ function link(example){
 function render(){
  const d=dictionary(),locale=document.documentElement.lang;
  const [heading,label]=gallery[locale]||gallery.en;
- const ocean=oceanCopy[locale]||oceanCopy.en;
+ const ocean=oceanCopy[locale]||oceanCopy.en,market=marketCopy[locale]||marketCopy.en;
  const current=sample(locale,selected);
  for(const n of root.querySelectorAll('[data-winter]'))n.textContent=d[n.dataset.winter];
  root.querySelector('summary').textContent=heading;choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
- if(selected==='ocean'){
-  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=ocean[i+2]});
+ if(selected==='ocean'||selected==='market'){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected==='market'?market:ocean)[i+2]});
  }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
  input.setAttribute('aria-label',d.link);open.href=link(true);
  if(message){status.textContent=d[message];status.hidden=false;}
@@ -220,6 +277,7 @@ function render(){
   tag.textContent=boardMessage==='badge'?shown.prefix+': '+shown.name+'. '+shown.alt:boardMessage==='error'?shown.error:d[boardMessage];
   tag.hidden=false;
   if(requested==='ocean'&&boardMessage==='badge')tag.textContent=ocean[0]+' '+ocean[4];
+  if(requested==='market'&&boardMessage==='badge')tag.textContent=market[0]+' '+market[4]+' '+market[5];
  }
 }
 function openExample(){

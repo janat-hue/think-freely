@@ -680,6 +680,20 @@ imp.onchange=async()=>{let file=imp.files[0];imp.value='';if(!file)return;if(!['
 // Built-in pictures only. This never loads a URL supplied by the user.
 window.ThinkFreelyStarterReference=async function(key){
  const hasWork=()=>past.length||future.length||current||state.scene!=='blank'||state.reference||state.objects.length||state.strokes.length||state.boardItems?.length||window.ThinkFreelyPDF?.hasDocuments();
+ if(key==='market'){
+  if(hasWork())return false;
+  change(()=>{
+   state.scene='photo-medieval-market';
+   state.objects=[
+    {kind:'photo-history-person-market-apprentice',x:300,y:368,scale:0.69},
+    {kind:'photo-history-person-market-musician',x:616,y:416,scale:0.87},
+    {kind:'photo-history-person-market-seller',x:181,y:467,scale:1.2},
+    {kind:'photo-history-person-market-girl',x:450,y:504,scale:1.38},
+    {kind:'photo-history-person-potter',x:804,y:502,scale:1.4},
+   ];
+  });
+  setMode('boardMove');return true;
+ }
  if(key==='ocean'){
   if(hasWork())return false;
   // Treat the diagram sizes as illustration, not scale. All five pieces remain editable.
