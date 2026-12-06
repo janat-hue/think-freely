@@ -686,6 +686,22 @@ imp.onchange=async()=>{let file=imp.files[0];imp.value='';if(!file)return;if(!['
 // Built-in pictures only. This never loads a URL supplied by the user.
 window.ThinkFreelyStarterReference=async function(key){
  const hasWork=()=>past.length||future.length||current||state.scene!=='blank'||state.reference||state.objects.length||state.strokes.length||state.boardItems?.length||window.ThinkFreelyPDF?.hasDocuments();
+ if(key==='clinic'){
+  if(hasWork())return false;
+  change(()=>{
+   state.scene='photo-doctor-office';
+   state.objects=[
+    {kind:'photo-clinic-person-nurse',x:570,y:253,scale:1.27},
+    {kind:'photo-clinic-blood-pressure',x:823,y:249,scale:0.63},
+    {kind:'photo-clinic-kit',x:462,y:382,scale:0.74},
+    {kind:'photo-clinic-scales',x:101,y:552,scale:1.92},
+    {kind:'photo-clinic-person-doctor',x:332,y:441,scale:2.14},
+    {kind:'photo-clinic-person-child',x:667,y:454,scale:2.34},
+    {kind:'photo-clinic-mask',x:663,y:278,scale:0.63},
+   ];
+  });
+  setMode('boardMove');cat.value='At the doctor’s';search.value='';populate();panel('createPanel');return true;
+ }
  if(key==='market'){
   if(hasWork())return false;
   change(()=>{

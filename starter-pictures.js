@@ -219,6 +219,62 @@ const marketCopy={
   "Cambien de papel. La próxima vez, muevan un personaje en lugar de borrarlo. ¿Quién se ha cambiado de sitio?"
  ]
 };
+const clinicCopy={
+ "cs": [
+  "U lékaře: Co mi podáš?",
+  "V ordinaci jsou lékařka, zdravotní bratr a dívka s rouškou. Je tu váha, tlakoměr a lékárnička.",
+  "Lékařka se rozhlédne: „Podáš mi prosím to, čím se měří teplota?“",
+  "Rozhlédni se po ordinaci. Zkus pojmenovat dvě věci, které vidíš.",
+  "Chybějící pomůcku najdi v galerii U lékaře, přidej ji a přesuň k lékařce.",
+  "Zkus ve dvojici krátký rozhovor. Jeden popíše pomůcku, aniž řekne její název. Druhý se doptá a zkusí ji najít. Rozhovor můžete napsat nebo namluvit.",
+  "Vyměňte si role. Stačí si vymýšlet, nemusíte mluvit o vlastním zdraví."
+ ],
+ "en": [
+  "At the doctor’s: Can you pass me…?",
+  "A doctor, a nurse and a girl in a face mask are in the examination room. There is a scale, a blood pressure monitor and a first-aid kit.",
+  "The doctor looks around: “Could you pass me the thing we use to take someone’s temperature?”",
+  "Look around the room. Can you name two things you can see?",
+  "Find the missing item in the At the doctor’s gallery, add it and move it next to the doctor.",
+  "Try a short dialogue in pairs. One person describes an item without naming it. The other asks a question and tries to find it. You can write or record the dialogue.",
+  "Swap roles. Make up what happens; you don’t have to talk about your own health."
+ ],
+ "uk": [
+  "У лікаря: Що ти мені подаси?",
+  "У кабінеті лікарка, медбрат і дівчинка в масці. Тут є ваги, тонометр і аптечка.",
+  "Лікарка озирається: «Подаси, будь ласка, те, чим вимірюють температуру?»",
+  "Роздивися кабінет. Спробуй назвати дві речі, які бачиш.",
+  "Знайди потрібний предмет у галереї «У лікаря», додай його та перемісти ближче до лікарки.",
+  "Складіть короткий діалог у парі. Один описує предмет, не називаючи його. Інший ставить запитання й намагається його знайти. Діалог можна написати або записати.",
+  "Поміняйтеся ролями. Вигадуйте ситуацію: про власне здоров’я розповідати не потрібно."
+ ],
+ "fr": [
+  "Chez le médecin : tu me passes quoi ?",
+  "Dans le cabinet, il y a une médecin, un infirmier et une fille qui porte un masque. On voit une balance, un tensiomètre et une trousse de premiers secours.",
+  "La médecin regarde autour d’elle : « Tu me passes ce qu’on utilise pour prendre la température, s’il te plaît ? »",
+  "Observe le cabinet. Essaie de nommer deux objets que tu vois.",
+  "Trouve l’objet manquant dans la galerie « Chez le médecin », ajoute-le et déplace-le près de la médecin.",
+  "Jouez un petit dialogue à deux. Une personne décrit un objet sans le nommer. L’autre pose une question et essaie de le trouver. Vous pouvez écrire ou enregistrer votre dialogue.",
+  "Inversez les rôles. Inventez la situation : pas besoin de parler de votre propre santé."
+ ],
+ "de": [
+  "Beim Arzt: Reichst du mir mal …?",
+  "Im Sprechzimmer stehen eine Ärztin, ein Krankenpfleger und ein Mädchen mit Maske. Es gibt eine Waage, ein Blutdruckmessgerät und einen Erste-Hilfe-Kasten.",
+  "Die Ärztin schaut sich um: „Reichst du mir bitte das Ding, mit dem man Fieber misst?“",
+  "Schau dich im Zimmer um. Kannst du zwei Dinge benennen, die du siehst?",
+  "Suche den fehlenden Gegenstand in der Galerie „Beim Arzt“, füge ihn hinzu und schiebe ihn zur Ärztin.",
+  "Spielt zu zweit einen kurzen Dialog. Eine Person beschreibt einen Gegenstand, ohne ihn zu nennen. Die andere fragt nach und versucht, ihn zu finden. Ihr könnt den Dialog aufschreiben oder aufnehmen.",
+  "Tauscht die Rollen. Denkt euch die Situation aus. Ihr müsst nichts über eure eigene Gesundheit erzählen."
+ ],
+ "es": [
+  "En la consulta: ¿Me pasas…?",
+  "En la consulta hay una médica, un enfermero y una niña con mascarilla. Se ven una báscula, un tensiómetro y un botiquín.",
+  "La médica mira a su alrededor: «¿Me pasas lo que usamos para tomar la temperatura, por favor?»",
+  "Mira bien la consulta. Intenta nombrar dos cosas que veas.",
+  "Busca lo que falta en la galería «En la consulta médica», añádelo y ponlo junto a la médica.",
+  "En parejas, inventen un diálogo breve. Una persona describe un objeto sin nombrarlo. La otra hace una pregunta e intenta encontrarlo. Pueden escribir o grabar el diálogo.",
+  "Cambien de papel. Pueden inventar la situación; no hace falta hablar de su propia salud."
+ ]
+};
 const keys='title alt lead words draw tell ask open copy privacy copied fallback link error busy badge'.split(' ');
 const root=document.getElementById('winter-example');
 const img=document.getElementById('winterExampleImage');
@@ -233,7 +289,7 @@ tag.hidden=true;
 tag.setAttribute('role','status');
 document.getElementById('stage').before(tag);
 const params=new URLSearchParams(location.search);
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market'];
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic'];
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -245,7 +301,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- const special=id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -261,14 +317,14 @@ function link(example){
 function render(){
  const d=dictionary(),locale=document.documentElement.lang;
  const [heading,label]=gallery[locale]||gallery.en;
- const ocean=oceanCopy[locale]||oceanCopy.en,market=marketCopy[locale]||marketCopy.en;
+ const ocean=oceanCopy[locale]||oceanCopy.en,market=marketCopy[locale]||marketCopy.en,clinic=clinicCopy[locale]||clinicCopy.en;
  const current=sample(locale,selected);
  for(const n of root.querySelectorAll('[data-winter]'))n.textContent=d[n.dataset.winter];
  root.querySelector('summary').textContent=heading;choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
- if(selected==='ocean'||selected==='market'){
-  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected==='market'?market:ocean)[i+2]});
+ if(selected==='ocean'||selected==='market'||selected==='clinic'){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
  }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
  input.setAttribute('aria-label',d.link);open.href=link(true);
  if(message){status.textContent=d[message];status.hidden=false;}
@@ -278,6 +334,7 @@ function render(){
   tag.hidden=false;
   if(requested==='ocean'&&boardMessage==='badge')tag.textContent=ocean[0]+' '+ocean[4];
   if(requested==='market'&&boardMessage==='badge')tag.textContent=market[0]+' '+market[4]+' '+market[5];
+  if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
  }
 }
 function openExample(){
