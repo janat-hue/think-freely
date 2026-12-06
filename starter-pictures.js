@@ -107,6 +107,62 @@ const gallery={
   ['En la nieve: ¿en qué te fijas?','Primavera en el jardín','Verano junto al estanque','Otoño en el bosque','En el aula','Mi habitación'],
   ['Tulipanes, una regadera, una mariposa y un caracol en un jardín.','Una tienda de campaña, un pescador con una red cerca y una rana junto al estanque.','Una cesta con manzanas, una ardilla, una hoja caída y una bellota en un claro.','Una maestra, una mochila y un pupitre con un cuaderno abierto en el aula.','Una habitación con un oso de peluche, una guitarra, un balón y unas zapatillas de estar en casa.']]
 };
+const oceanCopy={
+ "cs": [
+  "Kdo se musí vynořit?",
+  "Pod hladinou plavou delfín, perutýn a rejnok. Vedle nich je schéma lidské kostry a mnohonásobně zvětšený bakteriofág.",
+  "Takhle by skutečný ponor nevypadal. Co je tu doopravdy možné a co je jen nápad autorky?",
+  "Pojmenuj jedno zvíře. Které z nich se musí vynořit, aby se nadechlo?",
+  "Přesuň ho blíž k hladině. Zrcadli jednu rybu, aby plavala opačným směrem.",
+  "Vyber si kostru nebo zvláštní útvar uprostřed. Vymysli, co se stalo předtím, a příběh napiš nebo namluv.",
+  "Podívejte se na schémata: co vypadá podobně velké, i když ve skutečnosti není?"
+ ],
+ "en": [
+  "Who needs to come up for air?",
+  "A dolphin, a lionfish and a ray underwater, alongside diagrams of a human skeleton and a much enlarged bacteriophage.",
+  "This is not what a real dive would look like. What could you see on a real dive, and what did the artist imagine?",
+  "Name one animal. Which one has to come to the surface to breathe?",
+  "Move it closer to the surface. Flip one fish so it swims the other way.",
+  "Pick the skeleton or the strange shape in the middle. Invent how it got there, then write or record your story.",
+  "Look at the diagrams together: what looks a similar size here but is very different in real life?"
+ ],
+ "uk": [
+  "Кому треба виринути?",
+  "Під водою дельфін, крилатка й скат, а поруч схеми людського скелета та сильно збільшеного бактеріофага.",
+  "Під час справжнього занурення такої картини не побачиш. Що тут могло б бути насправді, а що вигадала авторка?",
+  "Назви одну тварину. Яка з них має виринути на поверхню, щоб вдихнути повітря?",
+  "Пересунь її ближче до поверхні. Віддзеркаль одну рибу, щоб вона пливла в інший бік.",
+  "Обери скелет або дивну фігуру посередині. Вигадай, як вона туди потрапила, і напиши або запиши свою історію.",
+  "Погляньте на схеми: що тут здається схожим за розміром, хоча насправді це не так?"
+ ],
+ "fr": [
+  "Qui doit remonter pour respirer ?",
+  "Sous l’eau, un dauphin, une rascasse volante et une raie, à côté de schémas d’un squelette humain et d’un bactériophage très agrandi.",
+  "Une vraie plongée ne ressemblerait pas à ça. Que pourrait-on voir en plongeant, et qu’est-ce que l’autrice a imaginé ?",
+  "Nomme un animal. Lequel doit remonter à la surface pour respirer ?",
+  "Déplace-le vers la surface. Retourne un poisson pour qu’il nage dans l’autre sens.",
+  "Choisis le squelette ou la forme étrange au milieu. Imagine comment elle est arrivée là, puis écris ou enregistre ton histoire.",
+  "Regardez les schémas ensemble : qu’est-ce qui a l’air de faire la même taille ici, mais pas dans la réalité ?"
+ ],
+ "de": [
+  "Wer muss zum Luftholen auftauchen?",
+  "Unter Wasser sind ein Delfin, ein Feuerfisch und ein Rochen sowie ein menschliches Skelett und ein stark vergrößerter Bakteriophage als Schaubilder zu sehen.",
+  "Ein echter Tauchgang sähe anders aus. Was könnte man dort wirklich sehen, und was hat sich die Gestalterin ausgedacht?",
+  "Benenne ein Tier. Welches muss zum Atmen an die Oberfläche?",
+  "Verschiebe es näher zur Oberfläche. Spiegle einen Fisch, damit er in die andere Richtung schwimmt.",
+  "Wähle das Skelett oder die seltsame Form in der Mitte. Erfinde, wie sie dorthin gekommen ist, und schreibe deine Geschichte auf oder nimm sie auf.",
+  "Schaut euch die Schaubilder an: Was wirkt hier ähnlich groß, ist es in Wirklichkeit aber nicht?"
+ ],
+ "es": [
+  "¿Quién tiene que salir a respirar?",
+  "Bajo el agua hay un delfín, un pez león y una raya, junto a diagramas de un esqueleto humano y de un bacteriófago muy ampliado.",
+  "Una inmersión real no se vería así. ¿Qué podrías ver al bucear y qué se ha imaginado la autora?",
+  "Nombra un animal. ¿Cuál tiene que subir a la superficie para respirar?",
+  "Acércalo a la superficie. Voltea un pez para que nade en la dirección contraria.",
+  "Elige el esqueleto o la forma extraña del centro. Imagina cómo llegó allí y escribe o graba tu historia.",
+  "Miren los diagramas: ¿qué parece tener un tamaño parecido aquí, pero no en la realidad?"
+ ]
+};
 const keys='title alt lead words draw tell ask open copy privacy copied fallback link error busy badge'.split(' ');
 const root=document.getElementById('winter-example');
 const img=document.getElementById('winterExampleImage');
@@ -121,7 +177,7 @@ tag.hidden=true;
 tag.setAttribute('role','status');
 document.getElementById('stage').before(tag);
 const params=new URLSearchParams(location.search);
-const ids=['winter','spring','summer','autumn','classroom','bedroom'];
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean'];
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -133,6 +189,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
+ if(id==='ocean'){const [name,alt]=oceanCopy[locale]||oceanCopy.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
 let message='',boardMessage='';
@@ -146,19 +203,23 @@ function link(example){
 }
 function render(){
  const d=dictionary(),locale=document.documentElement.lang;
- const [heading,label,,,,names]=gallery[locale]||gallery.en;
+ const [heading,label]=gallery[locale]||gallery.en;
+ const ocean=oceanCopy[locale]||oceanCopy.en;
  const current=sample(locale,selected);
  for(const n of root.querySelectorAll('[data-winter]'))n.textContent=d[n.dataset.winter];
  root.querySelector('summary').textContent=heading;choice.textContent=label;
- for(let i=0;i<ids.length;i++)select.options[i].textContent=names[i];
+ for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
- if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
+ if(selected==='ocean'){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=ocean[i+2]});
+ }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
  input.setAttribute('aria-label',d.link);open.href=link(true);
  if(message){status.textContent=d[message];status.hidden=false;}
  if(boardMessage){
   const shown=sample(locale,requested);
   tag.textContent=boardMessage==='badge'?shown.prefix+': '+shown.name+'. '+shown.alt:boardMessage==='error'?shown.error:d[boardMessage];
   tag.hidden=false;
+  if(requested==='ocean'&&boardMessage==='badge')tag.textContent=ocean[0]+' '+ocean[4];
  }
 }
 function openExample(){
@@ -167,7 +228,7 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src='assets/examples/'+selected+'-board.webp';
+ const src=selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{

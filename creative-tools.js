@@ -666,6 +666,22 @@ const impBtn=B('Open someone’s picture',()=>imp.click());exchange.append(impBt
 imp.onchange=async()=>{let file=imp.files[0];imp.value='';if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>15*1024*1024){impStatus.textContent='Choose a PNG, JPEG or WebP under 15 MB.';return}try{const url=URL.createObjectURL(file),img=new Image();try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});let c=document.createElement('canvas'),scale=Math.min(1,960/img.width,720/img.height);c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);let data=c.toDataURL('image/png');let ready=new Image();await new Promise((ok,no)=>{ready.onload=ok;ready.onerror=no;ready.src=data});images.set(data,ready);change(()=>{state={scene:'blank',reference:data,objects:[],strokes:[]}},'Shared picture opened. Undo restores your previous canvas.');impStatus.textContent='Create a new interpretation. The original file is unchanged.';panel('createPanel')}finally{URL.revokeObjectURL(url)}}catch(e){impStatus.textContent='Unable to open this picture.'}};
 // Built-in pictures only. This never loads a URL supplied by the user.
 window.ThinkFreelyStarterReference=async function(key){
+ const hasWork=()=>past.length||future.length||current||state.scene!=='blank'||state.reference||state.objects.length||state.strokes.length||state.boardItems?.length||window.ThinkFreelyPDF?.hasDocuments();
+ if(key==='ocean'){
+  if(hasWork())return false;
+  // Treat the diagram sizes as illustration, not scale. All five pieces remain editable.
+  change(()=>{
+   state.scene='photo-open-ocean';
+   state.objects=[
+    {kind:'photo-sea-dolphin',x:205,y:194,scale:1.04},
+    {kind:'photo-cell-phage',x:445,y:216,scale:.91,rotation:180},
+    {kind:'photo-sea-lionfish',x:701,y:248,scale:1.46},
+    {kind:'photo-anatomy-skeleton',x:186,y:450,scale:.60,rotation:111},
+    {kind:'photo-sea-ray',x:615,y:559,scale:2.08}
+   ];
+  });
+  setMode('boardMove');return true;
+ }
  if(!['winter','spring','summer','autumn','classroom','bedroom'].includes(key))throw Error('Unknown example');
  const result=await fetch('assets/examples/'+key+'-board.webp');
  if(!result.ok)throw Error('Example unavailable');
@@ -674,7 +690,7 @@ window.ThinkFreelyStarterReference=async function(key){
  const img=new Image();
  await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=data});
  // Do not change a board the learner already started while the image loaded.
- if(past.length||future.length||current||state.scene!=='blank'||state.reference||state.objects.length||state.strokes.length||window.ThinkFreelyPDF?.hasDocuments())return false;
+ if(hasWork())return false;
  images.set(data,img);
  change(()=>{state.reference=data});
  return true;
