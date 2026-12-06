@@ -705,6 +705,28 @@ photo-physics-cart|Pokusný vozík|Лабораторний візок|Chariot d
 photo-physics-tuning-fork|Ladička|Камертон|Diapason|Stimmgabel|Diapasón
 photo-physics-stopwatch|Stopky|Секундомір|Chronomètre|Stoppuhr|Cronómetro
 photo-physics-ruler|Pravítko|Лінійка|Règle graduée|Lineal|Regla graduada
+@Historical people|Dobové postavy|Історичні постаті|Personnages d’époque|Figuren aus früheren Zeiten|Personajes de época
+photo-history-person-market-seller|Trhovkyně · kolem 1450|Продавчиня на ринку · бл. 1450|Marchande au marché · vers 1450|Markthändlerin · um 1450|Vendedora del mercado · hacia 1450
+photo-history-person-potter|Hrnčíř · kolem 1450|Гончар · бл. 1450|Potier · vers 1450|Töpfer · um 1450|Alfarero · hacia 1450
+photo-history-person-market-girl|Dívka na trhu · kolem 1450|Дівчинка на ринку · бл. 1450|Fillette au marché · vers 1450|Mädchen auf dem Markt · um 1450|Niña en el mercado · hacia 1450
+photo-history-person-street-woman|Žena s košíkem · kolem 1900|Жінка з кошиком · бл. 1900|Femme au panier · vers 1900|Frau mit Korb · um 1900|Mujer con cesta · hacia 1900
+photo-history-person-newspaper-seller|Prodejce novin · kolem 1900|Продавець газет · бл. 1900|Vendeur de journaux · vers 1900|Zeitungsverkäufer · um 1900|Vendedor de periódicos · hacia 1900
+photo-history-person-street-sweeper|Zametač ulic · kolem 1900|Двірник · бл. 1900|Balayeur de rue · vers 1900|Straßenkehrer · um 1900|Barrendero · hacia 1900
+photo-history-person-classroom-teacher|Učitelka · kolem 1925|Учителька · бл. 1925|Institutrice · vers 1925|Lehrerin · um 1925|Maestra · hacia 1925
+photo-history-person-classroom-girl|Školačka s brašnou · kolem 1925|Школярка з портфелем · бл. 1925|Écolière au cartable · vers 1925|Schülerin mit Schulranzen · um 1925|Escolar con cartera · hacia 1925
+photo-history-person-classroom-boy|Školák s tabulkou · kolem 1925|Школяр з грифельною дошкою · бл. 1925|Écolier à l’ardoise · vers 1925|Schüler mit Schiefertafel · um 1925|Escolar con pizarra · hacia 1925
+photo-history-person-market-baker|Pekař · kolem 1450|Пекар · бл. 1450|Boulanger · vers 1450|Bäcker · um 1450|Panadero · hacia 1450
+photo-history-person-market-seamstress|Švadlena · kolem 1450|Швачка · бл. 1450|Couturière · vers 1450|Näherin · um 1450|Costurera · hacia 1450
+photo-history-person-street-conductor|Průvodčí v tramvaji · kolem 1900|Кондуктор трамвая · бл. 1900|Receveur de tramway · vers 1900|Straßenbahnschaffner · um 1900|Revisor de tranvía · hacia 1900
+photo-history-person-street-porter|Nosič zavazadel · kolem 1900|Носій багажу · бл. 1900|Porteur de bagages · vers 1900|Gepäckträger · um 1900|Mozo de equipajes · hacia 1900
+photo-history-person-classroom-teacher-man|Učitel se zápisníkem · kolem 1925|Учитель із записником · бл. 1925|Instituteur avec un carnet · vers 1925|Lehrer mit Notizbuch · um 1925|Maestro con cuaderno · hacia 1925
+photo-history-person-classroom-caretaker|Školnice · kolem 1925|Шкільна доглядачка · бл. 1925|Gardienne de l’école · vers 1925|Schulhausmeisterin · um 1925|Conserje de la escuela · hacia 1925
+photo-history-person-market-apprentice|Učeň · kolem 1450|Підмайстер · бл. 1450|Apprenti · vers 1450|Lehrling · um 1450|Aprendiz · hacia 1450
+photo-history-person-market-musician|Loutnista · kolem 1450|Лютніст · бл. 1450|Joueur de luth · vers 1450|Lautenspieler · um 1450|Laudista · hacia 1450
+photo-history-person-street-photographer|Fotograf · kolem 1900|Фотограф · бл. 1900|Photographe · vers 1900|Fotograf · um 1900|Fotógrafo · hacia 1900
+photo-history-person-street-shopkeeper|Obchodnice s balíčkem · kolem 1900|Крамарка з пакунком · бл. 1900|Commerçante avec un colis · vers 1900|Ladeninhaberin mit einem Paket · um 1900|Comerciante con un paquete · hacia 1900
+photo-history-person-classroom-girl-reading|Školačka s otevřenou knihou · kolem 1925|Школярка з розгорнутою книжкою · бл. 1925|Écolière qui lit · vers 1925|Lesende Schülerin · um 1925|Escolar leyendo · hacia 1925
+photo-history-person-classroom-boy-books|Školák se svazkem knih · kolem 1925|Школяр зі стосом книжок · бл. 1925|Écolier avec des livres · vers 1925|Schüler mit Büchern · um 1925|Escolar con libros · hacia 1925
 @Historical objects|Dobové předměty|Історичні предмети|Objets d’époque|Historische Gegenstände|Objetos de época
 photo-history-bucket|Dřevěné vědro|Дерев’яне відро|Seau en bois|Holzeimer|Cubo de madera
 photo-history-wicker-basket|Proutěný koš|Плетений кошик|Panier en osier|Weidenkorb|Cesta de mimbre
