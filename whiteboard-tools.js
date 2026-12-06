@@ -173,9 +173,9 @@ const angleOf=o=>Number.isFinite(o?.rotation)?(o.rotation%360)*Math.PI/180:0;
 const normalizedAngle=value=>((Math.round(value)%360)+360)%360;
 const unturnedStamp=stamp;
 stamp=function(o){
- const a=angleOf(o);if(!a)return unturnedStamp(o);
+ const a=angleOf(o),mirror=o.flippedX===true;if(!a&&!mirror)return unturnedStamp(o);
  const [x,y]=objectPoint(o);ctx.save();
- try{ctx.translate(x,y);ctx.rotate(a);ctx.translate(-x,-y);return unturnedStamp(o)}
+ try{ctx.translate(x,y);ctx.rotate(a);if(mirror)ctx.scale(-1,1);ctx.translate(-x,-y);return unturnedStamp(o)}
  finally{ctx.restore()}
 };
 function turnedPoint([x,y],[cx,cy],a){
@@ -183,8 +183,8 @@ function turnedPoint([x,y],[cx,cy],a){
  return [cx+dx*c-dy*s,cy+dx*s+dy*c]
 }
 function objectSelectionBounds(o){
- const b=objectBounds(o),a=angleOf(o);if(!a)return b;
- const center=objectPoint(o),corners=[[b.x,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.h],[b.x,b.y+b.h]].map(p=>turnedPoint(p,center,a));
+ const b=objectBounds(o),a=angleOf(o),mirror=o.flippedX===true;if(!a&&!mirror)return b;
+ const center=objectPoint(o),corners=[[b.x,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.h],[b.x,b.y+b.h]].map(([x,y])=>turnedPoint([mirror?2*center[0]-x:x,y],center,a));
  const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
  return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}
 }
@@ -198,6 +198,10 @@ function inkTargetBox(it){
  const w=Math.min(r.width||W,Math.max(44,b.w*sx+12)),h=Math.min(r.height||H,Math.max(44,b.h*sy+12));
  return {x:clamp((b.x+b.w/2)*sx-w/2,0,Math.max(0,r.width-w)),y:clamp((b.y+b.h/2)*sy-h/2,0,Math.max(0,r.height-h)),w,h,sx,sy};
 }
+function untransformObjectPoint(p,o){
+ const center=objectPoint(o),[x,y]=turnedPoint(p,center,-angleOf(o));
+ return [o.flippedX===true?2*center[0]-x:x,y]
+}
 function hit(p,placedOnly=false){
  if(!placedOnly&&target(active)?.type==='ink-group'){
   const b=inkTargetBox(target(active)),x=p[0]*b.sx,y=p[1]*b.sy;
@@ -206,7 +210,7 @@ function hit(p,placedOnly=false){
  const contains=(b,[x,y]=p)=>x>=b.x-8&&x<=b.x+b.w+8&&y>=b.y-8&&y<=b.y+b.h+8;
  for(let i=items().length-1;i>=0;i--)if(items()[i].type!=='ink-group'&&items()[i].layer!=='paper'&&contains(bounds(items()[i])))return {kind:'board',i};
  for(let i=items().length-1;i>=0;i--)if(items()[i].type==='ink-group'&&contains(bounds(items()[i])))return {kind:'board',i};
- for(let i=state.objects.length-1;i>=0;i--)if(contains(objectBounds(state.objects[i]),turnedPoint(p,objectPoint(state.objects[i]),-angleOf(state.objects[i]))))return {kind:'object',i};
+ for(let i=state.objects.length-1;i>=0;i--)if(contains(objectBounds(state.objects[i]),untransformObjectPoint(p,state.objects[i])))return {kind:'object',i};
  if(placedOnly)return null;
  for(let i=items().length-1;i>=0;i--)if(items()[i].layer==='paper'&&contains(bounds(items()[i])))return {kind:'board',i};
  return null;
@@ -330,9 +334,16 @@ function endRotation(e){
  draw();
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])rotationHandle.addEventListener(event,endRotation);
-selectionLayer.append(selectionFrame,grip,resizeHandle,rotationHandle);$('stage').append(selectionLayer);
+const flipHandle=button('',()=>{
+ if(mode!=='boardMove'||turning||drag||active?.kind!=='object')return;
+ const o=target(active);if(!o)return;
+ change(()=>{if(o.flippedX===true)delete o.flippedX;else o.flippedX=true},t('Object flipped left to right.'));
+});
+flipHandle.id='flipHandle';flipHandle.hidden=true;
+flipHandle.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 5 3 19h6zM15 5l6 14h-6z"/></svg>';
+selectionLayer.append(selectionFrame,grip,resizeHandle,rotationHandle,flipHandle);$('stage').append(selectionLayer);
 const resizeCSS=el('style');resizeCSS.textContent='.resizeTools{padding:6px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.resizeTools #selectedSizeLabel{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resizeTools .field{display:flex;align-items:center;gap:6px;margin:0}.resizeTools input{width:85px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--paper)}.selectionLayer{position:absolute;pointer-events:none;overflow:hidden;z-index:3}.selectionFrame{position:absolute;border:2px dashed var(--accent);box-sizing:border-box;pointer-events:none}.selectionLayer[data-ink="yes"]{z-index:5}.selectionLayer[data-ink="yes"] .selectionFrame{border:3px solid var(--accent);border-radius:8px;box-shadow:0 0 0 2px var(--paper),inset 0 0 0 2px var(--paper)}.selectionGrip{position:absolute;width:24px;height:24px;padding:3px;border-radius:6px;background:var(--accent);color:white;box-shadow:0 0 0 2px var(--paper);pointer-events:none}.selectionGrip svg{display:block;width:100%;height:100%}.selectionLayer button{position:absolute;width:44px;height:44px;min-width:44px;padding:0;border:2px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--ink);font-size:.75rem;cursor:nwse-resize;touch-action:none;pointer-events:auto}.selectionLayer[hidden],.resizeTools[hidden]{display:none!important}@media print{.selectionLayer,.resizeTools{display:none!important}}';document.head.append(resizeCSS);
-const rotateCSS=el('style');rotateCSS.textContent='#rotateHandle{cursor:grab;color:white;background:var(--accent);font-size:1.55rem;font-weight:700;line-height:1}#rotateHandle:active{cursor:grabbing}#rotateHandle:focus-visible{outline-offset:-5px}';document.head.append(rotateCSS);
+const rotateCSS=el('style');rotateCSS.textContent='#rotateHandle{cursor:grab;color:white;background:var(--accent);font-size:1.55rem;font-weight:700;line-height:1}#rotateHandle:active{cursor:grabbing}#rotateHandle:focus-visible,#flipHandle:focus-visible{outline-offset:-5px}#flipHandle{cursor:pointer;display:grid;place-items:center;color:var(--accent)}#flipHandle[hidden]{display:none!important}';document.head.append(rotateCSS);
 const deleteRow=el('div',{class:'boardDeleteRow',hidden:''});
 const deleteSelection=button('Delete selection',()=>{if(deleteTarget(active))canvas.focus({preventScroll:true})});
 deleteSelection.id='deleteBoardSelection';deleteRow.append(deleteSelection);$('stage').after(deleteRow);
@@ -344,7 +355,12 @@ function syncSelection(){
  const inkSelected=it.type==='ink-group',frame=inkSelected?inkTargetBox(it):{x:b.x*sx,y:b.y*sy,w:b.w*sx,h:b.h*sy};
  selectionLayer.dataset.ink=inkSelected?'yes':'no';
  resizeHandle.hidden=inkSelected;
- rotationHandle.hidden=active.kind!=='object';
+ rotationHandle.hidden=flipHandle.hidden=active.kind!=='object';
+ if(!flipHandle.hidden){
+  const label=t('Flip left to right');
+  flipHandle.setAttribute('aria-label',label);flipHandle.title=label;
+  flipHandle.setAttribute('aria-pressed',String(it.flippedX===true));
+ }
  if(!rotationHandle.hidden){
   rotationHandle.setAttribute('aria-label',t('Rotate selected object'));rotationHandle.title=t('Drag to rotate, or tap to turn 15 degrees.');
   rotationHint.textContent=t('Drag to rotate, or tap to turn 15 degrees. Use left and right arrows to turn without dragging.');
@@ -356,12 +372,16 @@ function syncSelection(){
  const sizeX=clamp(frame.x+frame.w-22,0,maxX),sizeY=clamp(frame.y+frame.h-22,0,maxY);
  Object.assign(resizeHandle.style,{left:sizeX+'px',top:sizeY+'px'});
  if(!rotationHandle.hidden&&!turning){
-  let x=clamp(frame.x-22,0,maxX),y=clamp(frame.y-28,0,maxY);
-  if(Math.abs(x-sizeX)<44&&Math.abs(y-sizeY)<44){
-   if(sizeY>=48)y=sizeY-48;else if(sizeX>=48)x=sizeX-48;
-   else if(sizeX+48<=maxX)x=sizeX+48;else y=Math.min(maxY,sizeY+48);
-  }
-  Object.assign(rotationHandle.style,{left:x+'px',top:y+'px'});
+  // Keep the 44px Rotate, Flip and Resize touch targets separate, even at canvas edges.
+  const row=92,maxRow=Math.max(0,r.width-row);
+  const x=clamp(frame.x+(frame.w-row)/2,0,maxRow);
+  const before=clamp(frame.y-48,0,maxY),after=clamp(frame.y+frame.h+4,0,maxY);
+  const candidates=[[x,before],[clamp(frame.x-row-4,0,maxRow),before],
+   [clamp(frame.x+frame.w+4,0,maxRow),before],[x,after],
+   [x,clamp(sizeY-48,0,maxY)],[x,clamp(sizeY+48,0,maxY)]];
+  const [left,top]=candidates.find(([a,b])=>a+row<=sizeX||a>=sizeX+44||b+44<=sizeY||b>=sizeY+44)||candidates[0];
+  Object.assign(rotationHandle.style,{left:left+'px',top:top+'px'});
+  Object.assign(flipHandle.style,{left:(left+48)+'px',top:top+'px'});
  }
 }
 document.addEventListener('thinkfreely:boardrender',syncSelection);document.addEventListener('thinkfreely:interface-language',syncSelection);new ResizeObserver(syncSelection).observe(canvas);
