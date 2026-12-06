@@ -169,6 +169,25 @@ draw=function(){
 };
 const priorUpdate=update;update=function(){priorUpdate();format.value=Object.hasOwn(formats,state.format)?state.format:'classic';syncEditor();describeItems()};
 document.addEventListener('thinkfreely:interface-language',()=>{syncItemNames();describeItems();draw()});
+const angleOf=o=>Number.isFinite(o?.rotation)?(o.rotation%360)*Math.PI/180:0;
+const normalizedAngle=value=>((Math.round(value)%360)+360)%360;
+const unturnedStamp=stamp;
+stamp=function(o){
+ const a=angleOf(o);if(!a)return unturnedStamp(o);
+ const [x,y]=objectPoint(o);ctx.save();
+ try{ctx.translate(x,y);ctx.rotate(a);ctx.translate(-x,-y);return unturnedStamp(o)}
+ finally{ctx.restore()}
+};
+function turnedPoint([x,y],[cx,cy],a){
+ const dx=x-cx,dy=y-cy,c=Math.cos(a),s=Math.sin(a);
+ return [cx+dx*c-dy*s,cy+dx*s+dy*c]
+}
+function objectSelectionBounds(o){
+ const b=objectBounds(o),a=angleOf(o);if(!a)return b;
+ const center=objectPoint(o),corners=[[b.x,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.h],[b.x,b.y+b.h]].map(p=>turnedPoint(p,center,a));
+ const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
+ return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}
+}
 function objectBounds(o){const [x,y]=objectPoint(o),s=itemScale(o);if(window.ThinkFreelyRealistic?.has(o.kind))return window.ThinkFreelyRealistic.bounds(o.kind,x,y,s);if(window.ThinkFreelyPond?.has(o.kind))return window.ThinkFreelyPond.bounds(o.kind,x,y,s);if(o.kind==='tree')return {x:x-60*s,y:y-90*s,w:120*s,h:155*s};return {x:x-60*s,y:y-80*s,w:120*s,h:150*s}}
 function target(ref){return ref?.kind==='object'?state.objects[ref.i]:ref?.kind==='board'?items()[ref.i]:null}
 function targetPoint(ref){const it=target(ref);return ref.kind==='object'?objectPoint(it):[it.x,it.y]}
@@ -184,10 +203,10 @@ function hit(p,placedOnly=false){
   const b=inkTargetBox(target(active)),x=p[0]*b.sx,y=p[1]*b.sy;
   if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)return active;
  }
- const contains=b=>p[0]>=b.x-8&&p[0]<=b.x+b.w+8&&p[1]>=b.y-8&&p[1]<=b.y+b.h+8;
+ const contains=(b,[x,y]=p)=>x>=b.x-8&&x<=b.x+b.w+8&&y>=b.y-8&&y<=b.y+b.h+8;
  for(let i=items().length-1;i>=0;i--)if(items()[i].type!=='ink-group'&&items()[i].layer!=='paper'&&contains(bounds(items()[i])))return {kind:'board',i};
  for(let i=items().length-1;i>=0;i--)if(items()[i].type==='ink-group'&&contains(bounds(items()[i])))return {kind:'board',i};
- for(let i=state.objects.length-1;i>=0;i--)if(contains(objectBounds(state.objects[i])))return {kind:'object',i};
+ for(let i=state.objects.length-1;i>=0;i--)if(contains(objectBounds(state.objects[i]),turnedPoint(p,objectPoint(state.objects[i]),-angleOf(state.objects[i]))))return {kind:'object',i};
  if(placedOnly)return null;
  for(let i=items().length-1;i>=0;i--)if(items()[i].layer==='paper'&&contains(bounds(items()[i])))return {kind:'board',i};
  return null;
@@ -264,8 +283,56 @@ resizeTools.append(sizeLabel,button('Smaller',()=>resizeTarget(active,itemScale(
 $('stage').after(resizeTools);
 const selectionLayer=el('div',{id:'selectionLayer',class:'selectionLayer',hidden:''}),selectionFrame=el('div',{class:'selectionFrame','aria-hidden':'true'}),resizeHandle=button('Size',()=>{});resizeHandle.id='resizeHandle';resizeHandle.setAttribute('aria-label','Resize selected item');resizeHandle.title='Drag to resize. Use the size controls or + and − without dragging.';resizeHandle.addEventListener('pointerdown',beginResize);const grip=el('span',{class:'selectionGrip','aria-hidden':'true'});
 grip.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg>';
-selectionLayer.append(selectionFrame,grip,resizeHandle);$('stage').append(selectionLayer);
+// Only artwork from the object gallery gets a rotation handle. PDF, text and media keep their controls.
+let turning=null;
+const rotationHandle=button('↻',e=>{if(e.detail===0)stepRotation(e.shiftKey?-15:15)});
+rotationHandle.id='rotateHandle';rotationHandle.hidden=true;
+const rotationHint=el('span',{id:'objectRotateHint',class:'screenreader','data-ui-preserve':''});$('stage').before(rotationHint);
+rotationHandle.setAttribute('aria-describedby',rotationHint.id);
+function rotateObject(o,next){
+ if(!o||!state.objects.includes(o))return;
+ const value=normalizedAngle(next);
+ if(value===normalizedAngle(o.rotation||0))return;
+ change(()=>{if(value)o.rotation=value;else delete o.rotation},t('Object angle: {angle}°',{angle:value}));
+}
+function stepRotation(delta){
+ if(mode==='boardMove'&&!turning&&!drag&&active?.kind==='object'){
+  const o=target(active);if(o)rotateObject(o,(o.rotation||0)+delta);
+ }
+}
+rotationHandle.addEventListener('keydown',e=>{
+ const delta={ArrowLeft:-15,ArrowDown:-15,ArrowRight:15,ArrowUp:15}[e.key];
+ if(delta){e.preventDefault();stepRotation(delta)}
+});
+rotationHandle.addEventListener('pointerdown',e=>{
+ if(turning||drag||active?.kind!=='object'||e.button!==0||e.isPrimary===false)return;
+ const o=target(active);if(!o)return;
+ const center=objectPoint(o),p=point(e);
+ turning={id:e.pointerId,o,original:o.rotation,center,startX:e.clientX,startY:e.clientY,start:Math.atan2(p[1]-center[1],p[0]-center[0]),moved:false,reverse:e.shiftKey};
+ rotationHandle.setPointerCapture(e.pointerId);
+ if(e.pointerType!=='touch')rotationHandle.focus({preventScroll:true});
+});
+rotationHandle.addEventListener('pointermove',e=>{
+ const d=turning;if(!d||d.id!==e.pointerId)return;
+ if(!d.moved&&Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<6)return;
+ d.moved=true;
+ const p=point(e);
+ if(Math.hypot(p[0]-d.center[0],p[1]-d.center[1])<10)return;
+ const a=Math.atan2(p[1]-d.center[1],p[0]-d.center[0]);
+ d.o.rotation=normalizedAngle((d.original||0)+(a-d.start)*180/Math.PI);draw();
+});
+function endRotation(e){
+ const d=turning;if(!d||d.id!==e.pointerId)return;
+ turning=null;
+ const value=d.moved?d.o.rotation:(d.original||0)+(d.reverse?-15:15);
+ if(d.original===undefined)delete d.o.rotation;else d.o.rotation=d.original;
+ if(e.type==='pointerup'&&d.o===target(active)&&mode==='boardMove')rotateObject(d.o,value);
+ draw();
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])rotationHandle.addEventListener(event,endRotation);
+selectionLayer.append(selectionFrame,grip,resizeHandle,rotationHandle);$('stage').append(selectionLayer);
 const resizeCSS=el('style');resizeCSS.textContent='.resizeTools{padding:6px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.resizeTools #selectedSizeLabel{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resizeTools .field{display:flex;align-items:center;gap:6px;margin:0}.resizeTools input{width:85px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--paper)}.selectionLayer{position:absolute;pointer-events:none;overflow:hidden;z-index:3}.selectionFrame{position:absolute;border:2px dashed var(--accent);box-sizing:border-box;pointer-events:none}.selectionLayer[data-ink="yes"]{z-index:5}.selectionLayer[data-ink="yes"] .selectionFrame{border:3px solid var(--accent);border-radius:8px;box-shadow:0 0 0 2px var(--paper),inset 0 0 0 2px var(--paper)}.selectionGrip{position:absolute;width:24px;height:24px;padding:3px;border-radius:6px;background:var(--accent);color:white;box-shadow:0 0 0 2px var(--paper);pointer-events:none}.selectionGrip svg{display:block;width:100%;height:100%}.selectionLayer button{position:absolute;width:44px;height:44px;min-width:44px;padding:0;border:2px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--ink);font-size:.75rem;cursor:nwse-resize;touch-action:none;pointer-events:auto}.selectionLayer[hidden],.resizeTools[hidden]{display:none!important}@media print{.selectionLayer,.resizeTools{display:none!important}}';document.head.append(resizeCSS);
+const rotateCSS=el('style');rotateCSS.textContent='#rotateHandle{cursor:grab;color:white;background:var(--accent);font-size:1.55rem;font-weight:700;line-height:1}#rotateHandle:active{cursor:grabbing}#rotateHandle:focus-visible{outline-offset:-5px}';document.head.append(rotateCSS);
 const deleteRow=el('div',{class:'boardDeleteRow',hidden:''});
 const deleteSelection=button('Delete selection',()=>{if(deleteTarget(active))canvas.focus({preventScroll:true})});
 deleteSelection.id='deleteBoardSelection';deleteRow.append(deleteSelection);$('stage').after(deleteRow);
@@ -273,14 +340,29 @@ function syncSelection(){
  const it=target(active),editing=mode==='boardMove'&&!$('textOnly').checked;deleteRow.hidden=!editing||!it;resizeTools.hidden=!editing;selectionLayer.hidden=!editing||!it;for(const control of resizeTools.querySelectorAll('button,input'))control.disabled=!it;if(!editing)return;if(!it){sizeLabel.textContent=t('Select an item');percent.value='';return}
  if(document.activeElement!==percent)percent.value=String(Math.round(itemScale(it)*100));sizeLabel.textContent=active.kind==='object'?(window.ThinkFreelyObjectLabel?.(it.kind)||it.kind.replaceAll('-',' ')):(it.type==='text'||it.type==='note'?t('Text / note'):itemLabel(it));
  const r=canvas.getBoundingClientRect(),stage=$('stage'),sr=stage.getBoundingClientRect();if(!r.width||!r.height){selectionLayer.hidden=true;return}
- const b=active.kind==='object'?objectBounds(it):bounds(it),sx=r.width/W,sy=r.height/H;
+ const b=active.kind==='object'?objectSelectionBounds(it):bounds(it),sx=r.width/W,sy=r.height/H;
  const inkSelected=it.type==='ink-group',frame=inkSelected?inkTargetBox(it):{x:b.x*sx,y:b.y*sy,w:b.w*sx,h:b.h*sy};
  selectionLayer.dataset.ink=inkSelected?'yes':'no';
  resizeHandle.hidden=inkSelected;
+ rotationHandle.hidden=active.kind!=='object';
+ if(!rotationHandle.hidden){
+  rotationHandle.setAttribute('aria-label',t('Rotate selected object'));rotationHandle.title=t('Drag to rotate, or tap to turn 15 degrees.');
+  rotationHint.textContent=t('Drag to rotate, or tap to turn 15 degrees. Use left and right arrows to turn without dragging.');
+ }
  Object.assign(grip.style,{left:clamp(frame.x+frame.w/2-12,2,Math.max(2,r.width-26))+'px',top:clamp(frame.y+3,2,Math.max(2,r.height-26))+'px'});
  Object.assign(selectionLayer.style,{left:(r.left-sr.left+stage.scrollLeft)+'px',top:(r.top-sr.top+stage.scrollTop)+'px',width:r.width+'px',height:r.height+'px'});
  Object.assign(selectionFrame.style,{left:frame.x+'px',top:frame.y+'px',width:frame.w+'px',height:frame.h+'px'});
- Object.assign(resizeHandle.style,{left:clamp((b.x+b.w)*sx-22,0,Math.max(0,r.width-44))+'px',top:clamp((b.y+b.h)*sy-22,0,Math.max(0,r.height-44))+'px'});
+ const maxX=Math.max(0,r.width-44),maxY=Math.max(0,r.height-44);
+ const sizeX=clamp(frame.x+frame.w-22,0,maxX),sizeY=clamp(frame.y+frame.h-22,0,maxY);
+ Object.assign(resizeHandle.style,{left:sizeX+'px',top:sizeY+'px'});
+ if(!rotationHandle.hidden&&!turning){
+  let x=clamp(frame.x-22,0,maxX),y=clamp(frame.y-28,0,maxY);
+  if(Math.abs(x-sizeX)<44&&Math.abs(y-sizeY)<44){
+   if(sizeY>=48)y=sizeY-48;else if(sizeX>=48)x=sizeX-48;
+   else if(sizeX+48<=maxX)x=sizeX+48;else y=Math.min(maxY,sizeY+48);
+  }
+  Object.assign(rotationHandle.style,{left:x+'px',top:y+'px'});
+ }
 }
 document.addEventListener('thinkfreely:boardrender',syncSelection);document.addEventListener('thinkfreely:interface-language',syncSelection);new ResizeObserver(syncSelection).observe(canvas);
 const moveSetMode=setMode;setMode=function(m){moveSetMode(m);$('stage').dataset.erasing=m==='erase'?'yes':'no';syncSelection()};
