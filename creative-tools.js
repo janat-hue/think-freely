@@ -731,7 +731,7 @@ window.ThinkFreelyStarterReference=async function(key){
   });
   setMode('boardMove');return true;
  }
- if(!['winter','spring','summer','autumn','classroom','bedroom'].includes(key))throw Error('Unknown example');
+ if(!['winter','spring','summer','autumn','classroom','bedroom','see-think-wonder'].includes(key))throw Error('Unknown example');
  const result=await fetch('assets/examples/'+key+'-board.webp');
  if(!result.ok)throw Error('Example unavailable');
  const blob=await result.blob();

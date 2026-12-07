@@ -289,7 +289,64 @@ tag.hidden=true;
 tag.setAttribute('role','status');
 document.getElementById('stage').before(tag);
 const params=new URLSearchParams(location.search);
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic'];
+const photoId='see-think-wonder';
+const photoCopy={
+ "en": [
+  "See – Think – Wonder",
+  "Portrait photograph of a winter square with a Ferris wheel and wooden stalls.",
+  "Authentic photograph from my own gallery.",
+  "See: What can you see? Look closely. Circle a detail and add a word or a note.",
+  "Think: What do you think is happening? What makes you say that? Mark the detail that supports your idea.",
+  "Wonder: What questions does this scene raise for you? Add one to the board.",
+  "Look again: Compare your boards in pairs. Did you notice different things or interpret the same detail differently? Next time, try a photo of your own with no identifiable people."
+ ],
+ "cs": [
+  "See – Think – Wonder",
+  "Fotografie zimního náměstí na výšku. Vlevo je ruské kolo, dole dřevěné stánky.",
+  "Autentická fotografie z vlastní galerie.",
+  "Vidím: Co vidíš? Dobře se podívej. Zakroužkuj detail a přidej slovo nebo poznámku.",
+  "Myslím si: Co se podle tebe děje? Podle čeho tak soudíš? Označ detail, o který svůj nápad opíráš.",
+  "Zajímá mě: Jaké otázky v tobě fotka vyvolává? Jednu přidej na tabuli.",
+  "Podívej se znovu: Porovnejte si tabule ve dvojici. Všimli jste si jiných věcí? Vyložili jste si stejný detail jinak? Příště zkuste vlastní fotku bez rozpoznatelných osob."
+ ],
+ "uk": [
+  "See – Think – Wonder",
+  "Вертикальна фотографія зимової площі з оглядовим колесом і дерев’яними кіосками.",
+  "Справжня фотографія з власної галереї.",
+  "Бачу: Що ти бачиш? Придивися. Обведи одну деталь і додай слово або коротку нотатку.",
+  "Думаю: Що, на твою думку, відбувається? Чому ти так думаєш? Познач деталь, яка підказала тобі цю думку.",
+  "Цікаво: Які запитання викликає це фото? Додай одне на дошку.",
+  "Поглянь ще раз: Порівняйте свої дошки в парі. Ви помітили різні речі чи по-різному пояснили ту саму деталь? Наступного разу спробуйте власне фото без людей, яких можна впізнати."
+ ],
+ "de": [
+  "See – Think – Wonder",
+  "Hochformatfoto eines winterlichen Platzes mit Riesenrad und Holzbuden.",
+  "Ein echtes Foto aus meiner eigenen Galerie.",
+  "Sehen: Was siehst du? Schau genau hin. Kreise ein Detail ein und ergänze ein Wort oder eine Notiz.",
+  "Denken: Was passiert hier deiner Meinung nach? Woran erkennst du das? Markiere das Detail, das dich auf diese Idee bringt.",
+  "Sich fragen: Welche Fragen wirft das Bild für dich auf? Schreib eine davon auf die Tafel.",
+  "Schau noch einmal hin: Vergleicht eure Tafeln zu zweit. Habt ihr Verschiedenes bemerkt oder dasselbe Detail unterschiedlich gedeutet? Probiert es beim nächsten Mal mit einem eigenen Foto ohne erkennbare Personen."
+ ],
+ "fr": [
+  "See – Think – Wonder",
+  "Photo verticale d’une place en hiver, avec une grande roue et des stands en bois.",
+  "Une photo authentique de ma propre galerie.",
+  "Je vois : Que vois-tu ? Regarde attentivement. Entoure un détail et ajoute un mot ou une note.",
+  "Je pense : Que se passe-t-il, à ton avis ? Qu’est-ce qui te fait dire ça ? Marque le détail qui t’a donné cette idée.",
+  "Je me demande : Quelles questions cette photo te donne-t-elle envie de poser ? Ajoutes-en une au tableau.",
+  "Regarde encore : Comparez vos tableaux à deux. Avez-vous remarqué des choses différentes ou interprété le même détail autrement ? La prochaine fois, essayez avec une photo à vous, sans personne reconnaissable."
+ ],
+ "es": [
+  "See – Think – Wonder",
+  "Foto vertical de una plaza en invierno, con una noria y puestos de madera.",
+  "Una foto auténtica de mi propia galería.",
+  "Veo: ¿Qué ves? Mira con atención. Rodea un detalle y añade una palabra o una nota.",
+  "Pienso: ¿Qué crees que está pasando? ¿Qué te hace pensar eso? Marca el detalle que apoya tu idea.",
+  "Me pregunto: ¿Qué preguntas te surgen al mirar la foto? Añade una al tablero.",
+  "Vuelve a mirar: Comparad vuestros tableros en pareja. ¿Os habéis fijado en cosas distintas o habéis interpretado el mismo detalle de otra manera? La próxima vez, probad con una foto propia en la que no aparezcan personas reconocibles."
+ ]
+};
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId];
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -301,7 +358,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- const special=id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -323,8 +380,12 @@ function render(){
  root.querySelector('summary').textContent=heading;choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
- if(selected==='ocean'||selected==='market'||selected==='clinic'){
-  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
+ const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en;
+ img.classList.toggle('starterPortrait',isPhoto);
+ img.width=isPhoto?980:960;img.height=isPhoto?1587:720;
+ document.getElementById('photoThinkingCredit').hidden=!isPhoto;
+ if(isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
  }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
  input.setAttribute('aria-label',d.link);open.href=link(true);
  if(message){status.textContent=d[message];status.hidden=false;}
@@ -334,6 +395,7 @@ function render(){
   tag.hidden=false;
   if(requested==='ocean'&&boardMessage==='badge')tag.textContent=ocean[0]+' '+ocean[4];
   if(requested==='market'&&boardMessage==='badge')tag.textContent=market[0]+' '+market[4]+' '+market[5];
+  if(requested===photoId&&boardMessage==='badge')tag.textContent=photo[3]+' '+photo[4]+' '+photo[5];
   if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
  }
 }
