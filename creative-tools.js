@@ -732,7 +732,7 @@ window.ThinkFreelyStarterReference=async function(key){
   setMode('boardMove');return true;
  }
  if(!['winter','spring','summer','autumn','classroom','bedroom','see-think-wonder'].includes(key))throw Error('Unknown example');
- const result=await fetch('assets/examples/'+key+'-board.webp');
+ const result=await fetch('assets/examples/'+key+'-board.webp'+(key==='see-think-wonder'?'?v=2':''));
  if(!result.ok)throw Error('Example unavailable');
  const blob=await result.blob();
  const data=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob)});

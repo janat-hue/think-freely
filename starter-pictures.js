@@ -293,7 +293,7 @@ const photoId='see-think-wonder';
 const photoCopy={
  "en": [
   "See – Think – Wonder",
-  "Portrait photograph of a winter square with a Ferris wheel and wooden stalls.",
+  "Photograph of a winter square with a decorated tree, a Ferris wheel and wooden stalls.",
   "Authentic photograph from my own gallery.",
   "See: What can you see? Look closely. Circle a detail and add a word or a note.",
   "Think: What do you think is happening? What makes you say that? Mark the detail that supports your idea.",
@@ -302,7 +302,7 @@ const photoCopy={
  ],
  "cs": [
   "See – Think – Wonder",
-  "Fotografie zimního náměstí na výšku. Vlevo je ruské kolo, dole dřevěné stánky.",
+  "Fotografie zimního náměstí s ozdobeným stromem, ruským kolem a dřevěnými stánky.",
   "Autentická fotografie z vlastní galerie.",
   "Vidím: Co vidíš? Dobře se podívej. Zakroužkuj detail a přidej slovo nebo poznámku.",
   "Myslím si: Co se podle tebe děje? Podle čeho tak soudíš? Označ detail, o který svůj nápad opíráš.",
@@ -311,7 +311,7 @@ const photoCopy={
  ],
  "uk": [
   "See – Think – Wonder",
-  "Вертикальна фотографія зимової площі з оглядовим колесом і дерев’яними кіосками.",
+  "Фотографія зимової площі з прикрашеною ялинкою, оглядовим колесом і дерев’яними кіосками.",
   "Справжня фотографія з власної галереї.",
   "Бачу: Що ти бачиш? Придивися. Обведи одну деталь і додай слово або коротку нотатку.",
   "Думаю: Що, на твою думку, відбувається? Чому ти так думаєш? Познач деталь, яка підказала тобі цю думку.",
@@ -320,7 +320,7 @@ const photoCopy={
  ],
  "de": [
   "See – Think – Wonder",
-  "Hochformatfoto eines winterlichen Platzes mit Riesenrad und Holzbuden.",
+  "Foto eines winterlichen Platzes mit geschmücktem Baum, Riesenrad und Holzbuden.",
   "Ein echtes Foto aus meiner eigenen Galerie.",
   "Sehen: Was siehst du? Schau genau hin. Kreise ein Detail ein und ergänze ein Wort oder eine Notiz.",
   "Denken: Was passiert hier deiner Meinung nach? Woran erkennst du das? Markiere das Detail, das dich auf diese Idee bringt.",
@@ -329,7 +329,7 @@ const photoCopy={
  ],
  "fr": [
   "See – Think – Wonder",
-  "Photo verticale d’une place en hiver, avec une grande roue et des stands en bois.",
+  "Photo d’une place en hiver, avec un sapin décoré, une grande roue et des stands en bois.",
   "Une photo authentique de ma propre galerie.",
   "Je vois : Que vois-tu ? Regarde attentivement. Entoure un détail et ajoute un mot ou une note.",
   "Je pense : Que se passe-t-il, à ton avis ? Qu’est-ce qui te fait dire ça ? Marque le détail qui t’a donné cette idée.",
@@ -338,7 +338,7 @@ const photoCopy={
  ],
  "es": [
   "See – Think – Wonder",
-  "Foto vertical de una plaza en invierno, con una noria y puestos de madera.",
+  "Foto de una plaza en invierno, con un árbol decorado, una noria y puestos de madera.",
   "Una foto auténtica de mi propia galería.",
   "Veo: ¿Qué ves? Mira con atención. Rodea un detalle y añade una palabra o una nota.",
   "Pienso: ¿Qué crees que está pasando? ¿Qué te hace pensar eso? Marca el detalle que apoya tu idea.",
@@ -382,7 +382,7 @@ function render(){
  title.textContent=current.name; img.alt=current.alt;
  const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en;
  img.classList.toggle('starterPortrait',isPhoto);
- img.width=isPhoto?980:960;img.height=isPhoto?1587:720;
+ img.width=isPhoto?1336:960;img.height=isPhoto?1350:720;
  document.getElementById('photoThinkingCredit').hidden=!isPhoto;
  if(isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
@@ -405,7 +405,7 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
+ const src=selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{
