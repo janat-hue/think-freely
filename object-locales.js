@@ -915,6 +915,9 @@ photo-anatomy-muscle|Kosterní sval (schéma)|Скелетний м’яз (сх
 cast-yellow-sponge|Žlutý houbák|Жовта губка|Éponge jaune|Gelber Schwamm|Esponjita amarilla
 cast-pink-starfish|Růžový hvězdář|Рожева морська зірка|Étoile de mer rose|Rosa Seestern|Estrella de mar rosa
 cast-sax-girl|Saxofonistka|Саксофоністка|Saxophoniste|Saxofonspielerin|Saxofonista
+cast-sax-girl-yellow-hair|Saxofonistka se žlutými vlasy|Саксофоністка з жовтим волоссям|Saxophoniste aux cheveux jaunes|Saxofonspielerin mit gelben Haaren|Saxofonista de pelo amarillo
+cast-star-baby|Miminko s dudlíkem a žlutými vlásky do hvězdy|Малюк із пустушкою й жовтим волоссям у формі зірки|Bébé à la tétine et aux cheveux jaunes en étoile|Baby mit Schnuller und gelben Haaren in Sternform|Bebé con chupete y pelo amarillo en forma de estrella
+cast-greedy-egg|Chamtivé vejce|Жадібне яйце|Œuf cupide|Gieriges Ei|Huevo avaricioso
 cast-skate-boy|Vtipálek na skateboardu|Жартівник на скейтборді|Blagueur en skateboard|Skateboard-Scherzkeks|Bromista en monopatín
 cast-umbrella-detective|Detektivka s deštníkem|Детективка з парасолькою|Détective au parapluie|Detektivin mit Regenschirm|Detective del paraguas
 cast-honey-cub|Medvídek s medem|Ведмежа з медом|Ourson au miel|Honigbärchen|Osito de la miel

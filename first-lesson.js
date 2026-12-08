@@ -88,7 +88,8 @@ en:[
  ['Biology','Sketch a mountain stream and a pond side by side. Add a trout and a carp. Where would you put each fish? Draw or label a clue that helped you decide.'],
  ['Geography','Sketch a river from its source to a reservoir. Use arrows to show which way the water flows. Where might a smaller stream join it?'],
  ['History','Open the street from around 1900. Circle two details you can see. Choose one detail you would check in a photograph from the time. What would you look for?'],
- ['Health and wellbeing','Draw an imaginary pupil’s afternoon. Make room for one thing they need to do and one thing that helps them rest. Why did you put them in that order?']
+ ['Health and wellbeing','Draw an imaginary pupil’s afternoon. Make room for one thing they need to do and one thing that helps them rest. Why did you put them in that order?'],
+ ["Creative writing: What if your dog spoke?", "Imagine the dog in the picture has just spoken. Try a different first line in a speech bubble. Add what the child is thinking in a thought bubble. Write a short story in Write / speak, or record it in the dog’s voice.",true]
 ],
 cs:[
  ['Fyzika','Nakresli baterii, žárovku a vypínač. Udělej dvě verze obvodu: s rozpojeným a se sepnutým vypínačem. Ve které může žárovka svítit? Ukaž proč.'],
@@ -97,7 +98,8 @@ cs:[
  ['Přírodopis','Načrtni vedle sebe horský potok a rybník. Přidej pstruha a kapra. Kam bys dal/a každou rybu? Nakresli nebo popiš, co ti při rozhodování pomohlo.'],
  ['Zeměpis','Načrtni řeku od pramene k vodní nádrži. Šipkami ukaž směr proudění. Kde by se do řeky mohl vlévat menší potok?'],
  ['Dějepis','Otevři scénu Ulice kolem roku 1900. Zakroužkuj dva detaily. Jeden si vyber k ověření na dobové fotce. Co bys na ní hledal/a?'],
- ['Výchova ke zdraví','Nakresli odpoledne vymyšlené postavy. Najdi místo pro jednu povinnost a jednu věc, při které si odpočine. Proč jsi zvolil/a právě tohle pořadí?']
+ ['Výchova ke zdraví','Nakresli odpoledne vymyšlené postavy. Najdi místo pro jednu povinnost a jednu věc, při které si odpočine. Proč jsi zvolil/a právě tohle pořadí?'],
+ ["Tvořivé psaní: Co kdyby tvůj pes promluvil?", "Představ si, že pes na obrázku právě promluvil. Vymysli mu jinou větu do bubliny Mluví. Do bubliny Myslí napiš, co si dítě pomyslí. V režimu Piš nebo mluv napiš krátký příběh nebo ho namluv jako pes.",true]
 ],
 uk:[
  ['Фізика','Намалюй батарейку, лампочку й вимикач. Зроби два варіанти кола: з розімкненим і замкненим вимикачем. У якому лампочка може світитися? Покажи чому.'],
@@ -106,7 +108,8 @@ uk:[
  ['Біологія','Намалюй поруч гірський струмок і ставок. Додай форель і коропа. Де місце кожної риби? Намалюй або підпиши підказку, яка допомогла вирішити.'],
  ['Географія','Намалюй річку від джерела до водосховища. Стрілками покажи, куди тече вода. Де в річку міг би впадати менший струмок?'],
  ['Історія','Відкрий сцену вулиці приблизно 1900 року. Обведи дві деталі. Обери одну, щоб перевірити її за фотографією того часу. Що ти шукатимеш?'],
- ['Здоров’я і добробут','Намалюй другу половину дня вигаданого героя. Знайди місце для однієї справи, яку треба зробити, і одного заняття для відпочинку. Чому саме в такому порядку?']
+ ['Здоров’я і добробут','Намалюй другу половину дня вигаданого героя. Знайди місце для однієї справи, яку треба зробити, і одного заняття для відпочинку. Чому саме в такому порядку?'],
+ ["Творче письмо: а що, як твій пес заговорить?", "Уяви, що пес на малюнку щойно заговорив. Вигадай іншу репліку для пса й запиши її в бульбашці мовлення. А думку дитини запиши в бульбашці думок. У режимі «Пиши або говори» напиши коротку історію або запиши її від імені пса.",true]
 ],
 fr:[
  ['Physique','Dessine une pile, une ampoule et un interrupteur. Fais deux versions du circuit : interrupteur ouvert puis fermé. Dans quel dessin l’ampoule pourrait-elle s’allumer ? Montre pourquoi.'],
@@ -115,7 +118,8 @@ fr:[
  ['Biologie','Dessine côte à côte un torrent de montagne et un étang. Ajoute une truite et une carpe. Où mettrais-tu chaque poisson ? Dessine ou note un indice qui t’a aidé à choisir.'],
  ['Géographie','Dessine une rivière de sa source à une retenue d’eau. Indique avec des flèches dans quel sens l’eau coule. Où un ruisseau pourrait-il rejoindre la rivière ?'],
  ['Histoire','Ouvre la scène d’une rue vers 1900. Entoure deux détails. Choisis-en un à vérifier sur une photo de l’époque. Qu’y chercherais-tu ?'],
- ['Santé et bien-être','Dessine l’après-midi d’un personnage inventé. Prévois une chose qu’il doit faire et une autre qui l’aide à se reposer. Pourquoi dans cet ordre ?']
+ ['Santé et bien-être','Dessine l’après-midi d’un personnage inventé. Prévois une chose qu’il doit faire et une autre qui l’aide à se reposer. Pourquoi dans cet ordre ?'],
+ ["Écriture créative : et si ton chien parlait ?", "Imagine que le chien de l’image vient de parler. Invente une autre réplique pour le chien et écris-la dans une bulle de dialogue. Ajoute ce que pense l’enfant dans une bulle de pensée. Dans Écrire ou parler, écris une courte histoire ou enregistre-la en prenant la voix du chien.",true]
 ],
 de:[
  ['Physik','Zeichne eine Batterie, eine Glühlampe und einen Schalter. Zeichne zwei Stromkreise: einen mit offenem und einen mit geschlossenem Schalter. In welcher Zeichnung könnte die Lampe leuchten? Zeig, warum.'],
@@ -124,7 +128,8 @@ de:[
  ['Biologie','Skizziere einen Bergbach und einen Teich nebeneinander. Füge eine Forelle und einen Karpfen hinzu. Welcher Fisch passt wohin? Zeichne oder beschrifte einen Hinweis, der dir beim Entscheiden geholfen hat.'],
  ['Geografie','Skizziere einen Fluss von der Quelle bis zum Stausee. Zeige mit Pfeilen, in welche Richtung das Wasser fließt. Wo könnte ein kleiner Bach in den Fluss münden?'],
  ['Geschichte','Öffne die Straßenszene um 1900. Kreise zwei Details ein. Wähle eines aus, das du auf einem Foto aus jener Zeit prüfen würdest. Wonach würdest du suchen?'],
- ['Gesundheit und Wohlbefinden','Zeichne den Nachmittag einer erfundenen Figur. Plane eine Aufgabe ein, die sie erledigen muss, und etwas, das ihr beim Ausruhen hilft. Warum in dieser Reihenfolge?']
+ ['Gesundheit und Wohlbefinden','Zeichne den Nachmittag einer erfundenen Figur. Plane eine Aufgabe ein, die sie erledigen muss, und etwas, das ihr beim Ausruhen hilft. Warum in dieser Reihenfolge?'],
+ ["Kreatives Schreiben: Was wäre, wenn dein Hund sprechen könnte?", "Stell dir vor, der Hund auf dem Bild hat gerade gesprochen. Schreib einen anderen Satz für den Hund in eine Sprechblase. Schreib in eine Gedankenblase, was das Kind denkt. Schreib unter Schreiben / Sprechen eine kurze Geschichte oder nimm sie mit der Stimme des Hundes auf.",true]
 ],
 es:[
  ['Física','Dibuja una pila, una bombilla y un interruptor. Haz dos versiones del circuito: una con el interruptor abierto y otra con el interruptor cerrado. ¿En cuál podría encenderse la bombilla? Muestra por qué.'],
@@ -133,8 +138,49 @@ es:[
  ['Biología','Dibuja un arroyo de montaña y un estanque uno al lado del otro. Añade una trucha y una carpa. ¿Dónde pondrías cada pez? Dibuja o anota una pista que te haya ayudado a decidir.'],
  ['Geografía','Dibuja un río desde su nacimiento hasta un embalse. Usa flechas para señalar hacia dónde corre el agua. ¿Dónde podría desembocar en el río un arroyo más pequeño?'],
  ['Historia','Abre la escena de una calle hacia 1900. Rodea dos detalles. Elige uno para comprobarlo en una foto de la época. ¿Qué buscarías?'],
- ['Salud y bienestar','Dibuja la tarde de un personaje imaginario. Incluye una tarea que tiene que hacer y algo que le ayude a descansar. ¿Por qué lo has colocado en ese orden?']
+ ['Salud y bienestar','Dibuja la tarde de un personaje imaginario. Incluye una tarea que tiene que hacer y algo que le ayude a descansar. ¿Por qué lo has colocado en ese orden?'],
+ ["Escritura creativa: ¿y si tu perro hablara?", "Imagina que el perro de la imagen acaba de hablar. Inventa otra frase para el perro y escríbela en un bocadillo. Añade lo que piensa el niño en una burbuja de pensamiento. En «Escribe o habla», escribe una historia breve o grábala con la voz del perro.",true]
 ]
+};
+const writingImageAlt={
+ en:'A dog on the sofa says, “Could you open the window?” The child thinks, “Wait… did he just speak?”',
+ cs:'Pes na gauči říká: „Můžeš otevřít okno?“ Dítě si myslí: „Počkat… on právě promluvil?“ Bubliny jsou v angličtině.',
+ uk:'Пес на дивані каже: «Можеш відчинити вікно?» Дитина думає: «Стривай… він щойно заговорив?» Текст у бульбашках англійською.',
+ fr:'Sur le canapé, le chien demande : « Tu peux ouvrir la fenêtre ? » L’enfant pense : « Attends… il vient de parler ? » Les bulles sont en anglais.',
+ de:'Der Hund auf dem Sofa fragt: „Kannst du das Fenster öffnen?“ Das Kind denkt: „Moment … hat er gerade gesprochen?“ Die Blasen sind auf Englisch.',
+ es:'El perro en el sofá dice: «¿Puedes abrir la ventana?». El niño piensa: «Un momento… ¿acaba de hablar?». Los bocadillos están en inglés.'
+};
+const teacherComic={
+ "cs": [
+  "Komiks: co bude dál?",
+  "Promítněte první scénu se psem a dítětem. Nechte třídu vymyslet, co se stane po psí otázce. Dvojice vytvoří další políčko komiksu: poskládají scénu a v bublinách ukážou, co postavy řeknou a co si nechají pro sebe. Nakonec porovnejte dvě různá pokračování.",
+  "Ukázka se psem"
+ ],
+ "en": [
+  "Comic strip: what happens next?",
+  "Show the opening scene with the dog and the child. Ask the class to imagine what happens after the dog’s question. In pairs, pupils make the next comic panel: they build a scene and use bubbles to show what characters say aloud and what they keep to themselves. Compare two different continuations.",
+  "See the talking dog example"
+ ],
+ "uk": [
+  "Комікс: що буде далі?",
+  "Покажіть першу сцену з псом і дитиною. Запропонуйте класу уявити, що станеться після запитання пса. У парах учні створюють наступний кадр коміксу: складають сцену й у бульбашках показують, що герої кажуть уголос, а що залишають при собі. Порівняйте два різні продовження.",
+  "Приклад із псом"
+ ],
+ "fr": [
+  "Bande dessinée : que se passe-t-il ensuite ?",
+  "Projetez la première scène avec le chien et l’enfant. Demandez à la classe d’imaginer ce qui se passe après la question du chien. En binômes, les élèves créent la case suivante : ils composent la scène et montrent dans des bulles ce que les personnages disent à voix haute ou gardent pour eux. Comparez deux suites différentes.",
+  "Voir l’exemple du chien qui parle"
+ ],
+ "de": [
+  "Comic: Wie geht es weiter?",
+  "Zeigen Sie die erste Szene mit dem Hund und dem Kind. Lassen Sie die Klasse überlegen, was nach der Frage des Hundes passiert. Zu zweit gestalten die Lernenden das nächste Comicbild. In Sprech- und Gedankenblasen zeigen sie, was die Figuren laut sagen und was sie für sich behalten. Vergleichen Sie zwei verschiedene Fortsetzungen.",
+  "Beispiel mit dem sprechenden Hund"
+ ],
+ "es": [
+  "Cómic: ¿qué pasa después?",
+  "Proyecta la primera escena con el perro y el niño. Pide a la clase que imagine qué pasa después de la pregunta del perro. En parejas, el alumnado crea la siguiente viñeta: compone la escena y muestra en bocadillos lo que los personajes dicen en voz alta y lo que se guardan para sí. Comparad dos continuaciones distintas.",
+  "Ver el ejemplo del perro que habla"
+ ]
 };
 const ideaResources=[
  {href:'https://openstax.org/books/physics/pages/19-2-series-circuits',text:{
@@ -150,7 +196,7 @@ const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje 
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
- const ideas=(pupilIdeas[lang]||pupilIdeas.en).map(([name,instruction],i)=>{
+ const ideas=(pupilIdeas[lang]||pupilIdeas.en).map(([name,instruction,illustrated],i)=>{
   const item=document.createElement('li'),label=document.createElement('strong');
   label.textContent=name+'. ';
   item.append(label,document.createTextNode(instruction));
@@ -160,9 +206,21 @@ function localize(){
    link.textContent=text[lang]||text.en;
    wrap.append(link);item.append(wrap);
   }
+  if(illustrated){
+   item.id='creative-writing-example';
+   const image=document.createElement('img');image.className='creativeWritingPicture';
+   image.src='assets/examples/talking-dog-bubbles.webp';
+   image.alt=writingImageAlt[lang]||writingImageAlt.en;
+   image.loading='lazy';image.decoding='async';image.width=960;image.height=720;
+   item.append(image);
+  }
   return item;
  });
  document.getElementById('pupilIdeaList').replaceChildren(...ideas);
+ const [comicTitle,comicTip,comicLink]=teacherComic[lang]||teacherComic.en;
+ document.getElementById('teacherComicTitle').textContent=comicTitle;
+ document.getElementById('teacherComicTip').textContent=comicTip;
+ document.getElementById('openComicExample').textContent=comicLink;
  const translate=window.ThinkFreelyI18n.t;
  document.getElementById('lessonDigitalHeading').textContent=translate("Digital culture and hygiene");
  document.getElementById('lessonDigitalWarning').textContent=translate("Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.");
@@ -182,11 +240,12 @@ nodes.get('back').addEventListener('click',()=>{
  document.getElementById('createToggle').focus();
 });
 function openLinkedLesson(){
- const isIdeas=location.hash==='#pupil-ideas';
- if(!isIdeas&&location.hash!=='#first-lesson')return;
+ const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#creative-writing-example':'pupil-ideas'};
+ const section=sections[location.hash];
+ if(!section)return;
  root.open=true;
- const target=isIdeas?document.getElementById('pupil-ideas'):root;
- target.open=true;
+ document.getElementById(section).open=true;
+ const target=location.hash==='#creative-writing-example'?document.getElementById('creative-writing-example'):document.getElementById(section);
  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 window.addEventListener('hashchange',openLinkedLesson);

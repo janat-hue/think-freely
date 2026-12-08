@@ -16,7 +16,8 @@
 .firstLesson article h2{margin:.65rem 0 .25rem}
 .firstLessonSubtitle{font-weight:700;margin:.15rem 0 .6rem}
 .firstLesson li+li{margin-block-start:.55rem}
-.firstLesson ol,.firstLessonIdeas{padding-inline-start:1.55em}#pupil-ideas{scroll-margin-block-start:12px}.ideaSource{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:.2em}.ideaSource:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.firstLesson ol,.firstLessonIdeas{padding-inline-start:1.55em}#pupil-ideas,#teacher-ideas,#creative-writing-example{scroll-margin-block-start:12px}.ideaSource{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:.2em}.ideaSource:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.creativeWritingPicture{display:block;width:100%;height:auto;max-width:34rem;margin-block-start:.5rem;border-radius:10px}
 .firstLessonExample{display:block;margin-block-start:.24rem;color:var(--sub)}
 .firstLesson article details{border-top:1px solid var(--line)}
 .firstLesson article details summary{padding-inline-start:.3rem}
@@ -48,7 +49,12 @@ html:lang(en) .materialsLicense .lc-en,html:lang(cs) .materialsLicense .lc-cs,ht
   </ol>
   <p><strong id="lessonDigitalHeading"></strong><span aria-hidden="true">.</span> <span id="lessonDigitalWarning"></span> <span id="lessonDigitalOthers"></span></p>
   <details><summary data-lesson="parentsTitle"></summary><p data-lesson="parents"></p></details>
-  <details><summary data-lesson="teachersTitle"></summary><p data-lesson="teachers"></p></details>
+  <details id="teacher-ideas"><summary data-lesson="teachersTitle"></summary>
+   <p data-lesson="teachers"></p>
+   <h3 id="teacherComicTitle"></h3>
+   <p id="teacherComicTip"></p>
+   <p><a id="openComicExample" class="ideaSource" href="#creative-writing-example"></a></p>
+  </details>
   <details id="winter-example" class="winterExample">
    <summary data-winter="title">Winter playground: what do you see?</summary>
    <div class="winterExampleBody">
@@ -205,4 +211,4 @@ $('projectFile').onchange=async e=>{
  finally{button.disabled=false}
 };
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('story-open')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});update();$('runtime').textContent='Interactive tools ready.';
-</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=garden-water-1"></script><script src="practice-languages.js?v=es-1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=garden-water-1"></script><script src="realistic-library.js?v=series-cast-1"></script><script src="creative-tools.js?v=series-cast-1"></script><script src="whiteboard-tools.js?v=inline-text-1"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=es-1"></script><script src="first-lesson.js?v=pupil-ideas-openstax-1"></script><script src="starter-pictures.js?v=see-think-wonder-2"></script><script src="create-workspace.js?v=ipad-1"></script><script src="object-animation.js?v=series-cast-1"></script></body></html>
+</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=star-cast-1"></script><script src="practice-languages.js?v=es-1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=star-cast-1"></script><script src="realistic-library.js?v=series-cast-1"></script><script src="creative-tools.js?v=series-cast-1"></script><script src="whiteboard-tools.js?v=inline-text-1"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=es-1"></script><script src="first-lesson.js?v=creative-writing-4"></script><script src="starter-pictures.js?v=see-think-wonder-2"></script><script src="create-workspace.js?v=ipad-1"></script><script src="object-animation.js?v=series-cast-1"></script></body></html>
