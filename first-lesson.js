@@ -192,7 +192,11 @@ const keys='toggle title subtitle purpose buildTitle build writeTitle write exam
 const root=document.getElementById('first-lesson');
 const nodes=new Map([...root.querySelectorAll('[data-lesson]')].map(el=>[el.dataset.lesson,el]));
 const privacyLink=document.getElementById("dataPrivacyLink");
-const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje rozpracovaná tabule zůstane otevřená.","data-privacy.cs.html"],"en":["Data & Privacy","Opens in a new tab so your board stays open.","data-privacy.html"],"de":["Daten und Datenschutz","Öffnet einen neuen Tab. Deine Tafel bleibt geöffnet.","data-privacy.de.html"],"fr":["Données et vie privée","S’ouvre dans un nouvel onglet pour que ton tableau reste ouvert.","data-privacy.fr.html"],"uk":["Дані та приватність","Відкриється в новій вкладці, а твоя дошка залишиться відкритою.","data-privacy.uk.html"],"es":["Datos y privacidad","Se abre en otra pestaña para que tu pizarra siga abierta.","data-privacy.es.html"]};
+const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje rozpracovaná tabule zůstane otevřená.","data-privacy.cs.html"],"en":["Data & Privacy","Opens in a new tab so your board stays open.","data-privacy.html"],"de":["Daten und Datenschutz","Öffnet einen neuen Tab. Deine Tafel bleibt geöffnet.","data-privacy.de.html"],"fr":["Données et vie privée","S’ouvre dans un nouvel onglet pour que ton tableau reste ouvert.","data-privacy.fr.html"],"uk":["Дані та приватність","Відкриється в новій вкладці, а твоя дошка залишиться відкритою.","data-privacy.uk.html"],"es":["Datos y privacidad","Se abre en otra pestaña para que tu pizarra siga abierta.","data-privacy.es.html"],"sk":["Údaje a súkromie","Otvorí sa na novej karte, tvoja tabuľa zostane otvorená.","data-privacy.sk.html"],"it":["Dati e privacy","Si apre in una nuova scheda, così la tua lavagna resta aperta.","data-privacy.it.html"]};
+for(const [locale,extra] of Object.entries(window.ThinkFreelyIntroLocales||{})){
+ text[locale]=extra.text;pupilIdeas[locale]=extra.pupilIdeas;writingImageAlt[locale]=extra.writingImageAlt;teacherComic[locale]=extra.teacherComic;
+ extra.resources.forEach((value,i)=>{ideaResources[i].text[locale]=value;});
+}
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
@@ -225,7 +229,7 @@ function localize(){
  document.getElementById('lessonDigitalHeading').textContent=translate("Digital culture and hygiene");
  document.getElementById('lessonDigitalWarning').textContent=translate("Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.");
  document.getElementById('lessonDigitalOthers').textContent=translate("Ask before sharing someone else’s work or photo, too.");
- nodes.get('example').lang=['fr','de','es'].includes(lang)?lang:'en';
+ nodes.get('example').lang=['fr','de','es','sk','it'].includes(lang)?lang:'en';
  if(privacyLink){
   const [title,note,href]=privacyText[lang]||privacyText.en;
   privacyLink.href=href;

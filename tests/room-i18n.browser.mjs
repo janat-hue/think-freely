@@ -25,7 +25,7 @@ await page.route('**/*', async route => {
   return route.fulfill({json:provision});
  }
  if (path === '/api/rooms/' + code + '/view') return route.fulfill({json:view});
- if (!/^(?:\/|\/[a-z-.]+\.(?:css|js|html))$/.test(path)) return route.fulfill({status:404});
+ if (!/^(?:\/|\/(?:locales\/)?[a-z-.]+\.(?:css|js|html))$/.test(path)) return route.fulfill({status:404});
  const filename = path === '/' ? 'index.html' : path.slice(1);
  try { return await route.fulfill({path:fileURLToPath(new URL(filename,root))}); } catch (error) {
   if (error.code === 'ENOENT') return route.fulfill({status:404});
@@ -44,6 +44,12 @@ try {
  await text(status, 'Zkontroluj kód místnosti.');
  await lang.selectOption('de');
  await text(status, 'Überprüfe den zwölfstelligen Raumcode.');
+ await lang.selectOption('sk');
+ await text(status, 'Skontroluj 12-znakový kód miestnosti.');
+ await lang.selectOption('it');
+ await text(status, 'Controlla il codice della stanza: deve avere 12 caratteri.');
+ await lang.selectOption('de');
+
  rejected = true;
  await page.locator('#roomJoinCode').fill(code);
  await room.locator('button[type=submit]').first().click();
@@ -65,6 +71,13 @@ try {
  assert.equal(await room.locator('#roomContribution').inputValue(), 'Room code');
  assert.equal(await room.locator('.room-post > p:not(.room-meta)').textContent(), sharedPost.text);
  assert.equal(await room.locator('.room-post img').getAttribute('alt'), sharedPost.description);
+ for(const [language,alias] of [['sk','Účastník 1'],['it','Partecipante 1']]){
+  await lang.selectOption(language);
+  await text(room.locator('.room-meta'),alias);
+  assert.equal(await room.locator('#roomContribution').inputValue(),'Room code');
+  assert.equal(await room.locator('.room-post > p:not(.room-meta)').textContent(),sharedPost.text);
+  assert.equal(await room.locator('.room-post img').getAttribute('alt'),sharedPost.description);
+ }
  await page.goto(origin + '/?rooms=host&lang=de');
  await room.locator('#roomTopicPreset').selectOption('topic-4');
  assert.equal(await room.locator('#roomTopic').inputValue(),'Der Unterricht sollte um neun Uhr beginnen.');

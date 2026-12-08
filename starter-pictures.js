@@ -422,6 +422,11 @@ const objectRemixCopy={
  es:['¿En qué se podría convertir?','Un caracol de carreras dibujado, con una rodaja de naranja como concha y una bufanda de rayas.','Una rodaja de naranja se ha convertido en la concha de un caracol. ¿En qué se podría convertir un objeto corriente en tu dibujo?','Elige una cuchara, un botón, una hoja u otro objeto. Hazle una foto y añádela a tu pizarra.','Dibuja encima o alrededor del objeto para transformarlo.','Escribe o graba qué has creado, o añade un bocadillo al dibujo.','Enseña tu dibujo y pregunta: «¿Qué crees que es? ¿Qué te ha ayudado a reconocerlo?»','¿Quién o qué aparece al lado del caracol? Dibújalo.']
 };
 const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId];
+for(const [locale,extra] of Object.entries(window.ThinkFreelyStarterLocales||{})){
+ for(const [key,target] of Object.entries({copy,gallery,oceanCopy,marketCopy,clinicCopy,photoCopy,dogCopy,triangleCopy,objectRemixCopy})){
+  if(extra[key])target[locale]=extra[key];
+ }
+}
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';

@@ -91,11 +91,13 @@ field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objS
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
 galleryDetails.append(gallerySummary,gallery);field.insertBefore(galleryDetails,tools);
 const uiLocale=()=>document.documentElement.lang;
+const newLocale=()=>['sk','it'].includes(uiLocale());
+const newTerms=(registry,key)=>window[registry]?.[uiLocale()]?.[key]?.split('|')||[];
 const catalogueLabel=(key,fallback)=>window.ThinkFreelyObjectLocales?.label(key,fallback)||fallback;
 const objectLabel=kind=>catalogueLabel(kind,om[kind]?.[1]||kind.replaceAll('-',' '));
 artworkObjectName=objectLabel;
 const groupLabel=cat=>catalogueLabel('@'+cat,cat);
-const message=(en,cs,uk,fr,de,es)=>({cs,uk,fr,de,es})[uiLocale()]||en;
+const message=(en,cs,uk,fr,de,es)=>({cs,uk,fr,de,es})[uiLocale()]||tfTranslate(en);
 const cellGroup='Cells, viruses & genetics';
 const cellComparison=E('details',{id:'cellComparison','data-ui-preserve':'',hidden:''});
 const cellComparisonTitle=E('summary');
@@ -184,7 +186,7 @@ function populate(){
   if(cat.value&&cat.value!==category)continue;
   const items=groups[category];
   const localGroup=groupLabel(category);
-  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
+  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),...newTerms('ThinkFreelyNewObjectTerms',row[0]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
   if(!found.length)continue;
   const og=E('optgroup',{label:localGroup,'data-ui-preserve':''});
   for(const [id,,glyph] of found){
@@ -192,7 +194,7 @@ function populate(){
    og.append(new Option(label+(glyph&&!glyph.startsWith('@')?' '+glyph:''),id));
    const tile=B('',()=>{
     obj.value=id;syncGallery();
-    objStatus.textContent=message(
+    objStatus.textContent=newLocale()?tfTranslate('{label} selected. Choose Add, then drag it on the board.',{label}):message(
      label+' selected. Choose Add, then drag it on the board.',
      'Vybráno: '+label+'. Klikni na Přidat a pak objekt přetáhni na tabuli.',
      'Вибрано: '+label+'. Натисни «Додати», а потім перетягни об’єкт на дошці.',
@@ -211,7 +213,7 @@ function populate(){
  syncGallery();
  gallerySummary.textContent=message('Object gallery','Galerie objektů','Галерея об’єктів','Galerie d’objets','Objektgalerie','Galería de objetos')+' ('+count+')';
  $('addObject').disabled=!count;
- objStatus.textContent=count?message(count+' objects available','Dostupné objekty: '+count,'Доступні об’єкти: '+count,'Objets disponibles : '+count,'Verfügbare Objekte: '+count,'Objetos disponibles: '+count):
+ objStatus.textContent=count?(newLocale()?tfTranslate('{count} objects available',{count}):message(count+' objects available','Dostupné objekty: '+count,'Доступні об’єкти: '+count,'Objets disponibles : '+count,'Verfügbare Objekte: '+count,'Objetos disponibles: '+count)):
   message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.','Keine passenden Objekte. Versuch es mit einem anderen Wort.','No hay objetos que coincidan. Prueba otra palabra.');
 }
 window.ThinkFreelyObjectLabel=objectLabel;
@@ -232,7 +234,48 @@ const starterHeading='Sentence starters & questions';
 const purpose=E('select',{id:'languageFocus','aria-label':'Language focus'});
 ['All','Describe','Actions & feelings',starterHeading,'Examples'].forEach(x=>purpose.append(new Option(x,x)));
 $('support').before(purpose);purpose.hidden=true;
-const practiceLanguage=()=>['de','fr','es'].includes(uiLocale())?uiLocale():'en';
+const studyLanguages={en:'English',de:'Deutsch',fr:'Français',es:'Español',sk:'Slovenčina',it:'Italiano'};
+const previousPracticeLanguages=['de','fr','es','sk','it'];
+const practiceChoices=[];
+const requestedStudy=new URL(location.href).searchParams.get('practice');
+let studyChoice=Object.hasOwn(studyLanguages,requestedStudy)?requestedStudy:'auto';
+const practiceLanguage=()=>studyChoice==='auto'?(previousPracticeLanguages.includes(uiLocale())?uiLocale():'en'):studyChoice;
+const localStudyHeadings={
+ sk:['Opis','Činnosti a pocity','Začiatky viet a otázky','Príklady'],
+ it:['Descrizione','Azioni e sensazioni','Inizi di frase e domande','Esempi']
+};
+function practicePicker(id){
+ const select=E('select',{id});
+ select.append(new Option('Automatic', 'auto'));
+ for(const [code,label] of Object.entries(studyLanguages)){
+  const option=new Option(label,code);
+  option.lang=code;option.setAttribute('data-ui-preserve','');select.append(option);
+ }
+ select.value=studyChoice;practiceChoices.push(select);
+ select.onchange=()=>{
+  studyChoice=Object.hasOwn(studyLanguages,select.value)?select.value:'auto';
+  for(const picker of practiceChoices)picker.value=studyChoice;
+  refreshPracticeLanguage();renderPrompts();
+ };
+ return fieldForPrompt('Practice language',select);
+}
+document.querySelector('label[for=supportLevel]').before(practicePicker('practiceLanguage'));
+let listenMode=false;
+const listenButton=B('🔊 Listen to pronunciation',()=>{
+ listenMode=!listenMode;
+ listenButton.setAttribute('aria-pressed',String(listenMode));
+ if(!listenMode)window.ThinkFreelyPracticePronunciation?.stop();
+ renderSupport($('supportLevel').value);
+});
+listenButton.id='practicePronunciation';listenButton.setAttribute('aria-pressed','false');
+const listenStatus=E('p',{id:'practicePronunciationStatus',class:'muted',role:'status',hidden:''});
+const listenHint=E('p',{class:'muted',hidden:''},'Tap a word or sentence to hear it. In this mode, nothing is inserted into your story.');
+function setListenStatus(msg){
+ window.ThinkFreelyI18n.dynamic(listenStatus,msg);
+ listenStatus.hidden=!msg;
+}
+$('support').before(listenButton,listenHint,listenStatus);
+
 function addWord(w){
  const field=$('story'),start=field.selectionStart,end=field.selectionEnd;
  const prefix=start>0&&!/\s/.test(field.value[start-1])?' ':'';
@@ -241,25 +284,34 @@ function addWord(w){
 function renderSupport(level){
  $('language').value=$('supportLevel').value=level;
  const box=$('support'),lang=practiceLanguage();
- box.hidden=purpose.hidden=level==='none';box.removeAttribute('lang');box.replaceChildren();
- const set=window.ThinkFreelyPracticeBanks?.[lang]?.[level];
+ box.hidden=purpose.hidden=listenButton.hidden=level==='none';
+ listenHint.hidden=level==='none'||!listenMode;setListenStatus('');window.ThinkFreelyPracticePronunciation?.stop();
+ box.removeAttribute('lang');box.replaceChildren();
+ const set=(window.ThinkFreelyExtraPracticeBanks?.[lang]||window.ThinkFreelyPracticeBanks?.[lang])?.[level];
  const groups=set?[
   ['Describe',set.describe.split('|')],
   ['Actions & feelings',set.actions.split('|')],
   [starterHeading,set.starters.split('|')],
   ['Examples',set.examples]
  ]:bank[level]?.map(([key,items])=>[key==='Talk together'?starterHeading:key,items.split('|')])||[];
- for(const [name,items] of groups){
+ for(const [index,[name,items]] of groups.entries()){
   if(purpose.value!=='All'&&purpose.value!==name)continue;
-  const group=E('section',{class:'wordGroup'});group.append(E('h3',{},name));
+  const group=E('section',{class:'wordGroup'}),local=localStudyHeadings[lang]?.[index];
+  group.append(E('h3',local?{lang,'data-ui-preserve':''}:{},local||name));
   const words=E('div',{class:name==='Examples'?'content':'words',lang,'data-ui-preserve':''});
-  for(const word of items)words.append(name==='Examples'?E('p',{class:'supportExample'},word):B(word,()=>addWord(word)));
+  for(const word of items){
+   const example=name==='Examples';
+   if(!listenMode&&example){words.append(E('p',{class:'supportExample'},word));continue;}
+   const item=B(word,()=>listenMode?window.ThinkFreelyPracticePronunciation.speak(word,lang,setListenStatus):addWord(word));
+   if(example)item.className='supportExample';
+   words.append(item);
+  }
   group.append(words);box.append(group);
  }
 }
 function refreshPracticeLanguage(){
  const lang=practiceLanguage();
- const label={de:'German practice level',fr:'French practice level',es:'Spanish practice level',en:'English practice level'}[lang];
+ const label={de:'German practice level',fr:'French practice level',es:'Spanish practice level',sk:'Slovak practice level',it:'Italian practice level',en:'English practice level'}[lang];
  window.ThinkFreelyI18n.dynamic(document.querySelector('label[for=language]'),label);
  renderSupport($('supportLevel').value);
 }
@@ -402,15 +454,15 @@ const promptsCzech={
  }
 };
 function renderPrompts(){
- const locale=document.documentElement.lang;
- const bank={fr:promptsFrench,de:promptsGerman,cs:promptsCzech,es:window.ThinkFreelySpanishPrompts}[locale]||picturePrompts;
+ const locale=studyChoice==='auto'?document.documentElement.lang:studyChoice;
+ const bank=window.ThinkFreelyExtraPicturePrompts?.[locale]||{fr:promptsFrench,de:promptsGerman,cs:promptsCzech,es:window.ThinkFreelySpanishPrompts}[locale]||picturePrompts;
  promptList.lang=bank===picturePrompts?'en':locale;
  promptList.replaceChildren(...bank[promptLevel.value][promptPurpose.value].map(t=>E('li',{},t)));
 }
 document.addEventListener('thinkfreely:interface-language',renderPrompts);
 promptLevel.onchange=promptPurpose.onchange=renderPrompts;
 promptPanel.append(E('summary',{},'Picture prompts'),promptBody);
-promptBody.append(E('p',{class:'muted'},'Choose a question, adapt it or follow your own idea. Write, speak or draw.'),fieldForPrompt('Level',promptLevel),fieldForPrompt('What would you like to explore?',promptPurpose),promptList);
+promptBody.append(E('p',{class:'muted'},'Choose a question, adapt it or follow your own idea. Write, speak or draw.'),practicePicker('promptPracticeLanguage'),fieldForPrompt('Level',promptLevel),fieldForPrompt('What would you like to explore?',promptPurpose),promptList);
 function fieldForPrompt(label,control){const f=E('div',{class:'field'});f.append(E('label',{for:control.id},label),control);return f}
 $('supportDetails').before(promptPanel);renderPrompts();
 // Word-based scene composition: a deliberately limited local keyword-to-object mapping.
@@ -629,7 +681,7 @@ function showWordResult(){
   'Aucun objet ni décor reconnu. Essaie d’autres mots ou ajoute des éléments de la galerie.','Keine passenden Objekte oder Hintergründe erkannt. Probiere andere Wörter oder füge etwas aus der Galerie hinzu.','No se han encontrado objetos ni fondos. Prueba otras palabras o añade algo de la galería.');return}
  const {scene,ids}=wordResult;
  const added=[...(scene?[tfTranslate(sceneNames[scene]||scene)]:[]),...ids.map(objectLabel)].join(', ');
- result.textContent=message(
+ result.textContent=newLocale()?tfTranslate('Added: {items}. This tool recognises keywords; it does not generate an image. You can move the pieces or add your own.',{items:added}):message(
   'Added: '+added+'. This tool recognises keywords; it does not generate an image. You can move the pieces or add your own.',
   'Přidáno: '+added+'. Nástroj rozpoznává klíčová slova, negeneruje obrázek. Objekty můžeš přesunout nebo doplnit.',
   'Додано: '+added+'. Інструмент розпізнає ключові слова, а не генерує зображення. Об’єкти можна перемістити або доповнити.',
@@ -642,12 +694,12 @@ function buildFromWords(){
  const t=input.value.trim();if(!t){wordResult='empty';showWordResult();return}
  const tokens=words(t);
  const scene=[...new Set([...Object.keys(photo.scenes),...Object.keys(sceneWords),...Object.keys(sceneTerms)])].find(k=>
-  [...(photoSceneWords[k]||[]),...(sceneWords[k]||'').split(' '),...fromLocal(sceneTerms[k]),...fromSpanish(esSceneTerms[k])].some(w=>spans(tokens,w).length)
+  [...(photoSceneWords[k]||[]),...(sceneWords[k]||'').split(' '),...fromLocal(sceneTerms[k]),...fromSpanish(esSceneTerms[k]),...newTerms('ThinkFreelyNewSceneTerms',k)].some(w=>spans(tokens,w).length)
  );
  const matches=[];
  for(const [kind,label,,aliases] of Object.values(groups).flat()){
   const pondAliases={ 'pond-tent':['tent'], 'fishing-rod':['rod'], 'landing-net':['landing net'] };
-  const terms=[...sceneObjectTerms(kind,label,aliases),...(pondAliases[kind]||[]),objectLabel(kind),...fromLocal(extraTerms[kind]),...fromSpanish(esObjectTerms[kind])];
+  const terms=[...sceneObjectTerms(kind,label,aliases),...(pondAliases[kind]||[]),objectLabel(kind),...fromLocal(extraTerms[kind]),...fromSpanish(esObjectTerms[kind]),...newTerms('ThinkFreelyNewObjectTerms',kind)];
   for(const term of new Set(terms))for(const [start,end] of spans(tokens,term))matches.push({kind,start,end});
  }
  // Prefer the longest mention at a location (e.g. "snow cloud" over "cloud").

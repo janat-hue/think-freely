@@ -1,4 +1,4 @@
-import {languages,samples} from './word-cloud-languages.mjs?v=es-1';
+import {languages,samples} from './word-cloud-languages.mjs?v=sk-it-1';
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const read=(store,key)=>{try{return window[store].getItem(key)||'';}catch{return '';}};

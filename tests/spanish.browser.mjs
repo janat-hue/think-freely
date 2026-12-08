@@ -73,7 +73,7 @@ try {
  await id('mediaToggle').click();
  assert.match(await id('mediaPanel').innerText(),/PDF/);
  const [privacy]=await Promise.all([p.waitForEvent('popup'),id('dataPrivacyLink').click()]);await privacy.waitForLoadState('domcontentloaded');
- assert.equal(await privacy.locator('h1').textContent(),'Datos y privacidad');assert.equal(await privacy.locator('nav a').count(),6);
+ assert.equal(await privacy.locator('h1').textContent(),'Datos y privacidad');assert.deepEqual((await privacy.locator('nav a').evaluateAll(nodes=>nodes.map(node=>node.hreflang))).sort(),['cs','de','en','es','fr','it','sk','uk']);
  assert.equal(await privacy.locator('html').getAttribute('lang'),'es');await privacy.close();
  const [wordCloud]=await Promise.all([p.waitForEvent('popup'),id('openWordCloud').click()]);await wordCloud.waitForLoadState('domcontentloaded');
  await wordCloud.locator('html[lang=es]').waitFor();assert.match(await wordCloud.title(),/Nube de palabras/);assert.equal(await wordCloud.locator('#lang').inputValue(),'es');

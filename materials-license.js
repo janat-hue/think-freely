@@ -32,6 +32,18 @@ const copy={
   "https://creativecommons.org/licenses/by-nc/4.0/deed.es",
   ", salvo indicación contraria. Algunas ilustraciones se crearon con ayuda de ChatGPT. En esos casos, la licencia solo cubre las aportaciones de la autora que estén protegidas por derechos de autor. No abarca el código de la aplicación, las creaciones de los usuarios ni los materiales de terceros. Solo se aplica a las fotografías cuando se indica expresamente."
  ],
+ "sk": [
+  "Licencia na výučbové materiály",
+  "© 2026 Jana Tabaskova · Autorské texty, výučbové aktivity a vlastné ilustrácie sú dostupné pod licenciou ",
+  "https://creativecommons.org/licenses/by-nc/4.0/",
+  ", ak nie je uvedené inak. Niektoré ilustrácie vznikli s pomocou ChatGPT. Pri nich sa licencia vzťahuje len na prípadné príspevky autorky chránené autorským právom. Nezahŕňa kód aplikácie, tvorbu používateľov ani materiály tretích strán. Na fotografie sa vzťahuje len vtedy, ak je to výslovne uvedené."
+ ],
+ "it": [
+  "Licenza dei materiali didattici",
+  "© 2026 Jana Tabaskova · I testi originali, le attività didattiche e le illustrazioni dell’autrice sono disponibili con licenza ",
+  "https://creativecommons.org/licenses/by-nc/4.0/",
+  ", salvo diversa indicazione. Alcune illustrazioni sono state realizzate con l’aiuto di ChatGPT. Per queste illustrazioni la licenza riguarda solo gli eventuali contributi dell’autrice tutelati dal diritto d’autore. Non riguarda il codice dell’applicazione, le creazioni degli utenti o i materiali di terzi. Le fotografie sono incluse solo dove è indicato espressamente."
+ ],
  "uk": [
   "Ліцензія на навчальні матеріали",
   "© 2026 Jana Tabaskova · Авторські тексти, навчальні завдання та власні ілюстрації авторки доступні за ліцензією ",

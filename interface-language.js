@@ -10,7 +10,24 @@ for(const table of [window.ThinkFreelyInterfaceText,window.ThinkFreelyCoreInterf
   const [en,cs,uk,fr,de,es]=line.split('|');translations.set(en,{cs,uk,fr,de,es});
  }
 }
-const valid=lang=>lang==='en'||lang==='cs'||lang==='uk'||lang==='fr'||lang==='de'||lang==='es';
+const extraLocales={
+ sk:window.ThinkFreelySlovakUiDraft,
+ it:window.ThinkFreelyItalianInterfaceDraft
+};
+for(const [locale,raw] of Object.entries(extraLocales)){
+ if(!raw)continue;
+ const lines=typeof raw==='string'?raw.trim().split('\n').map(line=>line.split('|')):Object.entries(raw);
+ for(const [key,value] of lines){
+  if(!value)continue;
+  const entry=translations.get(key)||{};
+  entry[locale]=value;translations.set(key,entry);
+ }
+}
+for(const row of (window.ThinkFreelyNewLocaleExtras||'').trim().split('\n')){
+ const [key,sk,it]=row.split('|');if(!sk||!it)continue;
+ const entry=translations.get(key)||{};Object.assign(entry,{sk,it});translations.set(key,entry);
+}
+const valid=lang=>[...menu.options].some(option=>option.value===lang);
 const key='think-freely-interface-language';
 let stored;
 try{stored=localStorage.getItem(key)}catch{}

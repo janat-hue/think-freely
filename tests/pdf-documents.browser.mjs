@@ -85,7 +85,12 @@ try {
  assert.equal(await id('pdfPrevious').getAttribute('aria-disabled'),'true');
  assert.equal(await id('pdfPageCounter').innerText(),'1 / 3');
  assert.equal(await id('pdfNext').getAttribute('aria-label'),'Next PDF page');
- assert.equal(await id('pdfNavigation').evaluate(nav=>nav.nextElementSibling?.id),'stage');
+ assert.equal(await id('pdfNavigation').evaluate(nav=>{
+  // The animation and starter-picture hints can be siblings, but consume no space in PDF view.
+  let next=nav.nextElementSibling;
+  while(next&&next.id!=='stage'&&(next.hidden||getComputedStyle(next).display==='none'))next=next.nextElementSibling;
+  return next?.id;
+ }),'stage');
  const navBounds=await id('pdfNext').boundingBox();assert.ok(navBounds.width>=44&&navBounds.height>=44);
  await id('pdfPageCounter').press('ArrowRight');await waitPage(2);
  await id('pdfPageCounter').press('ArrowLeft');await waitPage(1);
@@ -154,6 +159,16 @@ try {
  assert.equal(await id('pdfPageStatus').textContent(),'Page 2 sur 3');
  await id('interfaceLanguage').selectOption('de');
  assert.equal(await id('pdfPageStatus').textContent(),'Seite 2 von 3');
+ await id('interfaceLanguage').selectOption('sk');
+ assert.equal(await id('pdfPageStatus').textContent(),'Strana 2 z 3');
+ assert.equal(await id('pdfNext').getAttribute('aria-label'),'Nasledujúca stránka PDF');
+ await id('pdfNext').tap();await page.waitForFunction(()=>document.querySelector('#pdfPageStatus').textContent==='Strana 3 z 3');
+ await id('interfaceLanguage').selectOption('it');
+ assert.equal(await id('pdfPageStatus').textContent(),'Pagina 3 di 3');
+ await id('pdfPrevious').tap();await page.waitForFunction(()=>document.querySelector('#pdfPageStatus').textContent==='Pagina 2 di 3');
+ assert.equal(await id('pdfDocumentTitle').textContent(),'Class.pdf');
+ assert.equal(await screenshot(),second);
+
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no global horizontal overflow');
  assert.ok(requests.every(x=>x.method==='GET'),'PDF content is never posted to a service');
  assert.deepEqual(errors,[]);

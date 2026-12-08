@@ -30,6 +30,9 @@ const motion={
  'photo-cell-phage':[22,-73,17,20]
 };
 const labels={
+ sk:['Rozhýbať predmet','Rozhýbať všetko','Zastaviť pohyb','Zrušiť výber','Ťukni na predmet na tabuli. Klávesnicou ho môžeš vybrať aj zo zoznamu.'],
+ it:['Anima un oggetto','Anima tutto','Ferma il movimento','Annulla la selezione','Tocca un oggetto sulla lavagna. Con la tastiera puoi anche sceglierlo dall’elenco.'],
+
  cs:['Rozhýbat objekt','Rozhýbat vše','Zastavit pohyb','Zrušit výběr','Klepni na objekt na tabuli. Klávesnicí jej můžeš vybrat i v seznamu objektů.'],
  en:['Animate an object','Animate everything','Stop motion','Cancel selection','Tap an object on the board. With a keyboard, you can also choose it from the list of objects.'],
  uk:['Оживити об’єкт','Оживити все','Зупинити рух','Скасувати вибір','Торкнися об’єкта на дошці. За допомогою клавіатури його можна також обрати зі списку.'],
@@ -38,6 +41,9 @@ const labels={
  es:['Animar un objeto','Animarlo todo','Detener el movimiento','Cancelar selección','Toca un objeto de la pizarra. Con el teclado también puedes elegirlo en la lista de objetos.']
 };
 const routeLabels={
+ sk:['Doplávaj sem','Vyber cieľ ťuknutím na tabuľu. Na klávesnici použi šípky a Enter.','Predmet doplával na vybrané miesto.','Cieľ: {x} % zľava, {y} % zhora.'],
+ it:['Nuota fin qui','Tocca il punto di arrivo sulla lavagna. Con la tastiera usa le frecce e Invio.','L’oggetto è arrivato a destinazione.','Arrivo: {x}% da sinistra, {y}% dall’alto.'],
+
  "cs": [
   "Doplav sem",
   "Vyber cíl klepnutím na tabuli. Klávesnicí použij šipky a Enter.",
@@ -102,8 +108,8 @@ function markTarget(){
 new ResizeObserver(markTarget).observe(canvas);
 const showByDefault=()=>oceanExample&&state.scene==='photo-open-ocean';
 const canPlay=()=>state.objects.length>0&&(mode==='boardMove'||showByDefault())&&!$('textOnly').checked&&!document.body.classList.contains('story-open');
-const genericGo={cs:'Přesuň sem',en:'Move to a spot',uk:'Рух до цілі',fr:'Aller à un endroit',de:'Zum Ziel bewegen',es:'Mover a un lugar'};
-const genericLand={cs:'Objekt je na zvoleném místě.',en:'The object reached its destination.',uk:'Об’єкт дістався до цілі.',fr:'L’objet est arrivé à destination.',de:'Das Objekt hat sein Ziel erreicht.',es:'El objeto ha llegado a su destino.'};
+const genericGo={sk:'Presuň sem',it:'Sposta fin qui',cs:'Přesuň sem',en:'Move to a spot',uk:'Рух до цілі',fr:'Aller à un endroit',de:'Zum Ziel bewegen',es:'Mover a un lugar'};
+const genericLand={sk:'Predmet je na vybranom mieste.',it:'L’oggetto è arrivato a destinazione.',cs:'Objekt je na zvoleném místě.',en:'The object reached its destination.',uk:'Об’єкт дістався до цілі.',fr:'L’objet est arrivé à destination.',de:'Das Objekt hat sein Ziel erreicht.',es:'El objeto ha llegado a su destino.'};
 const label=(el,text)=>{if(el.textContent!==text)el.textContent=text};
 function refresh(){
  const words=labels[document.documentElement.lang]||labels.en;
