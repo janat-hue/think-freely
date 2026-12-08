@@ -177,4 +177,8 @@ Superscript {value}|Horní index {value}|Верхній індекс {value}|Exp
 Subscript {value}|Dolní index {value}|Нижній індекс {value}|Indice {value}|Tiefgestellte {value}|Subíndice {value}
 Chemistry lab|Chemická laboratoř|Хімічна лабораторія|Laboratoire de chimie|Chemielabor|Laboratorio de química
 A school chemistry lab with an empty workbench for arranging your equipment.|Školní chemická laboratoř s volným stolem pro tvé pomůcky.|Шкільна хімічна лабораторія з вільним столом для твого обладнання.|Un laboratoire scolaire avec une paillasse libre pour y placer ton matériel.|Ein Schulchemielabor mit freiem Arbeitstisch für deine Geräte.|Un laboratorio escolar con una mesa libre para colocar tu material.
+Picture in front of objects|Obrázek před objekty|Зображення перед об’єктами|Image devant les objets|Bild vor die Objekte|Imagen delante de los objetos
+Picture behind objects|Obrázek za objekty|Зображення за об’єктами|Image derrière les objets|Bild hinter die Objekte|Imagen detrás de los objetos
+Picture moved in front of objects.|Obrázek je před objekty.|Зображення переміщено перед об’єктами.|L’image est devant les objets.|Das Bild liegt vor den Objekten.|La imagen está delante de los objetos.
+Picture moved behind objects.|Obrázek je za objekty.|Зображення переміщено за об’єкти.|L’image est derrière les objets.|Das Bild liegt hinter den Objekten.|La imagen está detrás de los objetos.
 `;

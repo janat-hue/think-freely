@@ -17,8 +17,9 @@ test('restored or pasted web links reject executable schemes, credentials, local
  assert.equal(c.webURL('https://example.org/activity?q=hello'),'https://example.org/activity?q=hello');
 });
 test('worksheet pages are drawn below original objects and ink; notes remain above them',()=>{
- const calls=[],context={canvas:{width:960,height:720,style:{setProperty(){}}},state:{format:'classic',objects:[]},formats:{classic:[960,720]},W:960,H:720,ctx:{setTransform(){},drawImage(){calls.push('ink')}},ink:{},items:()=>[{layer:'paper',type:'image'},{type:'note'}],draw(){calls.push('base')},background(){calls.push('background')},drawBoardItem:it=>calls.push(it.type==='note'?'note':'page'),stamp(){},document:{dispatchEvent(){}},Event:class{}};
+ const calls=[],context={canvas:{width:960,height:720,style:{setProperty(){}}},state:{format:'classic',objects:[]},formats:{classic:[960,720]},W:960,H:720,ctx:{setTransform(){},drawImage(){calls.push('ink')}},ink:{},items:()=>[{layer:'paper',type:'image'},{layer:'photo-base',type:'image'},{type:'note'}],draw(){calls.push('base')},background(){calls.push('background')},drawBoardItem:it=>calls.push(it.type==='note'?'note':it.layer==='paper'?'page':'picture'),stamp(){},document:{dispatchEvent(){}},Event:class{}};
  context.state.objects.forEach=()=>calls.push('objects');vm.createContext(context);
+ vm.runInContext(whiteboard.match(/const isUnderlay=[^;]+;/)[0],context);
  vm.runInContext(whiteboard.slice(whiteboard.indexOf('const baseDraw=draw;'),whiteboard.indexOf('const priorUpdate=update;')),context);context.draw();
- assert.deepEqual(calls,['base','background','page','objects','ink','note']);
+ assert.deepEqual(calls,['base','background','page','picture','objects','ink','note']);
 });

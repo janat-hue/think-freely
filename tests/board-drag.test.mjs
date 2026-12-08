@@ -10,6 +10,9 @@ function harness(){
  c.change=fn=>{history.push(structuredClone(c.state));fn()};
  vm.createContext(c);
  vm.runInContext(html.slice(html.indexOf('const xy='),html.indexOf('function stamp(')),c);
+ vm.runInContext(source.match(/const isUnderlay=[^;]+;/)[0],c);
+ vm.runInContext(source.match(/const angleOf=[^;]+;/)[0],c);
+ vm.runInContext(source.slice(source.indexOf('function turnedPoint('),source.indexOf('function objectSelectionBounds(')),c);
  vm.runInContext(source.slice(source.indexOf('function objectBounds('),source.indexOf('const placementHelp=')),c);
  vm.runInContext(source.slice(source.indexOf('function resizeTarget('),source.indexOf('const resizeTools=')),c);
  vm.runInContext(source.slice(source.lastIndexOf("canvas.addEventListener('pointerdown'"),source.indexOf('move.title=')),c);
@@ -90,4 +93,12 @@ test('photos, notes and media cards use the same persistent scale without changi
   c.beginResize({x:620,y:465,pointerId:1,button:0,preventDefault(){},stopPropagation(){}});send('pointermove',690,517.5);send('pointerup',690,517.5);
   const it=c.state.boardItems[0];assert.equal(it.scale,1.5);assert.equal(it.ratio,.75);assert.equal(it.width,280);assert.equal(it.x,480);assert.equal(it.y,360);assert.equal(history.length,1);assert.equal(JSON.parse(JSON.stringify(c.state)).boardItems[0].scale,1.5);
  }
+});
+
+test('photo underlay does not intercept gallery objects but still moves on contact outside them',()=>{
+ const {c,send}=harness();c.state.boardItems=[{type:'image',layer:'photo-base',x:480,y:360}];
+ send('pointerdown',480,360,{pointerType:'touch'});send('pointermove',700,490);send('pointerup',700,490);
+ assert.equal(c.state.boardItems[0].x,480);assert.equal(c.state.objects[0].x,700);
+ send('pointerdown',480,360,{pointerType:'touch'});send('pointermove',430,330);send('pointerup',430,330);
+ assert.equal(c.state.boardItems[0].x,430);assert.equal(c.state.objects[0].x,700);
 });
