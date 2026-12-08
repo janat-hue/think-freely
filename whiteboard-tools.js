@@ -38,7 +38,8 @@ background=function(){const k=state.scene;if(!bgTypes[k])return previousBackgrou
 // Arrow is a regular undoable ink stroke. Line remains available for connections.
 const arrow=button('→ Arrow',()=>setMode('arrow'));arrow.id='arrowTool';arrow.setAttribute('aria-pressed','false');$('lineTool').after(arrow);
 const move=button('Move items',()=>setMode('boardMove'));move.id='boardMove';move.setAttribute('aria-pressed','false');arrow.after(move);
-const typeText=button('T Type text',()=>{setMode('boardText');boardPanel.hidden=false;boardToggle.setAttribute('aria-expanded','true');textInput.focus();textInput.scrollIntoView({block:'nearest'});status.textContent='Type your text, then choose Add text to board. You can also click the board to choose its position.'});
+const typeText=button('T Type text',()=>{boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false');setMode('boardText');canvas.focus({preventScroll:true});});
+typeText.setAttribute('aria-controls','inlineTextTools');
 typeText.id='boardTypeText';typeText.setAttribute('aria-pressed','false');$('pen').after(typeText);
 const originalSetMode=setMode;setMode=function(m){originalSetMode(m);arrow.setAttribute('aria-pressed',String(m==='arrow'));move.setAttribute('aria-pressed',String(m==='boardMove'));canvas.dataset.moving=String(m==='boardMove');canvas.style.cursor=m==='boardMove'?'grab':'';canvas.dataset.typing=String(m==='boardText');typeText.setAttribute('aria-pressed',String(m==='boardText'));if(m!=='boardText')textPoint=null};
 const originalStroke=stroke;stroke=function(s,inkContext=ic){if(s.mode!=='arrow')return originalStroke(s,inkContext);if(!s.points?.length)return;const [x,y]=s.points[0],[a,b]=s.points[s.points.length-1],len=Math.hypot(a-x,b-y);if(len<2)return;const angle=Math.atan2(b-y,a-x),head=Math.min(len*.48,Math.max(14,s.size*3.5));inkContext.save();inkContext.strokeStyle=s.color;inkContext.lineWidth=s.size;inkContext.lineCap='round';inkContext.lineJoin='round';inkContext.beginPath();inkContext.moveTo(x,y);inkContext.lineTo(a,b);inkContext.moveTo(a-head*Math.cos(angle-.48),b-head*Math.sin(angle-.48));inkContext.lineTo(a,b);inkContext.lineTo(a-head*Math.cos(angle+.48),b-head*Math.sin(angle+.48));inkContext.stroke();inkContext.restore()};
@@ -117,7 +118,8 @@ let bubbleTarget=null,bubblePlacement=null;
 function openBubble(item=null){
  if(bubbleDialog.open)return;
  bubbleTarget=item;
- bubblePlacement=textPoint||xy(position.value);
+ bubblePlacement=inlineDraft?.point||textPoint||xy(position.value);
+ finishInline(true);
  bubbleText.value=item?.text||'';
  bubbleKind.value=item?.bubble||'speech';
  bubbleSave.textContent=t(item?'Save bubble':'Add bubble to board');
@@ -164,6 +166,82 @@ document.addEventListener('paste',async e=>{
 });
 
 boardPanel.append(el('h3',{},'Text and pictures'),field('Text to add','boardText',textInput),group,addText,addBubble,addImage,file,status);
+// The text tool keeps input beside the point picked on the artwork.
+const textTools=el('div',{id:'inlineTextTools',class:'tools inlineTextTools',hidden:''});
+const inlineHint=el('span',{id:'inlineTextHint',class:'muted'},'Tap the board and type.');
+const typeFromKeyboard=button('Type without tapping',()=>{finishInline(true);openInline(xy(position.value),null)});
+typeFromKeyboard.id='typeWithoutTap';
+textTools.append(inlineHint,typeFromKeyboard);
+$('stage').before(textTools);
+const inlineForm=el('form',{id:'inlineTextEditor',class:'inlineTextEditor',hidden:''});
+const inlineInput=el('textarea',{id:'inlineBoardText',rows:'2',maxlength:'2000','aria-label':'Text on the board',placeholder:'Type here…',enterkeyhint:'done'});
+const inlineSave=el('button',{id:'inlineTextSave',type:'submit','aria-label':'Place text on the board',title:'Place text on the board'},'✓');
+const inlineCancel=button('×',()=>{finishInline(false);canvas.focus({preventScroll:true})});
+inlineCancel.id='inlineTextCancel';inlineCancel.setAttribute('aria-label','Cancel');inlineCancel.title='Cancel';
+inlineForm.append(inlineInput,inlineSave,inlineCancel);
+$('stage').append(inlineForm);
+const inlineCSS=el('style');inlineCSS.textContent='.inlineTextTools:not([hidden]){display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 12px}.inlineTextTools .muted{flex-basis:100%}.inlineTextEditor:not([hidden]){position:absolute;z-index:7;display:flex;gap:3px;align-items:stretch;padding:4px;border:2px solid var(--accent);border-radius:8px;background:var(--paper)}.inlineTextEditor textarea{font-size:max(16px,1em);width:100%;min-width:0;min-height:44px;max-height:160px;padding:4px;resize:vertical}.inlineTextEditor button{min-width:44px;width:44px;padding:0;min-height:44px;flex-shrink:0}@media print{.inlineTextEditor,.inlineTextTools{display:none!important}}';document.head.append(inlineCSS);
+let inlineDraft=null,inlinePress=null,skipInlineClick=false;
+// A tap's synthesized click can land on the newly positioned editor button.
+$('stage').addEventListener('pointerdown',()=>{skipInlineClick=false},true);
+$('stage').addEventListener('click',e=>{
+ if(!skipInlineClick||e.detail===0)return;
+ skipInlineClick=false;e.preventDefault();e.stopImmediatePropagation();
+},true);
+function refreshTextTools(){
+ const enabled=mode==='boardText'&&!$('textOnly').checked;
+ textTools.hidden=!enabled;
+ if(enabled&&addBubble.parentElement!==textTools)textTools.insertBefore(addBubble,typeFromKeyboard);
+ else if(!enabled&&addBubble.parentElement===textTools)boardPanel.insertBefore(addBubble,addImage);
+}
+function positionInline(){
+ if(!inlineDraft)return;
+ const r=canvas.getBoundingClientRect(),stage=$('stage'),sr=stage.getBoundingClientRect();
+ const [x,y]=inlineDraft.point,w=Math.min(265,Math.max(145,r.width-10));
+ inlineForm.style.width=w+'px';
+ const h=inlineForm.offsetHeight;
+ const l=clamp(x*r.width/W-w/2,4,Math.max(4,r.width-w-4));
+ const top=clamp(y*r.height/H-h/2,4,Math.max(4,r.height-h-4));
+ inlineForm.style.left=(r.left-sr.left+stage.scrollLeft+l)+'px';
+ inlineForm.style.top=(r.top-sr.top+stage.scrollTop+top)+'px';
+}
+function openInline(p,item){
+ if($('textOnly').checked)return;
+ inlineDraft={point:p,item,board:state};textPoint=p;
+ inlineInput.value=item?.text||'';inlineForm.hidden=false;positionInline();
+ inlineInput.focus({preventScroll:true});
+ if(item)inlineInput.setSelectionRange(inlineInput.value.length,inlineInput.value.length);
+}
+function finishInline(save,keepOpen=false){
+ const d=inlineDraft;if(!d)return;
+ const words=inlineInput.value.trim();inlineDraft=null;if(!keepOpen)inlineForm.hidden=true;inlineInput.value='';
+ if(!save||!words||d.board!==state)return;
+ if(d.item){
+  if(items().includes(d.item)&&d.item.text!==words)change(()=>{d.item.text=words},'Board item updated.');
+  return;
+ }
+ const [x,y]=d.point;
+ const entry={type:'text',x,y,text:words,size:clamp(finite(size.value,34),14,100),color:textColour.value};
+ const b=baseBounds(entry);entry.x=b.w>=W?W/2:clamp(x,b.w/2,W-b.w/2);entry.y=b.h>=H?H/2:clamp(y,b.h/2,H-b.h/2);
+ change(()=>{if(!Array.isArray(state.boardItems))state.boardItems=[];state.boardItems.push(entry);selected=state.boardItems.length-1;active={kind:'board',i:selected}},'Board item added.');
+}
+inlineForm.onsubmit=e=>{e.preventDefault();finishInline(true);canvas.focus({preventScroll:true})};
+inlineInput.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'||(e.key==='Enter'&&!e.shiftKey)){
+  e.preventDefault();finishInline(e.key==='Enter');canvas.focus({preventScroll:true});
+ }
+});
+canvas.addEventListener('keydown',e=>{
+ if(mode==='boardText'&&(e.key==='Enter'||e.key===' ')){
+  e.preventDefault();finishInline(true);openInline(xy(position.value),null);
+ }
+});
+new ResizeObserver(positionInline).observe(canvas);
+for(const id of ['createToggle','tellToggle','shareToggle','undo','redo','newCanvas','mediaToggle','boardToggle']){
+ $(id)?.addEventListener('click',()=>finishInline(true),true);
+}
+
 // Keyboard-accessible editing and positioning.
 const editor=el('section',{class:'content',hidden:'','aria-label':'Edit board items'}),select=el('select',{id:'boardItemSelect'}),edit=el('textarea',{id:'boardEditText',rows:'2',maxlength:'2000'}),editField=field('Edit text','boardEditText',edit),scale=el('input',{type:'number',id:'boardItemSize',min:'14',max:'900',step:'2'}),xInput=el('input',{type:'number',id:'boardX',min:'0',max:'100',step:'1'}),yInput=el('input',{type:'number',id:'boardY',min:'0',max:'100',step:'1'}),desc=el('input',{id:'boardImageDescription',type:'text',maxlength:'300'}),descField=field('Picture description (optional)','boardImageDescription',desc),editColour=el('input',{type:'color',id:'boardEditColour'}),colourField=field('Text colour','boardEditColour',editColour);
 const paper=el('input',{id:'boardPaperLayer',type:'checkbox'}),paperField=el('label',{class:'check'});paperField.append(paper,document.createTextNode(' Draw over this picture (worksheet)'));
@@ -333,11 +411,24 @@ $('moveObject').onclick=()=>{const it=state.objects[Number($('placedObject').val
 $('placedObject').addEventListener('change',()=>{selectTarget({kind:'object',i:Number($('placedObject').value)});setMode('boardMove')});
 select.addEventListener('change',()=>selectTarget({kind:'board',i:Number(select.value)}));
 canvas.addEventListener('pointerdown',e=>{
- if(mode==='boardText'){e.stopImmediatePropagation();e.preventDefault();if(e.button>0)return;textPoint=point(e);boardPanel.hidden=false;boardToggle.setAttribute('aria-expanded','true');textInput.focus();textInput.scrollIntoView({block:'nearest'});status.textContent='Text position selected. Type your text, then choose Add text to board.';return}
+ if(mode==='boardText'){
+  e.stopImmediatePropagation();e.preventDefault();if(e.button>0||e.isPrimary===false)return;
+  inlinePress={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);return;
+ }
  if(mode!=='boardMove')return;e.stopImmediatePropagation();e.preventDefault();if(drag||e.button>0)return;
  const p=point(e),ref=hit(p);if(!ref){active=null;syncSelection();notify('Choose an object, text block or picture to move.');return}
  beginDrag(ref,e);
 },true);
+canvas.addEventListener('pointerup',e=>{
+ if(mode!=='boardText')return;
+ e.stopImmediatePropagation();
+ const start=inlinePress;if(!start||start.id!==e.pointerId)return;inlinePress=null;
+ if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>14)return;
+ const p=point(e);finishInline(true,true);const found=target(hit(p));
+ const it=found?.type==='text'&&!isBubble(found)?found:null;
+ openInline(it?[it.x,it.y]:p,it);skipInlineClick=true;
+},true);
+for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(inlinePress?.id===e.pointerId)inlinePress=null;},true);
 canvas.addEventListener('pointermove',e=>{
  if(mode!=='boardMove'&&!drag)return;e.stopImmediatePropagation();
  if(!drag){canvas.style.cursor=hit(point(e))?'grab':'default';return}
@@ -479,9 +570,9 @@ function syncSelection(){
  }
 }
 document.addEventListener('thinkfreely:boardrender',syncSelection);document.addEventListener('thinkfreely:interface-language',syncSelection);new ResizeObserver(syncSelection).observe(canvas);
-const moveSetMode=setMode;setMode=function(m){moveSetMode(m);$('stage').dataset.erasing=m==='erase'?'yes':'no';syncSelection()};
+const moveSetMode=setMode;setMode=function(m){if(m!=='boardText'){inlinePress=null;finishInline(true)}moveSetMode(m);refreshTextTools();$('stage').dataset.erasing=m==='erase'?'yes':'no';syncSelection()};
 $('textOnly').addEventListener('change',syncSelection);
-$('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}});
+$('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){finishInline(true);boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}refreshTextTools()});
 window.ThinkFreelyBoard=Object.freeze({
  add:addItem,notationKeys,items,bounds,label:itemLabel,redraw:()=>draw(),image:addLocalImage,eraseAt,
  activeItem:()=>active?.kind==='board'?items()[active.i]:null,
@@ -494,7 +585,7 @@ window.ThinkFreelyBoard=Object.freeze({
  edit:(i,fn)=>{if(items()[i])change(()=>fn(items()[i]),'Board item updated.')},
  readyImage:async data=>{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=data});imgCache.set(data,img)},
  position:()=>xy(position.value),
- stopGesture:()=>{if(drag)endDrag({pointerId:drag.id,type:'pointercancel',stopImmediatePropagation(){}})}
+ stopGesture:()=>{finishInline(true);if(drag)endDrag({pointerId:drag.id,type:'pointercancel',stopImmediatePropagation(){}})}
 });
 update();
 })();

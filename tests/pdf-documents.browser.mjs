@@ -93,6 +93,7 @@ try {
  const originalPage=await screenshot();assert.notEqual(originalPage,baseImage);
  await draw();assert.equal(await page.evaluate(()=>state.strokes.length),1);
  await id('boardTypeText').tap();
+ await id('boardToggle').tap();
  await id('boardText').fill('Keep me on page one');
  await page.getByRole('button',{name:'Add text to board',exact:true}).tap();
  const annotated=await screenshot();

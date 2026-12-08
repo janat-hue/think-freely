@@ -54,6 +54,7 @@ try {
  await mark(.16,.3,.28,.3);
  assert.equal(await page.evaluate(()=>state.strokes.length),1);
  await id('boardTypeText').tap();
+ await id('boardToggle').tap();
  await id('boardText').fill('Do not translate this note');
  await page.getByRole('button',{name:'Add text to board',exact:true}).tap();
  assert.equal(await page.evaluate(()=>state.boardItems.length),1);

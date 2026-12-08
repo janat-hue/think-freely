@@ -192,4 +192,9 @@ Bubble updated.|Bublina upravena.|Бульбашку змінено.|Bulle modif
 Bubble: {value}|Bublina: {value}|Бульбашка: {value}|Bulle : {value}|Blase: {value}|Bocadillo: {value}
 Save bubble|Uložit bublinu|Зберегти бульбашку|Enregistrer la bulle|Blase speichern|Guardar bocadillo
 Add bubble to board|Vložit bublinu|Додати бульбашку на дошку|Insérer la bulle|Blase einfügen|Insertar bocadillo
+Tap the board and type.|Klepni na obrázek a piš.|Торкнися зображення й пиши.|Touche l’image et écris.|Tippe auf das Bild und schreibe.|Toca la imagen y escribe.
+Type without tapping|Psát bez klepnutí|Писати без дотику|Écrire sans toucher|Ohne Tippen aufs Bild schreiben|Escribir sin tocar la imagen
+Text on the board|Text na obrázku|Текст на зображенні|Texte sur l’image|Text auf dem Bild|Texto en la imagen
+Type here…|Piš sem…|Пиши тут…|Écris ici…|Schreib hier…|Escribe aquí…
+Place text on the board|Vložit text do obrázku|Додати текст до зображення|Insérer le texte sur l’image|Text ins Bild einfügen|Poner el texto en la imagen
 `;

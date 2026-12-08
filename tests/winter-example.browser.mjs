@@ -60,6 +60,7 @@ try {
  assert.deepEqual(pixels[0],pixels[1]);
  assert.equal(await p.locator('#undo').isDisabled(),true);
  await working.locator('#boardTypeText').tap();
+ await working.locator('#boardToggle').tap();
  await working.locator('#boardText').fill('sáně / sled / Schlitten');
  await working.getByRole('button',{name:'Přidat text na tabuli',exact:true}).tap();
  await working.locator('#pen').tap();
