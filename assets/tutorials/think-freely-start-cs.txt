@@ -1,0 +1,65 @@
+THINK FREELY • Jak začít a co zkusit v různých předmětech
+
+Tabule v češtině: https://janat-hue.github.io/think-freely/?lang=cs
+Návod odpovídá českému rozhraní tabule. Ukázky jsou vytvořené pro tento návod a neobsahují práci žáků.
+
+0:00  ZAČÍNÁME: Think Freely
+Jak na tabuli kreslit, psát a vysvětlovat. Vyzkoušíme úkoly z matematiky, fyziky, zeměpisu a dějepisu.
+
+0:07  PRVNÍ KROK: Otevři hotový obrázek
+V části Hotové obrázky pro začátek vyber ukázku a otevři ji na vlastní tabuli.
+
+0:14  KRESLENÍ: Není to jen trojúhelník…
+Zvol Kresli. Dokresli, co by to mohlo být. Nemusí to být stejné jako v ukázce.
+
+0:19  KRESLENÍ: Co z něj vznikne?
+Mně trojúhelník připomněl střechu. Dokreslím zdi a dveře. Co v něm vidíš ty?
+
+0:24  TEXT NA TABULI: Klepni a piš
+Zvol Text, klepni přímo do obrázku, napiš popisek a potvrď ho fajfkou.
+
+0:31  TEXT NA TABULI: Co je to podle tebe?
+Ukaž obrázek někomu dalšímu. Zeptej se: „Co ti pomohlo to poznat?“
+
+0:37  TVŮRČÍ ÚKOL: Pomerančový závodník
+Z plátku pomeranče je ulita! Otevři obrázek Co z té věci bude? Dokresli, kdo se objeví vedle šneka. Z čeho by mohl vzniknout?
+
+0:47  MATEMATIKA: Stejný obvod?
+V Pozadí a objekty zvol čtverečkovaný papír. V Dalších nástrojích najdeš Obdélník. Porovnej obvod i obsah obou tvarů.
+
+0:57  FYZIKA: Kdy se žárovka rozsvítí?
+Nakresli dva obvody s baterií, žárovkou a vypínačem. Ve kterém může žárovka svítit? Vyznač v obrázku proč.
+
+1:06  ZEMĚPIS: Přepni mezi dvěma mapami
+V nabídce Pozadí a objekty otevři Slepé a historické mapy. Vyber Evropu v roce 1914, pak Evropu dnes.
+
+1:14  ZEMĚPIS: Evropa v roce 1914
+Najdi na mapě okrově vyznačené Rakousko-Uhersko. Zkus najít území dnešního Česka a Slovenska.
+
+1:22  ZEMĚPIS: Evropa dnes
+Přepni na dnešní mapu. Ukaž spolužákovi jednu změnu, které sis všiml/a.
+
+1:29  DĚJEPIS: Zapamatuj si tržiště
+Otevři hotový obrázek Kdo chybí na tržišti? Prohlédni si, kdo kde stojí a co má u sebe.
+
+1:36  DĚJEPIS: Odeber jednu postavu
+V Dalších nástrojích zvol Přesun objektů. Klepni na postavu a pak na Smazat výběr.
+
+1:43  DĚJEPIS: Kdo chybí?
+Spolužák zkusí říct, kdo chybí, kde stál a co na tržišti mohl dělat.
+
+1:50  DĚJEPIS: Vrať postavu
+Klepni na Zpět. Ověřte svůj odhad a zkuste do scény přidat rozhovor dvou postav.
+
+1:56  VLASTNÍ VYSVĚTLENÍ: Napiš nebo namluv
+V režimu Piš nebo mluv krátce vysvětli, co sis všiml/a a jak jsi na to přišel/přišla.
+
+2:03  ULOŽENÍ: Chceš pokračovat jindy?
+V nabídce Sdílej a pokračuj otevři Pokračuj jindy a zvol Uložit upravitelný projekt. Cizí hlas nesdílej bez souhlasu.
+
+Pomerančový závodník přímo na tabuli: https://janat-hue.github.io/think-freely/?lang=cs&example=object-remix
+
+Další úkoly k vyzkoušení
+Přírodopis: Vedle sebe načrtni horský potok a rybník. Kam dáš pstruha a kam kapra? Označ jeden znak prostředí, který ti pomohl se rozhodnout.
+Chemie: Nakresli tři políčka pro led, kapalnou vodu a vodní páru. Pára není vidět; můžeš ji znázornit značkou. Vyznač, co se mění a co zůstává stejné.
+Při sdílení: Před odesláním vyber, co chceš sdílet. Cizí obrázek nebo nahrávku nesdílej bez vědomí a souhlasu všech, kterých se to týká.
