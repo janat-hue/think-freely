@@ -7,6 +7,7 @@ const field=(label,id,control)=>{const n=el('div',{class:'field'});n.append(el('
 const css=el('style');css.textContent='.boardHelp{padding:0 12px 8px;border:0}.boardHelp summary{font-size:.9em}.boardHelp p,.boardHelp ul{max-width:75ch;font-size:.9em;margin:0 0 7px}.boardHelp ul{padding-inline-start:1.35em}.boardHelp li{margin-block:5px}.boardPanel{padding:12px;border-top:1px solid var(--line);display:grid;gap:12px}.boardPanel input[type=number],.boardPanel input[type=text]{min-height:44px;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px}.boardPanel textarea{min-height:75px}.boardGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.boardPanel h3{margin:0;font-size:1em}.boardPanel .muted{font-size:.85em}.stage canvas{aspect-ratio:var(--board-ratio,4/3);width:min(100%,calc((100dvh - 220px)*var(--board-aspect,1.33333)))}@media(max-width:820px){.stage canvas{width:100%}}@media(min-width:821px){body.drawerOpen .stage canvas{width:100%}}.stage canvas[data-moving=true]{cursor:move}.stage canvas[data-typing=true]{cursor:text}.boardHelp[hidden],.boardPanel[hidden]{display:none!important}';document.head.append(css);
 const formats={classic:[960,720],wide:[1280,720],square:[960,960],portrait:[720,960]};
 const items=()=>Array.isArray(state.boardItems)?state.boardItems:[];
+const isBubble=it=>it?.type==='text'&&(it.bubble==='speech'||it.bubble==='thought');
 const isUnderlay=it=>it.layer==='paper'||it.layer==='photo-base';
 const canLayerPhoto=it=>it?.type==='image'&&it.layer!=='paper'&&!['pdf-page','worksheet','qr-code'].includes(it.labelType);
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
@@ -98,6 +99,47 @@ const itemLabel=(item,fallback='Picture')=>{
 position.onchange=()=>{textPoint=null};
 function addItem(item){change(()=>{if(!Array.isArray(state.boardItems))state.boardItems=[];state.boardItems.push(item);selected=state.boardItems.length-1;active={kind:'board',i:selected}},'Board item added.');setMode('boardMove');canvas.scrollIntoView({block:'nearest'});canvas.focus({preventScroll:true})}
 const addText=button('Add text to board',()=>{let t=textInput.value.trim();if(!t){status.textContent='Type something first.';return}const [x,y]=textPoint||xy(position.value);addItem({type:'text',text:t,x,y,size:clamp(finite(size.value,34),14,100),color:textColour.value});textInput.value='';status.textContent='Text added. Drag it on the board or use the item controls.'});
+const bubbleLimit=220;
+const addBubble=button('Add a bubble',()=>openBubble());addBubble.id='addSpeechBubble';
+const bubbleDialog=el('dialog',{id:'speechBubbleDialog','aria-labelledby':'speechBubbleTitle'});
+const bubbleTitle=el('h2',{id:'speechBubbleTitle'},'Comic bubble');
+const bubbleText=el('textarea',{id:'speechBubbleText',rows:'4',maxlength:String(bubbleLimit),required:'',autofocus:''});
+const bubbleKind=el('select',{id:'speechBubbleKind'});bubbleKind.append(new Option('Speaking','speech'),new Option('Thinking','thought'));
+const bubbleForm=el('form',{id:'speechBubbleForm'}),bubbleActions=el('div',{class:'tools'});
+const bubbleSave=el('button',{id:'saveSpeechBubble',type:'submit'},'Apply changes');
+const closeBubble=()=>bubbleDialog.close();
+bubbleActions.append(bubbleSave,button('Cancel',closeBubble));
+bubbleForm.append(field('Words in the bubble','speechBubbleText',bubbleText),field('Bubble type','speechBubbleKind',bubbleKind),bubbleActions);
+bubbleDialog.append(bubbleTitle,bubbleForm);document.body.append(bubbleDialog);
+bubbleDialog.style.cssText='max-width:min(27rem,calc(100% - 24px));width:100%;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:16px';
+bubbleText.style.cssText='width:100%;font-size:max(16px,1em)';
+let bubbleTarget=null,bubblePlacement=null;
+function openBubble(item=null){
+ if(bubbleDialog.open)return;
+ bubbleTarget=item;
+ bubblePlacement=textPoint||xy(position.value);
+ bubbleText.value=item?.text||'';
+ bubbleKind.value=item?.bubble||'speech';
+ bubbleSave.textContent=t(item?'Save bubble':'Add bubble to board');
+ bubbleDialog.showModal();
+ bubbleText.focus();
+}
+bubbleForm.onsubmit=e=>{
+ e.preventDefault();
+ const words=bubbleText.value.trim().slice(0,bubbleLimit);
+ if(!words){bubbleText.focus();return}
+ const bubble=bubbleKind.value==='thought'?'thought':'speech';
+ const it=bubbleTarget;
+ if(it&&!items().includes(it)){closeBubble();return}
+ closeBubble();
+ if(it){change(()=>{it.text=words;it.bubble=bubble},t('Bubble updated.'));return}
+ const [x,y]=bubblePlacement;
+ const entry={type:'text',bubble,text:words,x,y,size:clamp(finite(size.value,34),18,44),color:textColour.value};
+ const bounds=baseBounds(entry);
+ entry.x=clamp(x,bounds.w/2,W-bounds.w/2);
+ entry.y=clamp(y,bounds.h/2,H-bounds.h/2);
+ addItem(entry);
+};
 const file=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp',hidden:''});
 const addImage=button('Add a picture / photo',()=>file.click());
 const imgCache=new Map(),loading=new Set();
@@ -121,7 +163,7 @@ document.addEventListener('paste',async e=>{
  const f=[...(e.clipboardData?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();if(!f)return;e.preventDefault();await addLocalImage(f,undefined,f.name?null:'pasted');
 });
 
-boardPanel.append(el('h3',{},'Text and pictures'),field('Text to add','boardText',textInput),group,addText,addImage,file,status);
+boardPanel.append(el('h3',{},'Text and pictures'),field('Text to add','boardText',textInput),group,addText,addBubble,addImage,file,status);
 // Keyboard-accessible editing and positioning.
 const editor=el('section',{class:'content',hidden:'','aria-label':'Edit board items'}),select=el('select',{id:'boardItemSelect'}),edit=el('textarea',{id:'boardEditText',rows:'2',maxlength:'2000'}),editField=field('Edit text','boardEditText',edit),scale=el('input',{type:'number',id:'boardItemSize',min:'14',max:'900',step:'2'}),xInput=el('input',{type:'number',id:'boardX',min:'0',max:'100',step:'1'}),yInput=el('input',{type:'number',id:'boardY',min:'0',max:'100',step:'1'}),desc=el('input',{id:'boardImageDescription',type:'text',maxlength:'300'}),descField=field('Picture description (optional)','boardImageDescription',desc),editColour=el('input',{type:'color',id:'boardEditColour'}),colourField=field('Text colour','boardEditColour',editColour);
 const paper=el('input',{id:'boardPaperLayer',type:'checkbox'}),paperField=el('label',{class:'check'});paperField.append(paper,document.createTextNode(' Draw over this picture (worksheet)'));
@@ -133,7 +175,7 @@ function syncEditor(){const a=items();editor.hidden=!a.length;if(!a.length){sele
 function syncItemNames(){select.replaceChildren(...items().map((it,i)=>new Option((i+1)+'. '+(isText(it)?String(it.text).replace(/\s+/g,' ').slice(0,45):it.description||itemLabel(it)),i)));if(selected>=0)select.value=String(selected)}
 select.onchange=()=>{selected=Number(select.value);syncEditor();setMode('boardMove')};
 function editItem(fn,msg){if(!selectedItem())return;change(()=>fn(selectedItem()),msg)}
-const apply=button('Apply changes',()=>editItem(it=>{it.x=clamp(finite(xInput.value,it.x/W*100),0,100)*W/100;it.y=clamp(finite(yInput.value,it.y/H*100),0,100)*H/100;if(it.type==='ink-group')return;if(isText(it)){it.text=edit.value.trim()||it.text;it.size=clamp(finite(scale.value,it.size),14,100);it.color=editColour.value}else{it.width=clamp(finite(scale.value,it.width),30,900);it.description=desc.value.trim();if(it.type==='image'){if(paper.checked){if(!isUnderlay(it))it.layer='paper'}else delete it.layer}}},'Board item updated.'));
+const apply=button('Apply changes',()=>editItem(it=>{it.x=clamp(finite(xInput.value,it.x/W*100),0,100)*W/100;it.y=clamp(finite(yInput.value,it.y/H*100),0,100)*H/100;if(it.type==='ink-group')return;if(isText(it)){it.text=edit.value.trim().slice(0,isBubble(it)?bubbleLimit:2000)||it.text;it.size=clamp(finite(scale.value,it.size),14,100);it.color=editColour.value}else{it.width=clamp(finite(scale.value,it.width),30,900);it.description=desc.value.trim();if(it.type==='image'){if(paper.checked){if(!isUnderlay(it))it.layer='paper'}else delete it.layer}}},'Board item updated.'));
 const controls=el('div',{class:'tools'});for(const [label,dx,dy] of [['← Left',-20,0],['↑ Up',0,-20],['↓ Down',0,20],['→ Right',20,0]])controls.append(button(label,()=>editItem(it=>{it.x=clamp(it.x+dx,0,W);it.y=clamp(it.y+dy,0,H)},'Board item moved.')));
 controls.append(button('Duplicate',()=>{if(selectedItem()?.type==='ink-group'){window.ThinkFreelyLasso?.duplicate(selectedItem());return}if(selectedItem())addItem({...clone(selectedItem()),x:clamp(selectedItem().x+25,0,W),y:clamp(selectedItem().y+25,0,H)})}),button('Remove item',()=>{if(selectedItem()?.type==='ink-group'){window.ThinkFreelyLasso?.remove(selectedItem());return}if(selectedItem())change(()=>items().splice(selected,1),'Board item removed.')}));
 editor.append(el('h3',{},'Move or edit an item'),field('Board item','boardItemSelect',select),editField,descField,paperField,edits,apply,controls,el('p',{class:'muted'},'Use Move items to drag objects, text or pictures. Arrow keys move a selected item when the board has focus. These controls also work without dragging.'));
@@ -141,12 +183,50 @@ boardPanel.append(editor);
 // Use the original logical coordinates so existing drawings and projects remain compatible.
 // Canvas format changes intentionally scale the entire composition; export matches the chosen format.
 function textLayout(it){const font=clamp(finite(it.size,34),14,100);ctx.font=font+'px system-ui, sans-serif';const maxWidth=it.type==='note'?240:W*.84,lines=[];for(const paragraph of String(it.text||'').slice(0,2000).split('\n')){let part='';for(const word of paragraph.split(/\s+/)){let next=part?part+' '+word:word;if(part&&ctx.measureText(next).width>maxWidth){lines.push(part);part=word}else part=next}lines.push(part)}const height=font*1.25,width=Math.min(maxWidth,Math.max(font,...lines.map(t=>ctx.measureText(t).width)));return {font,lines,width,height,total:height*lines.length}}
-function baseBounds(it){if(it.type==='ink-group'&&window.ThinkFreelyLasso)return window.ThinkFreelyLasso.baseBounds(it);const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),format=formats[state.format]||formats.classic,ratio=it.labelType==='qr-code'?(format[0]/W)/(format[1]/H):finite(it.ratio,1),h=w*clamp(ratio,.05,20);return {x:x-w/2,y:y-h/2,w,h}}
+function bubbleLayout(it){
+ const max=370,parts=String(it.text||'').slice(0,bubbleLimit).split('\n');
+ if(parts.length>8)parts.splice(7,parts.length-7,parts.slice(7).join(' '));
+ let font=clamp(finite(it.size,34),18,44),lines=[];
+ function wrap(){
+  ctx.font=font+'px system-ui, sans-serif';lines=[];
+  for(const paragraph of parts){
+   let line='';
+   for(const word of paragraph.split(/\s+/).filter(Boolean)){
+    const combined=line?line+' '+word:word;
+    if(ctx.measureText(combined).width<=max){line=combined;continue}
+    if(line)lines.push(line);line='';
+    for(const letter of word){
+     if(line&&ctx.measureText(line+letter).width>max){lines.push(line);line=''}
+     line+=letter;
+    }
+   }
+   lines.push(line);
+  }
+ }
+ wrap();
+ while(lines.length*font*1.22>H-90&&font>18){font=Math.max(18,font-2);wrap();}
+ const height=font*1.22;
+ return {lines,height,w:Math.max(108,...lines.map(x=>Math.ceil(ctx.measureText(x).width)+54)),h:Math.max(66,lines.length*height+30),tail:29};
+}
+function drawBubble(it,b){
+ const l=bubbleLayout(it),{x,y,w}=b,h=l.h,thought=it.bubble==='thought',radius=thought?Math.min(34,h/2):Math.min(21,h/2),bottom=y+h;
+ ctx.fillStyle='#fffef9';ctx.strokeStyle='#253c42';ctx.lineWidth=3.5;ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,bottom-radius);
+ ctx.quadraticCurveTo(x+w,bottom,x+w-radius,bottom);
+ if(!thought){ctx.lineTo(x+57,bottom);ctx.lineTo(x+26,bottom+24);ctx.lineTo(x+31,bottom);}
+ ctx.lineTo(x+radius,bottom);ctx.quadraticCurveTo(x,bottom,x,bottom-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);
+ ctx.closePath();ctx.fill();ctx.stroke();
+ if(thought)for(const [dx,dy,r] of [[45,9,7],[25,22,4]]){ctx.beginPath();ctx.arc(x+dx,bottom+dy,r,0,Math.PI*2);ctx.fill();ctx.stroke();}
+ ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';ctx.textAlign='center';ctx.textBaseline='middle';
+ l.lines.forEach((value,i)=>ctx.fillText(value,x+w/2,y+(h-l.lines.length*l.height)/2+l.height*(i+.5),w-40));
+}
+function baseBounds(it){if(it.type==='ink-group'&&window.ThinkFreelyLasso)return window.ThinkFreelyLasso.baseBounds(it);const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isBubble(it)){ctx.save();const l=bubbleLayout(it);ctx.restore();return {x:x-l.w/2,y:y-(l.h+l.tail)/2,w:l.w,h:l.h+l.tail}}if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),format=formats[state.format]||formats.classic,ratio=it.labelType==='qr-code'?(format[0]/W)/(format[1]/H):finite(it.ratio,1),h=w*clamp(ratio,.05,20);return {x:x-w/2,y:y-h/2,w,h}}
 function bounds(it){const b=baseBounds(it),s=itemScale(it),x=finite(it.x,W/2),y=finite(it.y,H/2);return {x:x+(b.x-x)*s,y:y+(b.y-y)*s,w:b.w*s,h:b.h*s}}
 function drawBoardItem(it){
  if(!it||!['text','note','image','youtube','web'].includes(it.type))return;
  ctx.save();const s=itemScale(it),cx=finite(it.x,W/2),cy=finite(it.y,H/2);ctx.translate(cx,cy);ctx.scale(s,s);ctx.translate(-cx,-cy);const b=baseBounds(it);
- if(isText(it)){
+ if(isBubble(it))drawBubble(it,b);
+ else if(isText(it)){
   const l=textLayout(it);
   if(it.type==='note'){ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.fill)?it.fill:'#fff0af';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.strokeStyle='#8c805b';ctx.lineWidth=1;ctx.strokeRect(b.x,b.y,b.w,b.h)}
   ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';ctx.textAlign='center';ctx.textBaseline='middle';l.lines.forEach((t,i)=>ctx.fillText(t,b.x+b.w/2,b.y+(b.h-l.total)/2+l.height*(i+.5),it.type==='note'?240:W*.84));
@@ -158,7 +238,7 @@ function drawBoardItem(it){
  ctx.restore();
 }
 const boardDescription=el('p',{'aria-live':'polite','data-ui-preserve':''});$('description').after(boardDescription);
-function describeItems(){const a=items();boardDescription.textContent=a.length?t('Board items: {items}.',{items:a.map(it=>isText(it)?t('Text: {value}',{value:it.text}):it.description||itemLabel(it)).join('; ')}):''}
+function describeItems(){const a=items();boardDescription.textContent=a.length?t('Board items: {items}.',{items:a.map(it=>isText(it)?t(isBubble(it)?'Bubble: {value}':'Text: {value}',{value:it.text}):it.description||itemLabel(it)).join('; ')}):''}
 const baseDraw=draw;
 draw=function(){
  const [w,h]=formats[state.format]||formats.classic;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -355,13 +435,15 @@ const photoLayerButton=button('',()=>{
  change(()=>{if(behind)delete it.layer;else it.layer='photo-base'},t(behind?'Picture moved in front of objects.':'Picture moved behind objects.'));
 });
 photoLayerButton.id='photoLayerButton';photoLayerButton.hidden=true;
-deleteRow.append(deleteSelection,photoLayerButton);$('stage').after(deleteRow);
+const editBubble=button('Edit bubble',()=>{const it=target(active);if(isBubble(it))openBubble(it)});editBubble.id='editSpeechBubble';editBubble.hidden=true;
+deleteRow.append(deleteSelection,photoLayerButton,editBubble);$('stage').after(deleteRow);
 function syncSelection(){
  const it=target(active),editing=mode==='boardMove'&&!$('textOnly').checked;
+ editBubble.hidden=!editing||!isBubble(it);
  photoLayerButton.hidden=!editing||!canLayerPhoto(it);
  if(!photoLayerButton.hidden)photoLayerButton.textContent=t(it.layer==='photo-base'?'Picture in front of objects':'Picture behind objects');
  deleteRow.hidden=!editing||!it;resizeTools.hidden=!editing;selectionLayer.hidden=!editing||!it;for(const control of resizeTools.querySelectorAll('button,input'))control.disabled=!it;if(!editing)return;if(!it){sizeLabel.textContent=t('Select an item');percent.value='';return}
- if(document.activeElement!==percent)percent.value=String(Math.round(itemScale(it)*100));sizeLabel.textContent=active.kind==='object'?(window.ThinkFreelyObjectLabel?.(it.kind)||it.kind.replaceAll('-',' ')):(it.type==='text'||it.type==='note'?t('Text / note'):itemLabel(it));
+ if(document.activeElement!==percent)percent.value=String(Math.round(itemScale(it)*100));sizeLabel.textContent=active.kind==='object'?(window.ThinkFreelyObjectLabel?.(it.kind)||it.kind.replaceAll('-',' ')):(isBubble(it)?t('Comic bubble'):it.type==='text'||it.type==='note'?t('Text / note'):itemLabel(it));
  const r=canvas.getBoundingClientRect(),stage=$('stage'),sr=stage.getBoundingClientRect();if(!r.width||!r.height){selectionLayer.hidden=true;return}
  const b=active.kind==='object'?objectSelectionBounds(it):bounds(it),sx=r.width/W,sy=r.height/H;
  const inkSelected=it.type==='ink-group',frame=inkSelected?inkTargetBox(it):{x:b.x*sx,y:b.y*sy,w:b.w*sx,h:b.h*sy};

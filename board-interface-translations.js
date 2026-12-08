@@ -181,4 +181,15 @@ Picture in front of objects|Obrázek před objekty|Зображення пере
 Picture behind objects|Obrázek za objekty|Зображення за об’єктами|Image derrière les objets|Bild hinter die Objekte|Imagen detrás de los objetos
 Picture moved in front of objects.|Obrázek je před objekty.|Зображення переміщено перед об’єктами.|L’image est devant les objets.|Das Bild liegt vor den Objekten.|La imagen está delante de los objetos.
 Picture moved behind objects.|Obrázek je za objekty.|Зображення переміщено за об’єкти.|L’image est derrière les objets.|Das Bild liegt hinter den Objekten.|La imagen está detrás de los objetos.
+Add a bubble|Přidat bublinu|Додати бульбашку|Ajouter une bulle|Sprechblase hinzufügen|Añadir un bocadillo
+Comic bubble|Komiksová bublina|Бульбашка коміксу|Bulle de BD|Comicblase|Bocadillo de cómic
+Words in the bubble|Text v bublině|Текст у бульбашці|Texte de la bulle|Text in der Blase|Texto del bocadillo
+Bubble type|Druh bubliny|Тип бульбашки|Type de bulle|Art der Blase|Tipo de bocadillo
+Speaking|Mluví|Говорить|Parle|Spricht|Habla
+Thinking|Myslí|Думає|Pense|Denkt|Piensa
+Edit bubble|Upravit bublinu|Змінити бульбашку|Modifier la bulle|Blase bearbeiten|Editar bocadillo
+Bubble updated.|Bublina upravena.|Бульбашку змінено.|Bulle modifiée.|Blase geändert.|Bocadillo actualizado.
+Bubble: {value}|Bublina: {value}|Бульбашка: {value}|Bulle : {value}|Blase: {value}|Bocadillo: {value}
+Save bubble|Uložit bublinu|Зберегти бульбашку|Enregistrer la bulle|Blase speichern|Guardar bocadillo
+Add bubble to board|Vložit bublinu|Додати бульбашку на дошку|Insérer la bulle|Blase einfügen|Insertar bocadillo
 `;
