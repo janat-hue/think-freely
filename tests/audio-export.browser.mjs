@@ -27,11 +27,22 @@ try {
  });
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
  const id=name=>page.locator('#'+name);
+ await page.goto(base+'?lang=cs#audio-download-guide');
+ assert.equal(await id('first-lesson').evaluate(el=>el.open),true);
+ assert.match(await id('audio-download-guide').innerText(),/Sdílej a pokračuj → Uložit nahrávku/);
  await page.goto(base+'?lang=cs');
  const useAudio=async (ext,mime)=>{await id('tellToggle').tap();await id('audioFile').setInputFiles({name:'input.'+ext,mimeType:mime,buffer:await readFile(dir+'/input.'+ext)});};
  const save=async()=>{await id('shareToggle').tap();const [d]=await Promise.all([page.waitForEvent('download'),id('saveAudio').tap()]);return d;};
  assert.equal(loadCount,0);
  await useAudio('mp3','audio/mpeg');
+ assert.ok(await id('mp3PlayerHelp').isVisible());
+ for(const lang of ['en','cs','sk','it','de','fr','es','uk']){
+  await id('interfaceLanguage').selectOption(lang);
+  const note=await id('mp3PlayerHelp').innerText();
+  assert.ok(note.includes((await id('shareToggle').innerText()).trim()),lang+' top button matches the note');
+  assert.ok(note.includes((await id('saveAudio').textContent()).trim()),lang+' save button matches the note');
+ }
+ await id('interfaceLanguage').selectOption('cs');
  let result=await save();
  assert.equal(result.suggestedFilename(),'my-story.mp3');
  assert.deepEqual(await readFile(await result.path()),await readFile(dir+'/input.mp3'));

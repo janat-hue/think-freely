@@ -270,6 +270,7 @@ function localize(){
  document.getElementById('teacherComicTip').textContent=comicTip;
  document.getElementById('openComicExample').textContent=comicLink;
  const translate=window.ThinkFreelyI18n.t;
+ root.querySelector('#audio-download-guide').textContent=translate('For MP3, use Share & continue → Save audio. Downloading from the player can save the original recording instead, for example a WebM file.');
  document.getElementById('lessonDigitalHeading').textContent=translate("Digital culture and hygiene");
  document.getElementById('lessonDigitalWarning').textContent=translate("Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.");
  document.getElementById('lessonDigitalOthers').textContent=translate("Ask before sharing someone else’s work or photo, too.");
