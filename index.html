@@ -46,9 +46,10 @@
    <li><strong data-lesson="shareTitle"></strong> <span data-lesson="share"></span></li>
   </ol>
   <p><strong id="lessonDigitalHeading"></strong><span aria-hidden="true">.</span> <span id="lessonDigitalWarning"></span> <span id="lessonDigitalOthers"></span></p>
-  <details><summary data-lesson="parentsTitle"></summary><p data-lesson="parents"></p></details>
+  <details id="family-ideas"><summary data-lesson="parentsTitle"></summary><p data-lesson="parents"></p><p data-usage-tip="family" data-ui-preserve></p></details>
   <details id="teacher-ideas"><summary data-lesson="teachersTitle"></summary>
    <p data-lesson="teachers"></p>
+   <p data-usage-tip="teacher" data-ui-preserve></p>
    <h3 id="teacherComicTitle"></h3>
    <p id="teacherComicTip"></p>
    <p><a id="openComicExample" class="ideaSource" href="#creative-writing-example"></a></p>
@@ -77,7 +78,7 @@
     <input id="winterCopyFallback" type="url" readonly hidden aria-label="Example link">
    </div>
   </details>
-  <details id="pupil-ideas"><summary data-lesson="nextTitle"></summary><p data-lesson="next"></p><ul class="firstLessonIdeas" id="pupilIdeaList"></ul></details>
+  <details id="pupil-ideas"><summary data-lesson="nextTitle"></summary><p data-lesson="next"></p><p data-usage-tip="pupil" data-ui-preserve></p><ul class="firstLessonIdeas" id="pupilIdeaList"></ul></details>
   <button type="button" class="firstLessonBack" data-lesson="back"></button>
  </article>
 </details>
@@ -205,4 +206,4 @@ $('projectFile').onchange=async e=>{
  finally{button.disabled=false}
 };
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('story-open')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});update();$('runtime').textContent='Interactive tools ready.';
-</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=sk-it-private-1"></script><script src="practice-languages.js?v=es-1"></script><script src="locales/sk-practice.js?v=1"></script><script src="locales/it-practice.js?v=1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=star-cast-1"></script><script src="realistic-library.js?v=series-cast-1"></script><script src="practice-pronunciation.js?v=1"></script><script src="creative-tools.js?v=practice-sk-it-4"></script><script src="whiteboard-tools.js?v=inline-text-1"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=sk-it-1"></script><script src="locales/sk-it-intro.js?v=1"></script><script src="first-lesson.js?v=sk-it-private-1"></script><script src="materials-license.js?v=sk-it-1"></script><script src="locales/sk-it-starters.js?v=1"></script><script src="starter-pictures.js?v=sk-it-private-1"></script><script src="create-workspace.js?v=ipad-1"></script><script src="object-animation.js?v=sk-it-private-1"></script></body></html>
+</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=sk-it-private-1"></script><script src="practice-languages.js?v=es-1"></script><script src="locales/sk-practice.js?v=1"></script><script src="locales/it-practice.js?v=1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=star-cast-1"></script><script src="realistic-library.js?v=series-cast-1"></script><script src="practice-pronunciation.js?v=1"></script><script src="creative-tools.js?v=practice-sk-it-4"></script><script src="whiteboard-tools.js?v=inline-text-1"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=sk-it-1"></script><script src="locales/sk-it-intro.js?v=1"></script><script src="first-lesson.js?v=language-usage-1"></script><script src="materials-license.js?v=sk-it-1"></script><script src="locales/sk-it-starters.js?v=1"></script><script src="starter-pictures.js?v=sk-it-private-1"></script><script src="create-workspace.js?v=ipad-1"></script><script src="object-animation.js?v=sk-it-private-1"></script></body></html>

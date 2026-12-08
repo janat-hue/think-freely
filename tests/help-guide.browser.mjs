@@ -15,12 +15,12 @@ const words={
  es:['Cómo usar Think Freely','reconstrucciones históricas','delante de una panadería','fuente de la época','circuito eléctrico','rana'],
 };
 const subjects={
- en:['Physics','Maths and geometry','Chemistry','Biology','Geography','History','Health and wellbeing'],
- cs:['Fyzika','Matematika a geometrie','Chemie','Přírodopis','Zeměpis','Dějepis','Výchova ke zdraví'],
- uk:['Фізика','Математика й геометрія','Хімія','Біологія','Географія','Історія','Здоров’я і добробут'],
- fr:['Physique','Mathématiques et géométrie','Chimie','Biologie','Géographie','Histoire','Santé et bien-être'],
- de:['Physik','Mathematik und Geometrie','Chemie','Biologie','Geografie','Geschichte','Gesundheit und Wohlbefinden'],
- es:['Física','Matemáticas y geometría','Química','Biología','Geografía','Historia','Salud y bienestar'],
+ en:['Physics','Maths and geometry','Chemistry','Biology','Geography','History','Health and wellbeing','Creative writing: What if your dog spoke?'],
+ cs:['Fyzika','Matematika a geometrie','Chemie','Přírodopis','Zeměpis','Dějepis','Výchova ke zdraví','Tvořivé psaní: Co kdyby tvůj pes promluvil?'],
+ uk:['Фізика','Математика й геометрія','Хімія','Біологія','Географія','Історія','Здоров’я і добробут','Творче письмо: а що, як твій пес заговорить?'],
+ fr:['Physique','Mathématiques et géométrie','Chimie','Biologie','Géographie','Histoire','Santé et bien-être','Écriture créative : et si ton chien parlait ?'],
+ de:['Physik','Mathematik und Geometrie','Chemie','Biologie','Geografie','Geschichte','Gesundheit und Wohlbefinden','Kreatives Schreiben: Was wäre, wenn dein Hund sprechen könnte?'],
+ es:['Física','Matemáticas y geometría','Química','Biología','Geografía','Historia','Salud y bienestar','Escritura creativa: ¿y si tu perro hablara?'],
 };
 const motionLabels={
  en:['Animate an object','Move to a spot'],

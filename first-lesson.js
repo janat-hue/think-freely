@@ -197,8 +197,52 @@ for(const [locale,extra] of Object.entries(window.ThinkFreelyIntroLocales||{})){
  text[locale]=extra.text;pupilIdeas[locale]=extra.pupilIdeas;writingImageAlt[locale]=extra.writingImageAlt;teacherComic[locale]=extra.teacherComic;
  extra.resources.forEach((value,i)=>{ideaResources[i].text[locale]=value;});
 }
+const languageUsage={
+ en:{
+  pupil:'Choose one of eight languages for the board, including Slovak and Italian. To practise a different language, open Words & sentences, choose your practice language and level, then use 🔊 Listen to pronunciation and tap a word or sentence. It plays only if your device has a voice for that language.',
+  family:'Let your child keep the board in a language they know, such as Slovak, while practising Italian or another language. Pick a picture together. If audio is available, listen to one example and ask your child to say something about the picture in their own words.',
+  teacher:'Give everyone the same picture. Let pupils choose the board language and their own practice language and level. For pronunciation, they can listen to a word or sentence, then say or record their own version. Think Freely does not grade how they speak.'
+ },
+ cs:{
+  pupil:'Nahoře vyber jazyk tabule. Na výběr je osm jazyků včetně slovenštiny a italštiny. Ve Slovech a větách si můžeš zvlášť zvolit jazyk, který se učíš, i úroveň. Zapni 🔊 Poslech výslovnosti a klepni na slovo nebo větu. Ozve se, pokud má zařízení hlas pro daný jazyk.',
+  family:'Dítě může tabuli ovládat třeba slovensky a přitom si procvičovat italštinu. Vyberte spolu obrázek. Jestli je dostupný poslech, pusťte si jednu ukázku a nechte dítě říct něco o obrázku vlastními slovy.',
+  teacher:'Začněte se stejným obrázkem pro celou třídu. Žáci si sami vyberou jazyk ovládání, jazyk k procvičování i úroveň. Když je dostupný hlas, můžou si poslechnout slovo nebo větu a pak zkusit říct či nahrát vlastní. Tabule výslovnost nehodnotí.'
+ },
+ sk:{
+  pupil:'Hore si vyber, v akom jazyku chceš tabuľu ovládať. Na výber je osem jazykov vrátane slovenčiny a taliančiny. V časti Slová a vety si zvlášť zvoľ jazyk na precvičovanie a úroveň. Zapni 🔊 Vypočuť si výslovnosť a ťukni na slovo alebo vetu. Ozve sa, ak má zariadenie hlas pre daný jazyk.',
+  family:'Dieťa môže tabuľu ovládať napríklad po slovensky a pritom si precvičovať taliančinu. Vyberte spolu obrázok. Ak je zvuk k dispozícii, vypočujte si jednu ukážku a nechajte dieťa povedať o obrázku niečo vlastnými slovami.',
+  teacher:'Začnite s rovnakým obrázkom pre celú triedu. Žiaci si sami vyberú jazyk tabule, jazyk na precvičovanie aj úroveň. Ak je hlas k dispozícii, môžu si vypočuť slovo alebo vetu a potom skúsiť povedať alebo nahrať vlastnú. Tabuľa výslovnosť nehodnotí.'
+ },
+ it:{
+  pupil:'In alto puoi scegliere la lingua della lavagna: ce ne sono otto, tra cui l’italiano e lo slovacco. In Parole e frasi scegli a parte la lingua da esercitare e il livello. Attiva 🔊 Ascolta la pronuncia e tocca una parola o una frase. La sentirai se sul dispositivo è disponibile una voce per quella lingua.',
+  family:'Lasciate che chi impara usi la lavagna in una lingua familiare, per esempio lo slovacco, e si eserciti in italiano. Scegliete insieme un’immagine. Se l’audio è disponibile, ascoltate un esempio e chiedete a chi impara di dire qualcosa sull’immagine con parole proprie.',
+  teacher:'Partite dalla stessa immagine per tutta la classe. Lasciate che ciascuno scelga la lingua della lavagna, quella da esercitare e il proprio livello. Se la voce è disponibile, si può ascoltare una parola o una frase e poi provare a dire o registrare la propria versione. La lavagna non valuta la pronuncia.'
+ },
+ de:{
+  pupil:'Oben wählst du die Tafelsprache. Es gibt acht Sprachen, darunter Slowakisch und Italienisch. Unter Wörter und Sätze kannst du Übungssprache und Niveau getrennt auswählen. Aktiviere 🔊 Aussprache anhören und tippe auf ein Wort oder einen Satz. Du hörst die Aussprache, wenn dein Gerät eine passende Stimme hat.',
+  family:'Ihr Kind kann die Tafel in einer vertrauten Sprache wie Slowakisch bedienen und gleichzeitig Italienisch üben. Wählen Sie gemeinsam ein Bild. Wenn eine Stimme verfügbar ist, hören Sie sich ein Beispiel an. Lassen Sie Ihr Kind dann mit eigenen Worten etwas zum Bild sagen.',
+  teacher:'Beginnen Sie mit demselben Bild für die ganze Klasse. Die Lernenden wählen Tafelsprache, Übungssprache und Niveau selbst. Wenn eine Stimme verfügbar ist, können sie ein Wort oder einen Satz anhören und dann eine eigene Version sprechen oder aufnehmen. Die Tafel bewertet die Aussprache nicht.'
+ },
+ fr:{
+  pupil:'En haut, choisis la langue du tableau. Huit langues sont proposées, dont le slovaque et l’italien. Dans Mots et phrases, choisis séparément la langue à pratiquer et ton niveau. Active 🔊 Écouter la prononciation, puis touche un mot ou une phrase. Tu l’entendras si ton appareil dispose d’une voix pour cette langue.',
+  family:'Votre enfant peut utiliser le tableau dans une langue qu’il connaît, comme le slovaque, tout en pratiquant l’italien. Choisissez une image ensemble. Si la lecture audio est disponible, écoutez un exemple et laissez votre enfant parler de l’image avec ses propres mots.',
+  teacher:'Partez de la même image pour toute la classe. Laissez les élèves choisir la langue du tableau, la langue à pratiquer et leur niveau. Si une voix est disponible, ils peuvent écouter un mot ou une phrase, puis dire ou enregistrer leur propre version. Le tableau n’évalue pas la prononciation.'
+ },
+ es:{
+  pupil:'Elige arriba el idioma de la pizarra. Hay ocho, entre ellos el eslovaco y el italiano. En Palabras y frases puedes elegir por separado el idioma que quieres practicar y el nivel. Activa 🔊 Escuchar la pronunciación y toca una palabra o una frase. La oirás si tu dispositivo tiene una voz para ese idioma.',
+  family:'El niño o la niña puede usar la pizarra en un idioma que conozca, como el eslovaco, y practicar italiano al mismo tiempo. Elegid una imagen juntos. Si hay audio disponible, escuchad un ejemplo y dejad que os cuente algo de la imagen con sus propias palabras.',
+  teacher:'Partid de la misma imagen para toda la clase. Cada estudiante elige el idioma de la pizarra, el que quiere practicar y su nivel. Si hay una voz disponible, pueden escuchar una palabra o una frase y luego decir o grabar su propia versión. La pizarra no evalúa la pronunciación.'
+ },
+ uk:{
+  pupil:'Угорі вибери мову дошки. Є вісім мов, зокрема словацька й італійська. У розділі «Слова й речення» окремо вибери мову для вправ і свій рівень. Увімкни «🔊 Послухати вимову» й торкнися слова чи речення. Ти почуєш його, якщо на пристрої є голос для цієї мови.',
+  family:'Дитина може користуватися дошкою знайомою мовою, наприклад словацькою, і водночас практикувати італійську. Виберіть зображення разом. Якщо доступний звук, послухайте один приклад і попросіть дитину розповісти щось про зображення своїми словами.',
+  teacher:'Запропонуйте всьому класу те саме зображення. Нехай кожен сам вибере мову дошки, мову для вправ і рівень. Якщо є голос для потрібної мови, можна послухати слово чи речення, а потім сказати або записати власний варіант. Дошка не оцінює вимову.'
+ }
+};
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
+ const tips=languageUsage[lang]||languageUsage.en;
+ for(const el of root.querySelectorAll('[data-usage-tip]'))el.textContent=tips[el.dataset.usageTip];
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
  const ideas=(pupilIdeas[lang]||pupilIdeas.en).map(([name,instruction,illustrated],i)=>{
   const item=document.createElement('li'),label=document.createElement('strong');
@@ -244,7 +288,7 @@ nodes.get('back').addEventListener('click',()=>{
  document.getElementById('createToggle').focus();
 });
 function openLinkedLesson(){
- const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#creative-writing-example':'pupil-ideas'};
+ const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#family-ideas':'family-ideas','#creative-writing-example':'pupil-ideas'};
  const section=sections[location.hash];
  if(!section)return;
  root.open=true;
