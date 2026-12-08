@@ -4,10 +4,10 @@
 const menu=document.getElementById('interfaceLanguage');
 if(!menu)return;
 const translations=new Map();
-for(const table of [window.ThinkFreelyInterfaceText,window.ThinkFreelyCoreInterfaceText,window.ThinkFreelyBoardInterfaceText,window.ThinkFreelyRoomInterfaceText,window.ThinkFreelyPDFInterfaceText,window.ThinkFreelyCompactBoardText]){
+for(const table of [window.ThinkFreelyInterfaceText,window.ThinkFreelyCoreInterfaceText,window.ThinkFreelyBoardInterfaceText,window.ThinkFreelyRoomInterfaceText,window.ThinkFreelyPDFInterfaceText,window.ThinkFreelyCompactBoardText,window.ThinkFreelySolidBackgroundText]){
  if(!table)continue;
  for(const line of table.trim().split('\n')){
-  const [en,cs,uk,fr,de,es]=line.split('|');translations.set(en,{cs,uk,fr,de,es});
+  const [en,cs,uk,fr,de,es,sk,it]=line.split('|');translations.set(en,{cs,uk,fr,de,es,sk,it});
  }
 }
 const extraLocales={
