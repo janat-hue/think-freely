@@ -117,6 +117,13 @@ const observer=new MutationObserver(records=>{
  for(const node of changed)if(node.isConnected)scan(node);
 });
 observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+function showLanguageHelp(){
+ if(location.hash!=='#language-support')return;
+ const help=document.getElementById('language-support');
+ if(help){help.open=true;requestAnimationFrame(()=>help.querySelector('summary').scrollIntoView({block:'nearest'}));}
+}
+window.addEventListener('hashchange',showLanguageHelp);
+showLanguageHelp();
 menu.addEventListener('change',()=>{
  if(!valid(menu.value))return;
  locale=menu.value;

@@ -14,6 +14,13 @@ for(const [locale,exportName] of [['sk','ThinkFreelySlovakUiDraft'],['it','Think
   for(const row of sandbox.window.ThinkFreelyNewLocaleExtras.trim().split('\n')){
    const [key,sk,it]=row.split('|');map[key]=locale==='sk'?sk:it;
   }
+  for(const rows of Object.values(sandbox.window).filter(value=>typeof value==='string')){
+   for(const row of rows.trim().split('\n')){
+    const [key,,,,,,sk,it]=row.split('|');
+    const value=locale==='sk'?sk:it;
+    if(value)map[key]??=value;
+   }
+  }
   const missing=[...keys].filter(key=>!map[key]?.trim());
   assert.deepEqual(missing,[]);
   for(const key of keys)assert.deepEqual((map[key].match(/\{[a-zA-Z0-9_]+\}/g)||[]).sort(),(key.match(/\{[a-zA-Z0-9_]+\}/g)||[]).sort(),key);
