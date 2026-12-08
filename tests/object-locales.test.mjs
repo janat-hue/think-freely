@@ -17,7 +17,7 @@ test('every catalogue object and category has a Czech, Ukrainian, French, German
  const groups=vm.runInContext(app.slice(app.indexOf('const groups='),app.indexOf('const seasonalKinds='))+'\n groups',context);
 
  const labels=context.window.ThinkFreelyObjectLocales;
- for(const category of ['School & making','Home & furniture','Places & transport','Animals','People','Garden & beach','At the doctor’s'])assert.equal(groups[category].filter(([id])=>id.startsWith('photo-')).length,20);
+ for(const category of ['School & making','Home & furniture','Places & transport','Animals','People','Garden & beach','At the doctor’s'])assert.equal(groups[category].filter(([id])=>id.startsWith('photo-')).length,category==='Garden & beach'?23:20);
  const keys=Object.entries(groups).flatMap(([g,items])=>['@'+g,...items.map(x=>x[0])]);
  const rows=load('object-locales.js').split('`')[1].trim().split('\n').map(l=>l.split('|'));
  assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);

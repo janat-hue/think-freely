@@ -1452,6 +1452,9 @@ window.ThinkFreelyGalleryCatalogue=Object.freeze({
 106,
 "garden.webp"
 ],
+"photo-garden-pool":["Garden swimming pool","Garden & beach",[14,82,419,284],300,"garden-water-features.webp"],
+"photo-garden-pond":["Garden pond","Garden & beach",[462,90,419,268],278,"garden-water-features.webp"],
+"photo-garden-fountain":["Garden fountain","Garden & beach",[932,14,376,419],188,"garden-water-features.webp"],
 "photo-garden-sunflowers": [
 "Sunflowers",
 "Garden & beach",

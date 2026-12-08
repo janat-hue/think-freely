@@ -937,6 +937,9 @@ cast-lantern-bat|Netopýr s lucernou|Кажан із ліхтарем|Chauve-sou
 cast-magic-cat|Kocour kouzelník|Кіт-фокусник|Chat magicien|Zauberkater|Gato mago
 cast-pirate-girl|Pirátka s mapou pokladu|Піратка з мапою скарбів|Pirate à la carte au trésor|Piratin mit Schatzkarte|Pirata con mapa del tesoro
 cast-smiling-snowman|Usměvavý sněhulák|Усміхнений сніговик|Bonhomme de neige souriant|Lächelnder Schneemann|Muñeco de nieve sonriente
+photo-garden-pool|Zahradní bazén|Садовий басейн|Piscine de jardin|Gartenpool|Piscina de jardín
+photo-garden-pond|Zahradní jezírko|Садовий ставок|Bassin de jardin|Gartenteich|Estanque de jardín
+photo-garden-fountain|Zahradní fontána|Садовий фонтан|Fontaine de jardin|Gartenbrunnen|Fuente de jardín
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];
