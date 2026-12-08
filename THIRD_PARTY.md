@@ -53,3 +53,19 @@ optional.
 Rebuild with `python scripts/render-school-maps.py DATA_DIR` using these
 input filenames. Each historical and present-day pair uses the same extent
 and projection (Europe: ETRS89-LAEA; world: Robinson).
+
+# MP3 audio export
+
+The export uses LAME via [lamejs 1.2.1](https://github.com/zhuker/lamejs/tree/32f6198fc9d7dc69894977152a08442607738c40)
+by Alex Zhukov and upstream contributors. The unmodified, separately loaded
+browser library is `vendor/lamejs-1.2.1.min.js`. It is only downloaded from the
+same site when needed to export audio; recordings are processed on the device.
+Original LAME project: https://lame.sourceforge.io/.
+
+- [Matching upstream source and build scripts (excluding test audio)](vendor/lamejs-1.2.1-source.tar.gz)
+- [Upstream notice](vendor/lamejs-licenses/UPSTREAM.txt)
+- The package declares [LGPL-3.0](vendor/lamejs-licenses/LGPL-3);
+  [GPL-3](vendor/lamejs-licenses/GPL-3) and the [original LAME notice](vendor/lamejs-licenses/ORIGINAL-LAME-COPYING.txt)
+  are included separately.
+- The library is replaceable independently of Think Freely by providing a compatible
+  script at the same path. The app code itself is not offered under the library's license.
