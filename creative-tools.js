@@ -731,11 +731,24 @@ window.ThinkFreelyStarterReference=async function(key){
   });
   setMode('boardMove');return true;
  }
- if(!['winter','spring','summer','autumn','classroom','bedroom','see-think-wonder'].includes(key))throw Error('Unknown example');
- const result=await fetch('assets/examples/'+key+'-board.webp'+(key==='see-think-wonder'?'?v=2':''));
+ const isDog=key==='talking-dog';
+ if(!isDog&&!['winter','spring','summer','autumn','classroom','bedroom','see-think-wonder'].includes(key))throw Error('Unknown example');
+ if(isDog&&hasWork())return false;
+ const result=await fetch(isDog?'assets/examples/talking-dog-art.webp':'assets/examples/'+key+'-board.webp'+(key==='see-think-wonder'?'?v=2':''));
  if(!result.ok)throw Error('Example unavailable');
  const blob=await result.blob();
  const data=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob)});
+ if(isDog){
+  await window.ThinkFreelyBoard.readyImage(data);
+  if(hasWork())return false;
+  const title=message('When the dog speaks','Když pes promluví','Коли пес заговорив','Quand le chien parle','Wenn der Hund spricht','Cuando el perro habla');
+  change(()=>{state.format='classic';state.boardItems=[
+   {type:'image',data,label:title,x:480,y:360,width:900,ratio:2/3,layer:'photo-base'},
+   {type:'text',bubble:'thought',text:'Wait… did he\njust speak?',x:363,y:123,size:31,color:'#253c42'},
+   {type:'text',bubble:'speech',text:'Could you open\nthe window?',x:686,y:173,size:31,color:'#253c42'}
+  ];});
+  setMode('boardMove');return true;
+ }
  const img=new Image();
  await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=data});
  // Do not change a board the learner already started while the image loaded.

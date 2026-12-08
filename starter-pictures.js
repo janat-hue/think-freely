@@ -346,7 +346,64 @@ const photoCopy={
   "Vuelve a mirar: Comparad vuestros tableros en pareja. ¿Os habéis fijado en cosas distintas o habéis interpretado el mismo detalle de otra manera? La próxima vez, probad con una foto propia en la que no aparezcan personas reconocibles."
  ]
 };
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId];
+const dogId='talking-dog';
+const dogCopy={
+ "en": [
+  "When the dog speaks",
+  "A dog says “Could you open the window?” The child thinks “Wait… did he just speak?”",
+  "Start with the first panel of a comic. Both bubbles can be edited.",
+  "Select the dog’s speech bubble and change what it says.",
+  "In the thought bubble, write what the child is thinking but doesn’t say aloud.",
+  "In Write / speak, invent what happens next.",
+  "Compare two different continuations."
+ ],
+ "cs": [
+  "Když pes promluví",
+  "Pes říká: „Můžeš otevřít okno?“ Dítě si pomyslí: „Počkat… on právě promluvil?“ Bubliny jsou v angličtině.",
+  "Začni prvním políčkem komiksu. Obě bubliny můžeš upravit.",
+  "Vyber psí bublinu Mluví a změň, co pes říká.",
+  "Do bubliny Myslí napiš, co si dítě pomyslí, ale neřekne nahlas.",
+  "V části Piš nebo mluv vymysli, co se stane dál.",
+  "Porovnejte dvě různá pokračování."
+ ],
+ "uk": [
+  "Коли пес заговорив",
+  "Пес просить відчинити вікно. Дитина дивується, що він заговорив. Текст у бульбашках англійською.",
+  "Почни з першого кадру коміксу. Обидві бульбашки можна редагувати.",
+  "Обери бульбашку мовлення й зміни репліку пса.",
+  "У бульбашці думок напиши те, що дитина думає, але не каже вголос.",
+  "У розділі «Пиши або говори» вигадай продовження.",
+  "Порівняйте два різні продовження."
+ ],
+ "fr": [
+  "Quand le chien parle",
+  "Le chien demande d’ouvrir la fenêtre. L’enfant se demande s’il a bien entendu. Les bulles sont en anglais.",
+  "Commence par la première case d’une BD. Tu peux modifier les deux bulles.",
+  "Sélectionne la bulle du chien et change sa réplique.",
+  "Dans la bulle de pensée, écris ce que l’enfant pense sans le dire.",
+  "Dans Écrire ou parler, imagine la suite.",
+  "Comparez deux suites différentes."
+ ],
+ "de": [
+  "Wenn der Hund spricht",
+  "Der Hund bittet darum, das Fenster zu öffnen. Das Kind fragt sich, ob der Hund wirklich gesprochen hat. Die Blasen sind auf Englisch.",
+  "Beginne mit dem ersten Comicbild. Beide Blasen lassen sich bearbeiten.",
+  "Wähle die Sprechblase des Hundes und ändere seinen Satz.",
+  "Schreib in die Gedankenblase, was das Kind denkt, aber nicht laut sagt.",
+  "Erfinde unter Schreiben / Sprechen eine Fortsetzung.",
+  "Vergleicht zwei verschiedene Fortsetzungen."
+ ],
+ "es": [
+  "Cuando el perro habla",
+  "El perro pide que abran la ventana. El niño se pregunta si de verdad ha hablado. Las burbujas están en inglés.",
+  "Empieza por la primera viñeta de un cómic. Puedes editar las dos burbujas.",
+  "Selecciona el bocadillo del perro y cambia lo que dice.",
+  "En la burbuja de pensamiento, escribe lo que piensa el niño sin decirlo en voz alta.",
+  "En «Escribe o habla», inventa lo que pasa después.",
+  "Comparad dos continuaciones distintas."
+ ]
+};
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId];
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -358,7 +415,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- const special=id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -380,12 +437,12 @@ function render(){
  root.querySelector('summary').textContent=heading;choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
- const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en;
+ const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en,dog=dogCopy[locale]||dogCopy.en;
  img.classList.toggle('starterPortrait',isPhoto);
  img.width=isPhoto?1336:960;img.height=isPhoto?1350:720;
  document.getElementById('photoThinkingCredit').hidden=!isPhoto;
- if(isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
-  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
+ if(selected===dogId||isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected===dogId?dog:isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
  }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
  input.setAttribute('aria-label',d.link);open.href=link(true);
  if(message){status.textContent=d[message];status.hidden=false;}
@@ -396,6 +453,7 @@ function render(){
   if(requested==='ocean'&&boardMessage==='badge')tag.textContent=ocean[0]+' '+ocean[4];
   if(requested==='market'&&boardMessage==='badge')tag.textContent=market[0]+' '+market[4]+' '+market[5];
   if(requested===photoId&&boardMessage==='badge')tag.textContent=photo[3]+' '+photo[4]+' '+photo[5];
+  if(requested===dogId&&boardMessage==='badge')tag.textContent=dog[2]+' '+dog[3];
   if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
  }
 }
@@ -405,7 +463,7 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
+ const src=selected===dogId?'assets/examples/talking-dog-bubbles.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{
