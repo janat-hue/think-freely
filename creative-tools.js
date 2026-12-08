@@ -686,6 +686,14 @@ imp.onchange=async()=>{let file=imp.files[0];imp.value='';if(!file)return;if(!['
 // Built-in pictures only. This never loads a URL supplied by the user.
 window.ThinkFreelyStarterReference=async function(key){
  const hasWork=()=>past.length||future.length||current||state.scene!=='blank'||state.reference||state.objects.length||state.strokes.length||state.boardItems?.length||window.ThinkFreelyPDF?.hasDocuments();
+ if(key==='triangle'){
+  if(hasWork())return false;
+  change(()=>{
+   state.format='classic';
+   state.strokes=[{mode:'pen',color:'#253c42',size:8,points:[[480,260],[590,450],[370,450],[480,260]]}];
+  });
+  setMode('pen');return true;
+ }
  if(key==='clinic'){
   if(hasWork())return false;
   change(()=>{

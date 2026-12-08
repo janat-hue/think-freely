@@ -403,7 +403,16 @@ const dogCopy={
   "Comparad dos continuaciones distintas."
  ]
 };
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId];
+const triangleId='triangle';
+const triangleCopy={
+ en:['It’s not just a triangle. It could be…','A single triangle on a blank board.','Draw on or around the triangle to turn it into something.','Write or record what you turned it into.','Show your picture to a classmate without giving away your idea.','Ask: “What do you think it is? What helped you recognise it?”'],
+ cs:['Není to jen trojúhelník. Může to třeba být…','Jeden trojúhelník na prázdné tabuli.','Dokresli ho a napiš nebo nahraj, co z něj vzniklo.','Obrázek ukaž spolužákovi, ale neprozrazuj, co jsi nakreslil/a.','Zeptej se: „Co je to podle tebe?“','A pak: „Co ti pomohlo to poznat?“'],
+ uk:['Це не просто трикутник. Це може бути…','Один трикутник на порожній дошці.','Домалюй його й напиши або запиши голосом, що з нього вийшло.','Покажи малюнок однокласнику чи однокласниці, не розкриваючи задуму.','Запитай: «Як гадаєш, що це?»','А потім: «Що допомогло тобі це впізнати?»'],
+ fr:['Ce n’est pas qu’un triangle. Ça pourrait être…','Un seul triangle sur un tableau vide.','Complète le dessin, puis écris ou enregistre ce que tu as imaginé.','Montre ton dessin à quelqu’un de ta classe sans lui donner la réponse.','Demande : « À ton avis, qu’est-ce que c’est ? »','Puis : « Qu’est-ce qui t’a aidé à le reconnaître ? »'],
+ de:['Das ist nicht nur ein Dreieck. Es könnte auch … sein','Ein einzelnes Dreieck auf einer leeren Tafel.','Zeichne weiter. Schreib auf oder nimm auf, was daraus geworden ist.','Zeig dein Bild jemandem aus der Klasse, ohne deine Idee zu verraten.','Frag: „Was könnte das deiner Meinung nach sein?“','Dann: „Was hat dir geholfen, es zu erkennen?“'],
+ es:['No es solo un triángulo. Podría ser…','Un solo triángulo en una pizarra en blanco.','Completa el dibujo y escribe o graba qué has creado.','Enseña tu dibujo a alguien de clase sin contarle tu idea.','Pregunta: «¿Qué crees que es?»','Y después: «¿Qué te ha ayudado a reconocerlo?»']
+};
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId];
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -415,7 +424,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- const special=id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -433,15 +442,18 @@ function render(){
  const [heading,label]=gallery[locale]||gallery.en;
  const ocean=oceanCopy[locale]||oceanCopy.en,market=marketCopy[locale]||marketCopy.en,clinic=clinicCopy[locale]||clinicCopy.en;
  const current=sample(locale,selected);
- for(const n of root.querySelectorAll('[data-winter]'))n.textContent=d[n.dataset.winter];
+ for(const n of root.querySelectorAll('[data-winter]')){n.textContent=d[n.dataset.winter];if(n.dataset.winter==='ask')n.hidden=false;}
  root.querySelector('summary').textContent=heading;choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
+ const triangle=triangleCopy[locale]||triangleCopy.en;
  const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en,dog=dogCopy[locale]||dogCopy.en;
  img.classList.toggle('starterPortrait',isPhoto);
  img.width=isPhoto?1336:960;img.height=isPhoto?1350:720;
  document.getElementById('photoThinkingCredit').hidden=!isPhoto;
- if(selected===dogId||isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
+ if(selected===triangleId){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=triangle[i+2]||'';el.hidden=!el.textContent});
+ }else if(selected===dogId||isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected===dogId?dog:isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
  }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
  input.setAttribute('aria-label',d.link);open.href=link(true);
@@ -453,6 +465,7 @@ function render(){
   if(requested==='ocean'&&boardMessage==='badge')tag.textContent=ocean[0]+' '+ocean[4];
   if(requested==='market'&&boardMessage==='badge')tag.textContent=market[0]+' '+market[4]+' '+market[5];
   if(requested===photoId&&boardMessage==='badge')tag.textContent=photo[3]+' '+photo[4]+' '+photo[5];
+  if(requested===triangleId&&boardMessage==='badge')tag.textContent=triangle[0]+' '+triangle[2]+(locale==='en'?' '+triangle[3]:'');
   if(requested===dogId&&boardMessage==='badge')tag.textContent=dog[2]+' '+dog[3];
   if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
  }
@@ -463,7 +476,7 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected===dogId?'assets/examples/talking-dog-bubbles.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
+ const src=selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-bubbles.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{
