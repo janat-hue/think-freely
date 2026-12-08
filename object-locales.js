@@ -911,6 +911,32 @@ photo-anatomy-femur|Stehenní kost|Стегнова кістка|Fémur|Obersche
 photo-anatomy-tooth|Zub|Зуб|Dent|Zahn|Diente
 photo-anatomy-tongue|Jazyk|Язик|Langue|Zunge|Lengua
 photo-anatomy-muscle|Kosterní sval (schéma)|Скелетний м’яз (схема)|Muscle squelettique (schéma)|Skelettmuskel (Schema)|Músculo esquelético (esquema)
+@Cartoon characters|Seriálové postavy|Мультперсонажі|Personnages de dessin animé|Zeichentrickfiguren|Personajes animados
+cast-yellow-sponge|Žlutý houbák|Жовта губка|Éponge jaune|Gelber Schwamm|Esponjita amarilla
+cast-pink-starfish|Růžový hvězdář|Рожева морська зірка|Étoile de mer rose|Rosa Seestern|Estrella de mar rosa
+cast-sax-girl|Saxofonistka|Саксофоністка|Saxophoniste|Saxofonspielerin|Saxofonista
+cast-skate-boy|Vtipálek na skateboardu|Жартівник на скейтборді|Blagueur en skateboard|Skateboard-Scherzkeks|Bromista en monopatín
+cast-umbrella-detective|Detektivka s deštníkem|Детективка з парасолькою|Détective au parapluie|Detektivin mit Regenschirm|Detective del paraguas
+cast-honey-cub|Medvídek s medem|Ведмежа з медом|Ourson au miel|Honigbärchen|Osito de la miel
+cast-rescue-pup|Záchranářské štěně|Цуценя-рятівник|Chiot sauveteur|Rettungswelpe|Cachorro rescatista
+cast-sprout-robot|Robot se sazeničkou|Робот із паростком|Robot au planton|Roboter mit Setzling|Robot con un brote
+cast-rocket-alien|Mimozemšťánek s raketou|Інопланетянин із ракетою|Extraterrestre à la fusée|Alien mit Rakete|Extraterrestre con cohete
+cast-mouse-baker|Myšák pekař|Мишеня-пекар|Souris boulangère|Bäckermaus|Ratón panadero
+cast-map-explorer|Průzkumnice s mapou|Дослідниця з мапою|Exploratrice à la carte|Entdeckerin mit Karte|Exploradora con mapa
+cast-apprentice-wizard|Čarodějský učeň|Учень-чарівник|Apprenti sorcier|Zauberlehrling|Aprendiz de mago
+cast-ice-skater|Ledová kouzelnice|Крижана чарівниця|Magicienne des glaces|Eiszauberin|Maga del hielo
+cast-trail-dragon|Dráček na výletě|Дракончик у поході|Dragon randonneur|Wanderdrache|Dragón excursionista
+cast-fox-cartographer|Liška kartografka|Лисиця-картографка|Renarde cartographe|Füchsin mit Landkarte|Zorra cartógrafa
+cast-scooter-inventor|Vynálezkyně koloběžky|Винахідниця самоката|Inventrice de trottinette|Roller-Erfinderin|Inventora del patinete
+cast-plumber|Instalatér s klíčem|Сантехнік із ключем|Plombier à la clé|Klempner mit Rohrzange|Fontanero con llave
+cast-mail-rabbit|Králičí pošťák|Кролик-листоноша|Lapin facteur|Posthase|Conejo cartero
+cast-dog-detective|Psí detektiv|Пес-детектив|Chien détective|Detektivhund|Perro detective
+cast-shield-turtle|Želva se štítem|Черепаха зі щитом|Tortue au bouclier|Schildkröte mit Schutzschild|Tortuga con escudo
+cast-library-ghost|Duch knihovník|Привид-бібліотекар|Fantôme bibliothécaire|Bibliotheksgeist|Fantasma bibliotecario
+cast-lantern-bat|Netopýr s lucernou|Кажан із ліхтарем|Chauve-souris à la lanterne|Fledermaus mit Laterne|Murciélago con farol
+cast-magic-cat|Kocour kouzelník|Кіт-фокусник|Chat magicien|Zauberkater|Gato mago
+cast-pirate-girl|Pirátka s mapou pokladu|Піратка з мапою скарбів|Pirate à la carte au trésor|Piratin mit Schatzkarte|Pirata con mapa del tesoro
+cast-smiling-snowman|Usměvavý sněhulák|Усміхнений сніговик|Bonhomme de neige souriant|Lächelnder Schneemann|Muñeco de nieve sonriente
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es]=row.split('|');return [key,{cs,uk,fr,de,es}];

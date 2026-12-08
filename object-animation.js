@@ -6,6 +6,12 @@ const waterScenes=new Set(['photo-open-ocean','photo-sea-coast','photo-freshwate
 const galleryGroup=new Map(Object.entries(window.ThinkFreelyRealistic?.catalogue||{}).flatMap(([group,items])=>items.map(([id])=>[id,group])));
 function manner(kind){
  const group=galleryGroup.get(kind);
+ if(group==='Cartoon characters'){
+  if(/yellow-sponge|pink-starfish/.test(kind))return 'swim';
+  if(/lantern-bat|library-ghost/.test(kind))return 'fly';
+  if(/skate-boy|sprout-robot/.test(kind))return 'roll';
+  return 'step';
+ }
  if(group==='Birds'&&!/(penguin|ostrich|hen|chicken|turkey)/.test(kind)||kind==='bird')return 'fly';
  if(group==='Animals'||group==='People'||group==='Jobs'||group==='Historical people'||kind.startsWith('photo-clinic-person-')||/^(person|dog|cat|rabbit|frog|horse)$/.test(kind)){
   return /wheelchair|seated/.test(kind)?'roll':'step'

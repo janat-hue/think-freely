@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=fileURLToPath(new URL('../',import.meta.url));
+const base='https://think-freely-series.test/';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try {
+ const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+ const requests=[];
+ await context.route('**/*',route=>{
+  const u=new URL(route.request().url());
+  if(u.origin!==new URL(base).origin)return route.abort();
+  if(u.pathname.includes('series-cast-'))requests.push(u.pathname);
+  return route.fulfill({path:root+(u.pathname==='/'?'index.html':u.pathname.slice(1))});
+ });
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(7500);
+ await page.goto(base+'?lang=cs');
+ const id=name=>page.locator('#'+name);
+ await id('createToggle').tap();
+ await id('objectCategory').selectOption('Cartoon characters');
+ const options=id('object').locator('option');
+ assert.equal(await options.count(),25);
+ assert.equal(await options.first().textContent(),'Žlutý houbák');
+ await id('objectSearch').fill('houbák');
+ assert.equal(await options.count(),1);
+ await id('objectSearch').fill('');
+ const locales=await page.evaluate(()=>{
+  const cat=window.ThinkFreelyRealistic.catalogue['Cartoon characters'];
+  return ['cs','uk','fr','de','es'].map(lang=>cat.every(([id,en])=>window.ThinkFreelyObjectLocales.label(id,en,lang)!==en));
+ });
+ assert.deepEqual(locales,[true,true,true,true,true]);
+ await id('object').selectOption('cast-yellow-sponge');
+ await id('addObject').tap();
+ await id('closeDrawer').tap();
+ const sample=await page.evaluate(async()=>{
+  await window.ThinkFreelyRealistic.readyFor(state);
+  return [state.objects.at(-1).kind,Boolean(await picture())];
+ });
+ assert.deepEqual(sample,['cast-yellow-sponge',true]);
+ assert.ok(requests.some(p=>p.endsWith('series-cast-1.webp')));
+ assert.equal(await id('rotateHandle').isVisible(),true);
+ assert.equal(await id('flipHandle').isVisible(),true);
+ assert.equal(await id('oceanMotionOne').isVisible(),true);
+ await id('undo').tap();
+ assert.equal(await page.evaluate(()=>state.objects.length),0);
+ assert.deepEqual(errors,[]);
+ console.log('PASS 25 separate gallery stickers, searchable Czech labels, five localized translations plus English, local sprite, mobile insertion, existing animation/edit/undo controls');
+} finally { await browser.close(); }

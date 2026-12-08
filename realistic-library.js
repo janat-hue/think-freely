@@ -56,7 +56,7 @@ const sourceIndex=Object.fromEntries(Object.keys(scenes).filter(id=>!scenes[id][
 const assets=new Map();
 const fileFor=id=>photos[id]?.[4]||'object.webp';
 const sceneFile=id=>scenes[id]?.[4]||'scene.webp';
-const alphaFloor={'garden.webp':125,'holidays.webp':80,'history-people.webp':100,'history-people-a.webp':112,'history-people-b.webp':112};
+const alphaFloor={'garden.webp':125,'holidays.webp':80,'history-people.webp':100,'history-people-a.webp':112,'history-people-b.webp':112,'series-cast-1.webp':183,'series-cast-2.webp':145,'series-cast-3.webp':86,'series-cast-4.webp':145};
 function renderedImage(img,file){
  const floor=alphaFloor[file];
  if(!floor)return img;
