@@ -740,8 +740,9 @@ window.ThinkFreelyStarterReference=async function(key){
   setMode('boardMove');return true;
  }
  const isDog=key==='talking-dog';
- if(!isDog&&!['winter','spring','summer','autumn','classroom','bedroom','see-think-wonder'].includes(key))throw Error('Unknown example');
+ if(!isDog&&!['winter','spring','summer','autumn','classroom','bedroom','see-think-wonder','object-remix'].includes(key))throw Error('Unknown example');
  if(isDog&&hasWork())return false;
+ if(key==='object-remix'&&hasWork())return false;
  const result=await fetch(isDog?'assets/examples/talking-dog-art.webp':'assets/examples/'+key+'-board.webp'+(key==='see-think-wonder'?'?v=2':''));
  if(!result.ok)throw Error('Example unavailable');
  const blob=await result.blob();
@@ -763,6 +764,7 @@ window.ThinkFreelyStarterReference=async function(key){
  if(hasWork())return false;
  images.set(data,img);
  change(()=>{state.reference=data});
+ if(key==='object-remix')setMode('pen');
  return true;
 };
 const reply=B('Continue with words or voice',()=>{panel('storyPanel');$('story').focus()});exchange.append(reply,E('p',{},'You can also talk in person or exchange a message. The other person does not need this app.'));

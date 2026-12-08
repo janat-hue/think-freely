@@ -412,7 +412,16 @@ const triangleCopy={
  de:['Das ist nicht nur ein Dreieck. Es könnte auch … sein','Ein einzelnes Dreieck auf einer leeren Tafel.','Zeichne weiter. Schreib auf oder nimm auf, was daraus geworden ist.','Zeig dein Bild jemandem aus der Klasse, ohne deine Idee zu verraten.','Frag: „Was könnte das deiner Meinung nach sein?“','Dann: „Was hat dir geholfen, es zu erkennen?“'],
  es:['No es solo un triángulo. Podría ser…','Un solo triángulo en una pizarra en blanco.','Completa el dibujo y escribe o graba qué has creado.','Enseña tu dibujo a alguien de clase sin contarle tu idea.','Pregunta: «¿Qué crees que es?»','Y después: «¿Qué te ha ayudado a reconocerlo?»']
 };
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId];
+const objectRemixId='object-remix';
+const objectRemixCopy={
+ en:['What could this become?','A hand-drawn racing snail with a slice of orange for its shell and a striped scarf.','A slice of orange became a snail shell. What could an everyday object become in your picture?','Pick a spoon, a button, a leaf or something else. Take a photo and add it to your board.','Draw on or around the object to turn it into something.','Write or record what you made, or give it a line in a speech bubble.','Show your partner: “What do you think it is? What helped you recognise it?”','Who or what appears next to the snail? Draw it.'],
+ cs:['Co z té věci bude?','Nakreslený závodní šnek s pruhovanou šálou má místo ulity plátek pomeranče.','Z plátku pomeranče je šnečí ulita. Čím by se mohla stát obyčejná věc na tvém obrázku?','Vyber lžíci, knoflík, list nebo jinou věc. Vyfoť ji a vlož fotku na tabuli.','Dokresli k ní, co potřebuješ, aby z ní vzniklo něco jiného.','Napiš nebo nahraj, co vzniklo. Nebo obrázku přidej bublinu.','Ukaž obrázek spolužákovi: „Co je to podle tebe? Co ti pomohlo to poznat?“','Kdo nebo co se objeví vedle šneka? Dokresli to.'],
+ uk:['На що це може перетворитися?','Намальований равлик у смугастому шарфі, а замість мушлі в нього скибка апельсина.','Скибка апельсина стала мушлею равлика. На що звичайна річ може перетворитися у твоєму малюнку?','Вибери ложку, ґудзик, листок або іншу річ. Сфотографуй її й додай фото на дошку.','Домалюй потрібні деталі, щоб ця річ перетворилася на щось інше.','Напиши або запиши голосом, що вийшло. Або додай бульбашку з реплікою.','Покажи малюнок комусь із класу: «Як гадаєш, що це? Що допомогло тобі це впізнати?»','Хто або що з’явиться поруч із равликом? Домалюй.'],
+ fr:['Que pourrait devenir cet objet ?','Un escargot de course dessiné, avec une rondelle d’orange pour coquille et une écharpe rayée.','Une rondelle d’orange est devenue une coquille d’escargot. Que pourrait devenir un objet de tous les jours dans ton dessin ?','Choisis une cuillère, un bouton, une feuille ou un autre objet. Prends-le en photo et ajoute la photo à ton tableau.','Dessine sur la photo ou autour de l’objet pour le transformer.','Écris ou enregistre ce que tu as créé, ou ajoute une bulle à ton dessin.','Montre ton dessin et demande : « À ton avis, qu’est-ce que c’est ? Qu’est-ce qui t’a aidé à le reconnaître ? »','Qui ou quoi apparaît à côté de l’escargot ? Dessine-le.'],
+ de:['Was könnte daraus werden?','Eine gezeichnete Rennschnecke mit einer Orangenscheibe als Schneckenhaus und einem gestreiften Schal.','Aus einer Orangenscheibe wurde ein Schneckenhaus. Was könnte aus einem Alltagsgegenstand in deinem Bild werden?','Wähle einen Löffel, einen Knopf, ein Blatt oder etwas anderes. Fotografiere es und füge das Foto auf der Tafel ein.','Zeichne etwas dazu und mach daraus etwas Neues.','Schreib auf oder nimm auf, was daraus geworden ist. Oder füge eine Sprechblase hinzu.','Zeig dein Bild der Person neben dir: „Was könnte das sein? Was hat dir geholfen, es zu erkennen?“','Wer oder was taucht neben der Schnecke auf? Zeichne es dazu.'],
+ es:['¿En qué se podría convertir?','Un caracol de carreras dibujado, con una rodaja de naranja como concha y una bufanda de rayas.','Una rodaja de naranja se ha convertido en la concha de un caracol. ¿En qué se podría convertir un objeto corriente en tu dibujo?','Elige una cuchara, un botón, una hoja u otro objeto. Hazle una foto y añádela a tu pizarra.','Dibuja encima o alrededor del objeto para transformarlo.','Escribe o graba qué has creado, o añade un bocadillo al dibujo.','Enseña tu dibujo y pregunta: «¿Qué crees que es? ¿Qué te ha ayudado a reconocerlo?»','¿Quién o qué aparece al lado del caracol? Dibújalo.']
+};
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId];
 const valid=id=>ids.includes(id);
 const requested=valid(params.get('example'))?params.get('example'):null;
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -424,7 +433,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- const special=id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -446,13 +455,15 @@ function render(){
  root.querySelector('summary').textContent=heading;choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
- const triangle=triangleCopy[locale]||triangleCopy.en;
+ const triangle=triangleCopy[locale]||triangleCopy.en,objectRemix=objectRemixCopy[locale]||objectRemixCopy.en;
  const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en,dog=dogCopy[locale]||dogCopy.en;
  img.classList.toggle('starterPortrait',isPhoto);
  img.width=isPhoto?1336:960;img.height=isPhoto?1350:720;
  document.getElementById('photoThinkingCredit').hidden=!isPhoto;
  if(selected===triangleId){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=triangle[i+2]||'';el.hidden=!el.textContent});
+ }else if(selected===objectRemixId){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=objectRemix[i+2]});
  }else if(selected===dogId||isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected===dogId?dog:isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
  }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
@@ -465,6 +476,7 @@ function render(){
   if(requested==='ocean'&&boardMessage==='badge')tag.textContent=ocean[0]+' '+ocean[4];
   if(requested==='market'&&boardMessage==='badge')tag.textContent=market[0]+' '+market[4]+' '+market[5];
   if(requested===photoId&&boardMessage==='badge')tag.textContent=photo[3]+' '+photo[4]+' '+photo[5];
+  if(requested===objectRemixId&&boardMessage==='badge')tag.textContent=objectRemix[7];
   if(requested===triangleId&&boardMessage==='badge')tag.textContent=triangle[0]+' '+triangle[2]+(locale==='en'?' '+triangle[3]:'');
   if(requested===dogId&&boardMessage==='badge')tag.textContent=dog[2]+' '+dog[3];
   if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
@@ -476,7 +488,7 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-bubbles.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
+ const src=selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-bubbles.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{
