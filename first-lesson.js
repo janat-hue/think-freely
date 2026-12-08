@@ -288,12 +288,12 @@ nodes.get('back').addEventListener('click',()=>{
  document.getElementById('createToggle').focus();
 });
 function openLinkedLesson(){
- const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#family-ideas':'family-ideas','#creative-writing-example':'pupil-ideas'};
+ const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#family-ideas':'family-ideas','#audio-download-guide':'first-lesson','#creative-writing-example':'pupil-ideas'};
  const section=sections[location.hash];
  if(!section)return;
  root.open=true;
  document.getElementById(section).open=true;
- const target=location.hash==='#creative-writing-example'?document.getElementById('creative-writing-example'):document.getElementById(section);
+ const target=['#creative-writing-example','#audio-download-guide'].includes(location.hash)?document.getElementById(location.hash.slice(1)):document.getElementById(section);
  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 window.addEventListener('hashchange',openLinkedLesson);
