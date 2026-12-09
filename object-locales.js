@@ -913,6 +913,7 @@ photo-anatomy-tongue|Jazyk|Язик|Langue|Zunge|Lengua|Jazyk|Lingua
 photo-anatomy-muscle|Kosterní sval (schéma)|Скелетний м’яз (схема)|Muscle squelettique (schéma)|Skelettmuskel (Schema)|Músculo esquelético (esquema)|Kostrový sval (schéma)|Muscolo scheletrico (schema)
 @Cartoon characters|Seriálové postavy|Мультперсонажі|Personnages de dessin animé|Zeichentrickfiguren|Personajes animados|Seriálové postavy|Personaggi dei cartoni animati
 cast-yellow-sponge|Žlutý houbák|Жовта губка|Éponge jaune|Gelber Schwamm|Esponjita amarilla|Žltý hubkáč|Spugna gialla
+cast-grumpy-cuttlefish|Mrzutý sépiák|Буркотлива каракатиця|Seiche grognon|Mürrischer Tintenfisch|Sepia gruñona|Mrzutý sépiak|Seppia brontolona
 cast-pink-starfish|Růžový hvězdář|Рожева морська зірка|Étoile de mer rose|Rosa Seestern|Estrella de mar rosa|Ružový hviezdar|Stella marina rosa
 cast-sax-girl|Saxofonistka|Саксофоністка|Saxophoniste|Saxofonspielerin|Saxofonista|Saxofonistka|Sassofonista
 cast-sax-girl-yellow-hair|Saxofonistka se žlutými vlasy|Саксофоністка з жовтим волоссям|Saxophoniste aux cheveux jaunes|Saxofonspielerin mit gelben Haaren|Saxofonista de pelo amarillo|Saxofonistka so žltými vlasmi|Sassofonista con i capelli gialli
