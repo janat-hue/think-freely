@@ -965,6 +965,27 @@ photo-music-xylophone|Xylofon|Ксилофон|Xylophone|Xylofon|Xilófono|Xylof
 photo-music-tambourine|Tamburína|Тамбурин|Tambourin|Tamburin|Pandereta|Tamburína|Tamburello
 photo-music-triangle|Triangl|Трикутник|Triangle|Triangel|Triángulo|Triangel|Triangolo
 photo-music-maracas|Marakasy|Маракаси|Maracas|Maracas|Maracas|Marakasy|Maracas
+@Sports & movement|Sport a pohyb|Спорт і рух|Sport et mouvement|Sport und Bewegung|Deporte y movimiento|Šport a pohyb|Sport e movimento
+photo-sport-football|Fotbalový míč|Футбольний м’яч|Ballon de football|Fußball|Balón de fútbol|Futbalová lopta|Pallone da calcio
+photo-sport-basketball|Basketbalový míč|Баскетбольний м’яч|Ballon de basket|Basketball|Balón de baloncesto|Basketbalová lopta|Pallone da basket
+photo-sport-volleyball|Volejbalový míč|Волейбольний м’яч|Ballon de volley|Volleyball|Balón de voleibol|Volejbalová lopta|Pallone da pallavolo
+photo-sport-handball|Míč na házenou|М’яч для гандболу|Ballon de handball|Handball|Balón de balonmano|Hádzanárska lopta|Pallone da pallamano
+photo-sport-tennis-ball|Tenisový míček|Тенісний м’яч|Balle de tennis|Tennisball|Pelota de tenis|Tenisová loptička|Pallina da tennis
+photo-sport-goal|Fotbalová branka|Футбольні ворота|But de football|Fußballtor|Portería de fútbol|Futbalová bránka|Porta da calcio
+photo-sport-hoop|Basketbalový koš|Баскетбольний кошик|Panier de basket|Basketballkorb|Canasta de baloncesto|Basketbalový kôš|Canestro da basket
+photo-sport-net|Volejbalová síť|Волейбольна сітка|Filet de volley|Volleyballnetz|Red de voleibol|Volejbalová sieť|Rete da pallavolo
+photo-sport-cones|Tréninkové kužely|Тренувальні конуси|Plots d’entraînement|Trainingshütchen|Conos de entrenamiento|Tréningové kužele|Coni da allenamento
+photo-sport-relay|Štafetové kolíky|Естафетні палички|Témoins de relais|Staffelstäbe|Testigos de relevos|Štafetové kolíky|Testimoni da staffetta
+photo-sport-tennis-racket|Tenisová raketa|Тенісна ракетка|Raquette de tennis|Tennisschläger|Raqueta de tenis|Tenisová raketa|Racchetta da tennis
+photo-sport-badminton-racket|Badmintonová raketa|Ракетка для бадмінтону|Raquette de badminton|Badmintonschläger|Raqueta de bádminton|Bedmintonová raketa|Racchetta da badminton
+photo-sport-shuttlecock|Badmintonový košíček|Волан|Volant de badminton|Federball|Volante de bádminton|Bedmintonový košík|Volano
+photo-sport-table-tennis|Pálka na stolní tenis|Ракетка для настільного тенісу|Raquette de tennis de table|Tischtennisschläger|Pala de tenis de mesa|Raketa na stolný tenis|Racchetta da ping pong
+photo-sport-floorball|Florbalová hůl a míček|Ключка й м’яч для флорболу|Crosse et balle de floorball|Floorballschläger und Ball|Palo y pelota de floorball|Florbalová hokejka a loptička|Bastone e pallina da floorball
+photo-sport-mat|Žíněnka|Гімнастичний мат|Tapis de gymnastique|Turnmatte|Colchoneta de gimnasia|Žinenka|Materassino da ginnastica
+photo-sport-hula-hoops|Obruče|Гімнастичні обручі|Cerceaux|Gymnastikreifen|Aros de gimnasia|Obruče|Cerchi da ginnastica
+photo-sport-hurdle|Tréninková překážka|Тренувальний бар’єр|Haie d’entraînement|Trainingshürde|Valla de entrenamiento|Tréningová prekážka|Ostacolo da allenamento
+photo-sport-helmet|Cyklistická přilba|Велошолом|Casque de vélo|Fahrradhelm|Casco de ciclismo|Cyklistická prilba|Casco da ciclismo
+photo-sport-skate|Brusle na led|Ковзан|Patin à glace|Schlittschuh|Patín de hielo|Korčuľa na ľad|Pattino da ghiaccio
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es,sk,it]=row.split('|');return [key,{cs,uk,fr,de,es,sk,it}];

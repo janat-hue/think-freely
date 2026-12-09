@@ -90,6 +90,8 @@ A bathroom with a washbasin and room to add your own things.|Koupelna s umyvadle
 Spanish practice level|Úroveň pro procvičování španělštiny|Рівень для практики іспанської|Niveau pour pratiquer l’espagnol|Niveau zum Spanischüben|Nivel de práctica de español
 Coordinate grid|Souřadnicová síť|Координатна сітка|Repère cartésien|Koordinatensystem|Plano cartesiano
 A square grid with numbered x and y axes crossing at zero.|Čtvercová síť s očíslovanými osami x a y a počátkem v nule.|Квадратна сітка з пронумерованими осями x та y і початком у нулі.|Un quadrillage avec les axes x et y gradués qui se croisent en zéro.|Ein quadratisches Gitter mit nummerierten x- und y-Achsen, die sich im Nullpunkt schneiden.|Una cuadrícula con ejes x e y numerados que se cruzan en el origen.
+School gym|Školní tělocvična|Шкільний спортзал|Gymnase de l’école|Schulturnhalle|Gimnasio escolar
+A school gym with an open floor for your own games.|Školní tělocvična s volným prostorem pro tvoje hry.|Шкільний спортзал, де є місце для твоїх ігор.|Un gymnase avec de la place pour inventer tes jeux.|Eine Schulturnhalle mit viel Platz für deine Spiele.|Un gimnasio escolar con espacio para inventar tus juegos.
 Physics classroom|Učebna fyziky|Кабінет фізики|Salle de physique|Physikraum|Aula de física
 A physics classroom with an empty workbench for arranging your equipment.|Učebna fyziky s volným stolem pro tvé pomůcky.|Кабінет фізики зі вільним столом для твого обладнання.|Une salle de physique avec une table libre pour y placer ton matériel.|Ein Physikraum mit freiem Arbeitstisch für deine Geräte.|Un aula de física con una mesa libre para colocar tu material.
 Doctor’s office|Ordinace|Кабінет лікаря|Cabinet médical|Arztpraxis|Consulta médica

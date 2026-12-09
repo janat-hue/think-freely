@@ -378,6 +378,8 @@ A bathroom with a washbasin and room to add your own things.|Un bagno con lavabo
 Spanish practice level|Livello di spagnolo
 Coordinate grid|Piano cartesiano
 A square grid with numbered x and y axes crossing at zero.|Una griglia a quadretti con gli assi x e y numerati che si incrociano nello zero.
+School gym|Palestra della scuola
+A school gym with an open floor for your own games.|Una palestra scolastica con spazio per inventare i tuoi giochi.
 Physics classroom|Aula di fisica
 A physics classroom with an empty workbench for arranging your equipment.|Un’aula di fisica con un banco libero su cui disporre la tua attrezzatura.
 Doctor’s office|Studio medico

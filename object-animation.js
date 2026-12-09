@@ -81,12 +81,12 @@ const routeLabels={
   "Destino: {x} % desde la izquierda, {y} % desde arriba."
  ]
 };
-const controls=document.createElement('div'),one=document.createElement('button'),all=document.createElement('button'),go=document.createElement('button'),hint=document.createElement('span');
+const controls=document.createElement('div'),one=document.createElement('button'),all=document.createElement('button'),go=document.createElement('button'),jump=document.createElement('button'),hint=document.createElement('span');
 controls.className='ocean-preview-controls';controls.hidden=true;
-one.id='oceanMotionOne';all.id='oceanMotion';go.id='oceanMotionGo';one.type=all.type=go.type='button';
+one.id='oceanMotionOne';all.id='oceanMotion';go.id='oceanMotionGo';jump.id='sportMotionJump';one.type=all.type=go.type=jump.type='button';jump.hidden=true;
 hint.id='oceanMotionHint';hint.className='muted';hint.setAttribute('role','status');
-for(const el of [one,all,go,hint])el.setAttribute('data-ui-preserve','');
-controls.append(one,all,go,hint);(note||stage).before(controls);
+for(const el of [one,all,go,jump,hint])el.setAttribute('data-ui-preserve','');
+controls.append(one,all,go,jump,hint);(note||stage).before(controls);
 const marker=document.createElement('span');marker.id='oceanTargetMarker';marker.hidden=true;marker.setAttribute('aria-hidden','true');stage.append(marker);
 const targetStatus=document.createElement('span');targetStatus.className='screenreader';targetStatus.setAttribute('role','status');targetStatus.setAttribute('data-ui-preserve','');controls.append(targetStatus);
 const overlay=document.createElement('canvas'),backing=document.createElement('canvas');
@@ -110,6 +110,18 @@ const showByDefault=()=>oceanExample&&state.scene==='photo-open-ocean';
 const canPlay=()=>state.objects.length>0&&(mode==='boardMove'||showByDefault())&&!$('textOnly').checked&&!document.body.classList.contains('story-open');
 const genericGo={sk:'Presuň sem',it:'Sposta fin qui',cs:'Přesuň sem',en:'Move to a spot',uk:'Рух до цілі',fr:'Aller à un endroit',de:'Zum Ziel bewegen',es:'Mover a un lugar'};
 const genericLand={sk:'Predmet je na vybranom mieste.',it:'L’oggetto è arrivato a destinazione.',cs:'Objekt je na zvoleném místě.',en:'The object reached its destination.',uk:'Об’єкт дістався до цілі.',fr:'L’objet est arrivé à destination.',de:'Das Objekt hat sein Ziel erreicht.',es:'El objeto ha llegado a su destino.'};
+const sportLabels={
+ en:['Run to a spot','Jump to a spot','The character reached the spot.'],
+ cs:['Doběhni sem','Doskoč sem','Postava je na vybraném místě.'],
+ sk:['Dobehni sem','Doskoč sem','Postava je na vybranom mieste.'],
+ it:['Corri fin qui','Salta fin qui','Il personaggio è arrivato nel punto scelto.'],
+ de:['Lauf hierhin','Spring hierhin','Die Figur ist am Ziel angekommen.'],
+ fr:['Courir jusqu’ici','Sauter jusqu’ici','Le personnage a atteint le point choisi.'],
+ es:['Corre hasta aquí','Salta hasta aquí','El personaje ha llegado al lugar elegido.'],
+ uk:['Добіжи сюди','Дострибни сюди','Персонаж дістався до вибраного місця.']
+};
+const sportWords=()=>sportLabels[document.documentElement.lang]||sportLabels.en;
+const isSportFigure=o=>!!o&&state.scene==='photo-school-gym'&&manner(o.kind)==='step';
 const label=(el,text)=>{if(el.textContent!==text)el.textContent=text};
 function refresh(){
  const words=labels[document.documentElement.lang]||labels.en;
@@ -118,8 +130,13 @@ function refresh(){
  label(one,running&&source===one?words[2]:picking?words[3]:words[0]);
  label(all,running&&source===all?words[2]:words[1]);
  one.disabled=(running&&source!==one)||!!aiming;all.disabled=(running&&source!==all)||!!aiming;
- go.hidden=!(aiming||running&&source===go||!running&&!picking&&mode==='boardMove'&&board?.activeGalleryObject());
- label(go,aiming?words[3]:running&&source===go?words[2]:waterScenes.has(state.scene)?routeWords()[0]:genericGo[document.documentElement.lang]||genericGo.en);
+ const active=mode==='boardMove'?board?.activeGalleryObject():null;
+ const idle=!running&&!picking&&!aiming&&!!active;
+ const sport=isSportFigure(active);
+ go.hidden=!(aiming?.button===go||running&&source===go||idle);
+ jump.hidden=!(aiming?.button===jump||running&&source===jump||idle&&sport);
+ label(go,aiming?.button===go?words[3]:running&&source===go?words[2]:sport?sportWords()[0]:waterScenes.has(state.scene)?routeWords()[0]:genericGo[document.documentElement.lang]||genericGo.en);
+ label(jump,aiming?.button===jump?words[3]:running&&source===jump?words[2]:sportWords()[1]);
  label(hint,aiming?routeWords()[1]:picking?words[4]:'');
  stage.toggleAttribute('data-ocean-pick',picking||!!aiming);
  if(!aiming)marker.hidden=true;
@@ -133,7 +150,7 @@ const stillStamp=stamp;
 stamp=function(o){
  if(phase===null||!targets.has(o))return stillStamp(o);
  const kind=route?.manner||manner(o.kind);
- const [vx,vy,turn,wave]=Object.hasOwn(motion,o.kind)?motion[o.kind]:styles[kind];
+ const [vx,vy,turn,wave]=Object.hasOwn(motion,o.kind)?motion[o.kind]:(styles[kind]||styles.step);
  const [x,y]=objectPoint(o);
  const dx=route?(route.x-x)*phase:vx*(o.flippedX===true?-1:1)*phase;
  const tick=Math.sin(phaseTime*6*Math.PI);
@@ -142,6 +159,14 @@ stamp=function(o){
  if(kind==='step'){
   const stride=phase*(route?1-phase:1);
   dy-=Math.abs(tick)*22*stride;tilt+=tick*14*stride
+ }else if(kind==='run'&&route){
+  const effort=Math.sin(Math.PI*phase),direction=Math.sign(route.x-x);
+  dy-=Math.abs(Math.sin(phaseTime*12*Math.PI))*24*effort;
+  tilt=direction*13*effort+Math.sin(phaseTime*12*Math.PI)*4*effort;
+ }else if(kind==='jump'&&route){
+  const arc=Math.sin(Math.PI*phase);
+  dy-=Math.min(126,Math.max(52,Math.hypot(route.x-x,route.y-y)*.34))*arc;
+  tilt=Math.sin(phase*2*Math.PI)*14*Math.sign(route.x-x);
  }else if(kind==='fly'&&route){
   dy-=Math.min(46,Math.hypot(route.x-x,route.y-y)*.2)*Math.sin(Math.PI*phase)
  }
@@ -157,7 +182,7 @@ stamp=function(o){
 function frame(now){
  if(!playing||!canPlay()||document.hidden||backing.width!==canvas.width||backing.height!==canvas.height){stop();return}
  if(start===null)start=now;
- const progress=(now-start)/(route?1500:duration);
+ const progress=(now-start)/(route?(route.manner==='jump'?1100:1500):duration);
  if(progress>=1){
   const finalTarget=route;stop();if(finalTarget)land(finalTarget);return
  }
@@ -167,7 +192,7 @@ function frame(now){
   if(!r.width||!r.height){stop();return}
   Object.assign(overlay.style,{left:(r.left-s.left+stage.scrollLeft)+'px',top:(r.top-s.top+stage.scrollTop)+'px',width:r.width+'px',height:r.height+'px'});
   phaseTime=progress;
-  phase=route?progress*progress*(3-2*progress):Math.sin(Math.PI*progress)**2*(reduced.matches ? .4 : 1);
+  phase=route?(route.manner==='run'?progress:progress*progress*(3-2*progress)):Math.sin(Math.PI*progress)**2*(reduced.matches ? .4 : 1);
   try{
    draw();
    view.clearRect(0,0,overlay.width,overlay.height);
@@ -184,14 +209,14 @@ function land(goal){
  if(!state.objects.includes(goal.object))return;
  const [x,y]=objectPoint(goal.object);
  if(x===goal.x&&y===goal.y)return;
- change(()=>{goal.object.x=goal.x;goal.object.y=goal.y},waterScenes.has(state.scene)?routeWords()[2]:genericLand[document.documentElement.lang]||genericLand.en);
+ change(()=>{goal.object.x=goal.x;goal.object.y=goal.y},['run','jump'].includes(goal.manner)?sportWords()[2]:waterScenes.has(state.scene)?routeWords()[2]:genericLand[document.documentElement.lang]||genericLand.en);
 }
 function sendTo(x,y){
  if(!aiming)return;
- const {object}=aiming;aiming=null;marker.hidden=true;
- const dest={object,x:bounded(x,W),y:bounded(y,H),manner:manner(object.kind)};
+ const {object,button,motionType}=aiming;aiming=null;marker.hidden=true;
+ const dest={object,x:bounded(x,W),y:bounded(y,H),manner:motionType||manner(object.kind)};
  if(reduced.matches){land(dest);refresh();return}
- begin(go,[object],dest);
+ begin(button,[object],dest);
 }
 async function begin(button,objects,goal=null){
  if(!canPlay()||!objects.length)return;
@@ -212,13 +237,16 @@ one.addEventListener('click',()=>{
  const selected=mode==='boardMove'?board?.activeGalleryObject():null;
  if(selected)begin(one,[selected]);else{picking=true;refresh()}
 });
-go.addEventListener('click',()=>{
+function aim(button){
  if(playing||preparing||aiming){stop();return}
  const object=mode==='boardMove'?board?.activeGalleryObject():null;
- if(!object)return;
- const [x,y]=objectPoint(object);aiming={object,x,y};refresh();
+ if(!object||button===jump&&!isSportFigure(object))return;
+ const [x,y]=objectPoint(object);
+ aiming={object,x,y,button,motionType:isSportFigure(object)?(button===jump?'jump':'run'):null};refresh();
  canvas.focus({preventScroll:true});markTarget();
-});
+}
+go.addEventListener('click',()=>aim(go));
+jump.addEventListener('click',()=>aim(jump));
 document.addEventListener('pointerdown',e=>{
  if(!controls.contains(e.target)&&(playing||preparing))stop();
  if((!picking&&!aiming)||e.target!==canvas||e.button!==0||e.isPrimary===false)return;

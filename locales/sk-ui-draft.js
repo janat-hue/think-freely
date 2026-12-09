@@ -640,6 +640,8 @@ A bathroom with a washbasin and room to add your own things.|Kúpeľňa s umýva
 Spanish practice level|Úroveň španielčiny
 Coordinate grid|Súradnicová sieť
 A square grid with numbered x and y axes crossing at zero.|Štvorcová sieť s očíslovanými osami x a y, ktoré sa pretínajú v bode nula.
+School gym|Školská telocvičňa
+A school gym with an open floor for your own games.|Školská telocvičňa s voľným priestorom na tvoje hry.
 Physics classroom|Učebňa fyziky
 A physics classroom with an empty workbench for arranging your equipment.|Učebňa fyziky s voľným pracovným stolom na rozloženie pomôcok.
 Doctor’s office|Lekárska ambulancia
