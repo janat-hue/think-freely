@@ -401,7 +401,9 @@ function moveTarget(ref,x,y,message){const it=target(ref);if(!it)return;change((
 const placementHelp=el('details',{class:'boardPlacementHelp'});placementHelp.append(el('summary',{},'Place without dragging (optional)'),el('label',{for:'position'},'Starting position'),$('position'));
 $('addObject').parentElement.after(placementHelp);
 $('addObject').onclick=()=>{
- change(()=>state.objects.push({kind:$('object').value,position:$('position').value}),'Object added. Drag it on the board.');
+ const kind=$('object').value,position=$('position').value;
+ const sticker=window.ThinkFreelyDressUp?.placement(kind,target(active),state.objects,position)||{kind,position};
+ change(()=>state.objects.push(sticker),'Object added. Drag it on the board.');
  selectTarget({kind:'object',i:state.objects.length-1});setMode('boardMove');
  if(!document.body.classList.contains('create-open')){
   canvas.scrollIntoView({block:'nearest'});canvas.focus({preventScroll:true});

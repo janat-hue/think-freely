@@ -87,7 +87,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Cartoon characters','Musical instruments','Sports & movement','Space & astronomy','Jobs','Food & drink','Fruit & vegetables','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical people","Historical objects","Nature & ecosystems","Cells, viruses & genetics","Human body","Freshwater fish","Marine animals","Health & wellbeing","At the doctor’s",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Dress a character','Cartoon characters','Musical instruments','Sports & movement','Space & astronomy','Jobs','Food & drink','Fruit & vegetables','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical people","Historical objects","Nature & ecosystems","Cells, viruses & genetics","Human body","Freshwater fish","Marine animals","Health & wellbeing","At the doctor’s",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -115,6 +115,7 @@ cellComparisonAdd.id='addCellComparison';
 cellComparisonAdd.type='button';
 cellComparison.append(cellComparisonTitle,cellComparisonText,cellComparisonAdd);
 field.insertBefore(cellComparison,galleryDetails);
+const dressHelp=window.ThinkFreelyDressUp?.createHelp();if(dressHelp)field.insertBefore(dressHelp,galleryDetails);
 const historyNote=E('p',{id:'historicalPeopleNote',class:'muted','data-ui-preserve':'',hidden:''});
 field.insertBefore(historyNote,galleryDetails);
 
@@ -164,7 +165,7 @@ obj.addEventListener('change',syncGallery);
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
 function objectPreview(id,glyph){if(photo.has(id))return photo.preview(id);if(pond.has(id))return pond.preview(id);if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
 function populate(){
- localizeCellComparison();localizeBioSources();
+ localizeCellComparison();localizeBioSources();if(dressHelp)window.ThinkFreelyDressUp.updateHelp(dressHelp,cat.value);
  historyNote.hidden=cat.value!=='Historical people';
  historyNote.textContent=message(
   'Illustrations made with AI, inspired by the period. These are not historical photographs.',
@@ -862,7 +863,7 @@ const reply=B('Continue with words or voice',()=>{panel('storyPanel');$('story')
 $('sharePanel').insertBefore(exchange,$('sharePanel').querySelector('details'));
 update();
 function openCellGuide(){
- const topic=location.hash==='#cell-basics'?cellGroup:location.hash==='#human-anatomy'?'Human body':location.hash==='#history-people'?'Historical people':location.hash==='#doctor-office'?'At the doctor’s':location.hash==='#sports-movement'?'Sports & movement':location.hash==='#fruit-vegetables'?'Fruit & vegetables':location.hash==='#space-astronomy'?'Space & astronomy':'';
+ const topic=location.hash==='#cell-basics'?cellGroup:location.hash==='#human-anatomy'?'Human body':location.hash==='#history-people'?'Historical people':location.hash==='#doctor-office'?'At the doctor’s':location.hash==='#sports-movement'?'Sports & movement':location.hash==='#fruit-vegetables'?'Fruit & vegetables':location.hash==='#space-astronomy'?'Space & astronomy':location.hash==='#dress-up'?'Dress a character':'';
  if(!topic)return;
  cat.value=topic;search.value='';
  populate();panel('createPanel');if(topic===cellGroup)cellComparison.open=true;

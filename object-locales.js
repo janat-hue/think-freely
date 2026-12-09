@@ -1034,6 +1034,37 @@ photo-space-comet|Kometa|Комета|Comète|Komet|Cometa|Kométa|Cometa
 photo-space-lander|Přistávací modul na Měsíc|Місячний посадковий модуль|Module lunaire|Mondlandefähre|Módulo lunar|Lunárny pristávací modul|Modulo lunare
 photo-space-station|Vesmírná stanice|Космічна станція|Station spatiale|Raumstation|Estación espacial|Vesmírna stanica|Stazione spaziale
 photo-space-capsule|Vesmírná kapsle|Космічна капсула|Capsule spatiale|Raumkapsel|Cápsula espacial|Vesmírna kapsula|Capsula spaziale
+@Dress a character|Obleč postavu|Одягни персонажа|Habille un personnage|Zieh eine Figur an|Viste a un personaje|Obleč postavu|Vesti un personaggio
+dress-boy|Kluk|Хлопчик|Garçon|Junge|Niño|Chlapec|Bambino
+dress-girl|Holka|Дівчинка|Fille|Mädchen|Niña|Dievča|Bambina
+dress-adult|Dospělá postava|Доросла людина|Adulte|Erwachsene Person|Persona adulta|Dospelá postava|Persona adulta
+dress-wheelchair|Postava na vozíku|Людина на кріслі колісному|Personne en fauteuil roulant|Person im Rollstuhl|Persona en silla de ruedas|Postava na vozíku|Persona in sedia a rotelle
+dress-bald|Postava bez vlasů|Людина без волосся|Person sans cheveux|Person ohne Haare|Persona sin pelo|Postava bez vlasov|Persona senza capelli
+dress-tired|Unavená postava|Втомлена людина|Personne fatiguée|Müde Person|Persona cansada|Unavená postava|Persona stanca
+dress-stripe-shirt|Pruhované tričko|Смугаста футболка|T-shirt rayé|Gestreiftes T-Shirt|Camiseta de rayas|Pruhované tričko|Maglietta a righe
+dress-flower-shirt|Tričko s květy|Футболка з квітами|T-shirt fleuri|T-Shirt mit Blumenmuster|Camiseta de flores|Tričko s kvetmi|Maglietta a fiori
+dress-tshirt|Žluté tričko|Жовта футболка|T-shirt jaune|Gelbes T-Shirt|Camiseta amarilla|Žlté tričko|Maglietta gialla
+dress-sweater|Pletený svetr|В’язаний светр|Pull en maille|Strickpullover|Jersey de punto|Pletený sveter|Maglione
+dress-hoodie|Mikina s kapucí|Худі|Sweat à capuche|Kapuzensweatshirt|Sudadera con capucha|Mikina s kapucňou|Felpa con cappuccio
+dress-denim|Džínová bunda|Джинсова куртка|Veste en jean|Jeansjacke|Chaqueta vaquera|Džínsová bunda|Giacca di jeans
+dress-raincoat|Pláštěnka|Дощовик|Imperméable|Regenmantel|Impermeable|Pršiplášť|Impermeabile
+dress-winter-coat|Zimní kabát|Зимове пальто|Manteau d’hiver|Wintermantel|Abrigo de invierno|Zimný kabát|Cappotto invernale
+dress-vest|Vesta|Жилет|Gilet sans manches|Weste|Chaleco|Vesta|Gilet
+dress-beanie|Pletená čepice|В’язана шапка|Bonnet|Strickmütze|Gorro de punto|Pletená čiapka|Berretto di lana
+dress-cap|Kšiltovka|Кепка|Casquette|Baseballkappe|Gorra|Šiltovka|Cappellino
+dress-scarf|Šála|Шарф|Écharpe|Schal|Bufanda|Šál|Sciarpa
+dress-glasses|Brýle|Окуляри|Lunettes|Brille|Gafas|Okuliare|Occhiali
+dress-headphones|Chrániče sluchu|Захисні навушники|Casque antibruit|Gehörschutz|Protectores auditivos|Chrániče sluchu|Cuffie antirumore
+dress-headband|Čelenka|Обруч для волосся|Bandeau|Haarband|Diadema|Čelenka|Fascia per capelli
+dress-bag|Taška přes rameno|Сумка через плече|Sac en bandoulière|Umhängetasche|Bolso bandolera|Taška cez plece|Borsa a tracolla
+dress-jeans|Džíny na stojící postavu|Джинси для постаті стоячи|Jean pour une personne debout|Jeans für eine stehende Figur|Vaqueros para una figura de pie|Džínsy na stojacu postavu|Jeans per una figura in piedi
+dress-jeans-seated|Džíny na sedící postavu|Джинси для постаті сидячи|Jean pour une personne assise|Jeans für eine sitzende Figur|Vaqueros para una figura sentada|Džínsy na sediacu postavu|Jeans per una figura seduta
+dress-shorts|Kraťasy|Шорти|Short|Kurze Hose|Pantalones cortos|Krátke nohavice|Pantaloncini
+dress-skirt|Sukně|Спідниця|Jupe|Rock|Falda|Sukňa|Gonna
+dress-trainers|Tenisky|Кросівки|Baskets|Turnschuhe|Zapatillas deportivas|Tenisky|Scarpe da ginnastica
+dress-cane|Opěrná hůl|Тростина для ходьби|Canne de marche|Gehstock|Bastón de apoyo|Oporná palica|Bastone da passeggio
+dress-walker|Chodítko|Ходунки|Déambulateur|Gehgestell|Andador|Chodítko|Deambulatore
+dress-blanket|Měkká deka|М’яка ковдра|Couverture douce|Weiche Decke|Manta suave|Mäkká deka|Coperta morbida
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es,sk,it]=row.split('|');return [key,{cs,uk,fr,de,es,sk,it}];
