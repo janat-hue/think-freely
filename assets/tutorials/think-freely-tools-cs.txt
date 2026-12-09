@@ -1,0 +1,99 @@
+THINK FREELY: Kde co najdeš?
+Český videoprůvodce nástroji, s popisky a bez zvuku.
+
+Tabule: https://janat-hue.github.io/think-freely/?lang=cs
+Podrobný postup ukládání a otevření projektu: https://janat-hue.github.io/think-freely/?lang=cs#project-video-guide
+Podrobný návod ke stažení MP3: https://janat-hue.github.io/think-freely/?lang=cs#audio-download-guide
+
+
+0:00  ORIENTACE
+0:00  Kde co najdeš?
+Český průvodce Think Freely: od prvního tahu po uložení a sdílení.
+0:07  Vyber si, co chceš dělat
+Nahoře přepneš jazyk tabule. Odtud otevřeš Pozadí a objekty, Piš nebo mluv i Sdílej a pokračuj.
+0:16  Uprav si zobrazení
+V Přístupnosti můžeš zvětšit písmo, zapnout vyšší kontrast, jednodušší rozvržení nebo práci jen s textem.
+
+0:24  KRESLENÍ
+0:24  Kresli a opravuj
+Zvol Kresli a táhni po tabuli. Gumou přejeď přes tah nebo klepni na objekt. Zpět vrátí poslední změnu.
+0:32  Barva a tloušťka
+V nabídce Barva najdeš další odstíny. Tloušťku čáry změníš v Dalších nástrojích.
+0:39  Tvary a formát tabule
+V Dalších nástrojích jsou Čára, Šipka, Obdélník a Elipsa. Je tam i formát plochy, Znovu a Nová plocha.
+0:48  Přesuň kus kresby
+Zvol Laso a přesun a obkruž vlastní kresbu. Vybranou část pak přetáhni jinam.
+0:56  Laso i bez přetahování
+V Možnostech výběru můžeš vybrat dvěma klepnutími, posunout šipkami, zvětšit, otočit, přebarvit nebo kopírovat.
+
+1:05  SCÉNY A OBJEKTY
+1:05  Začni scénou
+V Pozadí a objekty zvol scénu, třeba třídu. Nebo v Hotových obrázcích pro začátek otevři připravenou ukázku.
+1:13  Přidej věc z galerie
+V Pozadí a objekty vyber kategorii a klepni na obrázek. Poloha se dá určit i bez přetahování.
+1:21  Změň barvu pozadí
+Otevři Barva a průhlednost pozadí. Krytí na 0 % zprůhlední barevnou plochu, ne vloženou fotku.
+1:29  Porovnej mapy
+V Pozadí a objekty otevři Slepé a historické mapy. Přepínej třeba mezi Evropou v roce 1914 a dnes.
+1:37  Posuň, otoč nebo převrať
+V Dalších nástrojích zapni Přesun objektů. Klepni na objekt: můžeš ho táhnout, zvětšit, otočit, zrcadlit nebo smazat.
+1:47  Úpravy bez tažení
+V Dalších nástrojích vyber objekt ze seznamu. Použij šipky, Duplikovat nebo Odebrat objekt.
+1:55  Rozhýbej scénu
+Klepni na Rozhýbat objekt nebo Rozhýbat vše. Když je dostupné Přesuň sem, klepnutím určíš cíl.
+
+2:03  TEXT A VKLÁDÁNÍ
+2:03  Napiš rovnou do obrázku
+Zvol Napiš text, klepni na místo a piš. Potvrď fajfkou. Bez myši můžeš použít Psát bez klepnutí.
+2:11  Dej postavě bublinu
+V režimu Napiš text klepni na Přidat bublinu a vyber Mluví nebo Myslí. Hotovou bublinu pak můžeš upravit.
+2:19  Fotka, list i odkaz
+Pod Vložit najdeš fotku ze zařízení, odkaz na obrázek, list na psaní, PDF, QR kód, video z YouTube i webový obsah.
+2:28  Jak uspořádat vrstvy
+V Přesunu objektů vyber vloženou fotku. Dej ji před objekty nebo za ně, aby nezakrývala to důležité.
+2:36  Lepicí lístek
+Vložit › Lepicí lístek. Napiš třeba otázku, vyber barvu a přidej ji k obrázku.
+2:43  Matematický či chemický zápis
+Vložit › Zápis. Nabídka znaků pomůže vložit zlomek, odmocninu, horní a dolní index nebo šipku.
+2:51  QR kód a externí obsah
+Vlož adresu a vytvoř QR kód. Video a web přidávej jen z důvěryhodných zdrojů; ne každý web dovolí vložení.
+
+3:00  PDF
+3:00  Otevři pracovní list
+Vložit › PDF nebo pracovní list. Vyber soubor a vlož celé PDF, nebo jen jednu stránku.
+3:08  Listuj a piš do stránky
+Šipkami nad tabulí listuješ. Číslo stránky otevře skok na jinou stránku. Stránku můžeš zvětšit, popsat nebo pokreslit.
+
+3:17  PSANÍ, HLAS A JAZYKY
+3:17  Napiš nebo nahraj příběh
+Piš nebo mluv: tady píšeš delší text, nahráváš vlastní hlas nebo přidáš zvukový soubor.
+3:25  Poslechni si vlastní pokus
+Přehraj nahrávku. V Poznámce po poslechu si napiš třeba jednu věc, kterou chceš příště zkusit jinak.
+3:33  Procvičuj jiný jazyk
+Otevři Slova a věty. Jazyk procvičování nastavíš nezávisle na jazyku tabule. Vyber i úroveň.
+3:42  Výslovnost a další nápady
+Ve Slovech a větách zapni Poslech výslovnosti a klepni na slovo, pokud má zařízení vhodný hlas. Další nápady jsou pod Podněty k obrázkům.
+
+3:50  ULOŽENÍ A SDÍLENÍ
+3:50  Vyber, co se má uložit
+V Sdílej a pokračuj uložíš obrázek, text nebo nahrávku. Obrázek je na tisk. Pro MP3 použij Uložit nahrávku, ne stažení přímo z přehrávače.
+3:59  Rozdělaná práce patří do projektu
+Pokračuj jindy › Uložit upravitelný projekt. Soubor .json načti přes Otevřít projekt, aby se s objekty dalo dál hýbat.
+4:08  Zachyť změnu v myšlení
+Zachyť, jak právě přemýšlíš: připiš krátkou poznámku a ulož verzi. Později můžeš porovnat, co se změnilo.
+4:16  Sdílej jen to, co chceš
+Vyber obrázek, text nebo hlas. Cizí hlas sdílej jen se souhlasem. Odkaz na hotovou ukázku nesdílí tvoje úpravy.
+
+4:24  SPOLEČNÁ PRÁCE
+4:24  Mrak slov
+Klepni nahoře na Mrak slov. Zadej otázku a pošli odkaz nebo QR kód. Každý přidá jedno slovo; opakovaná slova rostou.
+4:33  Sdílená místnost
+Připojit se do místnosti: použij kód od hostitele. Hostitel spravuje místnost. Vlastní tabule zůstává oddělená, dokud do místnosti něco nepošleš.
+
+Poznámky
+• Před nahráváním povol mikrofon. Nahrávka se neukládá do souboru projektu; použij Uložit nahrávku.
+• Přesná nabídka Sdílej závisí na zařízení. PNG je hotový obrázek; jednotlivé objekty z něj znovu neoddělíš.
+• V popisu tabule a v možnostech umístění lze pracovat i bez tahání prstem či myší; vybraný objekt posuneš šipkami.
+• Web nebo video otevři v nové kartě, když jejich provozovatel nedovolí přehrání v tabuli.
+• Kód pro připojení žáků není klíč hostitele. Hostitelský klíč nikam nevkládej ani neposílej žákům.
+• Ukázka nepoužívá práci ani hlas žáků.

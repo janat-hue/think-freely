@@ -51,6 +51,39 @@
  </article>
 </details>
 <details class="firstLesson" lang="cs" data-ui-preserve>
+ <summary>Videonávod: Kde co najdeš? (4:42, česky)</summary>
+ <article id="tools-video-guide" aria-label="Český videoprůvodce nástroji Think Freely">
+  <p>Osm krátkých kapitol ukazuje přímo na tabuli, kam klepnout a k čemu jsou jednotlivé nástroje. Video má české popisky a je bez zvuku.</p>
+  <video id="toolsGuideVideo" controls playsinline preload="none" width="510" height="631" style="display:block;max-width:100%;height:auto;aspect-ratio:21/26" aria-label="Kde co najdeš v Think Freely">
+   <source src="assets/tutorials/think-freely-tools-cs.mp4" type="video/mp4">
+   <a href="assets/tutorials/think-freely-tools-cs.mp4">Otevřít videonávod (MP4)</a>
+  </video>
+  <h2 style="font-size:1.05em">Kapitoly</h2>
+  <ol>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=0" data-tool-guide-time="0">0:00 Orientace</a></li>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=24" data-tool-guide-time="24">0:24 Kreslení a laso</a></li>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=65" data-tool-guide-time="65">1:05 Scény a objekty</a></li>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=123" data-tool-guide-time="123">2:03 Text, bubliny a vkládání</a></li>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=180" data-tool-guide-time="180">3:00 Práce s PDF</a></li>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=197" data-tool-guide-time="197">3:17 Psaní, hlas a jazyky</a></li>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=230" data-tool-guide-time="230">3:50 Uložení a sdílení</a></li>
+   <li><a href="assets/tutorials/think-freely-tools-cs.mp4#t=264" data-tool-guide-time="264">4:24 Mrak slov a místnosti</a></li>
+  </ol>
+  <p><a href="assets/tutorials/think-freely-tools-cs.txt">Přečíst textový návod s časy</a></p>
+ </article>
+</details>
+<script>
+document.getElementById('tools-video-guide').addEventListener('click',event=>{
+ const link=event.target.closest('a[data-tool-guide-time]');
+ if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const video=document.getElementById('toolsGuideVideo');
+ event.preventDefault();
+ video.currentTime=Number(link.dataset.toolGuideTime);
+ video.scrollIntoView({block:'nearest'});
+ video.play().catch(()=>{});
+});
+</script>
+<details class="firstLesson" lang="cs" data-ui-preserve>
  <summary>Videonávod: Jak uložit a znovu otevřít projekt (41 s, česky)</summary>
  <article id="project-video-guide" aria-label="Videonávod k ukládání projektů">
   <p>Jak uložit upravitelný projekt a příště pokračovat, aby se s postavami dalo dál hýbat. Video má české popisky a je bez zvuku.</p>
