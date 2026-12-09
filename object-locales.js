@@ -944,6 +944,27 @@ cast-smiling-snowman|Usměvavý sněhulák|Усміхнений сніговик
 photo-garden-pool|Zahradní bazén|Садовий басейн|Piscine de jardin|Gartenpool|Piscina de jardín|Záhradný bazén|Piscina da giardino
 photo-garden-pond|Zahradní jezírko|Садовий ставок|Bassin de jardin|Gartenteich|Estanque de jardín|Záhradné jazierko|Laghetto da giardino
 photo-garden-fountain|Zahradní fontána|Садовий фонтан|Fontaine de jardin|Gartenbrunnen|Fuente de jardín|Záhradná fontána|Fontana da giardino
+@Musical instruments|Hudební nástroje|Музичні інструменти|Instruments de musique|Musikinstrumente|Instrumentos musicales|Hudobné nástroje|Strumenti musicali
+photo-music-guitar|Klasická kytara|Класична гітара|Guitare classique|Klassische Gitarre|Guitarra clásica|Klasická gitara|Chitarra classica
+photo-music-ukulele|Ukulele|Укулеле|Ukulélé|Ukulele|Ukelele|Ukulele|Ukulele
+photo-music-violin|Housle|Скрипка|Violon|Geige|Violín|Husle|Violino
+photo-music-cello|Violončelo|Віолончель|Violoncelle|Cello|Violonchelo|Violončelo|Violoncello
+photo-music-harp|Koncertní harfa|Концертна арфа|Harpe de concert|Konzertharfe|Arpa de concierto|Koncertná harfa|Arpa da concerto
+photo-music-flute|Příčná flétna|Поперечна флейта|Flûte traversière|Querflöte|Flauta travesera|Priečna flauta|Flauto traverso
+photo-music-recorder|Zobcová flétna|Блокфлейта|Flûte à bec|Blockflöte|Flauta dulce|Zobcová flauta|Flauto dolce
+photo-music-clarinet|Klarinet|Кларнет|Clarinette|Klarinette|Clarinete|Klarinet|Clarinetto
+photo-music-saxophone|Altsaxofon|Альт-саксофон|Saxophone alto|Altsaxofon|Saxofón alto|Altsaxofón|Sassofono contralto
+photo-music-bassoon|Fagot|Фагот|Basson|Fagott|Fagot|Fagot|Fagotto
+photo-music-trumpet|Trubka|Труба|Trompette|Trompete|Trompeta|Trúbka|Tromba
+photo-music-trombone|Pozoun|Тромбон|Trombone|Posaune|Trombón|Trombón|Trombone
+photo-music-french-horn|Lesní roh|Валторна|Cor d’harmonie|Waldhorn|Trompa|Lesný roh|Corno francese
+photo-music-piano|Pianino|Піаніно|Piano droit|Klavier|Piano vertical|Pianíno|Pianoforte verticale
+photo-music-accordion|Akordeon|Акордеон|Accordéon|Akkordeon|Acordeón|Akordeón|Fisarmonica
+photo-music-drum-kit|Bicí souprava|Ударна установка|Batterie|Schlagzeug|Batería|Bicia súprava|Batteria
+photo-music-xylophone|Xylofon|Ксилофон|Xylophone|Xylofon|Xilófono|Xylofón|Xilofono
+photo-music-tambourine|Tamburína|Тамбурин|Tambourin|Tamburin|Pandereta|Tamburína|Tamburello
+photo-music-triangle|Triangl|Трикутник|Triangle|Triangel|Triángulo|Triangel|Triangolo
+photo-music-maracas|Marakasy|Маракаси|Maracas|Maracas|Maracas|Marakasy|Maracas
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es,sk,it]=row.split('|');return [key,{cs,uk,fr,de,es,sk,it}];
