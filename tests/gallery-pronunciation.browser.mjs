@@ -57,19 +57,21 @@ try {
  await id('addObject').tap();
  assert.equal(await p.evaluate(()=>state.objects[0].kind),'photo-produce-onion');
  await id('interfaceLanguage').selectOption('en');
- await id('objectCategory').selectOption('Fruit & vegetables');
- const options=await id('object').locator('option').evaluateAll(nodes=>nodes.map(option=>option.value));
- assert.equal(options.length,28);
- for(const kind of options){
-  await id('object').selectOption(kind);
-  assert.equal(await press.isVisible(),true,'no missing audio button: '+kind);
-  const label=await p.evaluate(k=>window.ThinkFreelyEnglishObjectLabel(k),kind);
-  assert.equal(await press.getAttribute('aria-label'),'Listen in English: '+label);
-  await p.evaluate(()=>{window.lastClip=null;});
-  await press.press('Enter');
-  await p.waitForFunction(()=>window.lastClip?.currentTime>.08,null,{timeout:5000});
+ for(const [category,count] of [['Fruit & vegetables',28],['Musical instruments',20]]){
+  await id('objectCategory').selectOption(category);
+  const options=await id('object').locator('option').evaluateAll(nodes=>nodes.map(option=>option.value));
+  assert.equal(options.length,count);
+  for(const kind of options){
+   await id('object').selectOption(kind);
+   assert.equal(await press.isVisible(),true,'no missing audio button: '+kind);
+   const label=await p.evaluate(k=>window.ThinkFreelyEnglishObjectLabel(k),kind);
+   assert.equal(await press.getAttribute('aria-label'),'Listen in English: '+label);
+   await p.evaluate(()=>{window.lastClip=null;});
+   await press.press('Enter');
+   await p.waitForFunction(()=>window.lastClip?.currentTime>.08,null,{timeout:5000});
+  }
  }
- assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,36);
+ assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,54);
  assert.deepEqual(errors,[]);
  console.log('PASS gallery audio across categories, touch and keyboard, actual MP3 playback, no voice dependency or automatic downloads, unmodified board and language selection');
 }finally{await browser.close();}

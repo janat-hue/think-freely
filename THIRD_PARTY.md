@@ -95,3 +95,10 @@ Cambridge Dictionary ([chayote](https://dictionary.cambridge.org/pronunciation/e
 [cassava](https://dictionary.cambridge.org/pronunciation/english/cassava))
 and Collins ([mangosteen](https://www.collinsdictionary.com/dictionary/english/mangosteen)).
 No dictionary recordings are used or loaded.
+
+The musical-instrument set also uses checked British-English phonemes for
+[ukulele](https://dictionary.cambridge.org/pronunciation/english/ukulele),
+[tambourine](https://dictionary.cambridge.org/pronunciation/english/tambourine),
+[clarinet](https://dictionary.cambridge.org/pronunciation/english/clarinet) and
+[maracas](https://dictionary.cambridge.org/pronunciation/english/maraca)
+(the plural of maraca). No dictionary audio is shipped.
