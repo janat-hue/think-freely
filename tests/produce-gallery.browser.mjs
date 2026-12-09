@@ -26,7 +26,17 @@ try {
   const g=c.getContext('2d',{willReadFrequently:true});
   return keys.filter(k=>{g.clearRect(0,0,300,300);lib.stamp(g,k,150,150,1);return g.getImageData(0,0,300,300).data.some((v,i)=>i%4===3&&v>170)});
  });
- assert.equal(drawn.length,25);
+ assert.equal(drawn.length,27);
+ assert.ok(drawn.includes('photo-food-whole-carrot'));
+ assert.ok(drawn.includes('photo-produce-chives'));
+ const seasonings=await p.evaluate(async()=>{
+  const lib=window.ThinkFreelyRealistic;
+  const keys=['photo-food-table-salt','photo-food-black-pepper'];
+  await lib.readyFor({...state,objects:keys.map(kind=>({kind}))});
+  return keys.every(k=>lib.catalogue['Food & drink'].some(([id])=>id===k));
+ });
+ assert.ok(seasonings);
+
  const canvas=id('canvas');
  await canvas.scrollIntoViewIfNeeded();
  let box=await canvas.boundingBox();
@@ -75,5 +85,5 @@ try {
   await p.waitForFunction(()=>Array.from(document.images).some(img=>img.src.endsWith('/soup-board.webp')&&img.complete&&img.naturalWidth===960));
  }
  assert.deepEqual(errors,[]);
- console.log('PASS 25 fruits and vegetables, eight languages, soup starter and movable ingredients, direct links, search, undo and save/reopen');
+ console.log('PASS 27 fruits and vegetables, eight languages, soup starter and movable ingredients, direct links, search, undo and save/reopen');
 }finally{await browser.close()}

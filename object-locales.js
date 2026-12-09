@@ -469,6 +469,8 @@ photo-food-pork-chop|Vepřová kotleta s kostí|Свиняча відбивна 
 photo-food-stock-cube|Kostka bujónu|Бульйонний кубик|Cube de bouillon|Brühwürfel|Pastilla de caldo|Kocka bujónu|Dado da brodo
 photo-food-soup-noodles|Polévkové nudle|Локшина для супу|Vermicelles pour la soupe|Suppennudeln|Fideos para sopa|Polievkové rezance|Tagliolini da brodo
 photo-food-liver-dumplings|Játrové knedlíčky|Печінкові кнедлики|Boulettes de foie|Leberknödel|Albóndigas de hígado|Pečeňové halušky do polievky|Canederli di fegato
+photo-food-table-salt|Kuchyňská sůl|Кухонна сіль|Sel de table|Speisesalz|Sal de mesa|Kuchynská soľ|Sale da cucina
+photo-food-black-pepper|Černý pepř|Чорний перець|Poivre noir|Schwarzer Pfeffer|Pimienta negra|Čierne korenie|Pepe nero
 photo-food-glass-water|sklenice vody|склянка води|verre d’eau|Glas Wasser|Vaso de agua|pohár vody|Bicchiere d’acqua
 @Kitchen & cooking|Kuchyň a vaření|Кухня й готування|Cuisine et ustensiles|Küche und Kochen|Cocina y utensilios|Kuchyňa a varenie|Cucina e utensili
 photo-kitchen-fridge|Lednička|Холодильник|Réfrigérateur|Kühlschrank|Nevera con congelador|Chladnička|Frigorifero
@@ -1008,6 +1010,7 @@ photo-produce-leek|Pórek|Цибуля-порей|Poireau|Lauch|Puerro|Pór|Porr
 photo-produce-dill|Kopr|Кріп|Aneth|Dill|Eneldo|Kôpor|Aneto
 photo-produce-lovage|Libeček|Любисток|Livèche|Liebstöckel|Levístico|Ligurček|Levistico
 photo-produce-celeriac|Bulvový celer|Коренева селера|Céleri-rave|Knollensellerie|Apionabo|Zeler buľvový|Sedano rapa
+photo-produce-chives|Pažitka|Шніт-цибуля|Ciboulette|Schnittlauch|Cebollino|Pažítka|Erba cipollina
 photo-produce-parsley|Petrželová nať|Зелень петрушки|Persil plat|Glatte Petersilie|Perejil de hoja plana|Petržlenová vňať|Prezzemolo a foglia liscia
 photo-produce-potato|Brambora|Картоплина|Pomme de terre|Kartoffel|Patata|Zemiak|Patata
 photo-produce-onion|Žlutá cibule|Жовта цибуля|Oignon jaune|Gelbe Zwiebel|Cebolla amarilla|Žltá cibuľa|Cipolla dorata
