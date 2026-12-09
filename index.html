@@ -33,12 +33,21 @@
 .materialsLicense p{margin:0}
 .materialsLicense a{color:inherit;text-decoration:underline}
 .language-choice-steps{margin:.35rem 0;padding-inline-start:1.35rem}.language-choice-steps li+li{margin-block-start:.35rem}
+#projectToggle{border-color:var(--accent);font-weight:700}
+.project-quick{display:grid;gap:8px;margin-block:0 12px;max-width:52rem;overflow-wrap:anywhere}
+@media print{.project-quick{display:none!important}}
 </style></head><body><main class="wrap"><header class="top"><div class="topIdentity"><div class="brand">Learning Menu · Visible Evidence of Thinking</div><div class="topTitleRow"><h1>Think freely.</h1><a id="dataPrivacyLink" href="data-privacy.html" target="_blank" rel="noopener noreferrer" data-ui-preserve><span>Data &amp; Privacy</span> <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg><span class="screenreader"> Opens in a new tab so your board stays open.</span></a></div></div><div class="toptools"><div class="interface-language"><label class="screenreader" for="interfaceLanguage">Choose a language</label><select id="interfaceLanguage"><option value="en" lang="en">English</option><option value="cs" lang="cs">Čeština</option><option value="uk" lang="uk">Українська</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="sk" lang="sk">Slovenčina</option><option value="it" lang="it">Italiano</option></select><details class="interface-language-support" id="language-support"><summary>Language support</summary><div>
 <ol class="language-choice-steps">
  <li><strong>Board language:</strong> <span>Use the language selector above to change the buttons and menus.</span></li>
  <li><strong>Practice language:</strong> <span>Open Words &amp; sentences → Practice language. Choose a language and then your level.</span></li>
 </ol>
-<p>For example, keep the board in Czech and practise Italian.</p><p>Czech and Ukrainian provide support for parents, carers and students with less experience of English. Teachers of other subjects can also use these versions to find inspiration or introduce an activity in their lessons.</p><p>French is also available for groups learning French.</p><p>German is also available for groups learning German.</p><p>Spanish is also available for groups learning Spanish.</p><p>Slovak and Italian are available for the board and for language practice.</p></div></details></div><a id="openWordCloud" href="word-cloud.html" target="_blank" rel="noopener">Word cloud</a><button id="createToggle" aria-expanded="false" aria-controls="drawer">Backgrounds & objects</button><button id="tellToggle" class="primary" aria-expanded="false" aria-controls="drawer">Write / speak</button><button id="shareToggle" aria-expanded="false" aria-controls="drawer">Keep / share</button><button id="settingsToggle" aria-expanded="false" aria-controls="settings">Accessibility</button></div></header>
+<p>For example, keep the board in Czech and practise Italian.</p><p>Czech and Ukrainian provide support for parents, carers and students with less experience of English. Teachers of other subjects can also use these versions to find inspiration or introduce an activity in their lessons.</p><p>French is also available for groups learning French.</p><p>German is also available for groups learning German.</p><p>Spanish is also available for groups learning Spanish.</p><p>Slovak and Italian are available for the board and for language practice.</p></div></details></div><a id="openWordCloud" href="word-cloud.html" target="_blank" rel="noopener">Word cloud</a><button id="createToggle" aria-expanded="false" aria-controls="drawer">Backgrounds & objects</button><button id="tellToggle" class="primary" aria-expanded="false" aria-controls="drawer">Write / speak</button><button id="shareToggle" aria-expanded="false" aria-controls="drawer">Keep / share</button><button id="projectToggle" type="button" aria-expanded="false" aria-controls="projectQuickPanel" data-ui-preserve>Save / open project</button><button id="settingsToggle" aria-expanded="false" aria-controls="settings">Accessibility</button></div></header>
+<section id="projectQuickPanel" class="panel project-quick" aria-labelledby="projectToggle" hidden>
+ <div class="tools"><button id="saveProjectQuick" type="button" data-ui-preserve>Save editable project</button><button id="openProjectQuick" type="button" data-ui-preserve>Open project</button></div>
+ <p class="muted" id="projectFolderTip" data-ui-preserve>Create a folder for your Think Freely projects and move the downloaded .json files there. To pick up where you left off, choose Open project and select the .json file from that folder.</p>
+ <p class="muted" id="projectImageTip" data-ui-preserve>A PNG is a picture, not an editable project. Open the .json to move individual characters and objects again.</p>
+ <p id="projectQuickStatus" class="status" role="status"></p>
+</section>
 <details id="video-guide" class="firstLesson" lang="cs" data-ui-preserve>
  <summary>Videonávod: Jak používat tabuli (česky)</summary>
  <article aria-label="Videonávod k Think Freely">
@@ -86,7 +95,7 @@ document.getElementById('tools-video-guide').addEventListener('click',event=>{
 <details class="firstLesson" lang="cs" data-ui-preserve>
  <summary>Videonávod: Jak uložit a znovu otevřít projekt (41 s, česky)</summary>
  <article id="project-video-guide" aria-label="Videonávod k ukládání projektů">
-  <p>Jak uložit upravitelný projekt a příště pokračovat, aby se s postavami dalo dál hýbat. Video má české popisky a je bez zvuku.</p>
+  <p>Jak uložit upravitelný projekt a příště pokračovat, aby se s postavami dalo dál hýbat. Video má české popisky a je bez zvuku. Obě tlačítka z videa teď najdeš také nahoře pod „Uložit / otevřít projekt“.</p>
   <video controls playsinline preload="none" width="510" height="631" style="display:block;max-width:100%;height:auto;aspect-ratio:21/26" aria-label="Jak uložit a znovu otevřít projekt v Think Freely">
    <source src="assets/tutorials/think-freely-project-cs.mp4" type="video/mp4">
    <a href="assets/tutorials/think-freely-project-cs.mp4">Otevřít videonávod (MP4)</a>
@@ -134,7 +143,7 @@ document.getElementById('tools-video-guide').addEventListener('click',event=>{
  <details>
   <summary>Save and reopen a project (0:41)</summary>
   <section id="project-guide-en" aria-label="Save and reopen a project">
-   <p>Keep the parts of your picture editable.</p>
+   <p>Keep the parts of your picture editable. You can now also find both buttons shown in the video under “Save / open project” at the top of the page.</p>
    <video controls playsinline preload="none" width="510" height="631" style="display:block;max-width:100%;height:auto;aspect-ratio:21/26" aria-label="Save and reopen a project">
     <source src="assets/tutorials/think-freely-project-en.mp4" type="video/mp4">
     <a href="assets/tutorials/think-freely-project-en.mp4">Open the video (MP4)</a>
@@ -319,19 +328,53 @@ $('capture').onclick=()=>{versions.push({state:clone(state),story:$('story').val
  tfTranslate('Visual idea: {text}',{text:v.visualNote}),
  tfTranslate('Story: {text}',{text:v.story}),
  tfTranslate('Reflection: {text}',{text:v.reflection})
- ].join('\n')).join('\n\n')],{type:'text/plain;charset=utf-8'}),'thinking-notes.txt');$('saveProject').onclick=async()=>{
- const button=$('saveProject');button.disabled=true;
+ ].join('\n')).join('\n\n')],{type:'text/plain;charset=utf-8'}),'thinking-notes.txt');
+const projectLabels={
+ en:['Save / open project','Create a folder for your Think Freely projects and move the downloaded .json files there. To pick up where you left off, choose Open project and select the .json file from that folder.','A PNG is a picture, not an editable project. Open the .json to move individual characters and objects again.'],
+ cs:['Uložit / otevřít projekt','Vytvoř si složku pro projekty Think Freely a přesouvej do ní stažené soubory .json. Až budeš chtít pokračovat, zvol Otevřít projekt a vyber soubor .json ze své složky.','PNG je obrázek. Jestli chceš znovu hýbat jednotlivými postavami a předměty, otevři projekt .json.'],
+ uk:['Зберегти / відкрити проєкт','Створи папку для проєктів Think Freely та перенось до неї завантажені файли .json. Щоб продовжити роботу, вибери «Відкрити проєкт» і знайди файл .json у своїй папці.','PNG — це зображення. Щоб знову переміщати окремих персонажів і предмети, відкрий проєкт .json.'],
+ fr:['Enregistrer / ouvrir un projet','Crée un dossier pour tes projets Think Freely et déplace les fichiers .json téléchargés dans ce dossier. Pour reprendre ton travail, choisis « Ouvrir un projet » et sélectionne le fichier .json dans ton dossier.','Un PNG est une image. Pour déplacer à nouveau chaque personnage ou objet, ouvre le projet .json.'],
+ de:['Projekt speichern / öffnen','Lege einen Ordner für deine Think-Freely-Projekte an und verschiebe die heruntergeladenen .json-Dateien dorthin. Wenn du weiterarbeiten möchtest, wähle „Projekt öffnen“ und suche die .json-Datei in deinem Ordner aus.','Eine PNG-Datei ist ein Bild. Öffne das .json-Projekt, wenn du einzelne Figuren und Gegenstände wieder verschieben möchtest.'],
+ es:['Guardar / abrir un proyecto','Crea una carpeta para tus proyectos de Think Freely y mueve allí los archivos .json descargados. Para continuar, selecciona «Abrir proyecto» y elige el archivo .json de tu carpeta.','Un PNG es una imagen. Si quieres volver a mover personajes y objetos por separado, abre el proyecto .json.'],
+ sk:['Uložiť / otvoriť projekt','Vytvor si priečinok pre projekty Think Freely a presúvaj doň stiahnuté súbory .json. Keď chceš pokračovať, vyber Otvoriť projekt a nájdi súbor .json vo svojom priečinku.','PNG je obrázok. Ak chceš znova presúvať jednotlivé postavy a predmety, otvor projekt .json.'],
+ it:['Salva / apri un progetto','Crea una cartella per i tuoi progetti Think Freely e spostaci i file .json scaricati. Per riprendere il lavoro, scegli «Apri progetto» e seleziona il file .json nella tua cartella.','Un PNG è un’immagine. Per tornare a spostare i singoli personaggi e oggetti, apri il progetto .json.']
+};
+const projectToggle=$('projectToggle'),projectQuick=$('projectQuickPanel');
+function projectLanguage(){
+ const t=window.ThinkFreelyI18n.t;
+ const [title,folder,picture]=projectLabels[document.documentElement.lang]||projectLabels.en;
+ projectToggle.textContent=title;
+ $('projectFolderTip').textContent=folder;
+ $('projectImageTip').textContent=picture;
+ $('saveProjectQuick').textContent=t('Save editable project');
+ $('openProjectQuick').textContent=t('Open project');
+}
+function showProjectQuick(open){
+ projectQuick.hidden=!open;projectToggle.setAttribute('aria-expanded',String(open));
+}
+function reportProject(message){
+ $('shareStatus').textContent=message;
+ $('projectQuickStatus').textContent=message;
+}
+projectToggle.onclick=()=>showProjectQuick(projectQuick.hidden);
+projectQuick.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();showProjectQuick(false);projectToggle.focus()}});
+$('saveProjectQuick').onclick=()=>$('saveProject').click();
+$('openProjectQuick').onclick=()=>$('openProject').click();
+document.addEventListener('thinkfreely:interface-language',projectLanguage);
+projectLanguage();
+$('saveProject').onclick=async()=>{
+ const button=$('saveProject'),quick=$('saveProjectQuick');button.disabled=quick.disabled=true;$('projectQuickStatus').textContent='';
  try{
   const fallback={state,story:$('story').value,visualNote:$('visualNote').value};
   const savedVersions=clone(versions);
   const data=await window.ThinkFreelyPDF?.projectPayload()||fallback;
   download(new Blob([JSON.stringify({format:'think-freely-2',...data,versions:savedVersions})],{type:'application/json'}),'my-world.json');
- }catch{$('shareStatus').textContent='Unable to save this project.'}finally{button.disabled=false}
+ }catch{reportProject('Unable to save this project.')}finally{button.disabled=quick.disabled=false}
 };
 $('openProject').onclick=()=>$('projectFile').click();
 $('projectFile').onchange=async e=>{
  const input=e.target,button=$('openProject'),f=input.files[0];if(!f)return;
- input.value='';button.disabled=true;
+ input.value='';const quick=$('openProjectQuick');button.disabled=quick.disabled=true;$('projectQuickStatus').textContent='';
  try{
   const p=JSON.parse(await f.text());
   if(p.format!=='think-freely-2'||!p.state||!Object.hasOwn(scenes,p.state.scene)||!Array.isArray(p.state.objects)||!Array.isArray(p.state.strokes))throw Error();
@@ -343,9 +386,11 @@ $('projectFile').onchange=async e=>{
    $('story').value=p.story||'';$('visualNote').value=p.visualNote||'';
   }
   versions=Array.isArray(p.versions)?p.versions:[];showVersions();
-  $('shareStatus').textContent='Project opened. Audio is kept separately.';
- }catch(e){$('shareStatus').textContent=window.ThinkFreelyPDF?.problem(e,'This is not a compatible project file.')||'This is not a compatible project file.'}
- finally{button.disabled=false}
+  window.ThinkFreelyBoard?.clearSelection();
+  if(state.objects.length||state.boardItems?.length||state.reference)setMode('boardMove');
+  reportProject('Project opened. Audio is kept separately.');
+ }catch(e){reportProject(window.ThinkFreelyPDF?.problem(e,'This is not a compatible project file.')||'This is not a compatible project file.')}
+ finally{button.disabled=quick.disabled=false}
 };
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('story-open')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});update();$('runtime').textContent='Interactive tools ready.';
 </script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=dress-a-character-1"></script><script src="practice-languages.js?v=es-1"></script><script src="locales/sk-practice.js?v=1"></script><script src="locales/it-practice.js?v=1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=dress-a-character-1"></script><script src="realistic-library.js?v=space-astronomy-1"></script><script src="practice-pronunciation.js?v=1"></script><script src="dress-up.js?v=care-1"></script><script src="creative-tools.js?v=dress-a-character-1"></script><script src="whiteboard-tools.js?v=dress-a-character-1"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="solid-background.js?v=1"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=sk-it-1"></script><script src="locales/sk-it-intro.js?v=1"></script><script src="first-lesson.js?v=mp3-help-2"></script><script src="materials-license.js?v=sk-it-1"></script><script src="locales/sk-it-starters.js?v=1"></script><script src="starter-pictures.js?v=space-astronomy-1"></script><script src="create-workspace.js?v=ipad-1"></script><script src="object-animation.js?v=school-gym-1"></script></body></html>
