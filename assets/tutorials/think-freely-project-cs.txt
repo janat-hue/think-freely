@@ -1,0 +1,22 @@
+THINK FREELY • Jak uložit a znovu otevřít projekt
+
+Tabule v češtině: https://janat-hue.github.io/think-freely/?lang=cs
+Návod odpovídá českému rozhraní tabule. Ukázky jsou vytvořené pro tento návod a neobsahují práci žáků.
+
+0:00  WEBOVÝ ODKAZ: Odkaz otevři v Safari
+Odkaz patří do prohlížeče, ne do nabídky Vložit obrázek. Odkaz na hotovou ukázku otevře její výchozí scénu, ne tvoje změny.
+
+0:08  ULOŽENÍ: Sdílej a pokračuj
+Chceš na své práci pokračovat jindy? Na tabuli klepni nahoře na Sdílej a pokračuj.
+
+0:13  ULOŽENÍ: Ulož upravitelný projekt
+Rozbal Pokračuj jindy a zvol Uložit upravitelný projekt. Stáhne se soubor my-world.json.
+
+0:20  OTEVŘENÍ: Vrať se k práci
+V Think Freely otevři Sdílej a pokračuj › Pokračuj jindy › Otevřít projekt. Vyber soubor my-world.json.
+
+0:28  ÚPRAVA: Přesun objektů
+Zvol Další nástroje › Přesun objektů. Postavu teď můžeš přetáhnout na jiné místo.
+
+0:34  OBRÁZEK NEBO PROJEKT: Postavy zůstaly zvlášť
+V projektu jsou postavy dál pohyblivé. Uložit obrázek vytvoří jeden hotový snímek, vhodný třeba k tisku.
