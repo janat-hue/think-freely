@@ -69,3 +69,20 @@ Original LAME project: https://lame.sourceforge.io/.
   are included separately.
 - The library is replaceable independently of Think Freely by providing a compatible
   script at the same path. The app code itself is not offered under the library's license.
+
+## English soup example pronunciation
+
+The four MP3 word clips under `assets/pronunciation/soup/en/` are synthetic
+speech generated with [Piper](https://github.com/OHF-Voice/piper1-gpl), using the
+[en_GB-alba-medium voice](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium).
+Speech was generated for this example and converted to MP3; the files are not
+excerpts from either training corpus. The application serves only the MP3 files,
+not Piper or the model.
+
+- [Alba speech corpus](https://doi.org/10.7488/ds/2506), Cassia Valentini-Botinhao
+  and Junichi Yamagishi (2019), University of Edinburgh.
+- [Hi-Fi TTS](https://www.openslr.org/109/), OpenSLR 109, reader 92 (Cori Samuel);
+  training data for the model that Alba was built upon.
+
+Both datasets are credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+separately from Think Freely's licence for original teaching materials.

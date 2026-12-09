@@ -16,6 +16,17 @@ const ingredients=[
  ['photo-produce-dill','Dill'],['photo-produce-lovage','Lovage']
 ];
 const images=[2,0,3,1];
+const englishClips=['leek','parsley-root','dill','lovage'];
+let playing=null;
+function stopClip(){
+ if(!playing)return;
+ const clip=playing;playing=null;clip.pause();
+}
+document.getElementById('record')?.addEventListener('click',stopClip,true);
+document.addEventListener('thinkfreely:interface-language',stopClip);
+document.addEventListener('thinkfreely:practice-language',stopClip);
+window.addEventListener('pagehide',stopClip);
+
 const E=(tag,cls)=>Object.assign(document.createElement(tag),cls?{className:cls}:{});
 function button(){const b=E('button');b.type='button';return b;}
 function wordsLanguage(){return window.ThinkFreelySoupLanguage?.()||document.documentElement.lang;}
@@ -29,7 +40,21 @@ function mount(anchor){
  let selected=null,attempts=new Map(),revealed=new Set(),checked=false;
  const t=()=>copy[document.documentElement.lang]||copy.en;
  const name=i=>window.ThinkFreelyObjectLocales.label(...ingredients[i],wordsLanguage());
- const say=i=>window.ThinkFreelyPracticePronunciation.speak(name(i),wordsLanguage(),err=>{status.textContent=err?t()[8]:'';});
+ const say=i=>{
+  const lang=wordsLanguage(),pronunciation=window.ThinkFreelyPracticePronunciation;
+  stopClip();
+  if(lang!=='en'){pronunciation.speak(name(i),lang,err=>{status.textContent=err?t()[8]:'';});return;}
+  if(!document.getElementById('stopRecord')?.disabled){status.textContent=t()[8];return;}
+  pronunciation.stop();
+  status.textContent='';
+  const clip=new Audio('assets/pronunciation/soup/en/'+englishClips[i]+'.mp3');
+  playing=clip;
+  const fail=()=>{if(playing===clip){playing=null;status.textContent=t()[8];}};
+  clip.addEventListener('error',fail,{once:true});
+  clip.addEventListener('ended',()=>{if(playing===clip)playing=null;},{once:true});
+  // Start synchronously from the tap. No voice services or device voice selection.
+  try{clip.play()?.catch(fail);}catch{fail();}
+ };
  const makeAudio=()=>{const b=button();b.className='soup-audio';b.textContent='🔊';return b;};
  const cards=images.map((i,pos)=>{
   const card=E('div','soup-card'),pick=button(),num=E('span'),picked=E('span'),answer=E('div','soup-answer'),nameText=E('span'),audio=makeAudio();
@@ -53,7 +78,7 @@ function mount(anchor){
  });
  function update(){
   const [heading,how,bankTitle,verify,after,clues,again,listen,,why,yes,retry,,descriptions]=t();
-  const lang=wordsLanguage(),hasAudio=window.ThinkFreelyPracticePronunciation.hasVoice(lang);
+  const lang=wordsLanguage(),hasAudio=lang==='en'||window.ThinkFreelyPracticePronunciation.hasVoice(lang);
   title.textContent=heading;intro.textContent=checked?after:how;grid.setAttribute('aria-label',heading);wordTitle.textContent=bankTitle;words.setAttribute('aria-label',bankTitle);
   check.textContent=verify;check.hidden=checked;check.disabled=attempts.size===0;reset.textContent=again;reset.hidden=!checked;
   hintTitle.textContent=clues;question.textContent=why;question.hidden=!checked;
@@ -74,8 +99,8 @@ function mount(anchor){
   }
  }
  check.onclick=()=>{checked=true;selected=null;update();status.textContent=t()[4];cards[0].pick.focus();};
- reset.onclick=()=>{checked=false;attempts.clear();revealed.clear();window.ThinkFreelyPracticePronunciation.stop();update();status.textContent='';bank[0].b.focus();};
- panel.addEventListener('toggle',()=>{if(!panel.open)window.ThinkFreelyPracticePronunciation.stop();else update();});
+ reset.onclick=()=>{checked=false;attempts.clear();revealed.clear();stopClip();window.ThinkFreelyPracticePronunciation.stop();update();status.textContent='';bank[0].b.focus();};
+ panel.addEventListener('toggle',()=>{if(!panel.open){stopClip();window.ThinkFreelyPracticePronunciation.stop();}else update();});
  document.addEventListener('thinkfreely:interface-language',()=>{status.textContent='';update();});
  document.addEventListener('thinkfreely:practice-language',()=>{status.textContent='';update();});
  window.speechSynthesis?.addEventListener?.('voiceschanged',update);

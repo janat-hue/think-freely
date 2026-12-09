@@ -8,6 +8,11 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||u
 try {
  const context=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true});
  await context.addInitScript(()=>{
+  const play=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){
+   if(this.src.includes('/pronunciation/soup/'))window.lastSoupClip=this;
+   return play.call(this);
+  };
   Object.defineProperty(speechSynthesis,'getVoices',{value:()=>[
    {localService:false,lang:'cs-CZ'}, {localService:true,lang:'it-IT'}]});
  });
@@ -43,6 +48,20 @@ try {
  assert.equal(await q.getByRole('button',{name:'Aneto',exact:true}).count(),1);
  await q.getByText('Nápověda s obrázky',{exact:true}).click();
  assert.equal(await q.locator('.soup-audio:visible').count(),4);
+ await p.goto(base+'?lang=en&example=soup');
+ await q.locator('summary').first().tap();
+ await q.getByText('Picture clues',{exact:true}).tap();
+ const english=['Leek','Parsley root','Dill','Lovage'];
+ const clips=['leek','parsley-root','dill','lovage'];
+ for(let i=0;i<english.length;i++){
+  const suffix='/pronunciation/soup/en/'+clips[i]+'.mp3';
+  const [response]=await Promise.all([
+   p.waitForResponse(r=>r.url().endsWith(suffix)),
+   q.getByRole('button',{name:'Listen to pronunciation: '+english[i],exact:true}).tap()
+  ]);
+  assert.equal(response.status(),200);
+  await p.waitForFunction(path=>window.lastSoupClip?.src.endsWith(path)&&window.lastSoupClip.currentTime>.08,suffix);
+ }
  const other=[['en','Match the ingredients'],['de','Ordne die Zutaten zu'],['fr','Associe les noms aux ingrédients'],['uk','Добери назви до продуктів'],['es','Une los nombres con los ingredientes'],['sk','Priraď názvy k surovinám'],['it','Abbina i nomi agli ingredienti']];
  for(const [lang,title] of other){
   await p.goto(base+'?lang='+lang+'&sample=soup#winter-example');
