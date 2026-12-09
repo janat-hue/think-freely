@@ -1,0 +1,94 @@
+THINK FREELY: Where do I find it?
+English video guide with on-screen text and no sound.
+
+Open Think Freely in English: https://janat-hue.github.io/think-freely/?lang=en
+
+
+0:00  GETTING AROUND
+0:00  Where do I find it?
+Find your way around Think Freely, from your first drawing to saving and sharing your work.
+0:07  Pick what you want to do
+Change the board language at the top. Open Backgrounds & objects, Write / speak, or Share & continue from the same toolbar.
+0:16  Make the board easier to use
+Open Accessibility to change text size, switch on high contrast, simplify the layout or work with text only.
+
+0:24  DRAWING
+0:24  Draw and erase
+Choose Draw and drag on the board. To erase, drag across a line or tap an item. Undo brings back the last change.
+0:32  Colour and brush size
+Open Colour for more shades. To change how thick your lines are, use the Size slider in More tools.
+0:39  Shapes and board size
+More tools has Line, Arrow, Rectangle and Ellipse. You can also change the board format, use Redo or start a New canvas.
+0:48  Move part of a drawing
+Choose Lasso & Move. Draw around part of your own drawing, then drag the selected piece to a new spot.
+0:56  Use the lasso without dragging
+Open Selection options to select with two taps, move with the arrow keys, resize, rotate, recolour or copy.
+
+1:05  SCENES AND OBJECTS
+1:05  Choose a scene
+Start with Backgrounds & objects, or open a ready-made picture from Ready-made pictures to start with.
+1:13  Add an object
+In Backgrounds & objects, pick a category and tap an object to add it. You can place it without dragging, too.
+1:21  Change the background colour
+Open Background colour and transparency. Set opacity to 0% to make the background colour transparent. This won’t change a photo.
+1:29  Compare maps
+Open School maps under Backgrounds & objects. Try switching between Europe in 1914 and Europe today.
+1:37  Move, resize, rotate or flip
+Open More tools and choose Move items. Tap an object to select it, then drag, resize, rotate, flip or delete it.
+1:47  Edit without dragging
+Use the list in More tools to select an item. Then use the arrow buttons, Duplicate or Remove item.
+1:55  Bring a scene to life
+Try Animate an object or Animate everything. If Move to a spot is available, tap where you want the object to go.
+
+2:03  TEXT AND INSERTS
+2:03  Type directly on the picture
+Choose Type text, tap a spot and type. Tap the tick to finish. You can also choose Type without tapping.
+2:11  Add a speech bubble
+In Type text, choose Add a bubble. Pick Speaking or Thinking. You can edit the bubble later.
+2:19  Add a picture, sheet or link
+Open Insert for photos, image links, writing sheets, PDFs, QR codes, YouTube videos and web content.
+2:28  Put a picture in front or behind
+In Move items, select an imported photo. Bring it in front of other objects, or send it behind them.
+2:36  Add a sticky note
+Choose Insert › Sticky note. Write a quick question, pick a colour and add the note to your picture.
+2:43  Add maths or science notation
+Choose Insert › Notation. You’ll find fractions, square roots, superscripts, subscripts and arrows.
+2:51  Make a QR code or embed a page
+Paste a link to create a QR code. Only embed videos and sites you trust. Some sites won’t allow embedding.
+
+3:00  PDFS
+3:00  Open a worksheet
+Choose Insert › PDF / worksheet. Pick a file and insert the entire PDF or just one page.
+3:08  Turn pages and add notes
+Use the arrows above the board. Tap the page number to jump to a page. You can zoom in, type or draw on a page.
+
+3:17  WRITING, VOICE AND LANGUAGES
+3:17  Write or record a story
+Open Write / speak to write a longer text, record your voice or add an audio file.
+3:25  Listen back
+Play your recording. Under Note after listening, jot down one thing you’d like to try differently next time.
+3:33  Practise in another language
+Open Words & sentences. Choose a practice language and level. The board controls can stay in a different language.
+3:42  Hear a word and find ideas
+Try Listen to pronunciation and tap a word if your device has a voice for that language. See Picture prompts for ideas.
+
+3:50  SAVING AND SHARING
+3:50  Keep a picture, text or recording
+Open Share & continue to save a picture, text or audio. For an MP3, choose Save audio instead of downloading from the player.
+3:59  Save a project to edit later
+Open Continue another day › Save editable project. To keep working on the same board, use Open project and choose the .json file.
+4:08  Notice how your thinking changes
+Open Save a moment of thinking. Write a short note and keep a version, then compare it with what you do later.
+4:16  Share only what you choose
+Choose whether to share a picture, text or audio. Ask before sharing someone else’s voice. A starter link does not include your edits.
+
+4:24  WORKING TOGETHER
+4:24  Try a word cloud
+Open Word cloud, write a question and share the invitation link or QR code. Words that people repeat get bigger.
+4:33  Join a shared room
+Choose Join a room and enter the host’s room code. Your personal board is separate; you choose what to contribute.
+
+A few useful reminders
+Allow microphone access before recording. Use Save audio to keep a recording separately from your editable project. Ask before recording or sharing someone else’s voice.
+Use PNG for a finished picture. Use a project file to keep the separate objects editable.
+Use the room code from the host to join. Keep any host key private.

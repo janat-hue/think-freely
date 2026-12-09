@@ -1,0 +1,45 @@
+THINK FREELY: Get started with Think Freely
+English video guide with on-screen text and no sound.
+
+Open Think Freely in English: https://janat-hue.github.io/think-freely/?lang=en
+
+
+0:00  GETTING STARTED
+0:00  Try Think Freely
+Draw, write and explain your ideas without making a perfect picture.
+0:07  Open a starter picture
+Open Ready-made pictures to start with and choose an example to try on your own board.
+0:15  It isn’t just a triangle
+Choose Draw. What could this triangle become? Add a few lines to show your idea.
+0:23  Type on the picture
+Choose Type text. Tap the place where you want a label, type, then tap the tick.
+0:31  The Orange-Slice Racer
+An orange slice became this snail’s shell. What could you draw next to the snail? Try starting with an everyday object.
+
+0:40  CLASSROOM IDEAS
+0:40  Maths: same perimeter?
+Try two rectangles. Compare their perimeter and area. You can find Rectangle under More tools and squared paper under Backgrounds & objects.
+0:50  Science: will it light up?
+Draw two circuits with a battery, bulb and switch. Which bulb can light up? Mark what made you think so.
+1:00  Geography: compare two maps
+Under Backgrounds & objects, open School maps. Look at Europe in 1914 and Europe today.
+1:07  Europe in 1914
+Find Austria-Hungary. Where would you look for the areas that are now Czechia and Slovakia?
+1:14  Europe today
+Switch to today’s map. Tell a classmate about one difference you noticed.
+1:21  History: who’s missing?
+Open the market example. Look closely at who is there and where they are standing.
+1:28  Hide one character
+Choose More tools › Move items. Select a character and use Delete selection. Ask a partner who’s missing, then tap Undo to check.
+
+1:35  EXPLAIN AND SAVE
+1:35  Explain what you noticed
+Open Write / speak to write or record a short explanation. What helped you spot the difference?
+1:43  Come back to your work
+Open Share & continue › Continue another day › Save editable project. Keep the .json file if you want to edit the same board later.
+
+Open the snail example: https://janat-hue.github.io/think-freely/?lang=en&example=object-remix
+
+More ideas
+Biology: Draw a pond and a mountain stream side by side. Where would you put a trout and a carp? Mark one feature that helped you decide.
+Chemistry: Draw water as a solid, a liquid and a gas. Use arrows to show what changes when it warms up or cools down.

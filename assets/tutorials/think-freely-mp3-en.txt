@@ -1,0 +1,15 @@
+THINK FREELY: Save a recording as MP3
+English video guide with on-screen text and no sound.
+
+Open Think Freely in English: https://janat-hue.github.io/think-freely/?lang=en
+
+
+0:00  SAVE AN MP3
+0:00  Use the board’s MP3 export
+The player’s download can save the recording in its original format. Use Think Freely’s Save audio for MP3.
+0:05  Open Share & continue
+After recording or adding audio, open Share & continue at the top of the board.
+0:10  Choose Save audio
+Tap Save audio and wait for the export to finish.
+0:16  Check the file
+Look for my-story.mp3 in your downloads. If conversion fails, the board tells you when it saves the original format instead.

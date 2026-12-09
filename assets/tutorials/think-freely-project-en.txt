@@ -1,0 +1,21 @@
+THINK FREELY: Save and reopen a project
+English video guide with on-screen text and no sound.
+
+Open Think Freely in English: https://janat-hue.github.io/think-freely/?lang=en
+
+
+0:00  SAVING PROJECTS
+0:00  Open the starter link
+Open a starter link in your browser. It opens the starting picture, not your changes.
+0:07  Open Share & continue
+Want to finish your work later? At the top of the board, choose Share & continue.
+0:14  Save an editable project
+Open Continue another day and choose Save editable project. The board downloads a file named my-world.json.
+
+0:21  BACK TO YOUR WORK
+0:21  Open the saved project
+In Think Freely, choose Share & continue › Continue another day › Open project. Select my-world.json from your files.
+0:29  Move an object again
+Choose More tools › Move items. Select a character and drag it to another spot. The other objects stay separate.
+0:36  Project or picture?
+Save a project to keep editing. Save a picture to share or print. Save any audio separately.
