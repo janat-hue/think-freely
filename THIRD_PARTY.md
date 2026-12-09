@@ -86,3 +86,12 @@ not Piper or the model.
 
 Both datasets are credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 separately from Think Freely's licence for original teaching materials.
+
+For the fruit and vegetable set, selected pronunciations were checked against
+Cambridge Dictionary ([chayote](https://dictionary.cambridge.org/pronunciation/english/chayote),
+[celeriac](https://dictionary.cambridge.org/pronunciation/english/celeriac),
+[lychee](https://dictionary.cambridge.org/pronunciation/english/lychee),
+[kumquat](https://dictionary.cambridge.org/pronunciation/english/kumquat),
+[cassava](https://dictionary.cambridge.org/pronunciation/english/cassava))
+and Collins ([mangosteen](https://www.collinsdictionary.com/dictionary/english/mangosteen)).
+No dictionary recordings are used or loaded.

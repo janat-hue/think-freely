@@ -9,6 +9,12 @@ const en={
  'photo-desk':'school-desk','photo-notebook':'open-notebook','photo-backpack':'backpack',
  'photo-bus':'city-bus','photo-bike':'city-bicycle','photo-music-guitar':'classical-guitar',
  'photo-music-piano':'upright-piano','photo-bio-bumblebee':'bumblebee',
+ "photo-produce-celeriac":"celeriac","photo-produce-parsley":"parsley-leaves","photo-produce-celery":"celery-stalks",
+ "photo-produce-mango":"mango","photo-produce-pineapple":"pineapple","photo-produce-papaya":"papaya",
+ "photo-produce-pitahaya":"dragon-fruit","photo-produce-lychee":"lychee","photo-produce-aubergine":"aubergine",
+ "photo-produce-bok-choy":"bok-choy","photo-produce-cassava":"cassava-root","photo-produce-okra":"okra",
+ "photo-produce-chayote":"chayote","photo-produce-mangosteen":"mangosteen","photo-produce-passion-fruit":"passion-fruit",
+ "photo-produce-kumquat":"kumquat","photo-produce-guava":"guava","photo-produce-starfruit":"starfruit",
 };
 const fromSoup={
  'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',
