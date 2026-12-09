@@ -243,6 +243,7 @@ const practiceChoices=[];
 const requestedStudy=new URL(location.href).searchParams.get('practice');
 let studyChoice=Object.hasOwn(studyLanguages,requestedStudy)?requestedStudy:'auto';
 const practiceLanguage=()=>studyChoice==='auto'?(previousPracticeLanguages.includes(uiLocale())?uiLocale():'en'):studyChoice;
+window.ThinkFreelySoupLanguage=()=>studyChoice==='auto'?uiLocale():practiceLanguage();
 const localStudyHeadings={
  sk:['Opis','Činnosti a pocity','Začiatky viet a otázky','Príklady'],
  it:['Descrizione','Azioni e sensazioni','Inizi di frase e domande','Esempi']
@@ -259,6 +260,7 @@ function practicePicker(id){
   studyChoice=Object.hasOwn(studyLanguages,select.value)?select.value:'auto';
   for(const picker of practiceChoices)picker.value=studyChoice;
   refreshPracticeLanguage();renderPrompts();
+  document.dispatchEvent(new Event('thinkfreely:practice-language'));
  };
  return fieldForPrompt('Practice language',select);
 }
