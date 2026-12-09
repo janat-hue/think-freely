@@ -33,6 +33,7 @@ sb.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{
  change(()=>{state.scene=b.dataset.scene;delete state.reference},'Background changed.');
  if(b.dataset.scene==='photo-doctor-office'){cat.value='At the doctor’s';search.value='';populate();}
  if(b.dataset.scene==='photo-school-gym'){cat.value='Sports & movement';search.value='';populate();}
+ if(b.dataset.scene==='photo-deep-space'){cat.value='Space & astronomy';search.value='';populate();}
 });
 const originalBackground=background,images=new Map(),pending=new Set();
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
@@ -86,7 +87,7 @@ const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
 const obj=$('object'),field=obj.closest('.field'),tools=obj.parentElement;
 const cat=E('select',{id:'objectCategory','aria-label':'Object category'}),search=E('input',{id:'objectSearch',type:'search',class:'librarySearch',placeholder:'Search objects or related words','aria-label':'Search objects'}),objStatus=E('p',{id:'objectStatus',class:'muted',role:'status'});
-const categoryOrder=[...new Set(['People','Cartoon characters','Musical instruments','Sports & movement','Jobs','Food & drink','Fruit & vegetables','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical people","Historical objects","Nature & ecosystems","Cells, viruses & genetics","Human body","Freshwater fish","Marine animals","Health & wellbeing","At the doctor’s",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
+const categoryOrder=[...new Set(['People','Cartoon characters','Musical instruments','Sports & movement','Space & astronomy','Jobs','Food & drink','Fruit & vegetables','Kitchen & cooking','My room','Bathroom','Lab equipment',"Math & geometry","Physics equipment","Historical people","Historical objects","Nature & ecosystems","Cells, viruses & genetics","Human body","Freshwater fish","Marine animals","Health & wellbeing","At the doctor’s",'Birds','Vehicles','Devices & appliances','Shops & services','Garden & beach','Winter',...Object.keys(groups)])].filter(key=>Object.hasOwn(groups,key));
 cat.append(new Option('All categories',''));categoryOrder.forEach(k=>cat.append(new Option(k,k)));
 field.insertBefore(cat,tools);field.insertBefore(search,tools);field.append(objStatus);
 const galleryDetails=E('details',{class:'objectGalleryDetails',open:''}),gallerySummary=E('summary',{},'Object gallery'),gallery=E('div',{class:'objectGallery',role:'group','aria-label':'Choose an object'});
@@ -750,6 +751,24 @@ window.ThinkFreelyStarterReference=async function(key){
   });
   setMode('pen');return true;
  }
+ if(key==='solar-system'){
+  if(hasWork())return false;
+  change(()=>{
+   state.scene='photo-deep-space';
+   state.objects=[
+    {kind:'photo-space-sun',x:101,y:553,scale:1.55},
+    {kind:'photo-space-mars',x:296,y:193,scale:1.43},
+    {kind:'photo-space-neptune',x:473,y:193,scale:1.1},
+    {kind:'photo-space-venus',x:650,y:193,scale:1.36},
+    {kind:'photo-space-saturn',x:818,y:193,scale:1.12},
+    {kind:'photo-space-earth',x:296,y:372,scale:1.2},
+    {kind:'photo-space-jupiter',x:473,y:372,scale:1.04},
+    {kind:'photo-space-mercury',x:650,y:372,scale:1.4},
+    {kind:'photo-space-uranus',x:818,y:372,scale:1.04}
+   ];
+  });
+  setColour('#f4f3ef');setMode('boardMove');cat.value='Space & astronomy';search.value='';populate();return true;
+ }
  if(key==='soup'){
   if(hasWork())return false;
   change(()=>{
@@ -843,11 +862,11 @@ const reply=B('Continue with words or voice',()=>{panel('storyPanel');$('story')
 $('sharePanel').insertBefore(exchange,$('sharePanel').querySelector('details'));
 update();
 function openCellGuide(){
- const topic=location.hash==='#cell-basics'?cellGroup:location.hash==='#human-anatomy'?'Human body':location.hash==='#history-people'?'Historical people':location.hash==='#doctor-office'?'At the doctor’s':location.hash==='#sports-movement'?'Sports & movement':location.hash==='#fruit-vegetables'?'Fruit & vegetables':'';
+ const topic=location.hash==='#cell-basics'?cellGroup:location.hash==='#human-anatomy'?'Human body':location.hash==='#history-people'?'Historical people':location.hash==='#doctor-office'?'At the doctor’s':location.hash==='#sports-movement'?'Sports & movement':location.hash==='#fruit-vegetables'?'Fruit & vegetables':location.hash==='#space-astronomy'?'Space & astronomy':'';
  if(!topic)return;
  cat.value=topic;search.value='';
  populate();panel('createPanel');if(topic===cellGroup)cellComparison.open=true;
- requestAnimationFrame(()=>(topic==='At the doctor’s'?sb.querySelector('[data-scene=photo-doctor-office]'):topic==='Sports & movement'?sb.querySelector('[data-scene=photo-school-gym]'):cat).scrollIntoView({block:'nearest'}));
+ requestAnimationFrame(()=>(topic==='At the doctor’s'?sb.querySelector('[data-scene=photo-doctor-office]'):topic==='Sports & movement'?sb.querySelector('[data-scene=photo-school-gym]'):topic==='Space & astronomy'?sb.querySelector('[data-scene=photo-deep-space]'):cat).scrollIntoView({block:'nearest'}));
 }
 window.addEventListener('hashchange',openCellGuide);
 if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',openCellGuide,{once:true});

@@ -431,7 +431,17 @@ const soupCopy={
  sk:['Čo dáš do polievky?','Na kuchynskom stole je otvorený hrniec, zelenina a bylinky.','Čo dáš do polievky? Vyber si zo surovín na stole alebo pridaj vlastné.','Nájdi pór, koreň petržlenu, kôpor a ligurček. V čom sa líšia?','Potiahni do hrnca, čo chceš použiť. Ostatné suroviny nechaj na stole.','Pomenuj svoju polievku. Napíš alebo nahraj, čo do nej dáš a prečo.','Porovnajte svoje polievky. Čo by ste vymenili, keby ste varili spolu?'],
  it:['Che cosa metti nella zuppa?','Una pentola aperta con verdure ed erbe aromatiche sul tavolo della cucina.','Che cosa metti nella zuppa? Scegli dalla tavola oppure aggiungi i tuoi ingredienti.','Trova il porro, la radice di prezzemolo, l’aneto e il levistico. In che cosa sono diversi?','Trascina nella pentola quello che vuoi usare. Lascia il resto sul tavolo.','Dai un nome alla zuppa. Scrivi o registra che cosa ci metteresti e perché.','Confrontate le vostre zuppe. Che cosa cambiereste se cucinaste insieme?']
 };
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup'];
+const solarCopy={
+ en:['Put the planets in order','The Sun and eight planets on a dark star field. The planets are out of order.','The planets are out of order. Can you arrange them starting from the Sun?','Move the nearest planet beside the Sun. Keep adding planets from nearest to farthest.','Add labels, or point to a planet and tell someone how you recognised it.','This is a diagram: sizes and distances are not to scale.','Where would you put the Moon? What does it go around?'],
+ cs:['Poskládej Sluneční soustavu','Slunce a osm zpřeházených planet na tmavém hvězdném pozadí.','Planety se pomíchaly. Poskládej je od Slunce od nejbližší po nejvzdálenější.','Přesuň první planetu vedle Slunce. Pak přidávej další podle toho, jak daleko od něj jsou.','Přidej popisky nebo někomu ukaž planetu a řekni, podle čeho ji poznáš.','Je to schéma. Velikosti ani vzdálenosti nejsou v měřítku.','Kam bys dal/a Měsíc? Kolem čeho obíhá?'],
+ uk:['Склади Сонячну систему','Сонце й вісім планет у довільному порядку на зоряному тлі.','Планети перемішалися. Розташуй їх від найближчої до Сонця до найвіддаленішої.','Перетягни найближчу планету до Сонця, а тоді додай решту за порядком.','Додай підписи або покажи планету й поясни, як ти її впізнаєш.','Це схема. Розміри й відстані не в масштабі.','Де б ти розмістив чи розмістила Місяць? Навколо чого він обертається?'],
+ fr:['Remets les planètes dans l’ordre','Le Soleil et huit planètes dans le désordre sur un fond étoilé.','Les planètes sont dans le désordre. Range-les de la plus proche du Soleil à la plus éloignée.','Place la planète la plus proche à côté du Soleil, puis ajoute les autres dans l’ordre.','Ajoute des noms ou montre une planète et explique comment tu la reconnais.','C’est un schéma : les tailles et les distances ne sont pas à l’échelle.','Où placerais-tu la Lune ? Autour de quoi tourne-t-elle ?'],
+ de:['Bring die Planeten in die richtige Reihenfolge','Die Sonne und acht durcheinandergeratene Planeten vor einem Sternenhimmel.','Die Planeten sind durcheinander. Ordne sie nach ihrer Entfernung zur Sonne.','Zieh den nächsten Planeten neben die Sonne. Füge die übrigen der Reihe nach hinzu.','Beschrifte die Planeten oder zeig einen und sag, woran du ihn erkennst.','Das ist eine Skizze. Größen und Entfernungen sind nicht maßstabsgetreu.','Wo würdest du den Mond platzieren? Was umkreist er?'],
+ es:['Ordena los planetas','El Sol y ocho planetas desordenados sobre un fondo estrellado.','Los planetas se han mezclado. Ordénalos del más cercano al Sol al más lejano.','Coloca el planeta más cercano al lado del Sol. Luego añade los demás en orden.','Añade los nombres o señala un planeta y explica cómo lo reconoces.','Es un esquema: los tamaños y las distancias no están a escala.','¿Dónde colocarías la Luna? ¿Alrededor de qué gira?'],
+ sk:['Poskladaj Slnečnú sústavu','Slnko a osem pomiešaných planét na tmavom hviezdnom pozadí.','Planéty sa pomiešali. Zoraď ich od najbližšej k Slnku po najvzdialenejšiu.','Presuň prvú planétu vedľa Slnka. Potom pridávaj ďalšie podľa vzdialenosti.','Pridaj popisy alebo ukáž planétu a povedz, podľa čoho ju spoznáš.','Je to schéma. Veľkosti ani vzdialenosti nie sú v mierke.','Kam by si dal/a Mesiac? Okolo čoho obieha?'],
+ it:['Metti in ordine i pianeti','Il Sole e otto pianeti in disordine su uno sfondo stellato.','I pianeti sono in disordine. Disponili dal più vicino al Sole al più lontano.','Sposta il pianeta più vicino accanto al Sole. Poi aggiungi gli altri in ordine.','Aggiungi i nomi oppure indica un pianeta e racconta come lo riconosci.','È uno schema: le dimensioni e le distanze non sono in scala.','Dove metteresti la Luna? Attorno a che cosa orbita?']
+};
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system'];
 for(const [locale,extra] of Object.entries(window.ThinkFreelyStarterLocales||{})){
  for(const [key,target] of Object.entries({copy,gallery,oceanCopy,marketCopy,clinicCopy,photoCopy,dogCopy,triangleCopy,objectRemixCopy})){
   if(extra[key])target[locale]=extra[key];
@@ -448,7 +458,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- const special=id==='soup'?soupCopy:id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id==='solar-system'?solarCopy:id==='soup'?soupCopy:id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -479,8 +489,8 @@ function render(){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=triangle[i+2]||'';el.hidden=!el.textContent});
  }else if(selected===objectRemixId){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=objectRemix[i+2]});
- }else if(selected==='soup'){
-  const soup=soupCopy[locale]||soupCopy.en;
+ }else if(selected==='soup'||selected==='solar-system'){
+  const c=selected==='soup'?soupCopy:solarCopy,soup=c[locale]||c.en;
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=soup[i+2]});
  }else if(selected===dogId||isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected===dogId?dog:isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
@@ -497,6 +507,7 @@ function render(){
   if(requested===objectRemixId&&boardMessage==='badge')tag.textContent=objectRemix[7];
   if(requested===triangleId&&boardMessage==='badge')tag.textContent=triangle[0]+' '+triangle[2]+(locale==='en'?' '+triangle[3]:'');
   if(requested===dogId&&boardMessage==='badge')tag.textContent=dog[2]+' '+dog[3];
+  if(requested==='solar-system'&&boardMessage==='badge'){const solar=solarCopy[locale]||solarCopy.en;tag.textContent=solar[2]+' '+solar[5];}
   if(requested==='soup'&&boardMessage==='badge'){const soup=soupCopy[locale]||soupCopy.en;tag.textContent=soup[2]+' '+soup[4];}
   if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
  }

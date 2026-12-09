@@ -1013,6 +1013,27 @@ photo-produce-passion-fruit|Marakuja|Маракуя|Fruit de la passion|Passions
 photo-produce-kumquat|Kumkvat|Кумкват|Kumquat|Kumquat|Kumquat|Kumkvat|Kumquat
 photo-produce-guava|Kvajáva|Гуава|Goyave|Guave|Guayaba|Guava|Guava
 photo-produce-starfruit|Karambola|Карамбола|Carambole|Sternfrucht|Carambola|Karambola|Carambola
+@Space & astronomy|Vesmír a astronomie|Космос і астрономія|Espace et astronomie|Weltall und Astronomie|Espacio y astronomía|Vesmír a astronómia|Spazio e astronomia
+photo-space-sun|Slunce|Сонце|Soleil|Sonne|Sol|Slnko|Sole
+photo-space-mercury|Merkur|Меркурій|Mercure|Merkur|Mercurio|Merkúr|Mercurio
+photo-space-venus|Venuše|Венера|Vénus|Venus|Venus|Venuša|Venere
+photo-space-earth|Země|Земля|Terre|Erde|Tierra|Zem|Terra
+photo-space-mars|Mars|Марс|Mars|Mars|Marte|Mars|Marte
+photo-space-jupiter|Jupiter|Юпітер|Jupiter|Jupiter|Júpiter|Jupiter|Giove
+photo-space-saturn|Saturn|Сатурн|Saturne|Saturn|Saturno|Saturn|Saturno
+photo-space-uranus|Uran|Уран|Uranus|Uranus|Urano|Urán|Urano
+photo-space-neptune|Neptun|Нептун|Neptune|Neptun|Neptuno|Neptún|Nettuno
+photo-space-moon|Měsíc|Місяць|Lune|Mond|Luna|Mesiac|Luna
+photo-space-astronaut|Astronaut|Астронавт|Astronaute|Astronaut|Astronauta|Astronaut|Astronauta
+photo-space-space-rocket|Vesmírná raketa|Космічна ракета|Fusée spatiale|Weltraumrakete|Cohete espacial|Vesmírna raketa|Razzo spaziale
+photo-space-satellite|Umělá družice|Штучний супутник|Satellite artificiel|Künstlicher Satellit|Satélite artificial|Umelá družica|Satellite artificiale
+photo-space-rover|Marsovské vozítko|Марсохід|Rover martien|Marsrover|Vehículo explorador marciano|Marsovské vozidlo|Rover marziano
+photo-space-telescope|Dalekohled na stativu|Телескоп на штативі|Télescope sur trépied|Teleskop auf Stativ|Telescopio sobre trípode|Ďalekohľad na statíve|Telescopio su treppiede
+photo-space-asteroid|Planetka (asteroid)|Астероїд|Astéroïde|Asteroid|Asteroide|Planétka (asteroid)|Asteroide
+photo-space-comet|Kometa|Комета|Comète|Komet|Cometa|Kométa|Cometa
+photo-space-lander|Přistávací modul na Měsíc|Місячний посадковий модуль|Module lunaire|Mondlandefähre|Módulo lunar|Lunárny pristávací modul|Modulo lunare
+photo-space-station|Vesmírná stanice|Космічна станція|Station spatiale|Raumstation|Estación espacial|Vesmírna stanica|Stazione spaziale
+photo-space-capsule|Vesmírná kapsle|Космічна капсула|Capsule spatiale|Raumkapsel|Cápsula espacial|Vesmírna kapsula|Capsula spaziale
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es,sk,it]=row.split('|');return [key,{cs,uk,fr,de,es,sk,it}];

@@ -640,6 +640,8 @@ A bathroom with a washbasin and room to add your own things.|Kúpeľňa s umýva
 Spanish practice level|Úroveň španielčiny
 Coordinate grid|Súradnicová sieť
 A square grid with numbered x and y axes crossing at zero.|Štvorcová sieť s očíslovanými osami x a y, ktoré sa pretínajú v bode nula.
+Starry space|Hviezdny vesmír
+A dark star field with room to arrange planets and other objects.|Tmavé hviezdne pozadie s miestom na planéty a ďalšie objekty.
 School gym|Školská telocvičňa
 A school gym with an open floor for your own games.|Školská telocvičňa s voľným priestorom na tvoje hry.
 Physics classroom|Učebňa fyziky

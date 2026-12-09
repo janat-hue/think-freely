@@ -16,6 +16,7 @@ const scenes={
  "photo-reservoir":["Freshwater reservoir","A calm freshwater reservoir with wooded banks and open water below the surface.","#e6e9e9","#d5dfe0","water-reservoir.webp"],
  "photo-mountain-stream":["Mountain stream","A shallow mountain stream with clear water and rounded pebbles.","#e6e9e9","#d5dfe0","water-mountain-stream.webp"],
  "photo-geometry-coordinates":["Coordinate grid","A square grid with numbered x and y axes crossing at zero.","#e6e9e9","#d5dfe0","geometry-coordinates.webp"],
+ "photo-deep-space":["Starry space","A dark star field with room to arrange planets and other objects.","#101729","#172139","space-star-field.webp"],
  "photo-school-gym":["School gym","A school gym with an open floor for your own games.","#e6efee","#dcc7a9","sport-school-gym.webp"],
  "photo-physics-classroom":["Physics classroom","A physics classroom with an empty workbench for arranging your equipment.","#e6e9e9","#d5dfe0","physics-classroom-bg.webp"],
  "photo-medieval-market":["Medieval marketplace (reconstruction)","A recreated Central European market square around 1450 with cobbles and stalls along the sides.","#e6e9e9","#d5dfe0","history-market-bg.webp"],
