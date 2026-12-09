@@ -454,6 +454,21 @@ photo-food-bowl-rice|rýže|рис|riz|Reis|Cuenco de arroz|ryža|Riso
 photo-food-spaghetti-plate|špagety|спагеті|spaghettis|Spaghetti|Plato de espaguetis|špagety|Spaghetti
 photo-food-fish-fillet|rybí filet|рибне філе|filet de poisson|Fischfilet|Filete de pescado|rybie filé|Filetto di pesce
 photo-food-chicken-drumsticks|kuřecí paličky|курячі гомілки|pilons de poulet|Hähnchenunterkeulen|Muslitos de pollo|kuracie paličky|Fusi di pollo
+photo-food-chicken-breast|Kuřecí prso|Куряча грудка|Blanc de poulet|Hähnchenbrust|Pechuga de pollo|Kuracie prsia|Petto di pollo
+photo-food-beef-steak|Hovězí steak|Яловичий стейк|Steak de bœuf|Rindersteak|Filete de ternera|Hovädzí steak|Bistecca di manzo
+photo-food-sliced-ham|Plátky šunky|Скибочки шинки|Tranches de jambon|Schinkenscheiben|Lonchas de jamón cocido|Plátky šunky|Fette di prosciutto cotto
+photo-food-grilled-sausage|Grilovaná klobása|Ковбаска на грилі|Saucisse grillée|Grillwurst|Salchicha a la parrilla|Grilovaná klobása|Salsiccia alla griglia
+photo-food-rabbit-leg|Králičí stehno|Кроляча ніжка|Cuisse de lapin|Kaninchenkeule|Muslo de conejo|Králičie stehno|Coscia di coniglio
+photo-food-turkey-breast|Krůtí prso|Індича грудка|Blanc de dinde|Putenbrust|Pechuga de pavo|Morčacie prsia|Petto di tacchino
+photo-food-venison-steak|Jelení steak (zvěřina)|Стейк з оленини|Steak de cerf (gibier)|Hirschsteak (Wild)|Filete de ciervo (carne de caza)|Jelení steak (divina)|Bistecca di cervo (selvaggina)
+photo-food-fish-fingers|Rybí prsty|Рибні палички|Bâtonnets de poisson|Fischstäbchen|Palitos de pescado|Rybie prsty|Bastoncini di pesce
+photo-food-grilled-salmon|Grilovaný losos|Лосось на грилі|Saumon grillé|Gegrillter Lachs|Salmón a la parrilla|Grilovaný losos|Salmone alla griglia
+photo-food-pork-cutlets|Vepřové plátky na řízky|Свинячі відбивні для шніцеля|Escalopes de porc à paner|Schweineschnitzel zum Panieren|Filetes de cerdo para empanar|Bravčové plátky na rezne|Fettine di maiale da impanare
+photo-food-pork-schnitzel|Smažený vepřový řízek|Смажений свинячий шніцель|Escalope de porc panée et frite|Paniertes Schweineschnitzel|Escalope de cerdo empanado|Vyprážaný bravčový rezeň|Cotoletta di maiale impanata
+photo-food-pork-chop|Vepřová kotleta s kostí|Свиняча відбивна на кістці|Côtelette de porc avec os|Schweinekotelett mit Knochen|Chuleta de cerdo con hueso|Bravčová kotleta s kosťou|Braciola di maiale con osso
+photo-food-stock-cube|Kostka bujónu|Бульйонний кубик|Cube de bouillon|Brühwürfel|Pastilla de caldo|Kocka bujónu|Dado da brodo
+photo-food-soup-noodles|Polévkové nudle|Локшина для супу|Vermicelles pour la soupe|Suppennudeln|Fideos para sopa|Polievkové rezance|Tagliolini da brodo
+photo-food-liver-dumplings|Játrové knedlíčky|Печінкові кнедлики|Boulettes de foie|Leberknödel|Albóndigas de hígado|Pečeňové halušky do polievky|Canederli di fegato
 photo-food-glass-water|sklenice vody|склянка води|verre d’eau|Glas Wasser|Vaso de agua|pohár vody|Bicchiere d’acqua
 @Kitchen & cooking|Kuchyň a vaření|Кухня й готування|Cuisine et ustensiles|Küche und Kochen|Cocina y utensilios|Kuchyňa a varenie|Cucina e utensili
 photo-kitchen-fridge|Lednička|Холодильник|Réfrigérateur|Kühlschrank|Nevera con congelador|Chladnička|Frigorifero
