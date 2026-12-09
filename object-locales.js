@@ -986,6 +986,33 @@ photo-sport-hula-hoops|Obruče|Гімнастичні обручі|Cerceaux|Gymn
 photo-sport-hurdle|Tréninková překážka|Тренувальний бар’єр|Haie d’entraînement|Trainingshürde|Valla de entrenamiento|Tréningová prekážka|Ostacolo da allenamento
 photo-sport-helmet|Cyklistická přilba|Велошолом|Casque de vélo|Fahrradhelm|Casco de ciclismo|Cyklistická prilba|Casco da ciclismo
 photo-sport-skate|Brusle na led|Ковзан|Patin à glace|Schlittschuh|Patín de hielo|Korčuľa na ľad|Pattino da ghiaccio
+photo-produce-open-pot|Otevřený hrnec|Відкрита каструля|Marmite ouverte|Offener Kochtopf|Olla abierta|Otvorený hrniec|Pentola aperta
+@Fruit & vegetables|Ovoce a zelenina|Фрукти й овочі|Fruits et légumes|Obst und Gemüse|Frutas y verduras|Ovocie a zelenina|Frutta e verdura
+photo-produce-root-parsley|Kořen petržele|Корінь петрушки|Racine de persil|Petersilienwurzel|Raíz de perejil|Koreň petržlenu|Radice di prezzemolo
+photo-produce-leek|Pórek|Цибуля-порей|Poireau|Lauch|Puerro|Pór|Porro
+photo-produce-dill|Kopr|Кріп|Aneth|Dill|Eneldo|Kôpor|Aneto
+photo-produce-lovage|Libeček|Любисток|Livèche|Liebstöckel|Levístico|Ligurček|Levistico
+photo-produce-celeriac|Bulvový celer|Коренева селера|Céleri-rave|Knollensellerie|Apionabo|Zeler buľvový|Sedano rapa
+photo-produce-parsley|Petrželová nať|Зелень петрушки|Persil plat|Glatte Petersilie|Perejil de hoja plana|Petržlenová vňať|Prezzemolo a foglia liscia
+photo-produce-potato|Brambora|Картоплина|Pomme de terre|Kartoffel|Patata|Zemiak|Patata
+photo-produce-onion|Žlutá cibule|Жовта цибуля|Oignon jaune|Gelbe Zwiebel|Cebolla amarilla|Žltá cibuľa|Cipolla dorata
+photo-produce-garlic|Palice česneku|Головка часнику|Tête d’ail|Knoblauchknolle|Cabeza de ajo|Hlávka cesnaku|Testa d’aglio
+photo-produce-celery|Řapíkatý celer|Стеблова селера|Céleri-branche|Stangensellerie|Apio en rama|Stopkový zeler|Sedano da costa
+photo-produce-mango|Mango|Манго|Mangue|Mango|Mango|Mango|Mango
+photo-produce-pineapple|Ananas|Ананас|Ananas|Ananas|Piña|Ananás|Ananas
+photo-produce-papaya|Papája|Папая|Papaye|Papaya|Papaya|Papája|Papaya
+photo-produce-pitahaya|Pitahaya (dračí ovoce)|Пітахая (драконів фрукт)|Pitaya (fruit du dragon)|Pitahaya (Drachenfrucht)|Pitahaya (fruta del dragón)|Pitahaya (dračie ovocie)|Pitaya (frutto del drago)
+photo-produce-lychee|Liči|Лічі|Litchi|Litschi|Lichi|Liči|Litchi
+photo-produce-aubergine|Lilek|Баклажан|Aubergine|Aubergine|Berenjena|Baklažán|Melanzana
+photo-produce-bok-choy|Pak choi|Пак-чой|Pak-choï|Pak Choi|Pak choi|Pak čoi|Pak choi
+photo-produce-cassava|Kořen manioku|Корінь маніоку|Racine de manioc|Maniokwurzel|Yuca (raíz de mandioca)|Koreň manioku|Radice di manioca
+photo-produce-okra|Okra (ibiškovec)|Бамія (окра)|Gombo (okra)|Okra|Okra (quimbombó)|Okra (ibištek jedlý)|Okra (gombo)
+photo-produce-chayote|Čajot|Чайот|Chayote|Chayote|Chayote|Čajot|Chayote
+photo-produce-mangosteen|Mangostan|Мангостин|Mangoustan|Mangostan|Mangostán|Mangostan|Mangostano
+photo-produce-passion-fruit|Marakuja|Маракуя|Fruit de la passion|Passionsfrucht|Maracuyá|Marakuja|Frutto della passione
+photo-produce-kumquat|Kumkvat|Кумкват|Kumquat|Kumquat|Kumquat|Kumkvat|Kumquat
+photo-produce-guava|Kvajáva|Гуава|Goyave|Guave|Guayaba|Guava|Guava
+photo-produce-starfruit|Karambola|Карамбола|Carambole|Sternfrucht|Carambola|Karambola|Carambola
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es,sk,it]=row.split('|');return [key,{cs,uk,fr,de,es,sk,it}];

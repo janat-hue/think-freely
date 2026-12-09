@@ -421,7 +421,17 @@ const objectRemixCopy={
  de:['Was könnte daraus werden?','Eine gezeichnete Rennschnecke mit einer Orangenscheibe als Schneckenhaus und einem gestreiften Schal.','Aus einer Orangenscheibe wurde ein Schneckenhaus. Was könnte aus einem Alltagsgegenstand in deinem Bild werden?','Wähle einen Löffel, einen Knopf, ein Blatt oder etwas anderes. Fotografiere es und füge das Foto auf der Tafel ein.','Zeichne etwas dazu und mach daraus etwas Neues.','Schreib auf oder nimm auf, was daraus geworden ist. Oder füge eine Sprechblase hinzu.','Zeig dein Bild der Person neben dir: „Was könnte das sein? Was hat dir geholfen, es zu erkennen?“','Wer oder was taucht neben der Schnecke auf? Zeichne es dazu.'],
  es:['¿En qué se podría convertir?','Un caracol de carreras dibujado, con una rodaja de naranja como concha y una bufanda de rayas.','Una rodaja de naranja se ha convertido en la concha de un caracol. ¿En qué se podría convertir un objeto corriente en tu dibujo?','Elige una cuchara, un botón, una hoja u otro objeto. Hazle una foto y añádela a tu pizarra.','Dibuja encima o alrededor del objeto para transformarlo.','Escribe o graba qué has creado, o añade un bocadillo al dibujo.','Enseña tu dibujo y pregunta: «¿Qué crees que es? ¿Qué te ha ayudado a reconocerlo?»','¿Quién o qué aparece al lado del caracol? Dibújalo.']
 };
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId];
+const soupCopy={
+ en:['What goes in your soup?','An open pot with vegetables and herbs on a kitchen table.','What goes in your soup? Choose from the ingredients on the table or add your own.','Find the leek, parsley root, dill and lovage. Compare their shapes and leaves.','Drag what you want into the pot. Leave the other ingredients on the table.','Name your soup. Write or record what you’d add and why.','Compare your choices. What would you swap if you cooked together?'],
+ cs:['Co dáš do polévky?','Na kuchyňském stole je otevřený hrnec, zelenina a bylinky.','Co dáš do polévky? Vyber si ze surovin na stole nebo přidej vlastní.','Najdi pórek, kořen petržele, kopr a libeček. V čem se liší?','Přetáhni do hrnce, co chceš použít. Ostatní suroviny nech na stole.','Pojmenuj svou polévku. Napiš nebo nahraj, co do ní dáš a proč.','Porovnejte své polévky. Co byste vyměnili, kdybyste vařili spolu?'],
+ uk:['Що ти покладеш у суп?','На кухонному столі стоїть відкрита каструля, поруч овочі й зелень.','Що ти покладеш у суп? Вибери продукти на столі або додай свої.','Знайди порей, корінь петрушки, кріп і любисток. Чим вони відрізняються?','Перетягни потрібні продукти в каструлю. Решту залиш на столі.','Дай супу назву. Напиши або запиши голосом, що ти додаси й чому.','Порівняйте свої супи. Що б ви замінили, якби готували разом?'],
+ fr:['Qu’est-ce que tu mets dans ta soupe ?','Une marmite ouverte, des légumes et des herbes sur une table de cuisine.','Qu’est-ce que tu mets dans ta soupe ? Choisis sur la table ou ajoute tes propres ingrédients.','Trouve le poireau, la racine de persil, l’aneth et la livèche. Qu’est-ce qui les distingue ?','Fais glisser les ingrédients de ton choix dans la marmite. Laisse les autres sur la table.','Donne un nom à ta soupe. Écris ou enregistre ce que tu y mettrais et pourquoi.','Comparez vos soupes. Que changeriez-vous si vous cuisiniez ensemble ?'],
+ de:['Was kommt in deine Suppe?','Auf einem Küchentisch stehen ein offener Topf, Gemüse und Kräuter.','Was kommt in deine Suppe? Wähle Zutaten vom Tisch oder füge eigene hinzu.','Finde Lauch, Petersilienwurzel, Dill und Liebstöckel. Woran unterscheidest du sie?','Zieh deine Zutaten in den Topf. Lass den Rest auf dem Tisch.','Gib deiner Suppe einen Namen. Schreib auf oder nimm auf, was hineinkommt und warum.','Vergleicht eure Suppen. Was würdet ihr austauschen, wenn ihr zusammen kocht?'],
+ es:['¿Qué le echas a tu sopa?','Una olla abierta con verduras y hierbas en una mesa de cocina.','¿Qué le echas a tu sopa? Elige ingredientes de la mesa o añade los tuyos.','Encuentra el puerro, la raíz de perejil, el eneldo y el levístico. ¿En qué se diferencian?','Arrastra a la olla lo que quieras usar. Deja los demás ingredientes en la mesa.','Ponle nombre a tu sopa. Escribe o graba qué le vas a echar y por qué.','Comparad vuestras sopas. ¿Qué cambiaríais si cocinarais juntos?'],
+ sk:['Čo dáš do polievky?','Na kuchynskom stole je otvorený hrniec, zelenina a bylinky.','Čo dáš do polievky? Vyber si zo surovín na stole alebo pridaj vlastné.','Nájdi pór, koreň petržlenu, kôpor a ligurček. V čom sa líšia?','Potiahni do hrnca, čo chceš použiť. Ostatné suroviny nechaj na stole.','Pomenuj svoju polievku. Napíš alebo nahraj, čo do nej dáš a prečo.','Porovnajte svoje polievky. Čo by ste vymenili, keby ste varili spolu?'],
+ it:['Che cosa metti nella zuppa?','Una pentola aperta con verdure ed erbe aromatiche sul tavolo della cucina.','Che cosa metti nella zuppa? Scegli dalla tavola oppure aggiungi i tuoi ingredienti.','Trova il porro, la radice di prezzemolo, l’aneto e il levistico. In che cosa sono diversi?','Trascina nella pentola quello che vuoi usare. Lascia il resto sul tavolo.','Dai un nome alla zuppa. Scrivi o registra che cosa ci metteresti e perché.','Confrontate le vostre zuppe. Che cosa cambiereste se cucinaste insieme?']
+};
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup'];
 for(const [locale,extra] of Object.entries(window.ThinkFreelyStarterLocales||{})){
  for(const [key,target] of Object.entries({copy,gallery,oceanCopy,marketCopy,clinicCopy,photoCopy,dogCopy,triangleCopy,objectRemixCopy})){
   if(extra[key])target[locale]=extra[key];
@@ -438,7 +448,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- const special=id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id==='soup'?soupCopy:id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -469,6 +479,9 @@ function render(){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=triangle[i+2]||'';el.hidden=!el.textContent});
  }else if(selected===objectRemixId){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=objectRemix[i+2]});
+ }else if(selected==='soup'){
+  const soup=soupCopy[locale]||soupCopy.en;
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=soup[i+2]});
  }else if(selected===dogId||isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected===dogId?dog:isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
  }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
@@ -484,6 +497,7 @@ function render(){
   if(requested===objectRemixId&&boardMessage==='badge')tag.textContent=objectRemix[7];
   if(requested===triangleId&&boardMessage==='badge')tag.textContent=triangle[0]+' '+triangle[2]+(locale==='en'?' '+triangle[3]:'');
   if(requested===dogId&&boardMessage==='badge')tag.textContent=dog[2]+' '+dog[3];
+  if(requested==='soup'&&boardMessage==='badge'){const soup=soupCopy[locale]||soupCopy.en;tag.textContent=soup[2]+' '+soup[4];}
   if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
  }
 }
