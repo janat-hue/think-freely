@@ -1,0 +1,59 @@
+/* A single optional control for the selected gallery object. English is the first audio collection. */
+(()=>{
+'use strict';
+const en={
+ 'photo-food-whole-carrot':'carrot',carrot:'carrot','photo-produce-potato':'potato',
+ 'photo-produce-onion':'yellow-onion','photo-produce-garlic':'garlic-bulb','photo-produce-chives':'chives',
+ 'photo-food-table-salt':'table-salt','photo-food-black-pepper':'black-pepper','photo-food-soup-noodles':'soup-noodles',
+ 'photo-food-stock-cube':'stock-cube','photo-food-liver-dumplings':'liver-dumplings',
+ 'photo-desk':'school-desk','photo-notebook':'open-notebook','photo-backpack':'backpack',
+ 'photo-bus':'city-bus','photo-bike':'city-bicycle','photo-music-guitar':'classical-guitar',
+ 'photo-music-piano':'upright-piano','photo-bio-bumblebee':'bumblebee',
+};
+const fromSoup={
+ 'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',
+ 'photo-produce-dill':'dill','photo-produce-lovage':'lovage'
+};
+const copy={
+ en:['Listen in English','Audio could not be played. Try again.','Stop recording before listening.'],
+ cs:['Poslechnout anglicky','Zvuk se nepodařilo přehrát. Zkus to znovu.','Nejdřív ukonči nahrávání.'],
+ uk:['Послухати англійською','Не вдалося відтворити звук. Спробуй ще раз.','Спочатку зупини запис.'],
+ de:['Auf Englisch anhören','Audio konnte nicht abgespielt werden. Versuch es noch einmal.','Beende zuerst die Aufnahme.'],
+ fr:['Écouter en anglais','Impossible de lire le son. Réessaie.','Arrête d’abord l’enregistrement.'],
+ es:['Escuchar en inglés','No se ha podido reproducir el audio. Inténtalo de nuevo.','Detén primero la grabación.'],
+ sk:['Vypočuť si po anglicky','Zvuk sa nepodarilo prehrať. Skús to znova.','Najprv ukonči nahrávanie.'],
+ it:['Ascolta in inglese','Impossibile riprodurre l’audio. Riprova.','Prima interrompi la registrazione.']
+};
+const select=document.getElementById('object'),add=document.getElementById('addObject'),panel=document.getElementById('createPanel'),drawer=document.getElementById('drawer');
+if(!select||!add||!panel||!drawer)return;
+const button=document.createElement('button');button.type='button';button.id='galleryPronunciation';button.setAttribute('data-ui-preserve','');button.hidden=true;
+const status=document.createElement('span');status.className='muted';status.setAttribute('data-ui-preserve','');status.setAttribute('role','status');status.hidden=true;
+add.after(button,status);
+const player=window.ThinkFreelyWordClips;
+const ui=()=>copy[document.documentElement.lang]||copy.en;
+let key='',source='';
+function render(){
+ const id=select.value;
+ const next=window.ThinkFreelyPracticeLanguage?.()==='en'&&(
+  (Object.hasOwn(fromSoup,id)&&'assets/pronunciation/soup/en/'+fromSoup[id]+'.mp3')||
+  (Object.hasOwn(en,id)&&'assets/pronunciation/gallery/en/'+en[id]+'.mp3')
+ );
+ if(id!==key||next!==source){player.stop(button);status.textContent='';status.hidden=true;}
+ key=id;source=next||'';
+ button.hidden=!source;if(!source)return;
+ const name=window.ThinkFreelyEnglishObjectLabel(id);
+ button.textContent='🔊 '+ui()[0];
+ button.setAttribute('aria-label',ui()[0]+': '+name);
+}
+button.addEventListener('click',()=>{
+ if(!source)return;
+ status.textContent='';status.hidden=true;
+ player.play(button,source,reason=>{status.hidden=false;status.textContent=ui()[reason==='recording'?2:1];});
+});
+document.addEventListener('thinkfreely:gallery-selection',render);
+document.addEventListener('thinkfreely:practice-language',render);
+document.addEventListener('thinkfreely:interface-language',render);
+const visibility=new MutationObserver(()=>{if(drawer.hidden||panel.hidden){player.stop(button);status.hidden=true;}});
+for(const el of [drawer,panel])visibility.observe(el,{attributes:true,attributeFilter:['hidden']});
+render();
+})();

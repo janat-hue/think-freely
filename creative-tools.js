@@ -75,7 +75,8 @@ const groups={
 Object.assign(groups,{
  'Home & furniture':[['table','Table','⊓','desk dining furniture'],['sofa','Sofa','🛋️','couch lounge'],['bed','Bed','🛏️','bedroom sleep'],['lamp','Lamp','💡','light desk bedside'],['window','Window','🪟','glass view'],['mirror','Mirror','🪞','reflection'],['basket','Basket','🧺','storage laundry'],['plant','Potted plant','🪴','houseplant pot'],['bath','Bathtub','🛁','bathroom wash'],['broom','Broom','🧹','clean sweeping']],
  'School & making':[['pencil','Pencil','✏️','write draw sketch'],['pen-object','Pen','🖊️','writing ink'],['ruler','Ruler','📏','measure length'],['scissors','Scissors','✂️','cut craft'],['notebook-object','Notebook','📓','notes journal'],['paintbrush','Paintbrush','🖌️','art painting'],['palette-object','Paint palette','🎨','colour color'],['computer','Computer','💻','laptop technology'],['paperclip','Paper clip','📎','attach stationery'],['magnifier','Magnifying glass','🔎','inspect discover']],
- 'Food & drink':[['apple','Apple','🍎','fruit snack'],['banana','Banana','🍌','fruit'],['bread','Bread','🍞','loaf toast'],['cheese','Cheese','🧀','food dairy'],['carrot','Carrot','🥕','vegetable'],['tomato','Tomato','🍅','vegetable fruit'],['sandwich','Sandwich','🥪','lunch picnic'],['water','Glass','🥛','glass drink milk'],['teapot','Teapot','🫖','tea drink'],['bowl','Bowl','🥣','breakfast soup']],
+ 'Food & drink':[['apple','Apple','🍎','fruit snack'],['banana','Banana','🍌','fruit'],['bread','Bread','🍞','loaf toast'],['cheese','Cheese','🧀','food dairy'],['tomato','Tomato','🍅','vegetable fruit'],['sandwich','Sandwich','🥪','lunch picnic'],['water','Glass','🥛','glass drink milk'],['teapot','Teapot','🫖','tea drink'],['bowl','Bowl','🥣','breakfast soup']],
+ 'Fruit & vegetables':[['carrot','Carrot','🥕','vegetable']],
  'Clothes & accessories':[['coat','Coat','🧥','jacket warm'],['shirt','T-shirt','👕','top clothing'],['jeans','Jeans','👖','trousers pants'],['dress','Dress','👗','clothes'],['shoe','Shoe','👟','trainer sneaker'],['hat','Hat','👒','sunhat'],['cap','Cap','🧢','baseball hat'],['scarf','Scarf','🧣','winter warm'],['gloves','Gloves','🧤','hands winter'],['glasses','Glasses','👓','spectacles']],
  'Garden & beach':[['rose','Rose','🌹','flower garden'],['sunflower','Sunflower','🌻','flower yellow'],['cactus','Cactus','🌵','plant desert'],['palm','Palm tree','🌴','tropical beach'],['seedling','Seedling','🌱','plant grow'],['rock','Rock','🪨','stone pebble'],['shell','Shell','🐚','seashell sea'],['bucket','Bucket','🪣','water sand garden'],['beach-umbrella','Beach umbrella','⛱️','shade seaside'],['kite','Kite','🪁','wind flying']]
 });
@@ -160,7 +161,7 @@ function localizeCellComparison(){
   'Una célula humana típica tiene núcleo. Una bacteria es una célula sin núcleo. Un virus no es una célula: contiene material genético (ADN o ARN) y una cubierta de proteínas. Un bacteriófago es un virus que infecta bacterias. Los esquemas no están a escala.');
 }
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
-function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value))}
+function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value));document.dispatchEvent(new Event('thinkfreely:gallery-selection'));}
 obj.addEventListener('change',syncGallery);
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
 function objectPreview(id,glyph){if(photo.has(id))return photo.preview(id);if(pond.has(id))return pond.preview(id);if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
@@ -220,6 +221,7 @@ function populate(){
   message('No matching objects. Try another word.','Žádný objekt neodpovídá. Zkus jiné slovo.','Немає відповідних об’єктів. Спробуй інше слово.','Aucun objet trouvé. Essaie un autre mot.','Keine passenden Objekte. Versuch es mit einem anderen Wort.','No hay objetos que coincidan. Prueba otra palabra.');
 }
 window.ThinkFreelyObjectLabel=objectLabel;
+window.ThinkFreelyEnglishObjectLabel=kind=>om[kind]?.[1]||kind;
 document.addEventListener('thinkfreely:interface-language',populate);
 cat.onchange=populate;search.oninput=populate;
 // Optional differentiated vocabulary and discourse support.
@@ -243,6 +245,7 @@ const practiceChoices=[];
 const requestedStudy=new URL(location.href).searchParams.get('practice');
 let studyChoice=Object.hasOwn(studyLanguages,requestedStudy)?requestedStudy:'auto';
 const practiceLanguage=()=>studyChoice==='auto'?(previousPracticeLanguages.includes(uiLocale())?uiLocale():'en'):studyChoice;
+window.ThinkFreelyPracticeLanguage=practiceLanguage;
 window.ThinkFreelySoupLanguage=()=>studyChoice==='auto'?uiLocale():practiceLanguage();
 const localStudyHeadings={
  sk:['Opis','Činnosti a pocity','Začiatky viet a otázky','Príklady'],

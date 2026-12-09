@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {readdir} from 'node:fs/promises';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=fileURLToPath(new URL('../',import.meta.url));
+const base='https://think-freely-gallery-audio.test/';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try {
+ const context=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true});
+ const requests=[];
+ await context.addInitScript(()=>{
+  const play=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){window.lastClip=this;return play.call(this);};
+  Object.defineProperty(speechSynthesis,'getVoices',{value:()=>[]});
+ });
+ await context.route('**/*',route=>{
+  const u=new URL(route.request().url());requests.push(u.pathname);
+  return u.origin===new URL(base).origin&&route.request().method()==='GET'?route.fulfill({path:root+(u.pathname==='/'?'index.html':u.pathname.slice(1))}):route.abort();
+ });
+ const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(base+'?lang=cs');
+ const id=name=>p.locator('#'+name);
+ const tile=kind=>p.locator('.objectGallery [data-object="'+kind+'"]');
+ const press=id('galleryPronunciation');
+ await id('createToggle').tap();
+ for(const [category,kind,name,path] of [
+  ['Fruit & vegetables','photo-food-whole-carrot','Carrot','gallery/en/carrot.mp3'],
+  ['Fruit & vegetables','photo-produce-leek','Leek','soup/en/leek.mp3'],
+  ['School & making','photo-notebook','Open notebook','gallery/en/open-notebook.mp3'],
+  ['Places & transport','photo-bus','City bus','gallery/en/city-bus.mp3'],
+  ['Musical instruments','photo-music-piano','Upright piano','gallery/en/upright-piano.mp3'],
+  ['Nature & ecosystems','photo-bio-bumblebee','Bumblebee','gallery/en/bumblebee.mp3']
+ ]){
+  await id('objectCategory').selectOption(category);
+  await tile(kind).tap();
+  assert.equal(await press.getAttribute('aria-label'),'Poslechnout anglicky: '+name);
+  assert.equal(await press.count(),1);
+  assert.ok(!requests.some(r=>r.endsWith(path)),'audio is fetched only on demand');
+  await press.press('Enter');
+  await p.waitForFunction(path=>window.lastClip?.src.endsWith(path)&&window.lastClip.currentTime>.08,path);
+  assert.equal(await p.evaluate(()=>state.objects.length),0,'listening does not modify the board');
+ }
+ await id('objectCategory').selectOption('Food & drink');
+ assert.equal(await tile('carrot').count(),0);
+ assert.equal(await tile('photo-food-whole-carrot').count(),0);
+ await id('objectCategory').selectOption('Fruit & vegetables');
+ await tile('photo-produce-potato').tap();
+ assert.equal(await press.isVisible(),true);
+ await id('practiceLanguage').evaluate(e=>{e.value='it';e.dispatchEvent(new Event('change'));});
+ assert.equal(await press.isVisible(),false);
+ await id('practiceLanguage').evaluate(e=>{e.value='en';e.dispatchEvent(new Event('change'));});
+ assert.equal(await press.isVisible(),true);
+ await id('interfaceLanguage').selectOption('it');
+ assert.equal(await press.getAttribute('aria-label'),'Ascolta in inglese: Potato');
+ await tile('photo-produce-onion').tap();
+ await id('addObject').tap();
+ assert.equal(await p.evaluate(()=>state.objects[0].kind),'photo-produce-onion');
+ assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,18);
+ assert.deepEqual(errors,[]);
+ console.log('PASS gallery audio across categories, touch and keyboard, actual MP3 playback, no voice dependency or automatic downloads, unmodified board and language selection');
+}finally{await browser.close();}

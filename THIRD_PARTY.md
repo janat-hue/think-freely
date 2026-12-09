@@ -70,12 +70,12 @@ Original LAME project: https://lame.sourceforge.io/.
 - The library is replaceable independently of Think Freely by providing a compatible
   script at the same path. The app code itself is not offered under the library's license.
 
-## English soup example pronunciation
+## English pronunciation
 
-The four MP3 word clips under `assets/pronunciation/soup/en/` are synthetic
+The MP3 word clips under `assets/pronunciation/` are synthetic
 speech generated with [Piper](https://github.com/OHF-Voice/piper1-gpl), using the
 [en_GB-alba-medium voice](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium).
-Speech was generated for this example and converted to MP3; the files are not
+Speech was generated for the app and converted to MP3; the files are not
 excerpts from either training corpus. The application serves only the MP3 files,
 not Piper or the model.
 

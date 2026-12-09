@@ -16,6 +16,7 @@ function findVoice(code){
  return voices.find(v=>v.lang.toLowerCase().replace('_','-')===lang?.toLowerCase())||voices[0];
 }
 function speak(text,code,status){
+ window.ThinkFreelyWordClips?.stop();
  stop();
  const lang=tags[code];
  if(!document.getElementById('stopRecord')?.disabled){status('Stop recording before listening.');return;}
