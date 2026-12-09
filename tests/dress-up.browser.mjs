@@ -28,6 +28,7 @@ try {
  await id('interfaceLanguage').selectOption('cs');
  const help=id('dressUpHelp');
  await help.locator('summary').tap();
+ assert.match(await help.innerText(),/Některé nemoci nejsou na první pohled vidět.*Jak ti je\?/);
  assert.match(await help.innerText(),/Nikdo nemusí mluvit o sobě/);
  await help.locator('summary').tap();
  assert.equal(await id('object').locator('option').count(),30);
