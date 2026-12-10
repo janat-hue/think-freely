@@ -93,6 +93,14 @@ const en={
  "photo-kitchen-red-mug":"red-mug","photo-kitchen-plate":"dinner-plate","photo-kitchen-bowl":"bowl",
  "photo-kitchen-fork":"fork","photo-kitchen-table-knife":"table-knife","photo-kitchen-teaspoon":"teaspoon",
  "photo-produce-open-pot":"open-cooking-pot",
+ "photo-bedroom-bed":"single-bed","photo-bedroom-pillow":"pillow","photo-bedroom-duvet":"folded-duvet",
+ "photo-bedroom-nightstand":"bedside-table","photo-bedroom-lamp":"desk-lamp","photo-bedroom-desk":"study-desk",
+ "photo-bedroom-desk-chair":"desk-chair","photo-bedroom-wardrobe":"wardrobe","photo-bedroom-drawers":"chest-of-drawers",
+ "photo-bedroom-bookcase":"bookcase","photo-bedroom-alarm":"alarm-clock","photo-bedroom-slippers":"pair-of-slippers",
+ "photo-bedroom-backpack":"backpack","photo-bedroom-book":"hardcover-book","photo-bedroom-notebook":"open-notebook",
+ "photo-bedroom-pencil-case":"pencil-case","photo-bedroom-teddy":"teddy-bear","photo-bedroom-plant":"potted-plant",
+ "photo-bedroom-basket":"laundry-basket","photo-bedroom-headphones":"headphones","photo-bedroom-guitar":"acoustic-guitar",
+ "photo-bedroom-ball":"football","photo-bedroom-poster":"mountain-poster","photo-bedroom-mirror":"full-length-mirror",
 };
 const fromSoup={
  'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',

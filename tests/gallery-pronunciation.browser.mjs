@@ -29,6 +29,7 @@ try {
   ['Fruit & vegetables','photo-produce-leek','Leek','soup/en/leek.mp3'],
   ['Food & drink','photo-food-czech-roll','Czech bread roll','gallery/en/czech-bread-roll.mp3'],
   ['Kitchen & cooking','photo-kitchen-colander','Colander','gallery/en/colander.mp3'],
+  ['My room','photo-bedroom-drawers','Chest of drawers','gallery/en/chest-of-drawers.mp3'],
   ['Animals','photo-red-squirrel','Squirrel','gallery/en/squirrel.mp3'],
   ['Cartoon characters','cast-grumpy-cuttlefish','Grumpy Cuttlefish','gallery/en/grumpy-cuttlefish.mp3'],
   ['School & making','photo-notebook','Open notebook','gallery/en/open-notebook.mp3'],
@@ -64,7 +65,7 @@ try {
  await id('addObject').tap();
  assert.equal(await p.evaluate(()=>state.objects[0].kind),'photo-produce-onion');
  await id('interfaceLanguage').selectOption('en');
- for(const [category,count] of [['Fruit & vegetables',28],['Musical instruments',20],['Space & astronomy',20],['School & making',30],['Places & transport',32],['Food & drink',49],['Cartoon characters',29],['Animals',32],['Kitchen & cooking',25]]){
+ for(const [category,count] of [['Fruit & vegetables',28],['Musical instruments',20],['Space & astronomy',20],['School & making',30],['Places & transport',32],['Food & drink',49],['Cartoon characters',29],['Animals',32],['Kitchen & cooking',25],['My room',24]]){
   await id('objectCategory').selectOption(category);
   const options=await id('object').locator('option').evaluateAll(nodes=>nodes.map(option=>option.value));
   assert.equal(options.length,count);
@@ -75,11 +76,11 @@ try {
    assert.equal(await press.getAttribute('aria-label'),'Listen in English: '+label);
    await p.evaluate(()=>{window.lastClip=null;});
    await press.press('Enter');
-   const slug=['School & making','Places & transport','Food & drink','Cartoon characters','Animals','Kitchen & cooking'].includes(category)?label.toLowerCase().replace(/[^a-z0-9]+/g,'-'):null;
+   const slug=['School & making','Places & transport','Food & drink','Cartoon characters','Animals','Kitchen & cooking','My room'].includes(category)?label.toLowerCase().replace(/[^a-z0-9]+/g,'-'):null;
    await p.waitForFunction(slug=>window.lastClip?.currentTime>.08&&(!slug||window.lastClip.src.endsWith('/'+slug+'.mp3')),slug,{timeout:5000});
   }
  }
- assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,251);
+ assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,272);
  await id('objectCategory').selectOption('Places & transport');
  await tile('photo-tram').tap();
  await id('addObject').tap();
@@ -96,6 +97,10 @@ try {
  await tile('photo-kitchen-colander').tap();
  await id('addObject').tap();
  assert.equal(await p.evaluate(()=>state.objects.at(-1).kind),'photo-kitchen-colander');
+ await id('objectCategory').selectOption('My room');
+ await tile('photo-bedroom-teddy').tap();
+ await id('addObject').tap();
+ assert.equal(await p.evaluate(()=>state.objects.at(-1).kind),'photo-bedroom-teddy');
  assert.deepEqual(errors,[]);
  console.log('PASS gallery audio across categories, touch and keyboard, actual MP3 playback, no voice dependency or automatic downloads, unmodified board and language selection');
 }finally{await browser.close();}
