@@ -31,3 +31,11 @@
   }
   .create-board-preview button { min-width:0; max-width:58%; padding-inline:.55rem; overflow-wrap:anywhere; }
 }
+
+.galleryListenTools { display:flex; flex:1 1 100%; flex-wrap:wrap; align-items:flex-end; gap:.4rem .6rem; min-width:0; }
+.galleryListenLanguageField { display:grid; gap:.15rem; flex:0 1 auto; min-width:0; max-width:100%; }
+.galleryListenLanguageField > span { font-size:.875em; }
+.galleryListenLanguageField select, #galleryPronunciation { min-height:44px; max-width:100%; }
+#galleryPronunciation { white-space:normal; overflow-wrap:anywhere; }
+#galleryPronunciation[aria-disabled=true] { opacity:.65; cursor:progress; }
+.galleryListenTools > [role=status] { flex:1 1 100%; }

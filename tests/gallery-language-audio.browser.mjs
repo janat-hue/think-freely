@@ -24,6 +24,16 @@ try {
  const waitLabel=async(label)=>assert.equal(await id('galleryPronunciation').getAttribute('aria-label'),label);
  const practice=async lang=>id('practiceLanguage').evaluate((e,lang)=>{e.value=lang;e.dispatchEvent(new Event('change'));},lang);
  await id('createToggle').tap();
+ const galleryLanguage=id('galleryListenLanguage');
+ assert.equal(await p.getByRole('combobox',{name:'Jazyk galerie'}).count(),1);
+ assert.deepEqual(await galleryLanguage.locator('option').evaluateAll(ns=>ns.map(n=>n.value)),
+  ['auto','cs','en','de','fr','es','sk','it','uk']);
+ assert.equal(await galleryLanguage.inputValue(),'auto');
+ assert.ok(await p.evaluate(()=>{
+  const a=document.getElementById('galleryListenLanguage').getBoundingClientRect();
+  const b=document.getElementById('galleryPronunciation').getBoundingClientRect();
+  return a.height>=44&&b.height>=44&&Math.max(a.right,b.right)<=window.innerWidth;
+ }));
  assert.ok(!requests.some(r=>r.includes('/pronunciation/')),'English does not fetch clips on open');
  const rows=await p.evaluate(()=>{
   const cat=document.getElementById('objectCategory'),obj=document.getElementById('object');
@@ -46,13 +56,17 @@ try {
    assert.ok(clip?.length>500,'missing or empty clip for '+lang+' '+key+' '+label);
    assert.ok(Buffer.from(clip,'base64').length>350);
   }
-  await practice(lang);
+  await galleryLanguage.selectOption(lang);
+  assert.equal(await id('practiceLanguage').inputValue(),'auto','gallery choice does not change practice');
   for(const category of rows.categories){
    await id('objectCategory').selectOption(category);
    const key=await id('object').locator('option').last().getAttribute('value');
    await id('object').selectOption(key);
    const language={de:'německy',fr:'francouzsky',es:'španělsky',sk:'slovensky',it:'italsky',cs:'česky',uk:'ukrajinsky'}[lang];
    await waitLabel('Poslechnout '+language+': '+rows.labels[key][lang]);
+   const tile=p.locator('.objectGallery [data-object="'+key+'"]');
+   assert.equal(await tile.getAttribute('aria-label'),rows.labels[key][lang]);
+   assert.equal(await tile.getAttribute('lang'),lang);
    await p.evaluate(()=>{window.lastClip=null;});
    await id('galleryPronunciation').tap();
    await p.waitForFunction(()=>window.lastClip?.currentTime>.08);
@@ -61,6 +75,25 @@ try {
   }
  }
  assert.equal(await p.evaluate(()=>state.objects.length),0,'hearing the clip does not add objects');
+ assert.equal(await galleryLanguage.inputValue(),'uk','category changes do not reset the override');
+ await id('objectCategory').selectOption('Animals');
+ await id('object').selectOption('dog');
+ await waitLabel('Poslechnout ukrajinsky: Собака');
+ assert.equal(await id('objectCategory').locator('option[value="Animals"]').textContent(),'Тварини');
+ await id('objectSearch').fill('Собака');
+ assert.equal(await p.locator('.objectGallery [data-object="dog"]').count(),1);
+ await id('objectSearch').fill('');
+ await practice('de');
+ await waitLabel('Poslechnout ukrajinsky: Собака');
+ await id('interfaceLanguage').selectOption('uk');
+ assert.equal(await p.getByRole('combobox',{name:'Мова галереї'}).count(),1);
+ await waitLabel('Послухати українською: Собака');
+ assert.equal(await galleryLanguage.inputValue(),'uk','interface change does not reset audio language');
+ await id('interfaceLanguage').selectOption('cs');
+ await galleryLanguage.selectOption('auto');
+ await waitLabel('Poslechnout německy: Hund');
+ assert.equal(await p.locator('.objectGallery [data-object="dog"]').getAttribute('aria-label'),'Pes');
+ assert.equal(await p.evaluate(()=>document.documentElement.lang),'cs');
  await id('objectCategory').selectOption('Animals');
  await id('object').selectOption('dog');
  await practice('en');

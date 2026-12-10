@@ -100,6 +100,15 @@ const catalogueLabel=(key,fallback)=>window.ThinkFreelyObjectLocales?.label(key,
 const objectLabel=kind=>catalogueLabel(kind,om[kind]?.[1]||kind.replaceAll('-',' '));
 artworkObjectName=objectLabel;
 const groupLabel=cat=>catalogueLabel('@'+cat,cat);
+const galleryLocale=()=>window.ThinkFreelyGalleryDisplayLanguage?.()||uiLocale();
+const galleryLabel=(key,fallback)=>window.ThinkFreelyObjectLocales?.label(key,fallback,galleryLocale())||fallback;
+const galleryObjectLabel=id=>galleryLabel(id,om[id]?.[1]||id.replaceAll('-',' '));
+const galleryGroupLabel=key=>galleryLabel('@'+key,key);
+const allGalleryCategories={
+ en:'All categories',cs:'Všechny kategorie',uk:'Усі категорії',
+ fr:'Toutes les catégories',de:'Alle Kategorien',es:'Todas las categorías',
+ sk:'Všetky kategórie',it:'Tutte le categorie'
+};
 const message=(en,cs,uk,fr,de,es)=>({cs,uk,fr,de,es})[uiLocale()]||tfTranslate(en);
 const cellGroup='Cells, viruses & genetics';
 const cellComparison=E('details',{id:'cellComparison','data-ui-preserve':'',hidden:''});
@@ -180,8 +189,9 @@ function populate(){
  photo.releasePreviews();
  const q=normaliseSearch(search.value.trim()),prev=obj.value,scroll=gallery.scrollTop;
  for(const o of cat.options){
-  if(o.value)o.textContent=groupLabel(o.value);
-  else o.textContent=message('All categories','Všechny kategorie','Усі категорії','Toutes les catégories','Alle Kategorien','Todas las categorías');
+  o.lang=galleryLocale();
+  o.setAttribute('data-ui-preserve','');
+  o.textContent=o.value?galleryGroupLabel(o.value):(allGalleryCategories[galleryLocale()]||allGalleryCategories.en);
  }
  // Prepare the filters off-DOM. Only render previews after a search or a language change.
  const tiles=document.createDocumentFragment(), options=document.createDocumentFragment();
@@ -189,13 +199,13 @@ function populate(){
  for(const category of categoryOrder){
   if(cat.value&&cat.value!==category)continue;
   const items=groups[category];
-  const localGroup=groupLabel(category);
-  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),...newTerms('ThinkFreelyNewObjectTerms',row[0]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
+  const localGroup=galleryGroupLabel(category);
+  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,galleryObjectLabel(row[0]),objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),...newTerms('ThinkFreelyNewObjectTerms',row[0]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
   if(!found.length)continue;
-  const og=E('optgroup',{label:localGroup,'data-ui-preserve':''});
+  const og=E('optgroup',{label:localGroup,lang:galleryLocale(),'data-ui-preserve':''});
   for(const [id,,glyph] of found){
-   const label=objectLabel(id);
-   og.append(new Option(label+(glyph&&!glyph.startsWith('@')?' '+glyph:''),id));
+   const label=galleryObjectLabel(id),option=new Option(label+(glyph&&!glyph.startsWith('@')?' '+glyph:''),id);
+   option.lang=galleryLocale();og.append(option);
    const tile=B('',()=>{
     obj.value=id;syncGallery();
     objStatus.textContent=newLocale()?tfTranslate('{label} selected. Choose Add, then drag it on the board.',{label}):message(
@@ -207,7 +217,7 @@ function populate(){
      'Has seleccionado '+label+'. Pulsa Añadir y arrástralo por la pizarra.'
     );
    });
-   tile.setAttribute('data-ui-preserve','');tile.dataset.object=id;tile.className='objectTile';tile.setAttribute('aria-label',label);
+   tile.setAttribute('data-ui-preserve','');tile.dataset.object=id;tile.className='objectTile';tile.lang=galleryLocale();tile.setAttribute('aria-label',label);
    tile.append(objectPreview(id,glyph),E('span',{},label));tiles.append(tile);count++;
   }
   options.append(og);
@@ -223,6 +233,7 @@ function populate(){
 window.ThinkFreelyObjectLabel=objectLabel;
 window.ThinkFreelyEnglishObjectLabel=kind=>om[kind]?.[1]||kind;
 document.addEventListener('thinkfreely:interface-language',populate);
+document.addEventListener('thinkfreely:gallery-language',populate);
 cat.onchange=populate;search.oninput=populate;
 // Optional differentiated vocabulary and discourse support.
 const wordButton=B('Words & sentences',()=>{panel('storyPanel');$('supportDetails').open=true;$('supportLevel').focus()});$('tellToggle').after(wordButton);
