@@ -80,7 +80,7 @@ try {
    await p.waitForFunction(slug=>window.lastClip?.currentTime>.08&&(!slug||window.lastClip.src.endsWith('/'+slug+'.mp3')),slug,{timeout:5000});
   }
  }
- assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,272);
+ assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,942);
  await id('objectCategory').selectOption('Places & transport');
  await tile('photo-tram').tap();
  await id('addObject').tap();
