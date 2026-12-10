@@ -44,7 +44,7 @@ slider.addEventListener('input',showValue);
 slider.addEventListener('change',()=>choose(colourOf(state),Number(slider.value)));
 const hint=create('p',{class:'muted'});translation(hint,'The checkerboard shows transparency and does not appear in the saved PNG.');
 root.append(summary,chips,field('Custom background colour',custom),opacity,hint);
-document.querySelector('#createPanel > .scenes[aria-label]').before(root);
+document.querySelector('#backgroundPanel > .scenes[aria-label]').before(root);
 const styles=create('style');
 styles.textContent=`
 #solidBackground{margin:0 0 .45rem}

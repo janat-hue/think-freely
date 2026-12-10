@@ -53,7 +53,9 @@ try{
   assert.ok(await tile(key).isVisible(),query);
  }
  await search.fill('');
+ await id('backgroundToggle').tap();
  const s=p.locator('.scenes button[data-scene="photo-town"]');await s.scrollIntoViewIfNeeded();await s.tap();
+ await id('createToggle').tap();
  const added=[];
  for(const [key,file] of [
   ['photo-job-baker','jobs-community.webp'],

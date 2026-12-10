@@ -23,8 +23,9 @@ try {
  page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(7500);
  await page.goto(base);
  const get=id=>page.locator('#'+id);
- await get('createToggle').tap();
+ await get('backgroundToggle').tap();
  await page.locator('[data-scene=forest]').tap();
+ await get('createToggle').tap();
  assert.match(await get('description').textContent(),/No placed objects/);
  await get('object').selectOption('tree');
  await page.locator('.boardPlacementHelp summary').tap();

@@ -37,7 +37,7 @@ try{
  for(const tint of [[220,236,224],[252,249,240],[249,227,205]])assert.ok(ratio(tint,rgb(c.ink))>=4.5);
  assert.ok(ratio(rgb(c.body),rgb(c.ink))>=4.5);
  assert.ok(ratio(rgb(c.accent),rgb(c.button))>=4.5);
- for(const name of ['createToggle','projectToggle']){
+ for(const name of ['backgroundToggle','createToggle','projectToggle']){
   const visual=await id(name).evaluate(e=>{
    const style=getComputedStyle(e);
    return {fill:style.backgroundColor,text:style.color,border:style.borderTopWidth,weight:Number(style.fontWeight)};

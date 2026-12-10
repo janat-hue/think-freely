@@ -44,5 +44,5 @@ const resize=new ResizeObserver(measure);resize.observe(art);resize.observe(dock
 document.addEventListener('thinkfreely:interface-language',localize);
 const paint=draw;draw=function(...arguments_){const result=paint.apply(this,arguments_);refresh();return result;};
 window.ThinkFreelyCreateWorkspace=Object.freeze({setActive});
-localize();setActive(!drawer.hidden&&!byId('createPanel').hidden);
+localize();setActive(!drawer.hidden&&(!byId('createPanel').hidden||!byId('backgroundPanel').hidden));
 })();

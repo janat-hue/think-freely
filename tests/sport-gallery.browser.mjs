@@ -15,7 +15,7 @@ try {
  const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  const id=name=>p.locator('#'+name);
  await p.goto(base+'?lang=cs');
- const start=id('createToggle');
+ const start=id('backgroundToggle');
  await start.tap();
  const gym=p.locator('.scenes button[data-scene="photo-school-gym"]');
  for(const [lang,category,scene] of [
@@ -29,6 +29,7 @@ try {
  }
  await id('interfaceLanguage').selectOption('cs');
  await gym.tap();
+ await id('createToggle').tap();
  assert.equal(await p.evaluate(()=>state.scene),'photo-school-gym');
  assert.equal(await id('objectCategory').inputValue(),'Sports & movement');
  assert.equal(await id('object').locator('option').count(),20);

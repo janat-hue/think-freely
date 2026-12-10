@@ -2,7 +2,8 @@
 window.ThinkFreelySlovakUiDraft = Object.fromEntries(`
 Choose a language|Vyber jazyk
 Language support|Jazyková podpora
-Backgrounds & objects|Pozadia a predmety
+Backgrounds|Pozadia
+Objects|Predmety
 Write / speak|Píš alebo hovor
 Use words|Pracuj so slovami
 Words & sentences|Slová a vety
@@ -159,7 +160,7 @@ Artwork. Choose Move items to drag objects, text or pictures. Arrow keys move th
 For your personal portfolio or to print, choose “Save picture”. To keep working on the board later, open “Continue another day” and choose “Save editable project”.|Do osobného portfólia alebo na tlač použi „Uložiť obrázok“. Ak chceš na tabuli pracovať neskôr, otvor „Pokračovať inokedy“ a vyber „Uložiť projekt na ďalšie úpravy“.
 Use the board to show how you think. Make illustrated notes, build your own picture dictionary or keep lesson notes in a way that works for you.|Ukáž na tabuli, ako premýšľaš. Rob si obrázkové poznámky, vytvor si vlastný obrázkový slovník alebo si zapisuj poznámky z hodiny tak, ako ti to vyhovuje.
 Create a scene or a sketch.|Zostav scénu alebo niečo načrtni.
-Draw, write and move objects. In Backgrounds & objects, find characters at work, geometric shapes, lab equipment and historical reconstructions.|Kresli, píš a presúvaj predmety. V časti „Pozadia a predmety“ nájdeš postavy pri práci, geometrické tvary, laboratórne pomôcky aj historické scény.
+Draw, write and move objects. Find characters, shapes and lab equipment in Objects. Find historical scenes in Backgrounds.|Kresli, píš a presúvaj predmety. V Predmetoch nájdeš postavy, tvary a laboratórne pomôcky. V Pozadiach nájdeš historické scény.
 Bring the scene to life.|Rozhýb scénu.
 Select a figure, animal, car or another object from the gallery. “Animate an object” moves it briefly, then returns it to its starting point. To move it somewhere else, choose “Move to a spot” and tap where you want it to stay.|Vyber z galérie postavu, zviera, auto alebo iný predmet. Po voľbe „Rozhýbať predmet“ sa krátko pohne a vráti sa na pôvodné miesto. Ak má zostať inde, vyber „Presunúť na miesto“ a ťukni tam, kde má zostať.
 Add your own materials.|Pridaj vlastné materiály.

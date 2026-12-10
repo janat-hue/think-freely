@@ -56,7 +56,9 @@ try{
   assert.ok(await tile(obj).isVisible(),query);
  }
  await search.fill('');
+ await id('backgroundToggle').tap();
  await page.locator('.scenes [data-scene="photo-town"]').click();
+ await id('createToggle').tap();
  const saved=[];
  for(const [categoryName,[file,key]] of Object.entries(packs)){
   await category.selectOption(categoryName);

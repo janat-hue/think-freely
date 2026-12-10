@@ -5,7 +5,7 @@ const text={
  en:[
 'Try the board (10 minutes)','Where will you put the frog?','Put your story together and ask: “How do you see it?”',
 'Think Freely is a board for showing how you think. An image can help you find words, change an idea or tell a story. You don’t need the prettiest picture or the right answer.',
-'Build a scene.','In Backgrounds & objects, choose By the pond. Add the tent and the frog, then move the frog. Does that change what might happen next? You can draw a track in the grass or add a note.',
+'Build a scene.','In Backgrounds, choose By the pond. Open Objects to add the tent and the frog, then move the frog. Does that change what might happen next? You can draw a track in the grass or add a note.',
 'Write or record two sentences.','Open Write / speak. First say what you see, then imagine what happens next. Use any language or the one you’re learning. For example:',
 'I can see a frog next to the tent. Nobody has noticed it yet.',
 'Notice one detail.','Read your sentences or listen to the recording. Which detail helps someone picture the scene? Can you make something clearer? Ask someone else: “How do you see it? What did you notice first?” You can open Note after listening below the recording.',
@@ -16,7 +16,7 @@ const text={
  cs:[
 'Vyzkoušej si tabuli (10 minut)','Kam dáš žábu?','Poskládej svůj příběh a zeptej se: „Jak to vidíš ty?“',
 'Think Freely je tabule, na které můžeš ukázat, jak přemýšlíš. Obrázek ti může pomoct najít slova, změnit nápad nebo vyprávět příběh. Nejde o nejhezčí obrázek ani o jednu správnou odpověď.',
-'Poskládej scénu.','V nabídce Pozadí a objekty vyber U rybníka. Přidej stan a žábu. Žábu přesuň jinam. Změnilo se tím, co by se v příběhu mohlo stát? Když chceš, dokresli stopu do trávy nebo něco připiš.',
+'Poskládej scénu.','V Pozadí vyber U rybníka. Pak otevři Objekty a přidej stan a žábu. Žábu přesuň jinam. Změnilo se tím, co by se v příběhu mohlo stát? Když chceš, dokresli stopu do trávy nebo něco připiš.',
 'Napiš nebo nahraj dvě věty.','Otevři Piš nebo mluv. V první větě řekni, co vidíš. Ve druhé vymysli, co se stane dál. Klidně česky nebo v jazyce, který se učíš. Anglicky můžeš začít třeba takhle:',
 'I can see a frog next to the tent. Nobody has noticed it yet.',
 'Všimni si jednoho detailu.','Přečti si svoje věty nebo si poslechni nahrávku. Co pomáhá druhému představit si scénu? Chceš něco upřesnit? Zeptej se někoho: „Jak to vidíš ty? Co tě zaujalo jako první?“ Pod nahrávkou si můžeš otevřít Poznámku po poslechu.',
@@ -27,7 +27,7 @@ const text={
  de:[
 'Probiere die Tafel aus (10 Minuten)','Wohin setzt du den Frosch?','Baue deine Geschichte und frag: „Wie siehst du das?“',
 'Auf der Tafel von Think Freely kannst du zeigen, wie du denkst. Ein Bild kann dir helfen, Worte zu finden, eine Idee zu ändern oder eine Geschichte zu erzählen. Es geht weder um das schönste Bild noch um eine einzige richtige Antwort.',
-'Gestalte eine Szene.','Wähle unter Hintergründe und Objekte die Szene Am Teich. Füge das Zelt und den Frosch hinzu. Verschiebe den Frosch. Ändert sich dadurch deine Geschichte? Wenn du magst, zeichne eine Spur ins Gras oder schreibe etwas dazu.',
+'Gestalte eine Szene.','Wähle unter Hintergründe die Szene Am Teich. Füge unter Objekte das Zelt und den Frosch hinzu. Verschiebe den Frosch. Ändert sich dadurch deine Geschichte? Wenn du magst, zeichne eine Spur ins Gras oder schreibe etwas dazu.',
 'Schreibe oder sprich zwei Sätze.','Öffne Schreiben / Sprechen. Sage zuerst, was du siehst. Denke dir dann aus, was als Nächstes passiert. Verwende eine Sprache deiner Wahl oder die Sprache, die du lernst. Zum Beispiel:',
 'Ich sehe einen Frosch neben dem Zelt. Niemand hat ihn bisher bemerkt.',
 'Achte auf ein Detail.','Lies deine Sätze noch einmal oder hör dir deine Aufnahme an. Welches Detail hilft anderen, sich die Szene vorzustellen? Möchtest du etwas genauer beschreiben? Frag jemanden: „Wie siehst du das? Was ist dir zuerst aufgefallen?“ Unter der Aufnahme kannst du eine Notiz nach dem Anhören öffnen.',
@@ -38,7 +38,7 @@ const text={
  fr:[
 'Essaie le tableau (10 minutes)','Où vas-tu mettre la grenouille ?','Compose ton histoire et demande : « Et toi, comment tu vois les choses ? »',
 'Think Freely est un tableau où tu peux montrer comment tu réfléchis. Une image peut t’aider à trouver les mots, à changer d’idée ou à raconter une histoire. Pas besoin de faire le plus beau dessin ni de trouver une seule bonne réponse.',
-'Compose une scène.','Dans Décors et objets, choisis Au bord de l’étang. Ajoute la tente et la grenouille, puis déplace la grenouille. Est-ce que cela change ton histoire ? Si tu veux, dessine une trace dans l’herbe ou ajoute une note.',
+'Compose une scène.','Dans Décors, choisis Au bord de l’étang. Dans Objets, ajoute la tente et la grenouille, puis déplace la grenouille. Est-ce que cela change ton histoire ? Si tu veux, dessine une trace dans l’herbe ou ajoute une note.',
 'Écris ou enregistre deux phrases.','Ouvre Écrire ou parler. Dans la première phrase, dis ce que tu vois. Dans la deuxième, imagine la suite. Utilise la langue de ton choix ou celle que tu apprends. Par exemple :',
 'Je vois une grenouille à côté de la tente. Personne ne l’a encore remarquée.',
 'Remarque un détail.','Relis tes phrases ou écoute ton enregistrement. Quel détail aide à se représenter la scène ? Veux-tu préciser quelque chose ? Demande à quelqu’un : « Et toi ? Qu’est-ce que tu as remarqué en premier ? » Tu peux ouvrir la Note après l’écoute sous l’enregistrement.',
@@ -49,7 +49,7 @@ const text={
  uk:[
 'Спробуй дошку (10 хвилин)','Куди ти посадиш жабу?','Склади свою історію й запитай: «А як це бачиш ти?»',
 'На дошці Think Freely можна показати, як ти думаєш. Малюнок може допомогти знайти слова, змінити задум або розповісти історію. Тут не треба створювати найкращий малюнок чи шукати одну правильну відповідь.',
-'Створи сцену.','У меню Тло й об’єкти вибери Біля ставка. Додай намет і жабу. Пересунь жабу. Чи змінилося те, що може статися у твоїй історії? Якщо хочеш, намалюй слід у траві або щось допиши.',
+'Створи сцену.','У розділі «Тло» вибери «Біля ставка». У розділі «Об’єкти» додай намет і жабу. Пересунь жабу. Чи змінилося те, що може статися у твоїй історії? Якщо хочеш, намалюй слід у траві або щось допиши.',
 'Напиши або запиши два речення.','Відкрий Пиши або говори. У першому реченні скажи, що бачиш. У другому вигадай, що станеться далі. Використай будь-яку мову або ту, яку вивчаєш. Ось приклад англійською:',
 'I can see a frog next to the tent. Nobody has noticed it yet.',
 'Зверни увагу на одну деталь.','Перечитай речення або послухай свій запис. Яка деталь допоможе іншій людині уявити сцену? Хочеш щось уточнити? Запитай когось: «А як це бачиш ти? Що ти помітив чи помітила спочатку?» Під записом можна відкрити нотатку після прослуховування.',
@@ -63,7 +63,7 @@ const text={
   "Crea tu historia y pregunta: «¿Y tú cómo lo ves?»",
   "Think Freely es una pizarra en la que puedes mostrar cómo piensas. Una imagen puede ayudarte a encontrar palabras, cambiar una idea o contar una historia. No hace falta dibujar mejor que nadie ni dar con una única respuesta correcta.",
   "Crea una escena.",
-  "En Fondos y objetos, elige Junto al estanque. Añade la tienda de campaña y la rana. Cambia la rana de sitio. ¿Cambia lo que podría pasar después? Si quieres, dibuja un rastro en la hierba o añade una nota.",
+  "En Fondos, elige Junto al estanque. En Objetos, añade la tienda de campaña y la rana. Cambia la rana de sitio. ¿Cambia lo que podría pasar después? Si quieres, dibuja un rastro en la hierba o añade una nota.",
   "Escribe o graba dos frases.",
   "Abre Escribe o habla. Primero di lo que ves y luego imagina qué pasa después. Usa el idioma que prefieras o el que estés aprendiendo. Por ejemplo:",
   "Veo una rana al lado de la tienda de campaña. Todavía nadie la ha visto.",
@@ -239,10 +239,55 @@ const languageUsage={
   teacher:'Запропонуйте всьому класу те саме зображення. Нехай кожен сам вибере мову дошки, мову для вправ і рівень. Якщо є голос для потрібної мови, можна послухати слово чи речення, а потім сказати або записати власний варіант. Дошка не оцінює вимову.'
  }
 };
+const startByRole={
+ "en": {
+  "pupil": "For a scene, open Backgrounds. For a picture to put on the board, open Objects.",
+  "family": "Try one action at a time: choose a scene in Backgrounds, or find a picture in Objects.",
+  "teacher": "For a first activity, point to just one button: Backgrounds for a scene, or Objects to find an item."
+ },
+ "cs": {
+  "pupil": "Chceš scénu nebo barvu? Otevři Pozadí. Chceš na tabuli přidat obrázek? Otevři Objekty.",
+  "family": "Zkuste nejdřív jednu věc: vyberte scénu přes Pozadí, nebo najděte obrázek přes Objekty.",
+  "teacher": "Na začátku ukažte jen jedno tlačítko: Pozadí pro výběr scény, nebo Objekty pro hledání v galerii."
+ },
+ "sk": {
+  "pupil": "Chceš scénu alebo farbu? Otvor Pozadia. Chceš pridať obrázok? Otvor Predmety.",
+  "family": "Skúste najprv jednu vec: cez Pozadia vyberte scénu alebo cez Predmety nájdite obrázok.",
+  "teacher": "Najprv ukážte len jedno tlačidlo: Pozadia na výber scény alebo Predmety na hľadanie v galérii."
+ },
+ "it": {
+  "pupil": "Per scegliere una scena o un colore, apri Sfondi. Per aggiungere un’immagine, apri Oggetti.",
+  "family": "Provate una cosa alla volta: scegliete una scena in Sfondi oppure cercate un’immagine in Oggetti.",
+  "teacher": "All’inizio mostrate un solo pulsante: Sfondi per scegliere una scena oppure Oggetti per cercare nella raccolta."
+ },
+ "de": {
+  "pupil": "Öffne Hintergründe für eine Szene oder Farbe und Objekte für ein Bild zum Einfügen.",
+  "family": "Probieren Sie erst eine Sache aus: eine Szene unter Hintergründe oder ein Bild unter Objekte.",
+  "teacher": "Zeigen Sie am Anfang nur eine Schaltfläche: Hintergründe für eine Szene oder Objekte für die Suche in der Galerie."
+ },
+ "fr": {
+  "pupil": "Ouvre Décors pour choisir une scène ou une couleur, et Objets pour ajouter une image.",
+  "family": "Essayez une chose à la fois : choisissez une scène dans Décors ou cherchez une image dans Objets.",
+  "teacher": "Au début, montrez un seul bouton : Décors pour choisir une scène ou Objets pour chercher dans la galerie."
+ },
+ "es": {
+  "pupil": "Abre Fondos para elegir una escena o un color, y Objetos para añadir una imagen.",
+  "family": "Probad primero una sola cosa: elegid una escena en Fondos o buscad una imagen en Objetos.",
+  "teacher": "Al principio, mostrad solo un botón: Fondos para elegir una escena u Objetos para buscar en la galería."
+ },
+ "uk": {
+  "pupil": "Щоб вибрати сцену або колір, відкрий «Тло». Щоб додати зображення, відкрий «Об’єкти».",
+  "family": "Спробуйте спочатку щось одне: виберіть сцену в розділі «Тло» або знайдіть зображення в розділі «Об’єкти».",
+  "teacher": "На початку покажіть лише одну кнопку: «Тло» для вибору сцени або «Об’єкти» для пошуку в галереї."
+ }
+};
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  const tips=languageUsage[lang]||languageUsage.en;
- for(const el of root.querySelectorAll('[data-usage-tip]'))el.textContent=tips[el.dataset.usageTip];
+ for(const el of root.querySelectorAll('[data-usage-tip]')){
+  const role=el.dataset.usageTip;
+  el.textContent=(startByRole[lang]||startByRole.en)[role]+' '+tips[role];
+ }
  for(let i=0;i<keys.length;i++)nodes.get(keys[i]).textContent=words[i];
  const ideas=(pupilIdeas[lang]||pupilIdeas.en).map(([name,instruction,illustrated],i)=>{
   const item=document.createElement('li'),label=document.createElement('strong');
@@ -286,7 +331,7 @@ function localize(){
 document.addEventListener('thinkfreely:interface-language',localize);
 nodes.get('back').addEventListener('click',()=>{
  root.open=false;
- document.getElementById('createToggle').focus();
+ document.getElementById('backgroundToggle').focus();
 });
 function openLinkedLesson(){
  const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#family-ideas':'family-ideas','#audio-download-guide':'first-lesson','#creative-writing-example':'pupil-ideas'};

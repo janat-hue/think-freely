@@ -55,7 +55,7 @@ try{
  await id('canvas').tap({position:{x:130,y:87}});
  const ink=await p.evaluate(()=>JSON.stringify(state.strokes));
  assert.notEqual(ink,'[]');
- await id('createToggle').tap();
+ await id('backgroundToggle').tap();
  await choice('europe-now').press('Enter');
  assert.equal(await p.evaluate(()=>JSON.stringify(state.strokes)),ink);
  assert.equal(await p.evaluate(()=>state.scene),'map-europe-now');

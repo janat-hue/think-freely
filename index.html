@@ -33,11 +33,11 @@
 .materialsLicense p{margin:0}
 .materialsLicense a{color:inherit;text-decoration:underline}
 .language-choice-steps{margin:.35rem 0;padding-inline-start:1.35rem}.language-choice-steps li+li{margin-block-start:.35rem}
-:is(#createToggle,#projectToggle){border:2px solid #638374;background:var(--snail-sage);color:#24483c;font-weight:750}
-:is(#createToggle,#projectToggle):hover,:is(#createToggle,#projectToggle)[aria-expanded=true]{border-color:#376653;background:#cbe2d2}
-:is(#createToggle,#projectToggle)[aria-expanded=true]{box-shadow:inset 0 -2px 0 #638374}
-.contrast :is(#createToggle,#projectToggle){border-color:var(--ink);background:var(--paper);color:var(--ink)}
-.contrast :is(#createToggle,#projectToggle)[aria-expanded=true]{background:#eee;box-shadow:inset 0 -2px 0 var(--ink)}
+:is(#backgroundToggle,#createToggle,#projectToggle){border:2px solid #638374;background:var(--snail-sage);color:#24483c;font-weight:750}
+:is(#backgroundToggle,#createToggle,#projectToggle):hover,:is(#backgroundToggle,#createToggle,#projectToggle)[aria-expanded=true]{border-color:#376653;background:#cbe2d2}
+:is(#backgroundToggle,#createToggle,#projectToggle)[aria-expanded=true]{box-shadow:inset 0 -2px 0 #638374}
+.contrast :is(#backgroundToggle,#createToggle,#projectToggle){border-color:var(--ink);background:var(--paper);color:var(--ink)}
+.contrast :is(#backgroundToggle,#createToggle,#projectToggle)[aria-expanded=true]{background:#eee;box-shadow:inset 0 -2px 0 var(--ink)}
 .project-quick{display:grid;gap:8px;margin-block:0 12px;max-width:52rem;overflow-wrap:anywhere}
 @media print{.project-quick{display:none!important}}
 </style><link rel="stylesheet" href="soup-match.css?v=1"><link rel="stylesheet" href="guide-steps.css?v=1"><link rel="stylesheet" href="welcome-start.css?v=4"></head><body><main class="wrap"><header class="top"><div class="topIdentity"><div class="brand">Learning Menu · Visible Evidence of Thinking</div><div class="topTitleRow"><h1>Think freely.</h1><a id="dataPrivacyLink" href="data-privacy.html" target="_blank" rel="noopener noreferrer" data-ui-preserve><span>Data &amp; Privacy</span> <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg><span class="screenreader"> Opens in a new tab so your board stays open.</span></a></div></div><div class="toptools"><div class="interface-language"><label class="screenreader" for="interfaceLanguage">Choose a language</label><select id="interfaceLanguage"><option value="en" lang="en">English</option><option value="cs" lang="cs">Čeština</option><option value="uk" lang="uk">Українська</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="sk" lang="sk">Slovenčina</option><option value="it" lang="it">Italiano</option></select><details class="interface-language-support" id="language-support"><summary>Language support</summary><div>
@@ -45,7 +45,7 @@
  <li><strong>Board language:</strong> <span>Use the language selector above to change the buttons and menus.</span></li>
  <li><strong>Practice language:</strong> <span>Open Words &amp; sentences → Practice language. Choose a language and then your level.</span></li>
 </ol>
-<p>For example, keep the board in Czech and practise Italian.</p><p>Czech and Ukrainian provide support for parents, carers and students with less experience of English. Teachers of other subjects can also use these versions to find inspiration or introduce an activity in their lessons.</p><p>French is also available for groups learning French.</p><p>German is also available for groups learning German.</p><p>Spanish is also available for groups learning Spanish.</p><p>Slovak and Italian are available for the board and for language practice.</p></div></details></div><a id="openWordCloud" href="word-cloud.html" target="_blank" rel="noopener">Word cloud</a><button id="createToggle" aria-expanded="false" aria-controls="drawer">Backgrounds & objects</button><button id="tellToggle" class="primary" aria-expanded="false" aria-controls="drawer">Write / speak</button><button id="shareToggle" aria-expanded="false" aria-controls="drawer">Keep / share</button><button id="projectToggle" type="button" aria-expanded="false" aria-controls="projectQuickPanel" data-ui-preserve>Save / open project</button><button id="settingsToggle" aria-expanded="false" aria-controls="settings">Accessibility</button></div></header>
+<p>For example, keep the board in Czech and practise Italian.</p><p>Czech and Ukrainian provide support for parents, carers and students with less experience of English. Teachers of other subjects can also use these versions to find inspiration or introduce an activity in their lessons.</p><p>French is also available for groups learning French.</p><p>German is also available for groups learning German.</p><p>Spanish is also available for groups learning Spanish.</p><p>Slovak and Italian are available for the board and for language practice.</p></div></details></div><a id="openWordCloud" href="word-cloud.html" target="_blank" rel="noopener">Word cloud</a><button id="backgroundToggle" type="button" aria-expanded="false" aria-controls="backgroundPanel">Backgrounds</button><button id="createToggle" type="button" aria-expanded="false" aria-controls="createPanel">Objects</button><button id="tellToggle" class="primary" aria-expanded="false" aria-controls="drawer">Write / speak</button><button id="shareToggle" aria-expanded="false" aria-controls="drawer">Keep / share</button><button id="projectToggle" type="button" aria-expanded="false" aria-controls="projectQuickPanel" data-ui-preserve>Save / open project</button><button id="settingsToggle" aria-expanded="false" aria-controls="settings">Accessibility</button></div></header>
 <section id="tf-welcome" class="welcome-start" aria-labelledby="welcome-heading" data-ui-preserve hidden>
  <div class="welcome-mascot"><img id="welcome-avatar" class="welcome-avatar" width="960" height="720" alt=""><abbr class="welcome-osr" title="Orange Snailracer" lang="en">OSR</abbr></div>
  <div class="welcome-card">
@@ -102,15 +102,15 @@
     <p><a href="?lang=cs&amp;example=object-remix" target="_blank" rel="noopener">Otevřít šneka na tabuli</a></p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Matematika: stejný obvod?</h3>
-    <p class="step-guide-path">Pozadí a objekty → čtverečkovaný podklad</p>
+    <p class="step-guide-path">Pozadí → čtverečkovaný podklad</p>
     <p>Na čtverečkovaný podklad nakresli obdélníky 2 × 4 a 3 × 3. Porovnej jejich obvod a obsah. Co je stejné a co jiné?</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Fyzika: kdy se žárovka rozsvítí?</h3>
-    <p class="step-guide-path">Pozadí a objekty → Fyzikální pomůcky</p>
+    <p class="step-guide-path">Objekty → Fyzikální pomůcky</p>
     <p>Nakresli vedle sebe obvod s otevřeným a se zavřeným vypínačem. Vyznač, kudy by mohl téct proud.</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Zeměpis a dějepis: co se změnilo?</h3>
-    <p class="step-guide-path">Pozadí a objekty → Slepé a historické mapy</p>
+    <p class="step-guide-path">Pozadí → Slepé a historické mapy</p>
     <p>Porovnej Evropu v roce 1914 a dnes. Pak zkus jinou hru: odeber jednu postavu z tržiště a nech spolužáka popsat, kdo chybí.</p>
     <p><a href="?lang=cs&amp;example=market" target="_blank" rel="noopener">Otevřít tržiště na tabuli</a></p>
    </li>
@@ -125,15 +125,16 @@
    <p role="status" data-guide-status aria-live="polite"></p>
    <button type="button" data-guide-next>Další →</button>
   </div>
-  <p class="step-guide-old"><a href="assets/tutorials/think-freely-start-cs.mp4" target="_blank" rel="noopener">Původní tiché video (otevře se na nové kartě)</a></p>
+  <p class="step-guide-old"><a href="assets/tutorials/think-freely-start-cs.mp4" target="_blank" rel="noopener">Původní tiché video (staré rozložení tlačítek)</a></p>
  </details>
  <details id="tools-video-guide" class="step-guide" data-step-guide>
   <summary>Kde co najdeš</summary>
   <p>Najdi nástroj podle toho, co chceš právě udělat.</p>
   <ol class="step-guide-cards">
    <li class="step-guide-card" data-guide-step><h3>Zorientuj se na tabuli</h3>
-    <p class="step-guide-path">Pozadí a objekty · Piš nebo mluv · Sdílej a pokračuj · Přístupnost</p>
-    <p>Nahoře otevřeš nabídku obrázků, psaní nebo ukládání. V Přístupnosti můžeš zvětšit písmo, zvýšit kontrast nebo zjednodušit zobrazení.</p>
+    <p class="step-guide-path">Pozadí · Objekty · Piš nebo mluv · Sdílej a pokračuj · Přístupnost</p>
+    <p>Pozadí a Objekty jsou dvě samostatná tlačítka. Pozadí otevře scény, mapy a barvy; Objekty otevřou galerii s vyhledáváním. V Přístupnosti můžeš zvětšit písmo, zvýšit kontrast nebo zjednodušit zobrazení.</p>
+    <img class="step-guide-image" src="assets/tutorials/steps-split-cs.webp" width="176" height="50" style="inline-size:min(100%,176px)" loading="lazy" decoding="async" alt="Dvě tlačítka vedle sebe: Pozadí a Objekty.">
    </li>
    <li class="step-guide-card" data-guide-step><h3>Kresli a opravuj</h3>
     <p class="step-guide-path">Kresli → Barva nebo Další nástroje</p>
@@ -144,11 +145,11 @@
     <p>Obkruž část kresby nástrojem Laso a přesun a přetáhni ji jinam. Bez tažení můžeš zkusit výběr dvěma klepnutími a posun šipkami.</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Přidej scénu nebo objekt</h3>
-    <p class="step-guide-path">Pozadí a objekty → Galerie objektů → Přidat</p>
-    <p>Vyber scénu, třeba třídu, nebo jednobarevné pozadí. V galerii pak vyber kategorii a objekt. Až ho chceš vložit na tabuli, klepni na Přidat.</p>
+    <p class="step-guide-path">Objekty → Galerie objektů → Přidat</p>
+    <p>Klepni na Pozadí a vyber třeba třídu nebo jednobarevnou plochu. Pak klepni na Objekty a v galerii vyber kategorii a obrázek. Až ho chceš vložit na tabuli, klepni na Přidat.</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Čti a poslouchej v galerii</h3>
-    <p class="step-guide-path">Pozadí a objekty → Jazyk galerie → 🔊</p>
+    <p class="step-guide-path">Objekty → Jazyk galerie → 🔊</p>
     <p>Vyber Jazyk galerie. Přepne názvy objektů i kategorií. Klepni na obrázek a potom na 🔊. Uslyšíš jeho název, aniž bys ho musel/a vložit. Jazyk ovládání tabule se nemění.</p>
     <img class="step-guide-image" src="assets/tutorials/steps-listen-cs.webp" width="698" height="232" loading="lazy" decoding="async" alt="Volba ukrajinštiny v poli Jazyk galerie a tlačítko Poslechnout ukrajinsky.">
    </li>
@@ -185,7 +186,7 @@
    <button type="button" data-guide-next>Další →</button>
   </div>
   <label class="step-guide-jump" data-guide-jump hidden>Přejít na krok <select></select></label>
-  <p class="step-guide-old"><a href="assets/tutorials/think-freely-tools-cs.mp4" target="_blank" rel="noopener">Původní tiché video (otevře se na nové kartě)</a></p>
+  <p class="step-guide-old"><a href="assets/tutorials/think-freely-tools-cs.mp4" target="_blank" rel="noopener">Původní tiché video (staré rozložení tlačítek)</a></p>
  </details>
  <details id="project-video-guide" class="step-guide" data-step-guide>
   <summary>Uložit a znovu otevřít projekt</summary>
@@ -264,15 +265,15 @@
     <p><a href="?lang=en&amp;example=object-remix" target="_blank" rel="noopener">Open the snail on the board</a></p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Maths: the same perimeter?</h3>
-    <p class="step-guide-path">Backgrounds &amp; objects → grid background</p>
+    <p class="step-guide-path">Backgrounds → grid background</p>
     <p>Use a grid to draw 2 × 4 and 3 × 3 rectangles. Compare the perimeter and area. What stays the same and what changes?</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Physics: when will the bulb light up?</h3>
-    <p class="step-guide-path">Backgrounds &amp; objects → Physics equipment</p>
+    <p class="step-guide-path">Objects → Physics equipment</p>
     <p>Draw two circuits, one with an open switch and one with a closed switch. Mark where the current can flow.</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Geography and history: what changed?</h3>
-    <p class="step-guide-path">Backgrounds &amp; objects → Blank and historical maps</p>
+    <p class="step-guide-path">Backgrounds → Blank and historical maps</p>
     <p>Compare Europe in 1914 with Europe today. Then try a different game: remove one person from the market and ask a partner who is missing.</p>
     <p><a href="?lang=en&amp;example=market" target="_blank" rel="noopener">Open the market on the board</a></p>
    </li>
@@ -287,15 +288,16 @@
    <p role="status" data-guide-status aria-live="polite"></p>
    <button type="button" data-guide-next>Next →</button>
   </div>
-  <p class="step-guide-old"><a href="assets/tutorials/think-freely-start-en.mp4" target="_blank" rel="noopener">Original silent video (opens in a new tab)</a></p>
+  <p class="step-guide-old"><a href="assets/tutorials/think-freely-start-en.mp4" target="_blank" rel="noopener">Original silent video (old button layout)</a></p>
  </details>
  <details id="tools-guide-en" class="step-guide" data-step-guide>
   <summary>Where do I find it?</summary>
   <p>Find the tool for what you want to do next.</p>
   <ol class="step-guide-cards">
    <li class="step-guide-card" data-guide-step><h3>Find your way around the board</h3>
-    <p class="step-guide-path">Backgrounds &amp; objects · Write / speak · Share &amp; continue · Accessibility</p>
-    <p>The buttons at the top open the gallery, writing tools or saving options. In Accessibility you can enlarge text, increase contrast or simplify the layout.</p>
+    <p class="step-guide-path">Backgrounds · Objects · Write / speak · Share &amp; continue · Accessibility</p>
+    <p>Backgrounds and Objects are separate buttons. Backgrounds opens scenes, maps and colours; Objects opens the searchable gallery. In Accessibility you can enlarge text, increase contrast or simplify the layout.</p>
+    <img class="step-guide-image" src="assets/tutorials/steps-split-en.webp" width="225" height="50" style="inline-size:min(100%,225px)" loading="lazy" decoding="async" alt="Two separate buttons: Backgrounds and Objects.">
    </li>
    <li class="step-guide-card" data-guide-step><h3>Draw and fix a mistake</h3>
     <p class="step-guide-path">Draw → Colour or More tools</p>
@@ -306,11 +308,11 @@
     <p>Circle part of a drawing with Lasso &amp; move and drag it to its new spot. If you prefer not to drag, try selecting with two taps and moving with the arrow controls.</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Add a scene or object</h3>
-    <p class="step-guide-path">Backgrounds &amp; objects → Object gallery → Add</p>
-    <p>Choose a scene, such as a classroom, or a solid background. In the gallery, pick a category and select an object. Choose Add when you want it on the board.</p>
+    <p class="step-guide-path">Objects → Object gallery → Add</p>
+    <p>Open Backgrounds to choose a scene, such as a classroom, or a solid colour. Open Objects to pick a category and an object. Choose Add when you want it on the board.</p>
    </li>
    <li class="step-guide-card" data-guide-step><h3>Read and listen in the gallery</h3>
-    <p class="step-guide-path">Backgrounds &amp; objects → Gallery language → 🔊</p>
+    <p class="step-guide-path">Objects → Gallery language → 🔊</p>
     <p>Choose a Gallery language to change the object and category names. Tap a picture, then tap 🔊. You can hear its name without adding it to the board. The board controls stay in their own language.</p>
     <img class="step-guide-image" src="assets/tutorials/steps-listen-en.webp" width="698" height="132" loading="lazy" decoding="async" alt="Ukrainian selected in Gallery language, with a Listen in Ukrainian button.">
    </li>
@@ -347,7 +349,7 @@
    <button type="button" data-guide-next>Next →</button>
   </div>
   <label class="step-guide-jump" data-guide-jump hidden>Jump to a step <select></select></label>
-  <p class="step-guide-old"><a href="assets/tutorials/think-freely-tools-en.mp4" target="_blank" rel="noopener">Original silent video (opens in a new tab)</a></p>
+  <p class="step-guide-old"><a href="assets/tutorials/think-freely-tools-en.mp4" target="_blank" rel="noopener">Original silent video (old button layout)</a></p>
  </details>
  <details id="project-guide-en" class="step-guide" data-step-guide>
   <summary>Save and reopen a project</summary>
@@ -458,8 +460,8 @@
 </details>
 <section id="settings" class="panel settings" hidden aria-label="Accessibility settings"><div class="content"><div class="field"><label for="fontSize">Text size</label><select id="fontSize"><option value="100">Standard</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></div><label class="check"><input type="checkbox" id="contrast"> High contrast</label><label class="check"><input type="checkbox" id="readable"> Reading-friendly text</label><label class="check"><input type="checkbox" id="quiet"> Simple layout</label><label class="check"><input type="checkbox" id="textOnly"> Text-only workspace</label><div class="field"><label for="language">English practice level</label><select id="language"><option value="none">Off</option><option value="a">A1–A2</option><option value="b">B1–B2</option><option value="c">B2–C1</option></select></div></div></section>
 <div class="layout"><section class="art" aria-label="Artwork workspace" id="art"><div class="artbar"><span class="muted" id="sceneLabel">Blank</span><div class="tools"><button id="undo" disabled aria-label="Undo last change">↶ Undo</button><button id="redo" disabled aria-label="Redo last change">↷ Redo</button><button id="newCanvas">New canvas</button></div></div><div class="drawbar"><div class="tools" id="brushTools"><button id="pen" aria-pressed="true">✎ Draw</button><button id="erase" aria-pressed="false">Erase</button><button id="lineTool" aria-pressed="false">╱ Line</button><button id="rectTool" aria-pressed="false">□ Rectangle</button><button id="circleTool" aria-pressed="false">○ Ellipse</button><label class="screenreader" for="customColor">Custom ink colour</label><input type="color" id="customColor" value="#253c42"><label for="brushSize">Size</label><input id="brushSize" aria-label="Brush size" type="range" min="2" max="42" value="7" style="width:105px"></div><div class="swatches" id="swatches" aria-label="Ink colours"></div></div><div class="story-preview-tools"><button type="button" id="storyPictureSize" aria-controls="stage" aria-expanded="false">Enlarge picture</button></div><div class="stage" id="stage"><canvas id="canvas" width="960" height="720" role="img" tabindex="0" aria-label="Artwork. Choose Move items to drag objects, text or pictures. Arrow keys move the selected item. Placement controls are also available."></canvas></div><div class="artbottom"><details id="sceneDescription"><summary>Describe the canvas / place without drawing</summary><p id="description" aria-live="polite"></p><div class="field"><label for="visualNote">Your visual idea (optional)</label><textarea id="visualNote" rows="2" style="min-height:70px" placeholder="Describe anything you imagine or draw…"></textarea></div></details><div id="status" class="status" role="status"></div></div></section>
-<aside id="drawer" class="panel drawer" aria-label="Creative tools" hidden><button id="closeDrawer" class="closeDrawer" aria-label="Close creative tools">×</button><nav class="tabs" aria-label="Workspace"><button data-panel="createPanel" aria-pressed="true">Create</button><button data-panel="storyPanel" aria-pressed="false">Tell</button><button data-panel="sharePanel" aria-pressed="false">Keep / share</button></nav>
-<section id="createPanel" class="content"><h2>Backgrounds & objects</h2><details id="school-maps" class="school-maps">
+<aside id="drawer" class="panel drawer" aria-label="Creative tools" hidden><button id="closeDrawer" class="closeDrawer" aria-label="Close creative tools">×</button><nav class="tabs" aria-label="Workspace"><button type="button" data-panel="backgroundPanel" aria-pressed="false" aria-controls="backgroundPanel">Backgrounds</button><button type="button" data-panel="createPanel" aria-pressed="false" aria-controls="createPanel">Objects</button><button data-panel="storyPanel" aria-pressed="false">Tell</button><button data-panel="sharePanel" aria-pressed="false">Keep / share</button></nav>
+<section id="backgroundPanel" class="content" hidden aria-labelledby="backgroundHeading"><h2 id="backgroundHeading" tabindex="-1">Backgrounds</h2><details id="school-maps" class="school-maps">
  <summary>School maps</summary>
  <p class="muted">Switch between 1914 and today. Your notes stay on the board.</p>
  <div class="scenes" role="group" aria-label="School maps" id="schoolMapChoices"></div>
@@ -468,7 +470,7 @@
   <p>Simplified for classroom use; some borders are disputed or uncertain.</p>
   <p><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · <a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener noreferrer">CShapes 2.0</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p>
  </details>
-</details><div class="scenes" aria-label="Choose a background"><button class="scene" data-scene="blank" aria-pressed="false"><i></i>Blank</button><button class="scene" data-scene="coast" aria-pressed="true"><i></i>Coast</button><button class="scene" data-scene="forest" aria-pressed="false"><i></i>Forest</button><button class="scene" data-scene="night" aria-pressed="false"><i></i>Night</button><button class="scene" data-scene="desert" aria-pressed="false"><i></i>Desert</button></div><div class="field"><label for="object">Add something</label><div class="tools"><select id="object"><option value="moon">Moon</option><option value="tree">Tree</option><option value="door">Door</option><option value="bird">Bird</option><option value="boat">Boat</option><option value="star">Star</option><option value="person">Person</option></select><select id="position" aria-label="Object position"><option value="top-left">Top left</option><option value="top-center">Top centre</option><option value="top-right">Top right</option><option value="middle-left">Middle left</option><option value="middle-center" selected>Centre</option><option value="middle-right">Middle right</option><option value="bottom-left">Bottom left</option><option value="bottom-center">Bottom centre</option><option value="bottom-right">Bottom right</option></select><button id="addObject">Add</button></div></div><div class="field" id="objectEditor" hidden><label for="placedObject">Change an object</label><select id="placedObject"></select><div class="tools"><button id="moveObject">Move to selected position</button><button id="removeObject">Remove</button></div></div><button id="goTell" class="primary">Tell your story →</button></section>
+</details><div class="scenes" aria-label="Choose a background"><button class="scene" data-scene="blank" aria-pressed="false"><i></i>Blank</button><button class="scene" data-scene="coast" aria-pressed="true"><i></i>Coast</button><button class="scene" data-scene="forest" aria-pressed="false"><i></i>Forest</button><button class="scene" data-scene="night" aria-pressed="false"><i></i>Night</button><button class="scene" data-scene="desert" aria-pressed="false"><i></i>Desert</button></div></section><section id="createPanel" class="content" hidden aria-labelledby="objectsHeading"><h2 id="objectsHeading" tabindex="-1">Objects</h2><div class="field"><label for="object">Add something</label><div class="tools"><select id="object"><option value="moon">Moon</option><option value="tree">Tree</option><option value="door">Door</option><option value="bird">Bird</option><option value="boat">Boat</option><option value="star">Star</option><option value="person">Person</option></select><select id="position" aria-label="Object position"><option value="top-left">Top left</option><option value="top-center">Top centre</option><option value="top-right">Top right</option><option value="middle-left">Middle left</option><option value="middle-center" selected>Centre</option><option value="middle-right">Middle right</option><option value="bottom-left">Bottom left</option><option value="bottom-center">Bottom centre</option><option value="bottom-right">Bottom right</option></select><button id="addObject">Add</button></div></div><div class="field" id="objectEditor" hidden><label for="placedObject">Change an object</label><select id="placedObject"></select><div class="tools"><button id="moveObject">Move to selected position</button><button id="removeObject">Remove</button></div></div><button id="goTell" class="primary">Tell your story →</button></section>
 <section id="storyPanel" class="content" hidden><h2 id="storyHeading" tabindex="-1">Tell your story</h2><div class="field"><label for="story">Write in your own words</label><textarea id="story" placeholder="What is happening in your world?"></textarea></div><div class="tools"><button id="record" aria-describedby="voiceConsent">● Record voice</button><button id="stopRecord" disabled>■ Stop</button><label for="audioFile" class="screenreader">Choose an audio file</label><input type="file" id="audioFile" accept="audio/*" hidden><button id="importAudio" aria-describedby="voiceConsent">Add audio file</button></div><p class="muted" id="voiceConsent"><strong>Digital culture and hygiene</strong><span aria-hidden="true">.</span> <span>Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.</span></p><audio id="voice" controls hidden aria-label="Your recording"></audio><p id="mp3PlayerHelp" class="muted" hidden>For MP3, use Share &amp; continue → Save audio. Downloading from the player can save the original recording instead, for example a WebM file.</p><details id="listeningNotePanel" class="listenNote" hidden><summary>Note after listening</summary><div class="field"><p class="muted" id="listeningNoteHelp">Choose one prompt if it helps. One sentence is enough.</p><ul><li>What went well? Pick a moment you heard.</li><li>What did you notice as you listened?</li><li>What could you try differently next time?</li><li>What is still hard?</li></ul><p class="muted">Example: You paused before the last sentence. That helped me understand how the story ended.</p><label for="listeningNote">Your listening note</label><textarea id="listeningNote" rows="3" aria-describedby="listeningNoteHelp listeningNotePrivacy"></textarea><p class="muted" id="listeningNotePrivacy">This note is not shared. Save it if you want to keep it for next time.</p><div class="actions"><button id="saveListeningNote" type="button" disabled>Save note</button></div></div></details><button id="removeAudio" hidden>Remove recording</button><p id="recordStatus" class="status" role="status"></p><details id="supportDetails"><summary>Words & sentence support</summary><div class="content"><div class="field"><label for="supportLevel">Choose support</label><select id="supportLevel"><option value="none">No support</option><option value="a">A1–A2</option><option value="b">B1–B2</option><option value="c">B2–C1</option></select></div><div id="support" class="hint" lang="en" hidden></div></div></details><button class="primary" id="goShare">Keep / share →</button></section>
 <section id="sharePanel" class="content" hidden><h2>Keep / share</h2><div class="actions"><button id="saveImage">Save picture</button><button id="saveText">Save text</button><button id="saveAudio" aria-describedby="audioExportStatus" disabled>Save audio</button></div><p id="audioExportStatus" class="muted" role="status" hidden></p><p class="muted" id="portfolioSaveTip">For your personal portfolio or to print, choose “Save picture”. To keep working on the board later, open “Continue another day” and choose “Save editable project”.</p><button class="primary" id="share">Share selected work</button><div class="tools"><label class="check"><input id="sharePic" type="checkbox" checked> Picture</label><label class="check"><input id="shareWords" type="checkbox" checked> Text</label><label class="check"><input id="shareVoice" type="checkbox" aria-describedby="shareVoiceConsent"> Audio</label></div><p class="muted" id="shareVoiceConsent" hidden>Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.</p><details><summary>Save a moment of thinking</summary><div class="content"><label for="reflection">What changed in your thinking? (optional)</label><textarea id="reflection" placeholder="I changed… / I noticed…" style="min-height:80px"></textarea><button id="capture">Keep this version</button><p id="versions" class="muted">No saved versions.</p><button id="saveEvidence" disabled>Export thinking notes</button><label for="versionChoice">Saved version</label><select id="versionChoice" disabled></select><button id="saveVersionImage" disabled>Save version picture</button></div></details><details><summary>Continue another day</summary><div class="tools"><button id="saveProject">Save editable project</button><button id="openProject">Open project</button><input id="projectFile" type="file" accept=".json,application/json" hidden></div><p><a href="#project-video-guide" lang="cs" data-ui-preserve>Videonávod k uložení projektu (česky)</a></p></details><p class="muted">You choose what to keep and whom to share it with. Nothing is sent automatically.</p><p id="shareStatus" class="status" role="status"></p></section></aside></div><footer class="footer">Learning Menu · No scores. No time limits. No account needed. <span id="runtime" role="status">Loading interactive tools…</span>
 <section id="materials-license" class="materialsLicense" lang="en" aria-labelledby="materialsLicenseTitle" data-ui-preserve>
@@ -476,7 +478,7 @@
 <p><span id="materialsLicenseBefore">© 2026 Jana Tabaskova · Original texts, learning activities and the author’s own illustrations are available under </span><a id="materialsLicenseLink" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a><span id="materialsLicenseAfter">, unless otherwise stated. Some illustrations were made with the help of ChatGPT. For those illustrations, the licence covers only any contributions by the author that are protected by copyright. It does not cover the application code, user creations or third-party materials. Photographs are covered only where explicitly indicated.</span></p>
 </section>
 </footer><noscript><p>This preview cannot run the interactive tools. Open the HTML in a browser or host it on GitHub Pages.</p></noscript></main>
-<script src="interface-translations.js?v=motion-guide-1"></script><script src="core-interface-translations.js?v=space-astronomy-1"></script><script src="board-interface-translations.js?v=inline-text-1"></script><script src="room-interface-translations.js?v=es-1"></script><script src="pdf-interface-translations.js?v=es-1"></script><script src="compact-board-translations.js?v=es-1"></script><script src="locales/sk-ui-draft.js?v=space-astronomy-1"></script><script src="locales/it-ui-draft.js?v=space-astronomy-1"></script><script src="locales/sk-it-extras.js?v=2"></script><script src="solid-background-i18n.js?v=1"></script><script src="interface-language.js?v=language-help-1"></script><script>
+<script src="interface-translations.js?v=separate-gallery-1"></script><script src="core-interface-translations.js?v=space-astronomy-1"></script><script src="board-interface-translations.js?v=inline-text-1"></script><script src="room-interface-translations.js?v=es-1"></script><script src="pdf-interface-translations.js?v=es-1"></script><script src="compact-board-translations.js?v=es-1"></script><script src="locales/sk-ui-draft.js?v=separate-gallery-1"></script><script src="locales/it-ui-draft.js?v=separate-gallery-1"></script><script src="locales/sk-it-extras.js?v=2"></script><script src="solid-background-i18n.js?v=1"></script><script src="interface-language.js?v=language-help-1"></script><script>
 'use strict';const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),W=960,H=720;const ink=document.createElement('canvas');ink.width=W;ink.height=H;const ic=ink.getContext('2d');let state={scene:'blank',objects:[],strokes:[]},past=[],future=[],current=null,mode='pen',colour='#253c42',audioBlob=null,audioURL=null,recorder=null,stream=null,versions=[];const {t:tfTranslate,dynamic:tfText,locale:tfLanguage}=window.ThinkFreelyI18n;
 const sceneNames={blank:'Blank',coast:'Coast',forest:'Forest',night:'Night',desert:'Desert'};
 let artworkObjectName=kind=>tfTranslate(kind[0].toUpperCase()+kind.slice(1));
@@ -511,7 +513,46 @@ function stroke(s,inkContext=ic){inkContext.save();inkContext.globalCompositeOpe
  if(e.type==='pointerup'&&gesture&&!gesture.moved&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)<=8&&window.ThinkFreelyBoard?.eraseAt(point(e)))return;
  change(()=>state.strokes.push(s),'')
 }canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);canvas.addEventListener('lostpointercapture',finish);$('undo').onclick=()=>{if(past.length){future.push(clone(state));state=past.pop();update();notify('Change undone.')}};$('redo').onclick=()=>{if(future.length){past.push(clone(state));state=future.pop();update();notify('Change restored.')}};$('newCanvas').onclick=()=>change(()=>{state={scene:'blank',objects:[],strokes:[]}},'New blank canvas. Undo restores the previous picture.');document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>change(()=>state.scene=b.dataset.scene,'Background changed.'));$('addObject').onclick=()=>change(()=>state.objects.push({kind:$('object').value,position:$('position').value}),'Object added.');$('moveObject').onclick=()=>change(()=>state.objects[Number($('placedObject').value)].position=$('position').value,'Object moved.');$('removeObject').onclick=()=>change(()=>state.objects.splice(Number($('placedObject').value),1),'Object removed.');function setMode(m){mode=m;$('pen').setAttribute('aria-pressed',String(m==='pen'));$('erase').setAttribute('aria-pressed',String(m==='erase'));[['lineTool','line'],['rectTool','rect'],['circleTool','ellipse']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',String(m===k)))}$('pen').onclick=()=>setMode('pen');$('erase').onclick=()=>{setMode('erase');notify('Drag the eraser over a line, or tap an item to delete it. To delete a worksheet background, select it first.')};$('lineTool').onclick=()=>setMode('line');$('rectTool').onclick=()=>setMode('rect');$('circleTool').onclick=()=>setMode('ellipse');function setColour(c){colour=c;$('customColor').value=c;if(mode==='erase')setMode('pen');document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.colour===c)))}palette.forEach(([name,c])=>{let b=document.createElement('button');b.className='swatch';b.dataset.colour=c;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(c===colour));let span=document.createElement('span');span.style.background=c;b.append(span);b.onclick=()=>setColour(c);$('swatches').append(b)});$('customColor').oninput=e=>setColour(e.target.value);
-function panel(id){$('drawer').hidden=false;document.body.classList.add('drawerOpen');[['createToggle','createPanel'],['tellToggle','storyPanel'],['shareToggle','sharePanel']].forEach(([b,p])=>$(b).setAttribute('aria-expanded',String(id===p)));document.querySelectorAll('[data-panel]').forEach(b=>{let on=b.dataset.panel===id;b.setAttribute('aria-pressed',String(on));$(b.dataset.panel).hidden=!on});window.ThinkFreelyStoryWorkspace?.setActive(id==='storyPanel');window.ThinkFreelyCreateWorkspace?.setActive(id==='createPanel');if(id==='storyPanel'){$('storyHeading').focus({preventScroll:true});$('storyHeading').scrollIntoView({block:'nearest'})}else if(window.innerWidth<=820){$('drawer').scrollIntoView({block:'start'});document.querySelector('[data-panel="'+id+'"]').focus({preventScroll:true})}}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));$('createToggle').onclick=()=>panel('createPanel');$('tellToggle').onclick=()=>panel('storyPanel');$('shareToggle').onclick=()=>panel('sharePanel');$('closeDrawer').onclick=()=>{$('drawer').hidden=true;document.body.classList.remove('drawerOpen');window.ThinkFreelyStoryWorkspace?.setActive(false);window.ThinkFreelyCreateWorkspace?.setActive(false);['createToggle','tellToggle','shareToggle'].forEach(id=>$(id).setAttribute('aria-expanded','false'));$('tellToggle').focus()};$('goTell').onclick=()=>panel('storyPanel');$('goShare').onclick=()=>panel('sharePanel');function toggle(b,p){$(b).onclick=()=>{let open=$(p).hidden;$(p).hidden=!open;$(b).setAttribute('aria-expanded',String(open))}}toggle('settingsToggle','settings');$('fontSize').onchange=e=>document.documentElement.style.setProperty('--font',Number(e.target.value)/100+'rem');['contrast','readable','quiet'].forEach(id=>$(id).onchange=e=>document.body.classList.toggle(id,e.target.checked));$('textOnly').onchange=e=>{$('stage').hidden=e.target.checked;$('brushTools').hidden=e.target.checked;$('swatches').hidden=e.target.checked;$('sceneDescription').open=e.target.checked;if(e.target.checked)panel('storyPanel')};
+const panelButtons={backgroundPanel:'backgroundToggle',createPanel:'createToggle',storyPanel:'tellToggle',sharePanel:'shareToggle'};
+let activeDrawerPanel=null,drawerOrigin=null;
+function panel(id,origin=null){
+ if(!Object.hasOwn(panelButtons,id))return;
+ if(origin||$('drawer').hidden)drawerOrigin=origin||$(panelButtons[id]);
+ activeDrawerPanel=id;
+ $('drawer').hidden=false;document.body.classList.add('drawerOpen');
+ for(const [key,button] of Object.entries(panelButtons)){
+  $(button).setAttribute('aria-expanded',String(key===id));$(key).hidden=key!==id;
+ }
+ document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.panel===id)));
+ window.ThinkFreelyStoryWorkspace?.setActive(id==='storyPanel');
+ const choosing=id==='createPanel'||id==='backgroundPanel';
+ window.ThinkFreelyCreateWorkspace?.setActive(choosing);
+ if(id==='storyPanel'){$('storyHeading').focus({preventScroll:true});$('storyHeading').scrollIntoView({block:'nearest'});}
+ else if(choosing){
+  const heading=$(id==='createPanel'?'objectsHeading':'backgroundHeading');
+  heading.focus({preventScroll:true});
+  if(innerWidth<=820)$('drawer').scrollIntoView({block:'start'});
+ }
+ else if(innerWidth<=820){
+  $('drawer').scrollIntoView({block:'start'});
+  document.querySelector('[data-panel="'+id+'"]').focus({preventScroll:true});
+ }
+}
+function closeTools(){
+ const focus=drawerOrigin||$(panelButtons[activeDrawerPanel]||'tellToggle');
+ $('drawer').hidden=true;document.body.classList.remove('drawerOpen');
+ window.ThinkFreelyStoryWorkspace?.setActive(false);window.ThinkFreelyCreateWorkspace?.setActive(false);
+ for(const button of Object.values(panelButtons))$(button).setAttribute('aria-expanded','false');
+ activeDrawerPanel=null;drawerOrigin=null;focus.focus();
+}
+for(const [id,button] of Object.entries(panelButtons)){
+ const trigger=$(button);
+ trigger.onclick=()=>{if(!$('drawer').hidden&&activeDrawerPanel===id&&(id==='backgroundPanel'||id==='createPanel')){drawerOrigin=trigger;closeTools();}else panel(id,trigger);};
+}
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));
+$('closeDrawer').onclick=closeTools;
+$('drawer').addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();closeTools();}});
+$('goTell').onclick=()=>panel('storyPanel');$('goShare').onclick=()=>panel('sharePanel');function toggle(b,p){$(b).onclick=()=>{let open=$(p).hidden;$(p).hidden=!open;$(b).setAttribute('aria-expanded',String(open))}}toggle('settingsToggle','settings');$('fontSize').onchange=e=>document.documentElement.style.setProperty('--font',Number(e.target.value)/100+'rem');['contrast','readable','quiet'].forEach(id=>$(id).onchange=e=>document.body.classList.toggle(id,e.target.checked));$('textOnly').onchange=e=>{$('stage').hidden=e.target.checked;$('brushTools').hidden=e.target.checked;$('swatches').hidden=e.target.checked;$('sceneDescription').open=e.target.checked;if(e.target.checked)panel('storyPanel')};
 const support={a:{words:['near','behind','quiet','bright','suddenly','because','there is','I can see'],examples:['There is a … near the …','I can see … It looks …','The … is … because …']},b:{words:['although','instead','seem','unexpected','beyond','notice','while','despite'],examples:['A … stood near …, surrounded by …','Although …, …','Instead of …, the character decided to …']},c:{words:['overlook','resemble','unsettling','unfold','subtle','ambiguous','whereas','beneath'],examples:['Unaware of …, the character …','What appeared to be … turned out to be …','Compare: She was tired and stayed. / Tired, she stayed.']}};function supportChange(v){$('language').value=$('supportLevel').value=v;const box=$('support');box.hidden=v==='none';box.replaceChildren();if(v==='none')return;let group=document.createElement('div');group.className='words';support[v].words.forEach(w=>{let b=document.createElement('button');b.textContent=w;b.onclick=()=>{let t=$('story'),a=t.selectionStart,z=t.selectionEnd;t.setRangeText(w,a,z,'end');t.focus()};group.append(b)});box.append(group);support[v].examples.forEach(t=>{let p=document.createElement('p');p.textContent=t;box.append(p)})}$('language').onchange=e=>{supportChange(e.target.value);$('supportDetails').open=e.target.value!=='none'};$('supportLevel').onchange=e=>supportChange(e.target.value);
 const refVoiceChoice=$('shareVoice'),voiceShareReminder=$('shareVoiceConsent');
 const syncVoiceShareReminder=()=>{voiceShareReminder.hidden=!refVoiceChoice.checked};
@@ -616,4 +657,4 @@ $('projectFile').onchange=async e=>{
  finally{button.disabled=quick.disabled=false}
 };
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('story-open')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});update();$('runtime').textContent='Interactive tools ready.';
-</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=types-of-homes-1"></script><script src="practice-languages.js?v=es-1"></script><script src="locales/sk-practice.js?v=1"></script><script src="locales/it-practice.js?v=1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=types-of-homes-1"></script><script src="realistic-library.js?v=space-astronomy-1"></script><script src="practice-clips-en.js?v=1"></script><script src="practice-pronunciation.js?v=english-clips-1"></script><script src="dress-up.js?v=care-1"></script><script src="atmosphere-starter.js?v=1"></script><script src="creative-tools.js?v=atmosphere-1"></script><script src="whiteboard-tools.js?v=dress-a-character-1"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="solid-background.js?v=1"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=sk-it-1"></script><script src="locales/sk-it-intro.js?v=1"></script><script src="first-lesson.js?v=mp3-help-2"></script><script src="materials-license.js?v=sk-it-1"></script><script src="locales/sk-it-starters.js?v=1"></script><script src="starter-pictures.js?v=atmosphere-1"></script><script src="create-workspace.js?v=ipad-1"></script><script src="object-animation.js?v=school-gym-1"></script><script src="word-clips.js?v=1"></script><script src="soup-match.js?v=3"></script><script src="gallery-practice-index.js?v=types-of-homes-1"></script><script src="gallery-practice-clips.js?v=all-audio-1"></script><script src="gallery-pronunciation.js?v=types-of-homes-1"></script><script src="welcome-start.js?v=4"></script></body></html>
+</script><script src="seasonal-objects.js?v=seasons-1"></script><script src="object-locales.js?v=types-of-homes-1"></script><script src="practice-languages.js?v=es-1"></script><script src="locales/sk-practice.js?v=1"></script><script src="locales/it-practice.js?v=1"></script><script src="pond-assets.js?v=1"></script><script src="realistic-catalogue.js?v=types-of-homes-1"></script><script src="realistic-library.js?v=space-astronomy-1"></script><script src="practice-clips-en.js?v=1"></script><script src="practice-pronunciation.js?v=english-clips-1"></script><script src="dress-up.js?v=care-1"></script><script src="atmosphere-starter.js?v=1"></script><script src="creative-tools.js?v=separate-gallery-1"></script><script src="whiteboard-tools.js?v=separate-gallery-1"></script><script src="lasso-tools.js?v=localized-ui-3"></script><script src="solid-background.js?v=separate-gallery-1"></script><script src="pdf-documents.js?v=2"></script><script src="board-media.js?v=lab-1"></script><script src="rooms-config.js"></script><script src="room-topics.js"></script><script src="shared-rooms.js?v=localized-ui-3"></script><script src="story-workspace.js?v=localized-ui-3"></script><script src="compact-board.js?v=1"></script><script type="module" src="word-cloud-link.mjs?v=sk-it-1"></script><script src="locales/sk-it-intro.js?v=separate-gallery-1"></script><script src="first-lesson.js?v=separate-gallery-1"></script><script src="materials-license.js?v=sk-it-1"></script><script src="locales/sk-it-starters.js?v=1"></script><script src="starter-pictures.js?v=atmosphere-1"></script><script src="create-workspace.js?v=separate-gallery-1"></script><script src="object-animation.js?v=school-gym-1"></script><script src="word-clips.js?v=1"></script><script src="soup-match.js?v=3"></script><script src="gallery-practice-index.js?v=types-of-homes-1"></script><script src="gallery-practice-clips.js?v=all-audio-1"></script><script src="gallery-pronunciation.js?v=types-of-homes-1"></script><script src="welcome-start.js?v=4"></script></body></html>

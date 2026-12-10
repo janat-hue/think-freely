@@ -2,7 +2,8 @@
 window.ThinkFreelyItalianInterfaceDraft = `
 Choose a language|Scegli una lingua
 Language support|Aiuto linguistico
-Backgrounds & objects|Sfondi e oggetti
+Backgrounds|Sfondi
+Objects|Oggetti
 Write / speak|Scrivi o parla
 Use words|Usa le parole
 Words & sentences|Parole e frasi
@@ -429,7 +430,7 @@ Learning Menu · Visible Evidence of Thinking|Learning Menu · Tracce visibili d
 For your personal portfolio or to print, choose “Save picture”. To keep working on the board later, open “Continue another day” and choose “Save editable project”.|Per il tuo portfolio personale o per stampare, scegli «Salva l’immagine». Per riprendere il lavoro più tardi, apri «Continua un altro giorno» e scegli «Salva il progetto modificabile».
 Use the board to show how you think. Make illustrated notes, build your own picture dictionary or keep lesson notes in a way that works for you.|Usa la lavagna per mostrare come ragioni. Prendi appunti illustrati, crea un dizionario per immagini o prendi appunti di lezione nel modo che preferisci.
 Create a scene or a sketch.|Crea una scena o uno schizzo.
-Draw, write and move objects. In Backgrounds & objects, find characters at work, geometric shapes, lab equipment and historical reconstructions.|Disegna, scrivi e sposta gli oggetti. In «Sfondi e oggetti» trovi figure al lavoro, forme geometriche, strumenti di laboratorio e ricostruzioni storiche.
+Draw, write and move objects. Find characters, shapes and lab equipment in Objects. Find historical scenes in Backgrounds.|Disegna, scrivi e sposta gli oggetti. In Oggetti trovi personaggi, forme e strumenti di laboratorio; in Sfondi trovi scene storiche.
 Bring the scene to life.|Dai vita alla scena.
 Select a figure, animal, car or another object from the gallery. “Animate an object” moves it briefly, then returns it to its starting point. To move it somewhere else, choose “Move to a spot” and tap where you want it to stay.|Seleziona una figura, un animale, un’auto o un altro oggetto dalla galleria. Con «Anima un oggetto» si sposta per un attimo e poi torna al punto di partenza. Per spostarlo altrove, scegli «Sposta in un punto» e tocca dove vuoi lasciarlo.
 Add your own materials.|Aggiungi i tuoi materiali.

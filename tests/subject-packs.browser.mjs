@@ -42,7 +42,7 @@ try{
  p.setDefaultTimeout(9000);
  const errors=[];p.on('pageerror',err=>errors.push(err.message));
  const url=new URL(base);url.searchParams.set('lang','cs');if(live)url.searchParams.set('verify','subjects-1');
- await p.goto(url.href);await id('createToggle').tap();
+ await p.goto(url.href);await id('backgroundToggle').tap();
  const filter=id('objectCategory');
  const scene=k=>p.locator('.scenes button[data-scene="'+k+'"]');
  const tile=k=>p.locator('.objectGallery [data-object="'+k+'"]');
@@ -67,6 +67,7 @@ try{
  }
  await scene('photo-geometry-coordinates').scrollIntoViewIfNeeded();await scene('photo-geometry-coordinates').tap();await p.evaluate(()=>window.ThinkFreelyRealistic.readyFor(state));
  assert.deepEqual(await p.evaluate(()=>[...document.querySelector('#canvas').getContext('2d').getImageData(480,360,1,1).data]),[22,57,80,255]);
+ await id('createToggle').tap();
  const added=[];
  for(const [category,[count,key,filename]] of Object.entries(packs)){
   await filter.selectOption(category);

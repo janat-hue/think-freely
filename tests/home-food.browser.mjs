@@ -30,6 +30,7 @@ try{
   await id('objectCategory').selectOption(category);
   assert.equal(await p.locator('.objectGallery [data-photo-preview]').evaluateAll((els,filename)=>els.filter(e=>window.ThinkFreelyGalleryCatalogue[e.dataset.photoPreview]?.[4]===filename).length,file),file==='food.webp'?23:24,category);
  }
+ await id('backgroundToggle').click();
  for(const s of home){
   const button=p.locator('.scenes button[data-scene="'+s+'"]');
   await button.click();
@@ -42,6 +43,7 @@ try{
   }),s+' rendered as an image, not just fallback');
  }
  await p.locator('.scenes [data-scene="photo-kitchen"]').click();
+ await id('createToggle').click();
  for(const [lang,[name,food,roll]] of Object.entries(langs)){
    await id('interfaceLanguage').selectOption(lang);
    await id('objectCategory').selectOption('Food & drink');

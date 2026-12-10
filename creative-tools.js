@@ -748,8 +748,8 @@ function buildFromWords(){
 }
 document.addEventListener('thinkfreely:interface-language',showWordResult);
 wordField.append(input,B('Build a scene',buildFromWords),result);
-$('createPanel').insertBefore(wordField,$('createPanel').firstElementChild.nextSibling);
-const useWords=B('Use words',()=>{panel('createPanel');input.focus()});$('createToggle').before(useWords);
+$('createPanel').append(wordField);
+const useWords=B('Use words',()=>{panel('createPanel');input.focus()});$('backgroundToggle').before(useWords);
 
 // Real-life creative exchange, no accounts or automatic upload.
 $('shareToggle').textContent='Share & continue';$('shareWords').checked=false;
@@ -896,7 +896,7 @@ function openCellGuide(){
  if(!topic)return;
  cat.value=topic;search.value='';
  populate();panel('createPanel');if(topic===cellGroup)cellComparison.open=true;
- requestAnimationFrame(()=>(topic==='At the doctor’s'?sb.querySelector('[data-scene=photo-doctor-office]'):topic==='Sports & movement'?sb.querySelector('[data-scene=photo-school-gym]'):topic==='Space & astronomy'?sb.querySelector('[data-scene=photo-deep-space]'):cat).scrollIntoView({block:'nearest'}));
+ requestAnimationFrame(()=>cat.scrollIntoView({block:'nearest'}));
 }
 window.addEventListener('hashchange',openCellGuide);
 if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',openCellGuide,{once:true});
@@ -907,7 +907,7 @@ else openCellGuide();
 if(new URL(location.href).searchParams.get('maps')==='1'){
  window.addEventListener('DOMContentLoaded',()=>{
   $('school-maps').open=true;
-  panel('createPanel');
+  panel('backgroundPanel');
   $('school-maps').querySelector('summary').focus();
  },{once:true});
 }

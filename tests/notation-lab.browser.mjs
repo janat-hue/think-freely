@@ -58,8 +58,9 @@ try{
  await id('boardPanel').getByRole('button',{name:/Použít změny|Uložit změny|Potvrdit změny|Apply changes/}).tap();
  assert.equal((await obj()).text,'H₂O');
  await id('boardToggle').tap();
- await id('createToggle').tap();
+ await id('backgroundToggle').tap();
  await bg.tap();
+ await id('createToggle').tap();
  await id('objectCategory').selectOption('Lab equipment');
  const tiles=p.locator('.objectGallery button');
  assert.equal(await tiles.count(),20);

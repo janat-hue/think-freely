@@ -56,6 +56,7 @@ try{
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false,lang+' fits 320px');
  }
  await id('interfaceLanguage').selectOption('cs');
+ await id('backgroundToggle').tap();
  for(const [k,name] of Object.entries(scenes)){
   const s=scene(k);
   assert.equal((await s.textContent()).trim(),name);
@@ -68,12 +69,15 @@ try{
    return colors.size>50;
   }),k);
  }
+ await id('createToggle').tap();
  await id('sceneWordsInput').fill('V řece plave štika.');
  await id('sceneWordsInput').locator('..').getByRole('button').click();
  assert.deepEqual(await p.evaluate(()=>[state.scene,state.objects[0].kind]),['photo-freshwater-river','photo-fish-northern-pike']);
  await id('undo').click();
+ await id('backgroundToggle').tap();
  await scene('photo-freshwater-river').scrollIntoViewIfNeeded();
  await scene('photo-freshwater-river').tap();
+ await id('createToggle').tap();
  const added=[];
  for(const [category,[count,key,filenames]] of Object.entries(packs)){
   await filter.selectOption(category);

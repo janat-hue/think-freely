@@ -16,7 +16,7 @@ try {
  await page.goto(base+'?lang=de');
  const get=id=>page.locator('#'+id);
  assert.equal(await get('interfaceLanguage').inputValue(),'de');
- assert.equal(await get('createToggle').innerText(),'Hintergründe und Objekte');
+ assert.equal(await get('createToggle').innerText(),'Objekte');
  assert.equal(await get('lassoTool').innerText(),'Lasso und Verschieben');
  assert.equal(await page.locator('.shared-room h2').innerText(),'Einem Raum per Einladung beitreten');
  const [host]=await Promise.all([context.waitForEvent('page'),get('otherRoomEntry').tap()]);

@@ -4,7 +4,7 @@ window.ThinkFreelyIntroLocales={
   text:[
    'Vyskúšaj si tabuľu (10 minút)','Kam dáš žabu?','Poskladaj si príbeh a spýtaj sa: „Ako to vidíš ty?“',
    'Think Freely je tabuľa, na ktorej môžeš ukázať, ako premýšľaš. Obrázok ti môže pomôcť nájsť slová, zmeniť nápad alebo vyrozprávať príbeh. Nejde o najkrajší obrázok ani o jedinú správnu odpoveď.',
-   'Poskladaj scénu.','V ponuke Pozadia a predmety vyber Pri rybníku. Pridaj stan a žabu. Presuň žabu na iné miesto. Zmenilo sa tým, čo by sa v príbehu mohlo stať? Ak chceš, dokresli stopu do trávy alebo niečo pripíš.',
+   'Poskladaj scénu.','V Pozadiach vyber Pri rybníku. V Predmetoch pridaj stan a žabu. Presuň žabu na iné miesto. Zmenilo sa tým, čo by sa v príbehu mohlo stať? Ak chceš, dokresli stopu do trávy alebo niečo pripíš.',
    'Napíš alebo nahraj dve vety.','Otvor Píš alebo hovor. Najprv povedz, čo vidíš. Potom vymysli, čo sa stane ďalej. Použi vlastný jazyk alebo ten, ktorý sa učíš. Napríklad:',
    'Pri stane vidím žabu. Zatiaľ si ju nikto nevšimol.',
    'Všimni si jeden detail.','Prečítaj si svoje vety alebo si vypočuj nahrávku. Ktorý detail pomôže niekomu predstaviť si scénu? Chceš niečo vysvetliť jasnejšie? Spýtaj sa: „Ako to vidíš ty? Čo si si všimol ako prvé?“ Pod nahrávkou si môžeš otvoriť Poznámku po vypočutí.',
@@ -32,7 +32,7 @@ window.ThinkFreelyIntroLocales={
   text:[
    'Prova la lavagna (10 minuti)','Dove metti la rana?','Costruisci la tua storia e chiedi: «Tu come la vedi?»',
    'Think Freely è una lavagna su cui puoi mostrare come ragioni. Un’immagine può aiutarti a trovare le parole, a cambiare idea o a raccontare una storia. Non serve fare il disegno più bello né trovare la risposta giusta.',
-   'Costruisci una scena.','In Sfondi e oggetti, scegli Vicino allo stagno. Aggiungi la tenda e la rana, poi sposta la rana. Cambia quello che potrebbe succedere? Se vuoi, disegna una traccia nell’erba o aggiungi una nota.',
+   'Costruisci una scena.','In Sfondi scegli Vicino allo stagno. In Oggetti aggiungi la tenda e la rana, poi sposta la rana. Cambia quello che potrebbe succedere? Se vuoi, disegna una traccia nell’erba o aggiungi una nota.',
    'Scrivi o registra due frasi.','Apri Scrivi o parla. Prima spiega che cosa vedi, poi immagina che cosa succede dopo. Usa la tua lingua o quella che stai imparando. Per esempio:',
    'Vedo una rana accanto alla tenda. Non l’ha ancora notata nessuno.',
    'Nota un dettaglio.','Leggi le tue frasi o riascolta la registrazione. Quale dettaglio aiuta a immaginare la scena? Che cosa potresti spiegare meglio? Chiedi: «Tu come la vedi? Che cosa hai notato per prima cosa?» Sotto la registrazione puoi aprire la Nota di ascolto.',

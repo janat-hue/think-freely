@@ -22,7 +22,7 @@ try {
  assert.deepEqual(await pixel(),[255,255,255,255]);
  await cv.tap({position:{x:140,y:124}});
  assert.equal(await p.evaluate(()=>state.strokes.length),1);
- await id('createToggle').tap();
+ await id('backgroundToggle').tap();
  assert.equal(await id('solidBackground').evaluate(el=>el.open),false);
  await id('solidBackground').locator('summary').tap();
  const bg=id('solidBackground');
@@ -79,7 +79,7 @@ try {
  await id('projectFile').setInputFiles({name:'transparent-board.json',mimeType:'application/json',buffer:bytes});
  await p.waitForFunction(()=>state.scene==='solid-colour'&&state.backgroundOpacity===0);
  assert.deepEqual(await pixel(),[0,0,0,0]);
- await id('createToggle').tap();
+ await id('backgroundToggle').tap();
  await p.locator('[data-scene=grid]').tap();
  assert.equal((await pixel())[3],255);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
