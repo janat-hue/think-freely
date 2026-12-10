@@ -21,7 +21,7 @@ try{
  const id=name=>p.locator('#'+name);
  assert.equal(await id('welcome-question').textContent(),'Jak se dnes máš?');
  assert.match(await id('welcome-intro').textContent(),/Pomerančový závodník.*nápadů/);
- assert.match(await p.locator('.welcome-osr-note').textContent(),/Your OSR is up and running.*jeden nápad za zatáčku/);
+ assert.match(await p.locator('.welcome-osr-note').textContent(),/uOS up & running.*jeden nápad za zatáčku/);
  assert.equal(await p.locator('header #settingsToggle').isVisible(),true);
  assert.equal(await p.locator('header #interfaceLanguage').isVisible(),true);
  assert.equal(await p.locator('header .toptools > button').count(),1);
