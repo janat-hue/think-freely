@@ -9,8 +9,8 @@
   border:1px solid var(--welcome-line);border-radius:1rem;
   color:var(--welcome-ink);
   background:#fcf9f0;
-  background:radial-gradient(ellipse at 100% 0%, #f9e3cd 0, transparent 62%),
-    radial-gradient(ellipse at 0% 100%, #dcece0 0, transparent 62%), #fcf9f0;
+  background:radial-gradient(ellipse at 100% 0%, var(--snail-peach,#f9e3cd) 0, transparent 62%),
+    radial-gradient(ellipse at 0% 100%, var(--snail-sage,#dcece0) 0, transparent 62%), var(--snail-cream,#fcf9f0);
 }
 .welcome-avatar { width:clamp(5rem,15vw,10rem); height:auto; flex:none; border-radius:1.15rem; align-self:center; border:1px solid #e8cfb3; }
 .welcome-card { max-width:42rem; min-width:0; }

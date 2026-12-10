@@ -23,7 +23,18 @@ try{
  });
  const c=await palette();
  const rgb=s=>s.match(/\d+/g).map(Number);
- assert.deepEqual(c,{body:'rgb(255, 241, 229)',mat:'rgb(243, 220, 201)',canvas:'rgb(255, 255, 255)',ink:'rgb(50, 39, 31)',accent:'rgb(245, 209, 179)',button:'rgb(59, 38, 25)'});
+ assert.deepEqual(c,{body:'rgb(255, 241, 229)',mat:'rgb(233, 236, 223)',canvas:'rgb(255, 255, 255)',ink:'rgb(50, 39, 31)',accent:'rgb(245, 209, 179)',button:'rgb(59, 38, 25)'});
+ const wash=await p.evaluate(()=>[
+  getComputedStyle(document.body).backgroundImage,
+  getComputedStyle(document.getElementById('stage')).backgroundImage
+ ]);
+ for(const backdrop of wash){
+  assert.match(backdrop,/linear-gradient/);
+  assert.match(backdrop,/rgb\(220, 236, 224\)/);
+  assert.match(backdrop,/rgb\(249, 227, 205\)/);
+ }
+ assert.equal(wash[0],wash[1]);
+ for(const tint of [[220,236,224],[252,249,240],[249,227,205]])assert.ok(ratio(tint,rgb(c.ink))>=4.5);
  assert.ok(ratio(rgb(c.body),rgb(c.ink))>=4.5);
  assert.ok(ratio(rgb(c.accent),rgb(c.button))>=4.5);
  await p.screenshot({path:'/tmp/tf-soft-orange-board.png'});
@@ -32,9 +43,11 @@ try{
  const high=await palette();
  assert.equal(high.body,'rgb(255, 255, 255)');
  assert.equal(high.mat,'rgb(170, 170, 170)');
+ assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundImage),'none');
+ assert.equal(await p.evaluate(()=>getComputedStyle(document.getElementById('stage')).backgroundImage),'none');
  assert.equal(high.canvas,'rgb(255, 255, 255)');
  assert.equal(high.accent,'rgb(238, 238, 238)');
  assert.equal(high.button,'rgb(0, 0, 0)');
  assert.deepEqual(errors,[]);
- console.log('PASS peach board chrome, unchanged white canvas and independent high contrast');
+ console.log('PASS orange-sage board chrome, unchanged white canvas and independent high contrast');
 }finally{await browser.close();}
