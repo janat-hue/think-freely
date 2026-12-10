@@ -112,3 +112,5 @@ British-English phonemes checked against Cambridge Dictionary, not its audio.
 The fixed English words and examples in Words & sentences use the same voice
 for local MP3 clips. Example starters have short pauses at blanks. Learner
 input is not used to generate or request any of these clips.
+
+The school gallery clip for [calculator](https://dictionary.cambridge.org/pronunciation/english/calculator) uses British-English phonemes checked against Cambridge Dictionary, not its audio.
