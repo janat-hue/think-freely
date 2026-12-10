@@ -26,6 +26,8 @@ try{
  assert.equal(await p.locator('header .toptools > button').count(),1);
  assert.equal(await p.locator('header #shareToggle').count(),0);
  assert.match(await id('welcome-avatar').getAttribute('alt'),/Pomerančový závodník/);
+ assert.equal(await p.locator('.welcome-osr').textContent(),'OSR');
+ assert.equal(await p.locator('.welcome-osr').getAttribute('title'),'Orange Snailracer');
  assert.equal(await id('tf-welcome-board-tools').locator('#shareToggle').isVisible(),true);
  await p.locator('[data-welcome-mood="2"]').tap();
  assert.equal(await id('welcome-answer').textContent(),'Nemusíš nic vysvětlovat.');

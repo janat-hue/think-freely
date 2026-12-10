@@ -12,7 +12,15 @@
   background:radial-gradient(ellipse at 100% 0%, var(--snail-peach,#f9e3cd) 0, transparent 62%),
     radial-gradient(ellipse at 0% 100%, var(--snail-sage,#dcece0) 0, transparent 62%), var(--snail-cream,#fcf9f0);
 }
-.welcome-avatar { width:clamp(5rem,15vw,10rem); height:auto; flex:none; border-radius:1.15rem; align-self:center; border:1px solid #e8cfb3; }
+.welcome-mascot { position:relative; flex:none; width:max-content; max-width:100%; }
+.welcome-osr {
+  position:absolute; inset-inline-end:-.2rem; inset-block-end:-.15rem;
+  padding:.03rem .4rem; border:1px solid var(--welcome-ink); border-radius:.5rem;
+  background:var(--snail-sage,#dcece0); color:var(--welcome-ink);
+  font-size:.75em; font-weight:800; letter-spacing:.06em; text-decoration:none;
+}
+.contrast .welcome-osr { background:var(--paper); }
+.welcome-avatar { display:block; width:clamp(5rem,15vw,10rem); height:auto; flex:none; border-radius:1.15rem; align-self:center; border:1px solid #e8cfb3; }
 .welcome-card { max-width:42rem; min-width:0; }
 .welcome-card h2 { margin:0 0 .25em; font-size:clamp(1.7em,5vw,2.55em); line-height:1.15; font-family:system-ui,sans-serif; }
 .welcome-card h3 { margin:.3em 0; font-size:1.22em; }
