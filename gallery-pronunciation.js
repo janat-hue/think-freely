@@ -370,6 +370,7 @@ const en={
  "photo-housing-terraced-house":"housing-terraced-house",
  "photo-housing-block-of-flats":"housing-block-of-flats",
  "photo-housing-castle":"housing-castle",
+ "photo-housing-skyscraper":"housing-skyscraper",
 };
 const fromSoup={
  'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',

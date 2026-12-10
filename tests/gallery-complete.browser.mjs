@@ -38,7 +38,7 @@ try {
   return {categories,catalogue:new Set(Array.from(obj.options,o=>o.value)).size,uncovered};
  });
  assert.equal(counts.categories.length-1,47);
- assert.equal(counts.catalogue,1055);
+ assert.equal(counts.catalogue,1056);
  assert.deepEqual(counts.uncovered,[]);
  assert.ok(!requested.some(x=>x.endsWith('.mp3')),'no MP3 until the first tap');
  for(const category of counts.categories.filter(Boolean)){
@@ -54,5 +54,5 @@ try {
  }
  assert.equal(await p.evaluate(()=>state.objects.length),0);
  assert.deepEqual(errors,[]);
- console.log('PASS 1,055 gallery controls, on-demand audio and actual playback in all 47 categories (mobile Chromium)');
+ console.log('PASS 1,056 gallery controls, on-demand audio and actual playback in all 47 categories (mobile Chromium)');
 }finally{await browser.close();}

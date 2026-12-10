@@ -1104,6 +1104,7 @@ photo-housing-villa|Vila|Вілла|Villa|Villa|Villa|Vila|Villa
 photo-housing-terraced-house|Řadový dům|Рядний будинок|Maison mitoyenne|Reihenhaus|Casa adosada|Radový dom|Casa a schiera
 photo-housing-block-of-flats|Bytový dům|Багатоквартирний будинок|Immeuble d’habitation|Mehrfamilienhaus|Bloque de pisos|Bytový dom|Condominio
 photo-housing-castle|Hrad|Замок|Château fort|Burg|Castillo|Hrad|Castello
+photo-housing-skyscraper|Mrakodrap|Хмарочос|Gratte-ciel|Wolkenkratzer|Rascacielos|Mrakodrap|Grattacielo
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es,sk,it]=row.split('|');return [key,{cs,uk,fr,de,es,sk,it}];

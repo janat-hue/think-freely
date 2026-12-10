@@ -42,7 +42,7 @@ try {
    labels:Object.fromEntries(Array.from(obj.options,o=>[o.value,Object.fromEntries(['de','fr','es','sk','it','cs','uk'].map(lang=>[lang,window.ThinkFreelyObjectLocales.label(o.value,'',lang)]))])),
    index:window.ThinkFreelyGalleryPackIndex};
  });
- assert.equal(new Set(rows.objects).size,1055);
+ assert.equal(new Set(rows.objects).size,1056);
  assert.equal(rows.categories.length,47);
  const packs=new Map();
  for(const lang of ['de','fr','es','sk','it','cs','uk']){

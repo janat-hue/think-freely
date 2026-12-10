@@ -2277,5 +2277,6 @@ window.ThinkFreelyGalleryCatalogue=Object.freeze({
 "photo-housing-villa":["Villa","Types of homes",[326,889,200,185],188,"housing.webp"],
 "photo-housing-terraced-house":["Terraced house","Types of homes",[570,911,259,161],188,"housing.webp"],
 "photo-housing-block-of-flats":["Block of flats","Types of homes",[896,869,185,214],225,"housing.webp"],
-"photo-housing-castle":["Castle","Types of homes",[1152,883,218,189],225,"housing.webp"]
+"photo-housing-castle":["Castle","Types of homes",[1152,883,218,189],225,"housing.webp"],
+"photo-housing-skyscraper":["Skyscraper","Types of homes",[0,0,197,376],255,"housing-skyscraper.webp"]
 });

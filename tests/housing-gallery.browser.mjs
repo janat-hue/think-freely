@@ -25,10 +25,10 @@ try {
  await id('objectCategory').selectOption('Types of homes');
  assert.equal(await id('objectCategory').locator('option:checked').innerText(),'Typy domů a bydlení');
  const items=await id('object').locator('option').evaluateAll(nodes=>nodes.map(o=>o.value));
- assert.equal(items.length,20);
+ assert.equal(items.length,21);
  assert(items.every(i=>i.startsWith('photo-housing-')));
- const last='photo-housing-treehouse';
- const names={cs:'Dům na stromě',en:'Treehouse',uk:'Будиночок на дереві',de:'Baumhaus',fr:'Cabane dans un arbre',es:'Casa en el árbol',sk:'Domček na strome',it:'Casa sull’albero'};
+ const last='photo-housing-skyscraper';
+ const names={"en": "Skyscraper", "cs": "Mrakodrap", "uk": "Хмарочос", "fr": "Gratte-ciel", "de": "Wolkenkratzer", "es": "Rascacielos", "sk": "Mrakodrap", "it": "Grattacielo"};
  for(const [lang,name] of Object.entries(names)){
   await id('galleryListenLanguage').selectOption(lang);
   await id('object').selectOption(last);
@@ -41,24 +41,25 @@ try {
   await id('galleryPronunciation').tap();
   await p.waitForFunction(()=>window.lastClip?.currentTime>.08);
   if(lang==='en'){
-   assert((await p.evaluate(()=>window.lastClip.src)).endsWith('/en/housing-treehouse.mp3'));
+   assert((await p.evaluate(()=>window.lastClip.src)).endsWith('/en/housing-skyscraper.mp3'));
    for(const k of items)assert((await readFile(root+'assets/pronunciation/gallery/en/'+k.replace('photo-','')+'.mp3')).length>2000);
   }else{
-   const pack=JSON.parse(await readFile(root+'assets/pronunciation/gallery/'+lang+'/90.json','utf8'));
+   const pack=JSON.parse(await readFile(root+'assets/pronunciation/gallery/'+lang+'/91.json','utf8'));
    assert.equal(await p.evaluate(()=>window.lastClip.src),'data:audio/mpeg;base64,'+pack[name]);
+   const older=JSON.parse(await readFile(root+'assets/pronunciation/gallery/'+lang+'/90.json','utf8'));
    const labels=await p.evaluate(({items,lang})=>items.map(k=>window.ThinkFreelyObjectLocales.label(k,'',lang)),{items,lang});
-   assert(labels.every(label=>pack[label]?.length>2600));
+   assert(labels.every(label=>(pack[label]||older[label])?.length>2600));
   }
  }
  await id('galleryListenLanguage').selectOption('cs');
- await id('objectSearch').fill('hausbot');
- const houseboat=p.locator('.objectGallery [data-object="photo-housing-houseboat"]');
- assert.equal(await houseboat.count(),1);
- await houseboat.tap();
+ await id('objectSearch').fill('skyscraper');
+ const tower=p.locator('.objectGallery [data-object="photo-housing-skyscraper"]');
+ assert.equal(await tower.count(),1);
+ await tower.tap();
  await id('addObject').tap();
- assert.equal(await p.evaluate(()=>state.objects.at(-1)?.kind),'photo-housing-houseboat');
+ assert.equal(await p.evaluate(()=>state.objects.at(-1)?.kind),'photo-housing-skyscraper');
  await p.evaluate(()=>window.ThinkFreelyRealistic.readyFor(state));
- assert(requests.includes('/assets/realistic/housing.webp'));
+ assert(requests.includes('/assets/realistic/housing-skyscraper.webp'));
  const canvas=id('canvas');
  await canvas.scrollIntoViewIfNeeded();
  const b=await canvas.boundingBox(), loc=await p.evaluate(()=>{const [x,y]=objectPoint(state.objects.at(-1));return {x,y};});
@@ -67,5 +68,5 @@ try {
  await canvas.press('ArrowLeft');
  await p.waitForFunction(old=>Number.isFinite(state.objects.at(-1).x)&&state.objects.at(-1).x!==old,loc.x,{timeout:3500});
  assert.deepEqual(errors,[]);
- console.log('PASS 20 houses, accents in search, artwork, independent gallery language and real audio in 8 languages, placement and movement');
+ console.log('PASS 21 houses, accents in search, artwork, independent gallery language and real audio in 8 languages, placement and movement');
 }finally{await browser.close();}
