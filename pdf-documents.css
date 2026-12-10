@@ -23,7 +23,7 @@
   align-items:center;
   gap:4px;
   padding:7px 10px 0;
-  background:#d7dae5;
+  background:var(--stage-mat,#f3dcc9);
 }
 .contrast #pdfNavigation { background:#aaa; }
 .quiet #pdfNavigation { background:#ddd; }
