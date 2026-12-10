@@ -21,6 +21,7 @@ try {
  const id=name=>page.locator('#'+name);
  await id('createToggle').tap();
  await id('objectCategory').selectOption('Cartoon characters');
+ assert.equal(await id('objectCategory').locator('option:checked').textContent(),'Kreslené postavy');
  const options=id('object').locator('option');
  assert.equal(await options.count(),29);
  assert.equal(await options.first().textContent(),'Žlutý houbák');

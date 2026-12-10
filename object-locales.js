@@ -928,7 +928,7 @@ photo-anatomy-femur|Stehenní kost|Стегнова кістка|Fémur|Obersche
 photo-anatomy-tooth|Zub|Зуб|Dent|Zahn|Diente|Zub|Dente
 photo-anatomy-tongue|Jazyk|Язик|Langue|Zunge|Lengua|Jazyk|Lingua
 photo-anatomy-muscle|Kosterní sval (schéma)|Скелетний м’яз (схема)|Muscle squelettique (schéma)|Skelettmuskel (Schema)|Músculo esquelético (esquema)|Kostrový sval (schéma)|Muscolo scheletrico (schema)
-@Cartoon characters|Seriálové postavy|Мультперсонажі|Personnages de dessin animé|Zeichentrickfiguren|Personajes animados|Seriálové postavy|Personaggi dei cartoni animati
+@Cartoon characters|Kreslené postavy|Мультперсонажі|Personnages de dessin animé|Zeichentrickfiguren|Personajes animados|Kreslené postavy|Personaggi dei cartoni animati
 cast-yellow-sponge|Žlutý houbák|Жовта губка|Éponge jaune|Gelber Schwamm|Esponjita amarilla|Žltý hubkáč|Spugna gialla
 cast-grumpy-cuttlefish|Mrzutý sépiák|Буркотлива каракатиця|Seiche grognon|Mürrischer Tintenfisch|Sepia gruñona|Mrzutý sépiak|Seppia brontolona
 cast-pink-starfish|Růžový hvězdář|Рожева морська зірка|Étoile de mer rose|Rosa Seestern|Estrella de mar rosa|Ružový hviezdar|Stella marina rosa
