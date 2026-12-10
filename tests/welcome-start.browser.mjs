@@ -36,6 +36,7 @@ try{
  for(const [lang,hi] of Object.entries({cs:'Ahoj!',en:'Hi!',uk:'Привіт!',de:'Hallo!',fr:'Salut !',es:'¡Hola!',sk:'Ahoj!',it:'Ciao!'})){
   await id('interfaceLanguage').selectOption(lang);
   assert.equal(await id('welcome-heading').textContent(),hi);
+  if(lang==='en')assert.match(await id('welcome-intro').textContent(),/Orange Snailracer/);
   assert.equal(await id('welcome-response').isVisible(),true);
   assert.equal(new URL(await id('welcome-calm').getAttribute('href')).searchParams.get('lang'),lang);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);

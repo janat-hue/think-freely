@@ -19,7 +19,7 @@ const copy={
 };
 const introduction={
  cs:'Jsem Pomerančový závodník. Mám hlavu plnou nápadů a rád ti jeden ukážu.',
- en:'I’m the Orange Racer. My head is full of ideas, and I’d love to show you one.',
+ en:'I’m the Orange Snailracer. My head is full of ideas, and I’d love to show you one.',
  uk:'Я Апельсиновий гонщик. У мене повно ідей, і я хочу показати тобі одну з них.',
  de:'Ich bin der Orangenflitzer. Mein Kopf steckt voller Ideen, und eine davon möchte ich dir zeigen.',
  fr:'Je suis le Bolide à l’orange. J’ai la tête pleine d’idées et j’aimerais t’en montrer une.',
@@ -28,7 +28,7 @@ const introduction={
  it:'Sono la Lumaca Arancina. Ho la testa piena di idee e mi piacerebbe mostrartene una.'
 };
 const avatar=by('welcome-avatar');
-const avatarAlt={cs:'Pomerančový závodník, šnek s pomerančem místo ulity',en:'The Orange Racer, a snail with an orange for a shell',uk:'Апельсиновий гонщик, равлик з апельсином замість мушлі',de:'Der Orangenflitzer, eine Schnecke mit einer Orange als Haus',fr:'Le bolide à l’orange, un escargot avec une orange pour coquille',es:'El caracol corredor con una naranja por concha',sk:'Pomarančový pretekár, slimák s pomarančom namiesto ulity',it:'La lumaca da corsa con un’arancia al posto del guscio'};
+const avatarAlt={cs:'Pomerančový závodník, šnek s pomerančem místo ulity',en:'The Orange Snailracer, a snail with an orange for a shell',uk:'Апельсиновий гонщик, равлик з апельсином замість мушлі',de:'Der Orangenflitzer, eine Schnecke mit einer Orange als Haus',fr:'Le bolide à l’orange, un escargot avec une orange pour coquille',es:'El caracol corredor con una naranja por concha',sk:'Pomarančový pretekár, slimák s pomarančom namiesto ulity',it:'La lumaca da corsa con un’arancia al posto del guscio'};
 const play=['talking-dog','object-remix','market'],calm=['triangle','winter','spring'];
 let scene=Math.floor(Math.random()*play.length);
 try{
