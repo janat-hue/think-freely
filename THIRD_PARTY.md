@@ -133,3 +133,24 @@ or voice service are loaded by the application.
 
 The clips are synthetic renditions of Think Freely catalogue labels, not
 excerpts from either speaker corpus.
+
+## Spanish, Slovak, Italian, Czech and Ukrainian gallery pronunciation
+
+These same-origin packs use the same local Piper workflow. Voice models are
+not shipped in the app. Individual pronunciations are synthetic and are not
+clips from the datasets.
+
+- Spanish: [davefx medium](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium),
+  [OHF voice datasets](https://github.com/OHF-Voice/voice-datasets) and Flemish
+  rdh base corpus (CC0).
+- Slovak: [Lili medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sk/sk_SK/lili/medium).
+- Italian: [Paola medium](https://huggingface.co/rhasspy/piper-voices/tree/main/it/it_IT/paola/medium).
+- Czech: [Jirka medium](https://huggingface.co/rhasspy/piper-voices/tree/main/cs/cs_CZ/jirka/medium).
+  The Slovak, Italian and Czech corpora are credited to the
+  [OHF voice datasets](https://github.com/OHF-Voice/voice-datasets) (CC0).
+- Ukrainian: [Lada medium](https://huggingface.co/rhasspy/piper-voices/tree/main/uk/uk_UA/lada/medium),
+  trained on [OpenTTS Lada](https://huggingface.co/datasets/speech-uk/opentts-lada)
+  (Apache 2.0).
+
+The Slovak, Italian, Czech and Ukrainian models were fine-tuned from the
+[Hi-Fi TTS reader 92](https://www.openslr.org/109/) base, Cori Samuel (CC BY 4.0).

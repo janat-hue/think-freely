@@ -29,13 +29,13 @@ try {
   const cat=document.getElementById('objectCategory'),obj=document.getElementById('object');
   return {categories:Array.from(cat.options,o=>o.value).filter(Boolean),
    objects:Array.from(obj.options,o=>o.value),
-   labels:Object.fromEntries(Array.from(obj.options,o=>[o.value,Object.fromEntries(['de','fr'].map(lang=>[lang,window.ThinkFreelyObjectLocales.label(o.value,'',lang)]))])),
+   labels:Object.fromEntries(Array.from(obj.options,o=>[o.value,Object.fromEntries(['de','fr','es','sk','it','cs','uk'].map(lang=>[lang,window.ThinkFreelyObjectLocales.label(o.value,'',lang)]))])),
    index:window.ThinkFreelyGalleryPackIndex};
  });
  assert.equal(new Set(rows.objects).size,1035);
  assert.equal(rows.categories.length,46);
  const packs=new Map();
- for(const lang of ['de','fr']){
+ for(const lang of ['de','fr','es','sk','it','cs','uk']){
   assert.equal(Object.keys(rows.index[lang]).length,rows.objects.length);
   for(const key of rows.objects){
    const number=rows.index[lang][key], label=rows.labels[key][lang];
@@ -51,7 +51,7 @@ try {
    await id('objectCategory').selectOption(category);
    const key=await id('object').locator('option').last().getAttribute('value');
    await id('object').selectOption(key);
-   const language=lang==='de'?'německy':'francouzsky';
+   const language={de:'německy',fr:'francouzsky',es:'španělsky',sk:'slovensky',it:'italsky',cs:'česky',uk:'ukrajinsky'}[lang];
    await waitLabel('Poslechnout '+language+': '+rows.labels[key][lang]);
    await p.evaluate(()=>{window.lastClip=null;});
    await id('galleryPronunciation').tap();
@@ -67,13 +67,18 @@ try {
  await waitLabel('Poslechnout anglicky: Dog');
  await id('galleryPronunciation').tap();
  await p.waitForFunction(()=>window.lastClip?.src.endsWith('/gallery/en/dog.mp3')&&window.lastClip?.currentTime>.08);
- await practice('it');
- assert.equal(await id('galleryPronunciation').isVisible(),false);
+ await practice('cs');
+ await waitLabel('Poslechnout česky: Pes');
+ assert.equal(await p.evaluate(()=>window.ThinkFreelyPracticeLanguage()),'en','Words & sentences retain the English bank');
+ await practice('auto');
+ await waitLabel('Poslechnout anglicky: Dog');
+ await id('interfaceLanguage').selectOption('uk');
+ await waitLabel('Послухати англійською: Dog');
  await practice('fr');
  await id('interfaceLanguage').selectOption('fr');
  await waitLabel('Écouter en français : Chien'.replace(' :',':'));
  await id('addObject').tap();
  assert.equal(await p.evaluate(()=>state.objects.at(-1).kind),'dog');
  assert.deepEqual(errors,[]);
- console.log('PASS full German and French catalogue coverage and real mobile-width playback in every category, English unchanged');
+ console.log('PASS full localized catalogue coverage and real mobile-width playback in every category, English unchanged');
 }finally{await browser.close();}

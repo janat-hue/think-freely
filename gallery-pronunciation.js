@@ -374,10 +374,14 @@ const player=window.ThinkFreelyWordClips;
 const ui=()=>copy[document.documentElement.lang]||copy.en;
 const clips=window.ThinkFreelyGalleryPracticeClips;
 const languageNames={
- cs:{de:'německy',fr:'francouzsky'},en:{de:'in German',fr:'in French'},
- uk:{de:'німецькою',fr:'французькою'},de:{de:'auf Deutsch',fr:'auf Französisch'},
- fr:{de:'en allemand',fr:'en français'},es:{de:'en alemán',fr:'en francés'},
- sk:{de:'po nemecky',fr:'po francúzsky'},it:{de:'in tedesco',fr:'in francese'}
+ cs:{de:'německy',fr:'francouzsky',es:'španělsky',sk:'slovensky',it:'italsky',cs:'česky',uk:'ukrajinsky'},
+ en:{de:'in German',fr:'in French',es:'in Spanish',sk:'in Slovak',it:'in Italian',cs:'in Czech',uk:'in Ukrainian'},
+ uk:{de:'німецькою',fr:'французькою',es:'іспанською',sk:'словацькою',it:'італійською',cs:'чеською',uk:'українською'},
+ de:{de:'auf Deutsch',fr:'auf Französisch',es:'auf Spanisch',sk:'auf Slowakisch',it:'auf Italienisch',cs:'auf Tschechisch',uk:'auf Ukrainisch'},
+ fr:{de:'en allemand',fr:'en français',es:'en espagnol',sk:'en slovaque',it:'en italien',cs:'en tchèque',uk:'en ukrainien'},
+ es:{de:'en alemán',fr:'en francés',es:'en español',sk:'en eslovaco',it:'en italiano',cs:'en checo',uk:'en ucraniano'},
+ sk:{de:'po nemecky',fr:'po francúzsky',es:'po španielsky',sk:'po slovensky',it:'po taliansky',cs:'po česky',uk:'po ukrajinsky'},
+ it:{de:'in tedesco',fr:'in francese',es:'in spagnolo',sk:'in slovacco',it:'in italiano',cs:'in ceco',uk:'in ucraino'}
 };
 const listen={
  cs:'Poslechnout',en:'Listen',uk:'Послухати',de:'Anhören',fr:'Écouter',
@@ -410,7 +414,7 @@ function loadPack(){
  });
 }
 function render(){
- const id=select.value,lang=window.ThinkFreelyPracticeLanguage?.();
+ const id=select.value,lang=window.ThinkFreelyGalleryLanguage?.()??window.ThinkFreelyPracticeLanguage?.();
  const isEn=lang==='en',packed=!isEn&&!!clips?.supported(lang,id);
  const enSource=isEn&&(
   (Object.hasOwn(fromSoup,id)&&'assets/pronunciation/soup/en/'+fromSoup[id]+'.mp3')||

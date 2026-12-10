@@ -56,7 +56,7 @@ try {
  await tile('photo-produce-potato').tap();
  assert.equal(await press.isVisible(),true);
  await id('practiceLanguage').evaluate(e=>{e.value='it';e.dispatchEvent(new Event('change'));});
- assert.equal(await press.isVisible(),false);
+ assert.match(await press.getAttribute('aria-label'),/^Poslechnout italsky:/);
  await id('practiceLanguage').evaluate(e=>{e.value='en';e.dispatchEvent(new Event('change'));});
  assert.equal(await press.isVisible(),true);
  await id('interfaceLanguage').selectOption('it');

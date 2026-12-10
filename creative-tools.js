@@ -241,12 +241,16 @@ const purpose=E('select',{id:'languageFocus','aria-label':'Language focus'});
 $('support').before(purpose);purpose.hidden=true;
 const studyLanguages={en:'English',de:'Deutsch',fr:'Français',es:'Español',sk:'Slovenčina',it:'Italiano'};
 const previousPracticeLanguages=['de','fr','es','sk','it'];
+const galleryOnlyLanguages={cs:'Čeština (galerie)',uk:'Українська (галерея)'};
+const selectableLanguages={...studyLanguages,...galleryOnlyLanguages};
 const practiceChoices=[];
 const requestedStudy=new URL(location.href).searchParams.get('practice');
-let studyChoice=Object.hasOwn(studyLanguages,requestedStudy)?requestedStudy:'auto';
-const practiceLanguage=()=>studyChoice==='auto'?(previousPracticeLanguages.includes(uiLocale())?uiLocale():'en'):studyChoice;
+let studyChoice=Object.hasOwn(selectableLanguages,requestedStudy)?requestedStudy:'auto';
+const galleryLanguage=()=>studyChoice==='auto'?(previousPracticeLanguages.includes(uiLocale())?uiLocale():'en'):studyChoice;
+const practiceLanguage=()=>Object.hasOwn(galleryOnlyLanguages,galleryLanguage())?'en':galleryLanguage();
+window.ThinkFreelyGalleryLanguage=galleryLanguage;
 window.ThinkFreelyPracticeLanguage=practiceLanguage;
-window.ThinkFreelySoupLanguage=()=>studyChoice==='auto'?uiLocale():practiceLanguage();
+window.ThinkFreelySoupLanguage=()=>studyChoice==='auto'?uiLocale():galleryLanguage();
 const localStudyHeadings={
  sk:['Opis','Činnosti a pocity','Začiatky viet a otázky','Príklady'],
  it:['Descrizione','Azioni e sensazioni','Inizi di frase e domande','Esempi']
@@ -254,13 +258,13 @@ const localStudyHeadings={
 function practicePicker(id){
  const select=E('select',{id});
  select.append(new Option('Automatic', 'auto'));
- for(const [code,label] of Object.entries(studyLanguages)){
+ for(const [code,label] of Object.entries(selectableLanguages)){
   const option=new Option(label,code);
   option.lang=code;option.setAttribute('data-ui-preserve','');select.append(option);
  }
  select.value=studyChoice;practiceChoices.push(select);
  select.onchange=()=>{
-  studyChoice=Object.hasOwn(studyLanguages,select.value)?select.value:'auto';
+  studyChoice=Object.hasOwn(selectableLanguages,select.value)?select.value:'auto';
   for(const picker of practiceChoices)picker.value=studyChoice;
   refreshPracticeLanguage();renderPrompts();
   document.dispatchEvent(new Event('thinkfreely:practice-language'));
