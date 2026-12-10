@@ -17,6 +17,16 @@ const copy={
  sk:['Ahoj!','Ako sa dnes máš?',['Dobre','Tak napoly','Nič moc'],['To je fajn!','Pokojne začni niečím malým.','Nemusíš nič vysvetľovať.'],'Čo by ti dnes pomohlo alebo urobilo radosť?','Vypočuť si slovíčka','Vybrať znova','Rovno na tabuľu','Odpoveď sa neukladá.',['Čo povie hovoriaci pes?','Dokresli slimákovi kamaráta','Čo sa deje na trhovisku?'],['Dokresli trojuholník','Pridaj stopu do snehu','Dokresli niečo do záhrady']],
  it:['Ciao!','Come stai oggi?',['Bene','Così così','Non molto bene'],['Che bello!','Puoi cominciare con qualcosa di semplice.','Non devi spiegare nulla.'],'Che cosa potrebbe aiutarti o farti sorridere oggi?','Ascoltare qualche parola','Scegli di nuovo','Vai direttamente alla lavagna','La tua risposta non viene salvata.',['Che cosa dirà il cane parlante?','Disegna un amico per la lumaca','Che cosa succede al mercato?'],['Trasforma un triangolo in qualcos’altro','Lascia una traccia nella neve','Disegna qualcosa in giardino']]
 };
+const introduction={
+ cs:'Jsem Pomerančový závodník. Mám hlavu plnou nápadů a rád ti jeden ukážu.',
+ en:'I’m the Orange Racer. My head is full of ideas, and I’d love to show you one.',
+ uk:'Я Апельсиновий гонщик. У мене повно ідей, і я хочу показати тобі одну з них.',
+ de:'Ich bin der Orangenflitzer. Mein Kopf steckt voller Ideen, und eine davon möchte ich dir zeigen.',
+ fr:'Je suis le Bolide à l’orange. J’ai la tête pleine d’idées et j’aimerais t’en montrer une.',
+ es:'Soy el Corredor Naranja. Tengo la cabeza llena de ideas y me gustaría enseñarte una.',
+ sk:'Som Pomarančový pretekár. Mám hlavu plnú nápadov a rád ti jeden ukážem.',
+ it:'Sono la Lumaca Arancina. Ho la testa piena di idee e mi piacerebbe mostrartene una.'
+};
 const avatar=by('welcome-avatar');
 const avatarAlt={cs:'Pomerančový závodník, šnek s pomerančem místo ulity',en:'The Orange Racer, a snail with an orange for a shell',uk:'Апельсиновий гонщик, равлик з апельсином замість мушлі',de:'Der Orangenflitzer, eine Schnecke mit einer Orange als Haus',fr:'Le bolide à l’orange, un escargot avec une orange pour coquille',es:'El caracol corredor con una naranja por concha',sk:'Pomarančový pretekár, slimák s pomarančom namiesto ulity',it:'La lumaca da corsa con un’arancia al posto del guscio'};
 const play=['talking-dog','object-remix','market'],calm=['triangle','winter','spring'];
@@ -42,7 +52,7 @@ function render(){
  const lang=document.documentElement.lang;
  const [hi,how,feel,replies,today,hear,again,direct,privacy,funTexts,calmTexts]=copy[lang]??copy.en;
  avatar.alt=avatarAlt[lang]??avatarAlt.en;
- put(by('welcome-heading'),hi);put(by('welcome-question'),how);
+ put(by('welcome-heading'),hi);put(by('welcome-intro'),introduction[lang]??introduction.en);put(by('welcome-question'),how);
  moodButtons.forEach((b,i)=>put(b.lastElementChild,feel[i]));
  put(answer,mood===null?'':replies[mood]);put(by('welcome-today'),today);
  put(listen.lastElementChild,hear);put(back,again);put(skip,direct);put(by('welcome-privacy'),privacy);

@@ -20,6 +20,7 @@ try{
  const {p,context,requests,errors}=await open('?lang=cs');
  const id=name=>p.locator('#'+name);
  assert.equal(await id('welcome-question').textContent(),'Jak se dnes máš?');
+ assert.match(await id('welcome-intro').textContent(),/Pomerančový závodník.*nápadů/);
  assert.equal(await p.locator('header #settingsToggle').isVisible(),true);
  assert.equal(await p.locator('header #interfaceLanguage').isVisible(),true);
  assert.equal(await p.locator('header .toptools > button').count(),1);
