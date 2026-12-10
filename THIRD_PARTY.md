@@ -102,3 +102,13 @@ The musical-instrument set also uses checked British-English phonemes for
 [clarinet](https://dictionary.cambridge.org/pronunciation/english/clarinet) and
 [maracas](https://dictionary.cambridge.org/pronunciation/english/maraca)
 (the plural of maraca). No dictionary audio is shipped.
+
+The astronomy clips for [Mercury](https://dictionary.cambridge.org/pronunciation/english/mercury),
+[Saturn](https://dictionary.cambridge.org/pronunciation/english/saturn),
+[Uranus](https://dictionary.cambridge.org/pronunciation/english/uranus) and
+[asteroid](https://dictionary.cambridge.org/pronunciation/english/asteroid) use
+British-English phonemes checked against Cambridge Dictionary, not its audio.
+
+The fixed English words and examples in Words & sentences use the same voice
+for local MP3 clips. Example starters have short pauses at blanks. Learner
+input is not used to generate or request any of these clips.

@@ -1,10 +1,12 @@
-/* Speak only with a matching voice marked local by the browser. Never send text to a speech service. */
+/* Prefer fixed, same-origin English clips. For other text, use only a matching local voice. */
 (()=>{
 'use strict';
 const tags={cs:'cs-CZ',uk:'uk-UA',en:'en-GB',de:'de-DE',fr:'fr-FR',es:'es-ES',sk:'sk-SK',it:'it-IT'};
 const voiceEngine=window.speechSynthesis;
 let utterance=null;
+const clipOwner=Symbol('practice-pronunciation');
 function stop(){
+ window.ThinkFreelyWordClips?.stop(clipOwner);
  if(!utterance)return;
  utterance.onend=utterance.onerror=null;
  utterance=null;
@@ -20,6 +22,14 @@ function speak(text,code,status){
  stop();
  const lang=tags[code];
  if(!document.getElementById('stopRecord')?.disabled){status('Stop recording before listening.');return;}
+ const clip=code==='en'?window.ThinkFreelyEnglishPracticeClip?.(text):null;
+ if(clip&&window.ThinkFreelyWordClips){
+  status('');
+  window.ThinkFreelyWordClips.play(clipOwner,clip,reason=>status(
+   reason==='recording'?'Stop recording before listening.':'Pronunciation audio could not be played.'
+  ));
+  return;
+ }
  if(!voiceEngine||typeof SpeechSynthesisUtterance!=='function'||!lang){status('Pronunciation audio is not available on this device.');return;}
  const voice=findVoice(code);
  if(!voice){status('There is no local voice for this language on this device.');return;}

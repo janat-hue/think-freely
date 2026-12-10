@@ -30,6 +30,7 @@ try {
   ['School & making','photo-notebook','Open notebook','gallery/en/open-notebook.mp3'],
   ['Places & transport','photo-bus','City bus','gallery/en/city-bus.mp3'],
   ['Musical instruments','photo-music-piano','Upright piano','gallery/en/upright-piano.mp3'],
+  ['Space & astronomy','photo-space-uranus','Uranus','gallery/en/uranus.mp3'],
   ['Nature & ecosystems','photo-bio-bumblebee','Bumblebee','gallery/en/bumblebee.mp3']
  ]){
   await id('objectCategory').selectOption(category);
@@ -57,7 +58,7 @@ try {
  await id('addObject').tap();
  assert.equal(await p.evaluate(()=>state.objects[0].kind),'photo-produce-onion');
  await id('interfaceLanguage').selectOption('en');
- for(const [category,count] of [['Fruit & vegetables',28],['Musical instruments',20]]){
+ for(const [category,count] of [['Fruit & vegetables',28],['Musical instruments',20],['Space & astronomy',20]]){
   await id('objectCategory').selectOption(category);
   const options=await id('object').locator('option').evaluateAll(nodes=>nodes.map(option=>option.value));
   assert.equal(options.length,count);
@@ -71,7 +72,7 @@ try {
    await p.waitForFunction(()=>window.lastClip?.currentTime>.08,null,{timeout:5000});
   }
  }
- assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,54);
+ assert.equal((await readdir(root+'assets/pronunciation/gallery/en')).filter(x=>x.endsWith('.mp3')).length,74);
  assert.deepEqual(errors,[]);
  console.log('PASS gallery audio across categories, touch and keyboard, actual MP3 playback, no voice dependency or automatic downloads, unmodified board and language selection');
 }finally{await browser.close();}

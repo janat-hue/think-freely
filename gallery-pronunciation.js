@@ -21,6 +21,13 @@ const en={
  "photo-produce-bok-choy":"bok-choy","photo-produce-cassava":"cassava-root","photo-produce-okra":"okra",
  "photo-produce-chayote":"chayote","photo-produce-mangosteen":"mangosteen","photo-produce-passion-fruit":"passion-fruit",
  "photo-produce-kumquat":"kumquat","photo-produce-guava":"guava","photo-produce-starfruit":"starfruit",
+ "photo-space-sun":"sun","photo-space-mercury":"mercury","photo-space-venus":"venus",
+ "photo-space-earth":"earth","photo-space-mars":"mars","photo-space-jupiter":"jupiter",
+ "photo-space-saturn":"saturn","photo-space-uranus":"uranus","photo-space-neptune":"neptune",
+ "photo-space-moon":"moon","photo-space-astronaut":"astronaut","photo-space-space-rocket":"space-rocket",
+ "photo-space-satellite":"satellite","photo-space-rover":"mars-rover","photo-space-telescope":"telescope-on-a-tripod",
+ "photo-space-asteroid":"asteroid","photo-space-comet":"comet","photo-space-lander":"lunar-lander",
+ "photo-space-station":"space-station","photo-space-capsule":"space-capsule",
 };
 const fromSoup={
  'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',
