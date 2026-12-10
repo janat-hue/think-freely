@@ -25,6 +25,7 @@
 .welcome-card h2 { margin:0 0 .25em; font-size:clamp(1.7em,5vw,2.55em); line-height:1.15; font-family:system-ui,sans-serif; }
 .welcome-card h3 { margin:.3em 0; font-size:1.22em; }
 .welcome-card p { margin:.35em 0 .6em; }
+.welcome-card .welcome-osr-note { font-size:.875em; color:var(--welcome-muted); margin-block:.45em .75em; }
 #welcome-question, #welcome-today { font-weight:650; }
 .welcome-choices { display:flex; flex-wrap:wrap; gap:.45rem; }
 .welcome-choices button { display:flex; align-items:center; gap:.4em; text-align:start; border-color:var(--welcome-line); background:#fffdf9; }

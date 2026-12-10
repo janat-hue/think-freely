@@ -21,6 +21,7 @@ try{
  const id=name=>p.locator('#'+name);
  assert.equal(await id('welcome-question').textContent(),'Jak se dnes máš?');
  assert.match(await id('welcome-intro').textContent(),/Pomerančový závodník.*nápadů/);
+ assert.match(await p.locator('.welcome-osr-note').textContent(),/Your OSR is up and running.*jeden nápad za zatáčku/);
  assert.equal(await p.locator('header #settingsToggle').isVisible(),true);
  assert.equal(await p.locator('header #interfaceLanguage').isVisible(),true);
  assert.equal(await p.locator('header .toptools > button').count(),1);
@@ -39,6 +40,7 @@ try{
   await id('interfaceLanguage').selectOption(lang);
   assert.equal(await id('welcome-heading').textContent(),hi);
   if(lang==='en')assert.match(await id('welcome-intro').textContent(),/Orange Snailracer/);
+  if(lang==='en')assert.match(await id('welcome-osr-motto').textContent(),/one idea per bend/);
   assert.equal(await id('welcome-response').isVisible(),true);
   assert.equal(new URL(await id('welcome-calm').getAttribute('href')).searchParams.get('lang'),lang);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);

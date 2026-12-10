@@ -27,6 +27,16 @@ const introduction={
  sk:'Som Pomarančový pretekár. Mám hlavu plnú nápadov a rád ti jeden ukážem.',
  it:'Sono la Lumaca Arancina. Ho la testa piena di idee e mi piacerebbe mostrartene una.'
 };
+const osrMotto={
+ cs:'🐌 Připraven k závodu. Předpokládaná rychlost: jeden nápad za zatáčku. 🤣',
+ en:'🐌 Ready to race. Estimated speed: one idea per bend. 🤣',
+ uk:'🐌 Готовий до перегонів. Орієнтовна швидкість: одна ідея за поворот. 🤣',
+ de:'🐌 Bereit fürs Rennen. Geschätztes Tempo: eine Idee pro Kurve. 🤣',
+ fr:'🐌 Prêt pour la course. Vitesse estimée : une idée par virage. 🤣',
+ es:'🐌 Listo para la carrera. Velocidad estimada: una idea por curva. 🤣',
+ sk:'🐌 Pripravený na preteky. Odhadovaná rýchlosť: jeden nápad za zákrutu. 🤣',
+ it:'🐌 Pronta per la gara. Velocità stimata: un’idea per curva. 🤣'
+};
 const avatar=by('welcome-avatar');
 const avatarAlt={cs:'Pomerančový závodník, šnek s pomerančem místo ulity',en:'The Orange Snailracer, a snail with an orange for a shell',uk:'Апельсиновий гонщик, равлик з апельсином замість мушлі',de:'Der Orangenflitzer, eine Schnecke mit einer Orange als Haus',fr:'Le bolide à l’orange, un escargot avec une orange pour coquille',es:'El caracol corredor con una naranja por concha',sk:'Pomarančový pretekár, slimák s pomarančom namiesto ulity',it:'La lumaca da corsa con un’arancia al posto del guscio'};
 const play=['talking-dog','object-remix','market'],calm=['triangle','winter','spring'];
@@ -52,6 +62,7 @@ function render(){
  const lang=document.documentElement.lang;
  const [hi,how,feel,replies,today,hear,again,direct,privacy,funTexts,calmTexts]=copy[lang]??copy.en;
  avatar.alt=avatarAlt[lang]??avatarAlt.en;
+ put(by('welcome-osr-motto'),osrMotto[lang]??osrMotto.en);
  put(by('welcome-heading'),hi);put(by('welcome-intro'),introduction[lang]??introduction.en);put(by('welcome-question'),how);
  moodButtons.forEach((b,i)=>put(b.lastElementChild,feel[i]));
  put(answer,mood===null?'':replies[mood]);put(by('welcome-today'),today);
