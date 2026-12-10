@@ -10,3 +10,32 @@
  .interface-language-support div{inset-inline-start:0;inset-inline-end:auto}
 }
 @media print{.interface-language{display:none!important}}
+
+/* Keep access and language choices recognizable before and after the welcome. */
+.toptools,.interface-language{align-items:flex-end}
+.interface-language-picker{display:grid;gap:2px;max-width:100%;min-width:0}
+.interface-language-picker label{font-size:.82em;line-height:1.35;font-weight:720;overflow-wrap:anywhere}
+#interfaceLanguage,#language-support summary,#settingsToggle{
+ min-height:44px;max-width:100%;font-weight:720;border-width:2px;overflow-wrap:anywhere;
+}
+#interfaceLanguage,#language-support summary{
+ background:#fbe2c7;color:#412d20;border-color:#956343;
+}
+#interfaceLanguage:hover,#language-support summary:hover,#language-support[open] summary{
+ background:#f6cfa8;border-color:#754323;
+}
+#settingsToggle{
+ background:#dcece0;color:#1d3d32;border-color:#527769;
+}
+#settingsToggle:hover,#settingsToggle[aria-expanded=true]{
+ background:#c7e2d0;border-color:#315849;
+}
+.contrast #interfaceLanguage,.contrast #language-support summary,.contrast #settingsToggle{
+ background:var(--paper);color:var(--ink);border-color:var(--ink);
+}
+.contrast #language-support[open] summary,.contrast #settingsToggle[aria-expanded=true]{
+ background:var(--ink);color:var(--paper);
+}
+@media (forced-colors:active){
+ #interfaceLanguage,#language-support summary,#settingsToggle{border-color:ButtonText}
+}
