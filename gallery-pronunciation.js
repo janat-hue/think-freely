@@ -84,6 +84,15 @@ const en={
  "duck":"duck","owl":"owl","horse":"horse",
  "rabbit":"rabbit","butterfly":"butterfly","fish":"fish",
  "whale":"whale","turtle":"turtle",
+ "photo-kitchen-fridge":"refrigerator","photo-kitchen-dishwasher":"dishwasher","photo-kitchen-oven":"oven",
+ "photo-kitchen-microwave":"microwave","photo-kitchen-sink":"kitchen-sink","photo-kitchen-kettle":"electric-kettle",
+ "photo-kitchen-frying-pan":"frying-pan","photo-kitchen-saucepan":"saucepan","photo-kitchen-cooking-pot":"cooking-pot",
+ "photo-kitchen-wooden-spoon":"wooden-spoon","photo-kitchen-rolling-pin":"rolling-pin","photo-kitchen-chopping-board":"chopping-board",
+ "photo-kitchen-grater":"grater","photo-kitchen-colander":"colander","photo-kitchen-whisk":"whisk",
+ "photo-kitchen-spatula":"spatula","photo-kitchen-ladle":"ladle","photo-kitchen-measuring-jug":"measuring-jug",
+ "photo-kitchen-red-mug":"red-mug","photo-kitchen-plate":"dinner-plate","photo-kitchen-bowl":"bowl",
+ "photo-kitchen-fork":"fork","photo-kitchen-table-knife":"table-knife","photo-kitchen-teaspoon":"teaspoon",
+ "photo-produce-open-pot":"open-cooking-pot",
 };
 const fromSoup={
  'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',
