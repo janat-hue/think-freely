@@ -33,7 +33,11 @@
 .materialsLicense p{margin:0}
 .materialsLicense a{color:inherit;text-decoration:underline}
 .language-choice-steps{margin:.35rem 0;padding-inline-start:1.35rem}.language-choice-steps li+li{margin-block-start:.35rem}
-#projectToggle{border-color:var(--accent);font-weight:700}
+:is(#createToggle,#projectToggle){border:2px solid #638374;background:var(--snail-sage);color:#24483c;font-weight:750}
+:is(#createToggle,#projectToggle):hover,:is(#createToggle,#projectToggle)[aria-expanded=true]{border-color:#376653;background:#cbe2d2}
+:is(#createToggle,#projectToggle)[aria-expanded=true]{box-shadow:inset 0 -2px 0 #638374}
+.contrast :is(#createToggle,#projectToggle){border-color:var(--ink);background:var(--paper);color:var(--ink)}
+.contrast :is(#createToggle,#projectToggle)[aria-expanded=true]{background:#eee;box-shadow:inset 0 -2px 0 var(--ink)}
 .project-quick{display:grid;gap:8px;margin-block:0 12px;max-width:52rem;overflow-wrap:anywhere}
 @media print{.project-quick{display:none!important}}
 </style><link rel="stylesheet" href="soup-match.css?v=1"><link rel="stylesheet" href="guide-steps.css?v=1"><link rel="stylesheet" href="welcome-start.css?v=4"></head><body><main class="wrap"><header class="top"><div class="topIdentity"><div class="brand">Learning Menu · Visible Evidence of Thinking</div><div class="topTitleRow"><h1>Think freely.</h1><a id="dataPrivacyLink" href="data-privacy.html" target="_blank" rel="noopener noreferrer" data-ui-preserve><span>Data &amp; Privacy</span> <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M6 4h6v6"/></svg><span class="screenreader"> Opens in a new tab so your board stays open.</span></a></div></div><div class="toptools"><div class="interface-language"><label class="screenreader" for="interfaceLanguage">Choose a language</label><select id="interfaceLanguage"><option value="en" lang="en">English</option><option value="cs" lang="cs">Čeština</option><option value="uk" lang="uk">Українська</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="sk" lang="sk">Slovenčina</option><option value="it" lang="it">Italiano</option></select><details class="interface-language-support" id="language-support"><summary>Language support</summary><div>

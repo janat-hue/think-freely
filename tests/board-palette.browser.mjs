@@ -37,6 +37,26 @@ try{
  for(const tint of [[220,236,224],[252,249,240],[249,227,205]])assert.ok(ratio(tint,rgb(c.ink))>=4.5);
  assert.ok(ratio(rgb(c.body),rgb(c.ink))>=4.5);
  assert.ok(ratio(rgb(c.accent),rgb(c.button))>=4.5);
+ for(const name of ['createToggle','projectToggle']){
+  const visual=await id(name).evaluate(e=>{
+   const style=getComputedStyle(e);
+   return {fill:style.backgroundColor,text:style.color,border:style.borderTopWidth,weight:Number(style.fontWeight)};
+  });
+  assert.equal(visual.fill,'rgb(220, 236, 224)');
+  assert.equal(visual.text,'rgb(36, 72, 60)');
+  assert.equal(visual.border,'2px');
+  assert.ok(visual.weight>=700);
+  assert.ok(ratio(rgb(visual.fill),rgb(visual.text))>=4.5);
+ }
+ await id('projectToggle').tap();
+ assert.equal(await id('projectToggle').getAttribute('aria-expanded'),'true');
+ assert.equal(await id('projectQuickPanel').isVisible(),true);
+ await id('projectToggle').tap();
+ await id('createToggle').tap();
+ assert.equal(await id('createPanel').isVisible(),true);
+ assert.equal(await id('createToggle').getAttribute('aria-expanded'),'true');
+ await id('createToggle').tap();
+
  await p.screenshot({path:'/tmp/tf-soft-orange-board.png'});
  await id('settingsToggle').tap();
  await id('contrast').check();
@@ -48,6 +68,7 @@ try{
  assert.equal(high.canvas,'rgb(255, 255, 255)');
  assert.equal(high.accent,'rgb(238, 238, 238)');
  assert.equal(high.button,'rgb(0, 0, 0)');
+ assert.equal(await id('projectToggle').evaluate(e=>getComputedStyle(e).color),'rgb(0, 0, 0)');
  assert.deepEqual(errors,[]);
  console.log('PASS orange-sage board chrome, unchanged white canvas and independent high contrast');
 }finally{await browser.close();}
