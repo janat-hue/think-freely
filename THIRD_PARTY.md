@@ -114,3 +114,22 @@ for local MP3 clips. Example starters have short pauses at blanks. Learner
 input is not used to generate or request any of these clips.
 
 The school gallery clip for [calculator](https://dictionary.cambridge.org/pronunciation/english/calculator) uses British-English phonemes checked against Cambridge Dictionary, not its audio.
+
+## German and French gallery pronunciation
+
+The fixed German and French catalogue names use synthetic MP3 speech rendered
+with [Piper](https://github.com/OHF-Voice/piper1-gpl). Audio is delivered in
+small packs from the same site, not generated from learner input. No models
+or voice service are loaded by the application.
+
+- German: [Thorsten medium](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium),
+  trained on [Thorsten Voice](https://github.com/thorstenMueller/Thorsten-Voice)
+  and adapted from the Flemish rdh base; both corpora are reported as CC0 in
+  the model card.
+- French: [SIWIS medium](https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium),
+  trained on the [SIWIS French speech synthesis database](https://datashare.is.ed.ac.uk/handle/10283/2353)
+  and adapted from [Hi-Fi TTS reader 92](https://www.openslr.org/109/), Cori Samuel.
+  Both corpora are credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The clips are synthetic renditions of Think Freely catalogue labels, not
+excerpts from either speaker corpus.

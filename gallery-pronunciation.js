@@ -372,29 +372,83 @@ const status=document.createElement('span');status.className='muted';status.setA
 add.after(button,status);
 const player=window.ThinkFreelyWordClips;
 const ui=()=>copy[document.documentElement.lang]||copy.en;
-let key='',source='';
+const clips=window.ThinkFreelyGalleryPracticeClips;
+const languageNames={
+ cs:{de:'německy',fr:'francouzsky'},en:{de:'in German',fr:'in French'},
+ uk:{de:'німецькою',fr:'французькою'},de:{de:'auf Deutsch',fr:'auf Französisch'},
+ fr:{de:'en allemand',fr:'en français'},es:{de:'en alemán',fr:'en francés'},
+ sk:{de:'po nemecky',fr:'po francúzsky'},it:{de:'in tedesco',fr:'in francese'}
+};
+const listen={
+ cs:'Poslechnout',en:'Listen',uk:'Послухати',de:'Anhören',fr:'Écouter',
+ es:'Escuchar',sk:'Vypočuť si',it:'Ascolta'
+};
+let active=null,source='',pending=null,failed=null;
+function clearMessage(){status.textContent='';status.hidden=true;}
+function ready(value){
+ source=value;
+ if(value){button.removeAttribute('aria-busy');button.removeAttribute('aria-disabled');}
+}
+function setError(reason){
+ status.hidden=false;status.textContent=ui()[reason==='recording'?2:1];
+}
+function loadPack(){
+ if(!active?.packed||source||pending===active||drawer.hidden||panel.hidden)return;
+ const choice=active;
+ failed=null;pending=choice;
+ button.setAttribute('aria-busy','true');button.setAttribute('aria-disabled','true');
+ clips.prepare(choice.lang,choice.id).then(()=>{
+  if(active!==choice||pending!==choice)return;
+  pending=null;
+  const file=clips.clip(choice.lang,choice.id,choice.name);
+  if(file)ready(file);
+  else{failed=choice;button.removeAttribute('aria-busy');button.removeAttribute('aria-disabled');setError('playback');}
+ }).catch(()=>{
+  if(active!==choice||pending!==choice)return;
+  pending=null;failed=choice;
+  button.removeAttribute('aria-busy');button.removeAttribute('aria-disabled');setError('playback');
+ });
+}
 function render(){
- const id=select.value;
- const next=window.ThinkFreelyPracticeLanguage?.()==='en'&&(
+ const id=select.value,lang=window.ThinkFreelyPracticeLanguage?.();
+ const isEn=lang==='en',packed=!isEn&&!!clips?.supported(lang,id);
+ const enSource=isEn&&(
   (Object.hasOwn(fromSoup,id)&&'assets/pronunciation/soup/en/'+fromSoup[id]+'.mp3')||
   (Object.hasOwn(en,id)&&'assets/pronunciation/gallery/en/'+en[id]+'.mp3')
  );
- if(id!==key||next!==source){player.stop(button);status.textContent='';status.hidden=true;}
- key=id;source=next||'';
- button.hidden=!source;if(!source)return;
- const name=window.ThinkFreelyEnglishObjectLabel(id);
- button.textContent='🔊 '+ui()[0];
- button.setAttribute('aria-label',ui()[0]+': '+name);
+ const name=isEn?window.ThinkFreelyEnglishObjectLabel(id):
+  (packed?window.ThinkFreelyObjectLocales?.label(id,'',lang):'');
+ const k=(isEn&&enSource||packed&&name)?lang+':'+id:'';
+ if(k!==(active?.key||'')){
+  player.stop(button);clearMessage();pending=null;failed=null;
+  active=k?{key:k,id,lang,name,packed}:null;source=enSource||'';
+  button.removeAttribute('aria-busy');button.removeAttribute('aria-disabled');
+ }
+ button.hidden=!active;if(!active)return;
+ const locale=document.documentElement.lang;
+ const qualifier=(languageNames[locale]||languageNames.en)[lang];
+ let label=isEn?ui()[0]:((listen[locale]||listen.en)+' '+qualifier);
+ if(locale==='de'&&!isEn)label=qualifier.charAt(0).toUpperCase()+qualifier.slice(1)+' anhören';
+ button.textContent='🔊 '+label;
+ button.setAttribute('aria-label',label+': '+name);
+ if(active.packed&&!source){
+  const cached=clips.clip(lang,id,name);
+  if(cached)ready(cached);
+  else if(failed!==active)loadPack();
+ }
 }
 button.addEventListener('click',()=>{
- if(!source)return;
- status.textContent='';status.hidden=true;
- player.play(button,source,reason=>{status.hidden=false;status.textContent=ui()[reason==='recording'?2:1];});
+ if(!active)return;
+ if(!source){
+  if(failed===active){clearMessage();loadPack();}
+  return;
+ }
+ clearMessage();player.play(button,source,setError);
 });
 document.addEventListener('thinkfreely:gallery-selection',render);
 document.addEventListener('thinkfreely:practice-language',render);
 document.addEventListener('thinkfreely:interface-language',render);
-const visibility=new MutationObserver(()=>{if(drawer.hidden||panel.hidden){player.stop(button);status.hidden=true;}});
+const visibility=new MutationObserver(()=>{if(drawer.hidden||panel.hidden){player.stop(button);status.hidden=true;}else render();});
 for(const el of [drawer,panel])visibility.observe(el,{attributes:true,attributeFilter:['hidden']});
 render();
 })();
