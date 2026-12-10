@@ -73,6 +73,17 @@ const en={
  "cast-mail-rabbit":"mail-rabbit","cast-dog-detective":"dog-detective","cast-shield-turtle":"turtle-with-a-shield",
  "cast-library-ghost":"library-ghost","cast-lantern-bat":"lantern-bat","cast-magic-cat":"cat-magician",
  "cast-pirate-girl":"pirate-with-a-treasure-map","cast-smiling-snowman":"smiling-snowman",
+ "photo-fox":"whole-fox","photo-dog":"whole-dog","photo-rabbit":"whole-rabbit",
+ "photo-duck":"mallard-duck","photo-domestic-cat":"cat","photo-white-horse":"horse",
+ "photo-brown-cow":"cow","photo-white-sheep":"sheep","photo-goat":"goat",
+ "photo-pig":"pig","photo-hen":"hen","photo-goose":"goose",
+ "photo-red-squirrel":"squirrel","photo-hedgehog":"hedgehog","photo-roe-deer":"roe-deer",
+ "photo-badger":"badger","photo-blackbird":"blackbird","photo-barn-owl":"barn-owl",
+ "photo-otter":"otter","photo-wild-boar":"wild-boar","bird":"bird",
+ "dog":"dog","cat":"cat","fox":"fox",
+ "duck":"duck","owl":"owl","horse":"horse",
+ "rabbit":"rabbit","butterfly":"butterfly","fish":"fish",
+ "whale":"whale","turtle":"turtle",
 };
 const fromSoup={
  'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',
