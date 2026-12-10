@@ -38,6 +38,16 @@ const en={
  "scissors":"scissors","notebook-object":"notebook","paintbrush":"paintbrush",
  "palette-object":"paint-palette","computer":"computer","paperclip":"paper-clip",
  "magnifier":"magnifying-glass",
+ "photo-bench":"town-bench","photo-crossing":"pedestrian-crossing-sign","photo-compact-car":"compact-car",
+ "photo-delivery-van":"delivery-van","photo-lorry":"lorry","photo-tram":"tram",
+ "photo-kick-scooter":"kick-scooter","photo-street-bin":"street-bin","photo-bus-shelter":"bus-shelter",
+ "photo-streetlamp":"streetlamp","photo-traffic-light":"traffic-light","photo-street-clock":"street-clock",
+ "photo-post-box":"post-box","photo-bike-rack":"bicycle-rack","photo-flower-planter":"flower-planter",
+ "photo-road-cone":"traffic-cone","photo-news-kiosk":"news-kiosk","photo-zebra-crossing":"zebra-crossing",
+ "door":"door","boat":"boat","house":"house",
+ "school":"school","castle":"castle","bridge":"bridge",
+ "tent":"tent","car":"car","bicycle":"bicycle",
+ "train":"train","plane":"aeroplane","rocket":"rocket",
 };
 const fromSoup={
  'photo-produce-leek':'leek','photo-produce-root-parsley':'parsley-root',
