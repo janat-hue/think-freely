@@ -154,3 +154,8 @@ clips from the datasets.
 
 The Slovak, Italian, Czech and Ukrainian models were fine-tuned from the
 [Hi-Fi TTS reader 92](https://www.openslr.org/109/) base, Cori Samuel (CC BY 4.0).
+
+The five fixed names in the Layers of the atmosphere activity reuse the
+Alba English voice and attribution above. The diagram is an original
+schematic; see [NASA’s Earth’s Atmosphere Layers](https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/)
+for the scientific background.

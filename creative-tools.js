@@ -772,6 +772,15 @@ window.ThinkFreelyStarterReference=async function(key){
   });
   setMode('pen');return true;
  }
+ if(key==='atmosphere'){
+  if(hasWork())return false;
+  const activity=window.ThinkFreelyAtmosphere;
+  const {data,image}=await activity.background();
+  if(hasWork())return false;
+  images.set(data,image);
+  change(()=>{state.format='classic';state.reference=data;state.boardItems=activity.buildItems();});
+  setMode('boardMove');return true;
+ }
  if(key==='solar-system'){
   if(hasWork())return false;
   change(()=>{
