@@ -40,7 +40,7 @@ try {
   return [state.objects.at(-1).kind,Boolean(await picture())];
  });
  assert.deepEqual(sample,['cast-yellow-sponge',true]);
- assert.ok(requests.some(p=>p.endsWith('series-cast-1.webp')));
+ assert.ok(requests.some(p=>p.endsWith('series-cast-spongie.svg')));
  assert.equal(await id('rotateHandle').isVisible(),true);
  assert.equal(await id('flipHandle').isVisible(),true);
  assert.equal(await id('oceanMotionOne').isVisible(),true);

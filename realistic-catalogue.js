@@ -2112,7 +2112,7 @@ window.ThinkFreelyGalleryCatalogue=Object.freeze({
 "photo-clinic-person-nurse":["Nurse","At the doctor’s",[590,4,139,432],248,"doctor-people.webp"],
 "photo-clinic-person-child":["Child patient","At the doctor’s",[161,444,118,432],200,"doctor-people.webp"],
 "photo-clinic-person-parent":["Accompanying parent","At the doctor’s",[593,444,134,432],245,"doctor-people.webp"],
-"cast-yellow-sponge":["Yellow Spongy","Cartoon characters",[37,11,268,320],168,"series-cast-1.webp"],
+"cast-yellow-sponge":["Yellow Spongy","Cartoon characters",[0,0,268,320],168,"series-cast-spongie.svg"],
 "cast-grumpy-cuttlefish":["Grumpy Cuttlefish","Cartoon characters",[0,0,336,336],168,"series-cast-cuttlefish.webp"],
 "cast-pink-starfish":["Pink Star-Gazer","Cartoon characters",[390,11,246,320],154,"series-cast-1.webp"],
 "cast-sax-girl":["Saxophone Player","Cartoon characters",[738,11,234,320],209,"series-cast-1.webp"],
