@@ -1083,6 +1083,27 @@ dress-trainers|Tenisky|Кросівки|Baskets|Turnschuhe|Zapatillas deportivas
 dress-cane|Opěrná hůl|Тростина для ходьби|Canne de marche|Gehstock|Bastón de apoyo|Oporná palica|Bastone da passeggio
 dress-walker|Chodítko|Ходунки|Déambulateur|Gehgestell|Andador|Chodítko|Deambulatore
 dress-blanket|Měkká deka|М’яка ковдра|Couverture douce|Weiche Decke|Manta suave|Mäkká deka|Coperta morbida
+@Types of homes|Typy domů a bydlení|Типи житла|Types de logements|Haus- und Wohnformen|Tipos de vivienda|Typy domov a bývania|Tipi di abitazione
+photo-housing-cabin|Chata|Дачний будиночок|Cabane de vacances|Ferienhütte|Cabaña|Chata|Casetta di vacanza
+photo-housing-country-cottage|Chalupa|Сільський будинок|Maison de campagne|Landhaus|Casa rural|Chalupa|Casa di campagna
+photo-housing-log-cabin|Srub|Зруб|Cabane en rondins|Blockhütte|Cabaña de troncos|Zrub|Baita di tronchi
+photo-housing-treehouse|Dům na stromě|Будиночок на дереві|Cabane dans un arbre|Baumhaus|Casa en el árbol|Domček na strome|Casa sull’albero
+photo-housing-houseboat|Hausbót|Плавучий будинок|Maison flottante|Hausboot|Casa flotante|Hausbót|Casa galleggiante
+photo-housing-lighthouse|Maják|Маяк|Phare|Leuchtturm|Faro|Maják|Faro
+photo-housing-camper-van|Obytná dodávka|Кемпер|Van aménagé|Campingbus|Furgoneta cámper|Obytná dodávka|Furgone camperizzato
+photo-housing-caravan|Obytný přívěs|Житловий причіп|Caravane|Wohnwagen|Caravana|Obytný príves|Roulotte
+photo-housing-tent|Stan|Намет|Tente|Zelt|Tienda de campaña|Stan|Tenda da campeggio
+photo-housing-yurt|Jurta|Юрта|Yourte|Jurte|Yurta|Jurta|Iurta
+photo-housing-a-frame|Chata do áčka|А-подібний будиночок|Chalet en A|A-Haus|Cabaña en forma de A|Chata v tvare A|Baita a forma di A
+photo-housing-chalet|Horská chata|Гірське шале|Chalet de montagne|Berghütte|Chalé de montaña|Horská chata|Chalet di montagna
+photo-housing-beach-house|Dům u pláže|Будинок біля пляжу|Maison de plage|Strandhaus|Casa de playa|Dom pri pláži|Casa sulla spiaggia
+photo-housing-stilt-house|Dům na kůlech|Будинок на палях|Maison sur pilotis|Pfahlhaus|Casa sobre pilotes|Dom na koloch|Casa su palafitte
+photo-housing-tiny-house|Minidům|Мінібудинок|Mini-maison|Minihaus|Minicasa|Minidom|Mini casa
+photo-housing-bungalow|Bungalov|Бунгало|Bungalow|Bungalow|Bungaló|Bungalov|Bungalow
+photo-housing-villa|Vila|Вілла|Villa|Villa|Villa|Vila|Villa
+photo-housing-terraced-house|Řadový dům|Рядний будинок|Maison mitoyenne|Reihenhaus|Casa adosada|Radový dom|Casa a schiera
+photo-housing-block-of-flats|Bytový dům|Багатоквартирний будинок|Immeuble d’habitation|Mehrfamilienhaus|Bloque de pisos|Bytový dom|Condominio
+photo-housing-castle|Hrad|Замок|Château fort|Burg|Castillo|Hrad|Castello
 `;
 const names=new Map(data.trim().split('\n').map(row=>{
  const [key,cs,uk,fr,de,es,sk,it]=row.split('|');return [key,{cs,uk,fr,de,es,sk,it}];
