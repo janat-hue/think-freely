@@ -55,6 +55,10 @@ const node=(tag,text)=>{const el=document.createElement(tag);if(text)el.textCont
 function supports(parent){
  const root=node('section');root.className='atmosphere-support';root.setAttribute('data-ui-preserve','');root.hidden=true;
  const heading=node('h3'), mission=node('p',instruction);mission.lang='en';
+ const subtitle=node('p');subtitle.className='game-english-subtitle';subtitle.hidden=true;subtitle.setAttribute('data-ui-preserve','');
+ const previewTitle=parent.querySelector('#starterPictureTitle');
+ if(previewTitle)previewTitle.after(subtitle);
+ else root.prepend(subtitle);
  const bank=node('details'), bankTitle=node('summary'), terms=node('dl');
  const check=node('details'), checkTitle=node('summary'), steps=node('ol'), challenge=node('p');
  bank.append(bankTitle,terms);check.append(checkTitle,steps,challenge);
@@ -73,6 +77,10 @@ function supports(parent){
  return visible=>{
   if(!visible)bank.open=check.open=lexicon.open=false;
   root.hidden=!visible;
+  subtitle.hidden=!visible;
+  const isCzech=strings()===cs;
+  subtitle.lang=isCzech?'cs':'en';
+  subtitle.textContent=isCzech?'Hra: zjisti, co to umí.':'A game: see what it can do.';
   const s=strings(), cz=s===cs;
   heading.textContent=s[7];bankTitle.textContent=s[8];checkTitle.textContent=s[9];challenge.textContent=s[10];root.lang=cz?'cs':'en';
   play.href='follow-the-path.html?lang='+(cz?'cs':'en');
