@@ -351,7 +351,7 @@ const dogId='talking-dog';
 const dogCopy={
  "en": [
   "When the dog speaks",
-  "A dog says “Could you open the window?” The child thinks “Wait… did he just speak?”",
+  "A dog on a sofa says, “Hey, it’s too hot in here. How ’bout opening the window?” A surprised girl thinks, “What? Is he really talking to me?”",
   "Start with the first panel of a comic. Both bubbles can be edited.",
   "Select the dog’s speech bubble and change what it says.",
   "In the thought bubble, write what the child is thinking but doesn’t say aloud.",
@@ -360,7 +360,7 @@ const dogCopy={
  ],
  "cs": [
   "Když pes promluví",
-  "Pes říká: „Můžeš otevřít okno?“ Dítě si pomyslí: „Počkat… on právě promluvil?“ Bubliny jsou v angličtině.",
+  "Psovi na gauči je horko a chce otevřít okno. Dívka si říká: „Cože? On na mě vážně mluví?“ Bubliny jsou v angličtině.",
   "Začni prvním políčkem komiksu. Obě bubliny můžeš upravit.",
   "Vyber psí bublinu Mluví a změň, co pes říká.",
   "Do bubliny Myslí napiš, co si dítě pomyslí, ale neřekne nahlas.",
@@ -396,7 +396,7 @@ const dogCopy={
  ],
  "es": [
   "Cuando el perro habla",
-  "El perro pide que abran la ventana. El niño se pregunta si de verdad ha hablado. Las burbujas están en inglés.",
+  "El perro pide que abran la ventana. La niña se pregunta si de verdad ha hablado. Las burbujas están en inglés.",
   "Empieza por la primera viñeta de un cómic. Puedes editar las dos burbujas.",
   "Selecciona el bocadillo del perro y cambia lo que dice.",
   "En la burbuja de pensamiento, escribe lo que piensa el niño sin decirlo en voz alta.",
@@ -534,7 +534,7 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-bubbles.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
+ const src=selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{

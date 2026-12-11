@@ -143,12 +143,12 @@ es:[
 ]
 };
 const writingImageAlt={
- en:'A dog on the sofa says, “Could you open the window?” The child thinks, “Wait… did he just speak?”',
- cs:'Pes na gauči říká: „Můžeš otevřít okno?“ Dítě si myslí: „Počkat… on právě promluvil?“ Bubliny jsou v angličtině.',
- uk:'Пес на дивані каже: «Можеш відчинити вікно?» Дитина думає: «Стривай… він щойно заговорив?» Текст у бульбашках англійською.',
- fr:'Sur le canapé, le chien demande : « Tu peux ouvrir la fenêtre ? » L’enfant pense : « Attends… il vient de parler ? » Les bulles sont en anglais.',
- de:'Der Hund auf dem Sofa fragt: „Kannst du das Fenster öffnen?“ Das Kind denkt: „Moment … hat er gerade gesprochen?“ Die Blasen sind auf Englisch.',
- es:'El perro en el sofá dice: «¿Puedes abrir la ventana?». El niño piensa: «Un momento… ¿acaba de hablar?». Los bocadillos están en inglés.'
+ en:'A dog on a sofa says, “Hey, it’s too hot in here. How ’bout opening the window?” A surprised girl thinks, “What? Is he really talking to me?”',
+ cs:'Psovi na gauči je horko a chce otevřít okno. Dívka si říká: „Cože? On na mě vážně mluví?“ Bubliny jsou v angličtině.',
+ uk:'Псу на дивані спекотно, тож він просить відчинити вікно. Дитина дивується, що пес до неї заговорив. Текст у бульбашках англійською.',
+ fr:'Le chien a trop chaud sur le canapé et demande qu’on ouvre la fenêtre. L’enfant se demande si le chien lui parle vraiment. Les bulles sont en anglais.',
+ de:'Dem Hund auf dem Sofa ist zu heiß. Er möchte, dass jemand das Fenster öffnet. Das Kind fragt sich, ob der Hund wirklich mit ihm spricht. Die Blasen sind auf Englisch.',
+ es:'El perro tiene calor en el sofá y pide que abran la ventana. La niña se pregunta si el perro le está hablando de verdad. Los bocadillos están en inglés.'
 };
 const teacherComic={
  "cs": [
@@ -302,7 +302,7 @@ function localize(){
   if(illustrated){
    item.id='creative-writing-example';
    const image=document.createElement('img');image.className='creativeWritingPicture';
-   image.src='assets/examples/talking-dog-bubbles.webp';
+   image.src='assets/examples/talking-dog-comic.webp';
    image.alt=writingImageAlt[lang]||writingImageAlt.en;
    image.loading='lazy';image.decoding='async';image.width=960;image.height=720;
    item.append(image);

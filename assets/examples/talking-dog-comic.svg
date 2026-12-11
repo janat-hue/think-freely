@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+ <title>A hot day in the living room</title>
+ <desc>A floppy-eared dog on a sofa faces a surprised girl by a closed window.</desc>
+ <rect width="960" height="640" fill="#faeacb"/>
+ <path d="M0 475 Q460 467 960 477 V640 H0Z" fill="#e9b18b"/>
+ <g stroke="#3b3435" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 475 Q464 467 951 477" fill="none"/>
+  <!-- The closed window and a very warm afternoon. -->
+  <path d="M710 166 L888 163 891 359 709 361Z" fill="#fbf4df"/>
+  <path d="M726 181 L873 179 875 344 724 346Z" fill="#acd6d7"/>
+  <circle cx="832" cy="214" r="20" fill="#f3b549" stroke="none"/>
+  <path d="M728 307q25-37 47-10 14-50 47-42 32 4 52 41v48l-149 2Z" fill="#86ac8a" stroke="none"/>
+  <path d="M798 180l1 164m-74-79l149-2M788 277l21-1" fill="none"/>
+  <path d="M703 362l197-2 2 13-203 3Z" fill="#f8ce90"/>
+  <!-- Sofa, pillow and rug. -->
+  <path d="M93 541v39h26l13-38m346-1 8 37h26v-38" fill="#825244"/>
+  <path d="M88 481l-1-125q0-60 61-61l302 1q48 3 49 48l3 139Z" fill="#7cac9a"/>
+  <path d="M112 349q155-17 365-8m-181-41 2 147" fill="none" stroke="#548678"/>
+  <path d="M343 355q65-19 117 8l-1 68q-58 21-111-6Z" fill="#efb95a"/>
+  <path d="M350 369l102 40m-96-18 83 32m-68-65 84 32" fill="none" stroke="#c98a43" stroke-width="3"/>
+  <path d="M62 438q0-20 21-20l24 2q20 4 19 24l-1 28 337-2 1-27q0-23 23-25h20q20 3 21 24l-2 93q-1 12-15 12H82q-20-1-20-21Z" fill="#91b9a5"/>
+  <path d="M128 492q165 9 331 0" fill="none" stroke="#548678"/>
+  <path d="M332 597q125-17 457-10l63 28q-284 14-542 6Z" fill="#f1ca76" stroke="#8f6653" stroke-width="3"/>
+  <path d="M368 607q190-11 409-8m-418 17q224-2 441-10" fill="none" stroke="#db9b65" stroke-width="3"/>
+  <!-- Dog: one long ear, a lopsided muzzle and a little pink tongue. -->
+  <path d="M220 449q41 3 57-26 13 40-28 46l-20 2Z" fill="#b6724f"/>
+  <path d="M159 347q-24 30-29 65-10 53 24 61h75q28-6 22-38-4-55-39-85Z" fill="#cc8b5a"/>
+  <path d="M172 372l-3 72q-23-1-25 16 0 10 14 12h26q13 0 14-13l9-67" fill="#f7d8a1"/>
+  <path d="M210 404q24-9 37 19m-91 46 3-10m16 10 2-10" fill="none"/>
+  <path d="M151 334l70 6-4 18q-38 10-66-7Z" fill="#e27456"/>
+  <path d="M166 354l0 13" fill="none"/>
+  <circle cx="165" cy="370" r="9" fill="#f7bd4c"/>
+  <path d="M145 274q15-24 43-26 36-2 51 24l4 24 25 10q22 15 8 33-11 15-46 12l-70-4q-25-4-24-34Z" fill="#d79c68"/>
+  <path d="M151 257q-30-14-42 20-9 27-1 61 5 17 20 9 16-10 25-32 10-29-2-58Z" fill="#85543e"/>
+  <path d="M224 306q18-17 44 0 22 17 8 33-11 15-45 12-22-2-25-14-5-17 18-31Z" fill="#f7d8a1"/>
+  <path d="M253 327q4 7 15 6" fill="none"/>
+  <path d="M230 338q14 6 22-1-2 18-15 17-11-3-7-16Z" fill="#ef9296" stroke-width="3"/>
+  <path d="M254 308q8-11 22-5 4 2 3 8-2 10-11 10-11-1-14-13Z" fill="#3b3435"/>
+  <path d="M202 277q8-4 15 3" fill="none" stroke-width="3.5"/>
+  <ellipse cx="212" cy="291" rx="4" ry="6" fill="#3b3435" stroke="none"/>
+  <!-- The girl has stopped mid-drawing and looks over at the dog. -->
+  <path d="M624 251q34-37 65-19 15 7 11 25-2 14 11 19 15 6 11 22-4 14 12 17 10 5 5 17-11 20-40 9-24-9-24-36-2-29-41-22Z" fill="#604036"/>
+  <path d="M657 244q2 15 13 22" fill="none" stroke="#e9b55b" stroke-width="8"/>
+  <path d="M594 477q26 3 35 19l-15 76-31 1 4-77m49-7q13-13 34-9l16 81-33 10-19-64" fill="#657d72"/>
+  <path d="M584 569q-3 9-25 16-10 4-8 12 14 10 64 1l2-25m37-4 3 21q10 10 51-2 3-9-12-13l-12-12" fill="#faf5df"/>
+  <path d="M569 584l11 6m86-14 10 7" fill="none" stroke-width="3"/>
+  <path d="M577 383q18-28 57-23 37 4 52 28l-5 41 8 66q-56 24-113-2l12-62-22-12Z" fill="#516b8c"/>
+  <path d="M589 440q45 11 93-4m-97 27q43 12 98-3" fill="none" stroke="#97bcbf" stroke-width="7"/>
+  <path d="M609 338l-3 22q19 15 41 0l-10-25Z" fill="#de9d78"/>
+  <path d="M571 285q1-35 41-42 47-8 61 24 11 30-10 61-19 26-51 26-18-1-30-13-19-12-21-26l-8-7q0-5 12-10Z" fill="#eeb493"/>
+  <path d="M573 290q-16-2-17-21-2-19 18-29 6-16 27-16 18-13 38 1 20-3 31 16 19 9 18 32 2 22-14 37l-15-9q14-13 4-22-10-8-20 8l-11-7q-20-4-31-23-8 21-28 33Z" fill="#604036"/>
+  <path d="M568 274q17-13 24-28m19-7q17 22 34 25m-64-22q10-14 25-12" fill="none" stroke="#8c5944" stroke-width="3"/>
+  <path d="M581 290q6-12 18-9m-17 18q3-5 10-4" fill="none" stroke-width="3.5"/>
+  <ellipse cx="588" cy="298" rx="4" ry="6.5" fill="#3b3435" stroke="none"/>
+  <path d="M583 324q8-10 15-2 3 9-8 14-8-3-7-12Z" fill="#884e43" stroke-width="2.5"/>
+  <path d="M600 315q8-4 14 1" stroke="#d88b76" stroke-width="5" fill="none"/>
+  <path d="M585 400l-29 17-24-38q-6-10-13-5-7 3-4 16l22 48q8 11 25 6l30-18" fill="#eeb493"/>
+  <path d="M513 379q-10-11-8-18 2-3 7 2l12 12m-5-2q-7-16-3-19 5-2 11 14" stroke-width="3" fill="#eeb493"/>
+  <path d="M671 400q22 26 6 47l-25 20q-11 6-16-4-4-7 7-14l12-20-9-16" fill="#eeb493"/>
+  <path d="M618 439l34-12 23 43-34 13Z" fill="#f3bf68"/>
+  <path d="M626 444l18-6m-15 14 22-7" fill="none" stroke-width="2.5"/>
+  <path d="M658 452q-14-5-17 3-3 10 13 11l9-8" fill="#eeb493" stroke-width="3"/>
+  <!-- A toy and pencil are enough to tell us whose room this is. -->
+  <circle cx="191" cy="580" r="22" fill="#e78466"/>
+  <path d="M176 565q4 22 33 26m-35 3q24-4 26-33" fill="none" stroke-width="2.5"/>
+  <path d="M551 557l-31 13-8-2 5-7 31-13Z" fill="#f6ca57" stroke-width="2.5"/>
+  <path d="M507 288l-12-12m7 28-19-2m24 19-17 8" fill="none" stroke="#b65c42" stroke-width="3.5"/>
+ </g>
+</svg>
