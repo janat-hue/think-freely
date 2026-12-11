@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720"><rect width="960" height="720" fill="#dfeadd"/>
+<path d="M30 30H508V443H606V647H692V274H917V30Z" fill="#c6d5ca"/>
+<path d="M48 51H489V447H48Z" fill="#fae2c2" stroke="#725449" stroke-width="12"/>
+<path d="M74 162H463M74 252H463M74 342H463M151 167V415M238 166V415M325 164V415M412 162V415" fill="none" stroke="#eacfa9" stroke-width="3"/>
+<path d="M496 99h104v247H496" fill="#b7c8c0"/>
+<path d="M493 149v139" stroke="#31444b" stroke-width="17"/>
+<path d="M487 153v131" stroke="#f6a96a" stroke-width="11" stroke-dasharray="8 8"/>
+<path d="M48 447h305m85 0h51v-84" fill="none" stroke="#725449" stroke-width="12"/>
+<path d="M353 447h85" stroke="#fae2c2" stroke-width="14"/>
+<path d="M392 467v133h243V150h100" fill="none" stroke="#f6fcf9" stroke-width="50" stroke-linejoin="round"/>
+<path d="M392 467v133h243V150h94" fill="none" stroke="#508ca3" stroke-width="4" stroke-dasharray="8 13" stroke-linecap="round"/>
+<path d="m382 512 10 11 10-11m125 78 11 10-11 10m98-99 10-10 10 10m-20-128 10-10 10 10m-10-168 11-10-11-10" fill="none" stroke="#31677f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="747" y="66" width="161" height="162" rx="24" fill="#edfff2" stroke="#38725b" stroke-width="6" stroke-dasharray="12 8"/>
+<path d="M827 122v58m-20-58h40v28h-40z" fill="#a5d6b1" stroke="#38725b" stroke-width="5"/>
+<rect x="73" y="226" width="130" height="96" rx="12" fill="#d0a47d" stroke="#755349" stroke-width="4"/>
+<rect x="219" y="109" width="136" height="216" rx="24" fill="none" stroke="#946c56" stroke-width="3" stroke-dasharray="9 10"/>
+<g fill="#a9c49b" stroke="#72976e" stroke-width="4"><circle cx="767" cy="316" r="25"/><circle cx="849" cy="375" r="31"/><circle cx="780" cy="453" r="30"/><circle cx="864" cy="521" r="22"/></g>
+<rect x="69" y="85" width="118" height="45" rx="11" fill="#fff5e3"/><rect x="504" y="113" width="112" height="32" rx="9" fill="#fff5e3"/>
+<rect x="305" y="392" width="163" height="33" rx="10" fill="#eefaff"/><rect x="743" y="240" width="170" height="39" rx="10" fill="#effff3"/>
+<g font-family="system-ui,sans-serif" font-weight="700" fill="#243941" text-anchor="middle">
+<text x="128" y="115" font-size="23">Garage</text><text x="561" y="135" font-size="17">Main gate</text>
+<text x="386" y="414" font-size="19">Side exit</text><text x="828" y="265" font-size="21">Checkpoint</text>
+</g><g transform="translate(101 253)"><g fill="none" stroke="#674712" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="21" r="13" fill="#ffce51"/><path d="M32 21H74v13M60 21v9" stroke="#674712"/><path d="M33 21H73" stroke="#ffce51" stroke-width="3"/></g></g><g transform="translate(227 155)"><g stroke="#192e32" stroke-width="5"><rect x="2.5" y="13" width="18" height="27" rx="5" fill="#23343a"/><rect x="99.5" y="13" width="18" height="27" rx="5" fill="#23343a"/><rect x="2.5" y="62" width="18" height="26" rx="5" fill="#23343a"/><rect x="99.5" y="62" width="18" height="26" rx="5" fill="#23343a"/><rect x="13" y="3" width="94" height="95" rx="27" fill="#f3a156"/><path d="M23 27q35-18 74 0l-10 15H33ZM31 72h58l9 12q-39 14-76 0Z" fill="#b9e3e5"/><path d="M26 14h12m44 0h12" stroke="#fff4b7"/></g></g></svg>

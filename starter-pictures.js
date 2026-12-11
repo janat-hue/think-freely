@@ -442,7 +442,8 @@ const solarCopy={
  sk:['Poskladaj Slnečnú sústavu','Slnko a osem pomiešaných planét na tmavom hviezdnom pozadí.','Planéty sa pomiešali. Zoraď ich od najbližšej k Slnku po najvzdialenejšiu.','Presuň prvú planétu vedľa Slnka. Potom pridávaj ďalšie podľa vzdialenosti.','Pridaj popisy alebo ukáž planétu a povedz, podľa čoho ju spoznáš.','Je to schéma. Veľkosti ani vzdialenosti nie sú v mierke.','Kam by si dal/a Mesiac? Okolo čoho obieha?'],
  it:['Metti in ordine i pianeti','Il Sole e otto pianeti in disordine su uno sfondo stellato.','I pianeti sono in disordine. Disponili dal più vicino al Sole al più lontano.','Sposta il pianeta più vicino accanto al Sole. Poi aggiungi gli altri in ordine.','Aggiungi i nomi oppure indica un pianeta e racconta come lo riconosci.','È uno schema: le dimensioni e le distanze non sono in scala.','Dove metteresti la Luna? Attorno a che cosa orbita?']
 };
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',...(atmosphere?[atmosphereId]:[])];
+const game=window.ThinkFreelyGameEnglish, gameId='game-english';
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',...(atmosphere?[atmosphereId]:[]),...(game?[gameId]:[])];
 for(const [locale,extra] of Object.entries(window.ThinkFreelyStarterLocales||{})){
  for(const [key,target] of Object.entries({copy,gallery,oceanCopy,marketCopy,clinicCopy,photoCopy,dogCopy,triangleCopy,objectRemixCopy})){
   if(extra[key])target[locale]=extra[key];
@@ -455,6 +456,9 @@ const boardExtra=document.createElement('div');boardExtra.className='winterBoard
 tag.after(boardExtra);
 const atmosphereBoard=atmosphere?.supports(boardExtra)||(()=>{});
 
+const gamePreview=game?.supports(root.querySelector('.winterExampleBody')||root)||(()=>{});
+const gameBoard=game?.supports(boardExtra)||(()=>{});
+
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
 const select=document.getElementById('starterPicture');
 const title=document.getElementById('starterPictureTitle');
@@ -464,6 +468,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
+ if(id===gameId){const [name,alt]=game.strings();return {prefix,error,name,alt};}
  if(id===atmosphereId){const [name,alt]=atmosphere.strings();return {prefix,error,name,alt};}
  const special=id==='solar-system'?solarCopy:id==='soup'?soupCopy:id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
@@ -493,9 +498,14 @@ function render(){
  img.width=isPhoto?1336:960;img.height=isPhoto?1350:720;
  document.getElementById('photoThinkingCredit').hidden=!isPhoto;
  atmospherePreview(selected===atmosphereId);
- boardExtra.hidden=requested!==atmosphereId||boardMessage!=='badge';
- atmosphereBoard(!boardExtra.hidden);
- if(selected===atmosphereId){
+ gamePreview(selected===gameId);
+ boardExtra.hidden=!(requested===gameId||requested===atmosphereId)||boardMessage!=='badge';
+ atmosphereBoard(!boardExtra.hidden&&requested===atmosphereId);
+ gameBoard(!boardExtra.hidden&&requested===gameId);
+ if(selected===gameId){
+  const c=game.strings();
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=c[i+2];el.hidden=false;});
+ }else if(selected===atmosphereId){
   const c=atmosphere.strings();
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{
    const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=c[i+2];el.hidden=false;
@@ -522,6 +532,7 @@ function render(){
   if(requested===objectRemixId&&boardMessage==='badge')tag.textContent=objectRemix[7];
   if(requested===triangleId&&boardMessage==='badge')tag.textContent=triangle[0]+' '+triangle[2]+(locale==='en'?' '+triangle[3]:'');
   if(requested===dogId&&boardMessage==='badge')tag.textContent=dog[2]+' '+dog[3];
+  if(requested===gameId&&boardMessage==='badge'){const c=game.strings();tag.textContent=c[2]+' '+c[4];}
   if(requested===atmosphereId&&boardMessage==='badge'){const c=atmosphere.strings();tag.textContent=c[2]+' '+c[4];}
   if(requested==='solar-system'&&boardMessage==='badge'){const solar=solarCopy[locale]||solarCopy.en;tag.textContent=solar[2]+' '+solar[5];}
   if(requested==='soup'&&boardMessage==='badge'){const soup=soupCopy[locale]||soupCopy.en;tag.textContent=soup[2]+' '+soup[4];}
@@ -534,7 +545,7 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
+ const src=selected===gameId?game.src:selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{

@@ -772,6 +772,15 @@ window.ThinkFreelyStarterReference=async function(key){
   });
   setMode('pen');return true;
  }
+ if(key==='game-english'){
+  if(hasWork())return false;
+  const {map,items}=await window.ThinkFreelyGameEnglish.load();
+  await Promise.all(items.map(item=>window.ThinkFreelyBoard.readyImage(item.data)));
+  if(hasWork())return false;
+  images.set(map.data,map.image);
+  change(()=>{state.format='classic';state.reference=map.data;state.boardItems=items;});
+  setMode('boardMove');return true;
+ }
  if(key==='atmosphere'){
   if(hasWork())return false;
   const activity=window.ThinkFreelyAtmosphere;
