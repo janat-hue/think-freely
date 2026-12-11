@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540"><defs>
+<linearGradient id="warm" x2="1" y2="1"><stop stop-color="#f8a978"/><stop offset="1" stop-color="#ae4d35"/></linearGradient>
+<linearGradient id="green" x2="1" y2="1"><stop stop-color="#a8c58a"/><stop offset="1" stop-color="#4f7956"/></linearGradient>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#9adce0"/><stop offset="1" stop-color="#377f92"/></linearGradient>
+<linearGradient id="dark" x2="1" y2="1"><stop stop-color="#78888a"/><stop offset="1" stop-color="#364748"/></linearGradient>
+<linearGradient id="cane" x2="1" y2="1"><stop stop-color="#eac88d"/><stop offset="1" stop-color="#aa794b"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#c89362"/><stop offset="1" stop-color="#80513e"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff5c3"/><stop offset=".58" stop-color="#eac77d"/><stop offset="1" stop-color="#a29c68"/></linearGradient>
+<pattern id="plaid" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#eed8ac"/><path d="M8 0v32M0 8h32" stroke="#a9574d" stroke-width="8"/><path d="M0 20h32M20 0v32" stroke="#d9a770" stroke-width="4"/></pattern>
+<pattern id="weave" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#bd925c"/><path d="M0 2h12M0 7h12M4 0v4M9 5v4" stroke="#e1bb7d" stroke-width="2"/></pattern>
+</defs><g id="sleeping-bag" transform="translate(0 0)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M67 89Q46 57 74 33Q94 11 124 31Q149 46 150 66L190 117Q202 137 185 149L141 166Q120 170 107 154Z" fill="url(#warm)"/>
+<path d="M73 80Q54 59 81 39Q107 22 125 43Q137 55 139 70L111 95Z" fill="#493f3b"/>
+<path d="M79 78Q65 55 93 47Q115 41 126 62L107 88Z" fill="#dec3a1" stroke="#7b6457"/>
+<path d="M67 90L92 91L140 73L154 81L111 106Z" fill="#edb38b"/>
+<path d="M86 113Q122 113 166 94M101 132Q136 128 179 110M115 151Q149 146 193 128" fill="none" stroke="#8d4330" stroke-width="2"/>
+<path d="M114 104L155 160" fill="none" stroke="#ffe0bf" stroke-width="2"/>
+</g><g id="camping-stove" transform="translate(220 0)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M59 85L72 72H149L163 85 155 139H67Z" fill="url(#dark)"/>
+<path d="M51 83L64 63H154L169 83 155 98H66Z" fill="#c6c1a8"/>
+<ellipse cx="109" cy="79" rx="32" ry="12" fill="#6a6d60"/><ellipse cx="109" cy="79" rx="22" ry="8" fill="#404945"/>
+<path d="M84 67v11m51-11v11m-26 5v9" fill="none" stroke-width="4"/>
+<path d="M69 137L59 150M151 137l10 13" fill="none" stroke-width="5"/>
+<circle cx="127" cy="119" r="11" fill="#e58a5d"/><path d="M127 114v10" fill="none" stroke="#5d4838"/>
+<path d="M77 106h37M79 115h34" fill="none" stroke="#889290" stroke-width="2"/>
+</g><g id="solar-shower" transform="translate(440 0)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M88 51l8-21q13-19 27 0l8 21" fill="none" stroke-width="5"/>
+<path d="M76 45h69l7 72q-39 14-83 0Z" fill="url(#dark)"/>
+<path d="M82 52h55l5 57q-39 10-63-1Z" fill="#56686a" stroke="#98aaa1" stroke-width="1.5"/>
+<circle cx="108" cy="78" r="11" fill="#ebc364" stroke="#453f32"/><path d="M108 60v5m0 26v5m-18-18h5m26 0h5m-31-13l4 4m18 18l4 4m0-26l-4 4m-18 18l-4 4" stroke="#ebc364" stroke-width="2"/>
+<path d="M118 122q32 11 22 28t-22 8" fill="none" stroke-width="5"/><path d="M111 153l13 3-3 9-14-3Z" fill="#94ada8"/>
+</g><g id="sleeping-mat" transform="translate(660 0)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 117L110 48Q134 30 157 45L190 67Q199 75 188 85L111 148Q98 158 85 150Z" fill="url(#green)"/>
+<path d="M68 115l88-70m-76 80l87-73m-75 81l86-73m-75 81l84-74" stroke="#d3dd9b" fill="none" opacity=".8"/>
+<path d="M36 116Q52 108 69 114L105 140Q112 149 101 155Q94 159 84 152L42 126Q34 122 36 116Z" fill="#79a170"/>
+<path d="M49 120q17-6 28 11q6 8-2 9l-12-8" fill="none" stroke="#42604e"/>
+</g><g id="lantern" transform="translate(880 0)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M86 54Q84 22 109 22Q137 22 137 54" fill="none" stroke-width="4"/>
+<path d="M83 69Q110 58 139 69L132 131H89Z" fill="url(#glass)"/>
+<path d="M72 67L90 43H131L149 66Q109 78 72 67Z" fill="url(#green)"/>
+<path d="M79 134L89 120Q108 128 132 120L142 135 137 149H83Z" fill="url(#green)"/>
+<path d="M94 76q-7 22-2 40m29-41q11 27 4 41" fill="none" stroke="#fff1b1" stroke-width="3"/>
+<path d="M77 76v40m65-41v42" fill="none" stroke-width="4"/>
+<path d="M109 100q-10 10-6 17q8 6 13-1q3-5-7-16Z" fill="#e99c4e" stroke="#ad653d" stroke-width="1.4"/>
+</g><g id="camp-chair" transform="translate(0 180)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M53 56L103 159 154 86M129 54L171 152M65 85l15 72m80-70l-50 67" fill="none" stroke="#4b5651" stroke-width="6"/>
+<path d="M48 43Q84 51 129 33L151 96Q106 119 70 102Z" fill="url(#blue)"/>
+<path d="M70 102q47 8 81-6l20 21q-55 20-91 4Z" fill="#527e87"/>
+<path d="M55 51q35 8 68-9m-45 63q34 9 63-4" fill="none" stroke="#d2e8de" stroke-width="2"/>
+<path d="M57 83l38 16m48-30l36 15" fill="none" stroke="#806a52" stroke-width="6"/>
+</g><g id="camp-table" transform="translate(220 180)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M61 94L68 151M107 74l4 61m57-37l7 52m-77-42l4 48M73 139l91-25" fill="none" stroke="#4e6260" stroke-width="6"/>
+<path d="M46 81L111 55 181 85 117 113Z" fill="#afbec1"/><path d="M46 81v9l71 33v-10Z" fill="#788d8c"/>
+<path d="M117 113l64-28v9l-64 29Z" fill="#647b7a"/>
+<path d="M62 88l64-26m-48 34l64-27m-48 34l64-27" fill="none" stroke="#687e7c" stroke-width="2"/>
+</g><g id="picnic-blanket" transform="translate(440 180)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 109L74 57 203 89 153 145Z" fill="url(#plaid)"/>
+<path d="M20 109q14 10 30 12l103 24 50-56" fill="none" stroke="#855345" stroke-width="2"/>
+<path d="M19 113l-5 5m13-3l-5 6m14-4l-5 6m14-4l-5 7m14-4l-4 6m14-4l-4 7m14-4l-5 7m14-4l-5 7m14-4l-5 7m14-3l-5 7m14-4l-5 7m14-5l-5 7m14-5l-5 8" stroke="#bd9b75" stroke-width="2"/>
+</g><g id="picnic-basket" transform="translate(660 180)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M67 80Q69 24 109 26Q153 24 156 78" fill="none" stroke="#8b6042" stroke-width="9"/>
+<path d="M68 80Q70 27 109 29Q149 27 153 78" fill="none" stroke="#e2bb79" stroke-width="4"/>
+<path d="M44 80q60-18 132 1l-14 56q-50 24-105 0Z" fill="url(#weave)"/>
+<path d="M44 80q65-22 132 1q-67 30-132-1Z" fill="url(#cane)"/>
+<path d="M53 93q57 19 112 0m-109 31q57 20 106 0" fill="none" stroke="#956643" stroke-width="4"/>
+<path d="M91 87l10-17 37 2 9 18-21 7Z" fill="#f3e7c9" stroke="#ba936d" stroke-width="2"/>
+</g><g id="canoe" transform="translate(880 180)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 110Q76 86 166 55Q190 47 208 51Q200 74 171 96Q85 146 21 135Z" fill="url(#warm)"/>
+<path d="M16 111Q81 83 167 57Q188 50 201 53Q161 83 106 105Q54 127 16 111Z" fill="#67483a"/>
+<path d="M44 110q55-23 134-50m-161 52q34 15 74 2q67-22 114-62" fill="none" stroke="#f0c39a" stroke-width="4"/>
+<path d="M74 95l10 13m41-31l10 10m35-25l7 7" fill="none" stroke="#dac49d" stroke-width="6"/>
+<path d="M28 133Q106 126 181 88" fill="none" stroke="#7d4939" stroke-width="2"/>
+</g><g id="paddle" transform="translate(0 360)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M76 113L168 37" stroke="#554434" stroke-width="9"/><path d="M77 112L168 38" stroke="#cda379" stroke-width="5"/>
+<path d="M34 145q-7-9 12-29q15-16 32-13l11 12q-6 17-28 33q-19 13-27-3Z" fill="url(#wood)"/>
+<path d="M42 143q15-19 40-28" fill="none" stroke="#c69a6e" stroke-width="2"/>
+<path d="M162 31l17-10 7 9-15 12Z" fill="#b07c52"/>
+</g><g id="life-jacket" transform="translate(220 360)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M68 43L87 29 105 53 127 29 150 45 147 73 170 124Q164 143 114 147L109 64 105 146Q65 144 52 126L72 75Z" fill="url(#warm)"/>
+<path d="M87 31l17 25 6 52m16-77l-17 25" stroke="#ffffab" fill="none" stroke-width="5"/>
+<path d="M58 104Q113 117 163 104M56 126Q111 138 165 126" fill="none" stroke="#4c4a39" stroke-width="7"/>
+<rect x="101" y="106" width="19" height="9" rx="2" fill="#dad5b2"/><rect x="101" y="128" width="19" height="9" rx="2" fill="#dad5b2"/>
+<path d="M81 64L69 96m72-30l11 29" fill="none" stroke="#d06247" stroke-width="2"/>
+</g><g id="cattails" transform="translate(440 360)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M111 157L108 38M95 155L80 50m41 106l22-93" fill="none" stroke="#56764d" stroke-width="5"/>
+<rect x="101" y="24" width="15" height="42" rx="7" fill="url(#wood)"/><rect x="72" y="42" width="14" height="36" rx="7" fill="url(#wood)"/><rect x="136" y="53" width="14" height="37" rx="7" fill="url(#wood)"/>
+<path d="M95 159Q49 125 41 79Q91 117 95 159ZM112 158Q81 115 56 103Q106 96 112 158ZM115 159Q149 100 185 79Q171 125 115 159ZM126 158Q155 130 171 129Q153 151 126 158Z" fill="url(#green)"/>
+<path d="M111 159Q124 111 122 81Q144 119 117 158Z" fill="#a2b876"/>
+</g><g id="water-lily" transform="translate(660 360)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 112Q141 91 172 98Q196 104 197 119Q183 146 137 143Q106 141 103 120Z" fill="#668858"/>
+<path d="M73 99Q39 87 27 106Q19 131 63 139Q115 145 116 118L90 111Z" fill="url(#green)"/>
+<path d="M73 121l-40-14m48 16l-22 13m75-11l44-19" fill="none" stroke="#9eaf76" stroke-width="2"/>
+<path d="M87 113Q73 93 72 74Q98 78 111 96Q117 66 138 63Q144 82 128 103Q146 88 158 91Q149 116 115 123Z" fill="#e8bcc9" stroke="#986e80"/>
+<path d="M97 112Q91 92 96 78Q112 83 116 102Q123 82 134 80Q135 100 125 113Z" fill="#f8e1de" stroke="#986e80"/>
+<ellipse cx="115" cy="111" rx="11" ry="5" fill="#efb967" stroke="#aa8050" stroke-width="1.3"/>
+</g><g id="campfire" transform="translate(880 360)" stroke="#373d32" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M61 134q54-31 99 6l-37 14q-35-7-62-20Z" fill="#a17c5e"/>
+<path d="M58 131l83-9 17 10-14 12-78 3Z" fill="url(#wood)"/>
+<path d="M83 125l75 13-11 13-76-11Z" fill="#74614f"/>
+<path d="M101 135q-25-10-19-33q17 5 15-28q23 10 24-39q26 34 15 56q8-2 13-17q18 48-21 62Z" fill="#de764a" stroke="#7d4a36"/>
+<path d="M109 133q-16-9-9-22q10-2 18-25q19 15 11 36q-5 8-20 11Z" fill="#f6c477" stroke="#b1744f" stroke-width="1.4"/>
+<path d="M104 120q7-5 13-16q9 12 0 23Z" fill="#fff1b7" stroke="none"/>
+</g></svg>

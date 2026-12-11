@@ -5,9 +5,12 @@
 const base=new URL('assets/pronunciation/gallery/',document.currentScript.src);
 const packs=new Map();
 const limit=5;
-const supported=(lang,id)=>Object.hasOwn(window.ThinkFreelyGalleryPackIndex||{},lang)&&
+const originalSupported=(lang,id)=>Object.hasOwn(window.ThinkFreelyGalleryPackIndex||{},lang)&&
  Object.hasOwn(window.ThinkFreelyGalleryPackIndex[lang],id);
-const packet=(lang,id)=>supported(lang,id)?lang+'/'+String(window.ThinkFreelyGalleryPackIndex[lang][id]).padStart(2,'0')+'.json':null;
+const pondCamp=(lang,id)=>Boolean(window.ThinkFreelyPondCamp?.has(lang,id));
+const supported=(lang,id)=>pondCamp(lang,id)||originalSupported(lang,id);
+const packet=(lang,id)=>pondCamp(lang,id)?lang+'/pond-camp-kit.json':
+ originalSupported(lang,id)?lang+'/'+String(window.ThinkFreelyGalleryPackIndex[lang][id]).padStart(2,'0')+'.json':null;
 function clip(lang,id,name){
  const path=packet(lang,id), pack=path&&packs.get(path)?.data;
  return pack&&Object.hasOwn(pack,name)&&typeof pack[name]==='string'?'data:audio/mpeg;base64,'+pack[name]:'';

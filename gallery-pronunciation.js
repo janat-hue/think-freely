@@ -458,7 +458,7 @@ function render(){
  languageCaption.textContent=caption;automatic.textContent=defaultCaption;
  const currentPractice=window.ThinkFreelyGalleryLanguage?.()??window.ThinkFreelyPracticeLanguage?.()??'en';
  const id=select.value,lang=language.value==='auto'?currentPractice:language.value;
- const isEn=lang==='en',packed=!isEn&&!!clips?.supported(lang,id);
+ const isEn=lang==='en',packed=!!clips?.supported(lang,id);
  const enSource=isEn&&(
   (Object.hasOwn(fromSoup,id)&&'assets/pronunciation/soup/en/'+fromSoup[id]+'.mp3')||
   (Object.hasOwn(en,id)&&'assets/pronunciation/gallery/en/'+en[id]+'.mp3')
