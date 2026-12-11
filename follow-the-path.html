@@ -23,11 +23,11 @@ footer{padding-top:.75rem;font-size:.88rem}.hint{font-size:.92rem}
 <header>
 <div class="tag">Think Freely · Herní angličtina</div>
 <h1 lang="en">Follow the Path</h1>
-<p>Krátká plošinovka bez časového limitu. Nejdřív si přečti pokyn, pak ho zkus ve hře.</p>
+<p>Čtyři místa, žádný časový limit. Přečti si anglický pokyn, zkus ho ve hře a pokračuj dál.</p>
 </header>
 <section class="card" aria-label="Hra">
 <div class="row characters" role="group" aria-labelledby="characterLabel"><strong id="characterLabel">Postava:</strong><button type="button" data-character="alex" aria-pressed="true">Alex</button><button type="button" data-character="mia" aria-pressed="false">Mia</button></div>
-<p class="status" id="status" role="status" aria-live="polite"><span class="stable-line"><span class="reserve" lang="en" aria-hidden="true">Once you’ve got the key, use it to open the gate. Then continue to the flag.</span><span id="mission" lang="en">Follow the path until you reach the bridge.</span></span><span class="stable-line"><small class="reserve" aria-hidden="true">Hotovo! Co ti pomohlo poznat, kdy máš odbočit, skočit nebo otevřít bránu?</small><small id="progress">Pokyn 1 ze 4</small></span></p>
+<p class="tag" id="levelLabel" aria-live="polite"></p><p class="status" id="status" role="status" aria-live="polite"><span class="stable-line"><span class="reserve" lang="en" aria-hidden="true">Once you’ve got the key, use it to open the gate. Then continue to the flag.</span><span id="mission" lang="en">Follow the path until you reach the bridge.</span></span><span class="stable-line"><small class="reserve" aria-hidden="true">Hotovo! Co ti pomohlo poznat, kdy máš odbočit, skočit nebo otevřít bránu?</small><small id="progress">Pokyn 1 ze 4</small></span></p>
 <canvas id="world" width="912" height="360" tabindex="0" aria-label="Herní mapa; šipky doleva a doprava nebo A a D, skok mezerníkem, šipkou nahoru nebo W." aria-describedby="hint">
 V tomto prohlížeči se herní mapa nedá zobrazit. Anglické pokyny najdeš pod hrou.
 </canvas>
@@ -37,13 +37,13 @@ V tomto prohlížeči se herní mapa nedá zobrazit. Anglické pokyny najdeš po
 <button type="button" data-key="right" aria-label="Jdi doprava" aria-pressed="false">→</button>
 <button type="button" data-key="jump" aria-label="Skoč" aria-pressed="false">↑ Skoč</button>
 </div>
-<button type="button" id="reset">Začít znovu</button>
+<div class="row"><button type="button" id="reset">Zkusit místnost znovu</button><button type="button" id="nextRoom" hidden>Další místnost →</button></div>
 </div>
 <p class="hint" id="hint">Klikni do hry nebo ji vyber klávesou Tab. Pak použij ← → a mezerník. Na dotykové obrazovce podrž šipku a druhým prstem klepni na <strong>Skoč</strong>. Když spadneš, zkusíš to znovu od poslední značky.</p>
 <details id="glossary"><summary>Nápověda: slova a spojení</summary>
 <ul><li><b lang="en">follow the path</b> = jdi po cestičce</li><li><b lang="en">until you reach…</b> = dokud nedojdeš k…</li><li><b lang="en">jump onto</b> = vyskoč na</li><li><b lang="en">pick up</b> = seber</li><li><b lang="en">once you’ve got…</b> = až budeš mít…</li><li><b lang="en">use it to open the gate</b> = otevři tím bránu</li><li><b lang="en">then</b> = potom</li></ul></details>
 <details><summary>Všechny pokyny a otázka po dohrání</summary>
-<ol lang="en"><li>Follow the path until you reach the bridge.</li><li>Jump onto the bridge. Then cross it.</li><li>If the gate is closed, jump onto the crate and pick up the key.</li><li>Once you’ve got the key, use it to open the gate. Then continue to the flag.</li></ol>
+<ol id="instructionList" lang="en"></ol>
 <p>Co ti v pokynech napovědělo, <em>dokdy</em> máš jít po cestičce a <em>kdy</em> můžeš otevřít bránu? Zkus vymyslet další pokyn s <span lang="en">until</span> nebo <span lang="en">if</span>.</p>
 </details>
 </section>
@@ -54,48 +54,98 @@ const by=id=>document.getElementById(id);
 const canvas=by('world'),c=canvas.getContext('2d');
 const W=912,H=360;
 const english=new URLSearchParams(location.search).get('lang')==='en';
-const platforms=[{x:0,y:286,w:286,t:'grass'},{x:304,y:249,w:142,t:'wood'},{x:464,y:286,w:448,t:'grass'},{x:540,y:234,w:66,t:'crate'}];
 const hero={x:55,y:286,w:31,h:42,vx:0,vy:0,face:1,grounded:true};
-const key={x:573,y:207},gate={x:720},flag={x:852};
-const instructions=[
- 'Follow the path until you reach the bridge.',
- 'Jump onto the bridge. Then cross it.',
- 'If the gate is closed, jump onto the crate and pick up the key.',
- 'Once you’ve got the key, use it to open the gate. Then continue to the flag.'
+const ground=(left,right)=>[{x:0,y:286,w:left,t:'grass'},{x:right,y:286,w:912-right,t:'grass'}];
+const raised=(x,y,w,t='wood')=>({x,y,w,t});
+const rooms=[
+ {cs:'Cestička a most',en:'Path and bridge',theme:'outdoor',platforms:[...ground(286,464),raised(304,249,142),raised(540,234,66,'crate')],
+ from:224,to:475,spawn:486,key:{x:573,y:207},gate:{x:720},flag:{x:852},item:'key',
+ signs:[[137,230,'Path'],[375,198,'Bridge'],[721,172,'Gate'],[850,185,'Flag']],
+ lines:['Follow the path until you reach the bridge.','Jump onto the bridge. Then cross it.','If the gate is closed, jump onto the crate and pick up the key.','Once you’ve got the key, use it to open the gate. Then continue to the flag.']},
+ {cs:'Dílna',en:'Workshop',theme:'workshop',platforms:[...ground(258,453),raised(273,249,156),raised(543,227,75,'crate')],
+ from:203,to:465,spawn:477,key:{x:580,y:199},gate:{x:754},flag:{x:857},item:'card',
+ signs:[[138,216,'Toolbox'],[353,194,'Bench'],[756,170,'Door'],[851,187,'Exit']],
+ lines:['Walk past the toolbox until you reach the bench.','Jump onto the bench, then drop down on the other side.','Jump onto the crate and pick up the access card.','Use the card to open the door, then continue to the exit.']},
+ {cs:'Knihovna',en:'Library',theme:'library',platforms:[...ground(259,470),raised(278,260,83),raised(372,228,76),raised(596,238,79,'crate')],
+ from:207,to:483,spawn:494,key:{x:634,y:212},gate:null,flag:{x:500},item:'book',return:true,
+ signs:[[146,218,'Carpet'],[349,194,'Steps'],[636,175,'Book'],[500,173,'Returns']],
+ lines:['Follow the carpet past the reading chairs.','Cross the gap using the two raised steps.','Jump up and pick up the book.','Now turn left. Take the book back to the returns desk.']},
+ {cs:'Tělocvična',en:'Gym',theme:'gym',platforms:[...ground(276,448),raised(293,239,135),raised(541,224,79,'crate')],
+ from:214,to:460,spawn:474,key:{x:580,y:198},gate:{x:737},flag:{x:852},item:'bib',
+ signs:[[140,218,'Cones'],[360,184,'Mat'],[735,164,'Gate'],[851,190,'Finish']],
+ lines:['Go past the cones until you reach the mat.','Jump onto the mat and cross to the other side.','Pick up the bib before you go to the finish.','Once you’ve got the bib, go through the gate and stop at the flag.']}
 ];
+let level=0;
+const room=()=>rooms[level];
 const keyboard=new Set(), pointers=new Map();
 let character='alex';
 let stage=0,hasKey=false,gateOpen=false,won=false,spawn=55,jumpReady=true,previousTime=0;
 const down=k=>keyboard.has(k)||[...pointers.values()].includes(k);
 function updateButtons(){document.querySelectorAll('.pad button').forEach(b=>b.setAttribute('aria-pressed',String(down(b.dataset.key))));}
-function status(s){
- by('mission').textContent=won?'Mission complete!':instructions[s];
- by('progress').textContent=won?(english?'Done! Which words told you when to turn, jump or open the gate?':'Hotovo! Co ti pomohlo poznat, kdy máš odbočit, skočit nebo otevřít bránu?'):(english?'Step '+(s+1)+' of 4':'Pokyn '+(s+1)+' ze 4');
+function updateLevel(){
+ const r=room();
+ by('levelLabel').textContent=(english?'Room ':'Místo ')+(level+1)+' / '+rooms.length+' · '+(english?r.en:r.cs);
+ by('instructionList').replaceChildren(...r.lines.map(text=>{const el=document.createElement('li');el.textContent=text;return el;}));
 }
-function respawn(){Object.assign(hero,{x:spawn,y:286,vx:0,vy:0,grounded:true});}
-function reset(){stage=0;hasKey=gateOpen=won=false;spawn=55;keyboard.clear();pointers.clear();jumpReady=true;updateButtons();respawn();status(0);}
+function status(s){
+ const final=level===rooms.length-1;
+ by('mission').textContent=won?(final?'All rooms complete!':'Room complete!'):room().lines[s];
+ by('progress').textContent=won?(final?(english?'Done! Which words helped you decide what to do next?':'Hotovo! Která slova ti pomohla poznat, co dělat dál?'):(english?'Choose Next room when you’re ready.':'Až budeš chtít, pokračuj do dalšího místa.')):(english?'Step '+(s+1)+' of 4':'Pokyn '+(s+1)+' ze 4');
+ by('nextRoom').hidden=!won||final;
+}
+function respawn(){Object.assign(hero,{x:spawn,y:286,vx:0,vy:0,face:1,grounded:true});}
+function reset(){stage=0;hasKey=gateOpen=won=false;spawn=55;keyboard.clear();pointers.clear();jumpReady=true;updateButtons();respawn();updateLevel();status(0);}
 function next(s){if(s!==stage){stage=s;status(s);}}
 function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}
 function round(x,y,w,h,r,fill){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();}
 function disk(x,y,r,fill){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();}
 function label(x,y,t,col='#264c3c'){c.fillStyle=col;c.font='bold 17px system-ui';c.textAlign='center';c.fillText(t,x,y);}
+function backdrop(theme){
+ if(theme==='outdoor'){
+  rect(0,0,W,H,'#e1eddd');disk(754,72,33,'#f8cb7d');disk(160,77,18,'#fff7dd');disk(185,74,23,'#fff7dd');round(143,77,68,17,8,'#fff7dd');
+  c.fillStyle='#bad6b6';c.beginPath();c.moveTo(0,251);c.quadraticCurveTo(120,165,275,236);c.quadraticCurveTo(505,80,705,234);c.quadraticCurveTo(830,170,912,212);c.lineTo(912,295);c.lineTo(0,295);c.fill();
+  rect(274,307,213,53,'#79b9bd');for(let i=278;i<479;i+=34)round(i,328+i%11,23,3,1,'#c4e7de');
+ }else{
+  const walls={workshop:'#f2dfc8',library:'#eee6d0',gym:'#dce8df'};
+  rect(0,0,W,H,walls[theme]);rect(0,73,W,6,'#dec7a9');rect(0,271,W,13,'#c3a78a');
+  for(const x of [115,385,659]){round(x,95,142,88,7,'#c49d79');round(x+7,102,128,74,5,'#c7e4e6');rect(x+69,102,4,74,'#fff4d8');rect(x+7,136,128,5,'#fff4d8');}
+  const colors=['#8c6652','#728866','#a75034','#5c7383'];
+  if(theme==='library'){
+   for(const x of [58,234,631]){rect(x,116,112,92,'#967153');for(let i=0;i<8;i++){const h=22+(i*7)%18;rect(x+7+i*13,188-h,11,h,colors[i%4]);}rect(x+2,188,108,5,'#6f533e');}
+   round(81,263,112,18,8,'#aa6549');
+  }
+  if(theme==='workshop'){round(109,249,63,29,6,'#a55940');rect(129,241,24,7,'#64503f');rect(109,254,63,4,'#dca473');}
+  if(theme==='gym'){
+   for(const x of [112,153,191]){c.beginPath();c.moveTo(x,246);c.lineTo(x-15,280);c.lineTo(x+15,280);c.closePath();c.fillStyle='#b46132';c.fill();rect(x-9,263,18,4,'#ffe9c2');}
+   c.strokeStyle='#8a694e';c.lineWidth=4;c.strokeRect(415,91,63,39);c.beginPath();c.arc(446,143,16,0,Math.PI*2);c.stroke();
+  }
+ }
+}
 function draw(){
- rect(0,0,W,H,'#e1eddd');disk(754,72,33,'#f8cb7d');disk(160,77,18,'#fff7dd');disk(185,74,23,'#fff7dd');round(143,77,68,17,8,'#fff7dd');
- c.fillStyle='#bad6b6';c.beginPath();c.moveTo(0,251);c.quadraticCurveTo(120,165,275,236);c.quadraticCurveTo(505,80,705,234);c.quadraticCurveTo(830,170,912,212);c.lineTo(912,295);c.lineTo(0,295);c.fill();
- rect(274,307,213,53,'#79b9bd');for(let i=278;i<479;i+=34)round(i,328+i%11,23,3,1,'#c4e7de');
- for(const p of platforms){
-  round(p.x,p.y,p.w,p.t==='grass'?82:p.t==='crate'?52:20,5,p.t==='grass'?'#9c674b':'#9c603d');
-  if(p.t==='grass'){rect(p.x,p.y,p.w,10,'#4e8564');for(let x=p.x+18;x<p.x+p.w-12;x+=30)round(x,p.y+23+(x%13),12,4,2,'#b9855f');}
-  if(p.t==='wood'){rect(p.x,p.y,p.w,4,'#714b36');for(let x=p.x+14;x<p.x+p.w;x+=16)rect(x,p.y+4,2,12,'#c68959');}
-  if(p.t==='crate'){c.strokeStyle='#e2b984';c.lineWidth=4;c.strokeRect(545,239,56,42);c.beginPath();c.moveTo(547,240);c.lineTo(600,280);c.moveTo(600,240);c.lineTo(547,280);c.stroke();}
+ const r=room(),{key,gate,flag}=r;
+ backdrop(r.theme);
+ for(const p of r.platforms){
+  const color=p.t==='grass'?(r.theme==='outdoor'?'#9c674b':'#9f7d60'):r.theme==='gym'?'#447b71':'#9c603d';
+  round(p.x,p.y,p.w,p.t==='grass'?82:p.t==='crate'?286-p.y:20,5,color);
+  if(p.t==='grass'){rect(p.x,p.y,p.w,10,r.theme==='outdoor'?'#4e8564':'#6d8976');for(let x=p.x+18;x<p.x+p.w-12;x+=30)round(x,p.y+23+(x%13),12,4,2,'#b9855f');}
+  if(p.t==='wood'){rect(p.x,p.y,p.w,4,'#715846');for(let x=p.x+14;x<p.x+p.w;x+=16)rect(x,p.y+4,2,12,'#c68959');}
+  if(p.t==='crate'){c.strokeStyle='#e2b984';c.lineWidth=4;c.strokeRect(p.x+5,p.y+5,p.w-10,276-p.y);c.beginPath();c.moveTo(p.x+7,p.y+6);c.lineTo(p.x+p.w-7,280);c.moveTo(p.x+p.w-7,p.y+6);c.lineTo(p.x+7,280);c.stroke();}
  }
  // Quiet signposts; they name places, but the English prompt explains the route.
- for(const [x,y,t] of [[137,230,'Path'],[375,198,'Bridge'],[721,172,'Gate'],[850,185,'Flag']]){round(x-43,y-22,86,30,7,'#fff9ec');label(x,y,t);}
+ for(const [x,y,t] of r.signs){round(x-43,y-22,86,30,7,'#fff9ec');label(x,y,t);}
  for(let k=94;k<=228;k+=52)label(k,271,'→','#3b6b56');
- rect(gate.x-11,207,7,79,'#6f523d');rect(gate.x+23,207,7,79,'#6f523d');
- if(!gateOpen){round(gate.x-4,221,27,64,3,'#a86645');for(let y=230;y<279;y+=13)rect(gate.x-2,y,23,3,'#efbd82');round(gate.x+2,247,13,12,4,'#42504a');}
- if(!hasKey){disk(key.x-7,key.y,7,'#a97722');disk(key.x-7,key.y,3,'#e1eddd');round(key.x-2,key.y-2,21,5,2,'#a97722');rect(key.x+14,key.y,4,7,'#a97722');}
- rect(flag.x,215,5,71,'#365b4b');c.fillStyle=won?'#f49146':'#d87651';c.beginPath();c.moveTo(flag.x+3,216);c.lineTo(flag.x+43,227);c.lineTo(flag.x+3,240);c.fill();
+ if(gate){
+  rect(gate.x-11,207,7,79,'#6f523d');rect(gate.x+23,207,7,79,'#6f523d');
+  if(!gateOpen){round(gate.x-4,221,27,64,3,'#a86645');for(let y=230;y<279;y+=13)rect(gate.x-2,y,23,3,'#efbd82');round(gate.x+2,247,13,12,4,'#42504a');}
+ }
+ if(r.return){round(flag.x-20,252,42,30,4,'#4e7869');rect(flag.x-21,249,44,5,'#305d51');label(flag.x,269,hasKey?'✓':'←','#fff9ec');}
+ else {rect(flag.x,215,5,71,'#365b4b');c.fillStyle=won?'#f49146':'#d87651';c.beginPath();c.moveTo(flag.x+3,216);c.lineTo(flag.x+43,227);c.lineTo(flag.x+3,240);c.fill();}
+ if(!hasKey){
+  if(r.item==='key'){disk(key.x-7,key.y,7,'#a97722');disk(key.x-7,key.y,3,'#e1eddd');round(key.x-2,key.y-2,21,5,2,'#a97722');rect(key.x+14,key.y,4,7,'#a97722');}
+  if(r.item==='card'){round(key.x-16,key.y-9,33,19,4,'#4a8074');rect(key.x-12,key.y-4,25,4,'#f9edcf');}
+  if(r.item==='book'){round(key.x-15,key.y-10,32,20,3,'#73567e');rect(key.x-1,key.y-7,2,15,'#edc9a5');}
+  if(r.item==='bib'){round(key.x-13,key.y-12,26,24,4,'#cf753f');c.beginPath();c.arc(key.x,key.y-12,6,0,Math.PI);c.fillStyle='#dce8df';c.fill();}
+ }
  const x=hero.x,y=hero.y,isMia=character==='mia',step=hero.grounded&&hero.vx?Math.sin(hero.x/8)*3:0;
  if(hero.grounded)round(x-22,y-1,44,5,2,'#426d5e');
  if(isMia)disk(x-hero.face*13,y-31,9,'#422a29');
@@ -108,26 +158,29 @@ function draw(){
 }
 function tick(dt){
  if(won)return;
+ const r=room(),{key,gate,flag}=r;
  const move=Number(down('right'))-Number(down('left'));
  if(move)hero.face=move;
  hero.vx=move*246;
  if(!down('jump'))jumpReady=true;
  if(down('jump')&&hero.grounded&&jumpReady){hero.vy=-450;hero.grounded=false;jumpReady=false;}
  let nx=Math.max(16,Math.min(W-16,hero.x+hero.vx*dt));
- if(!gateOpen&&nx+14>=gate.x-9&&hero.x<gate.x){
+ if(gate&&!gateOpen&&nx+14>=gate.x-9&&hero.x<gate.x){
   if(hasKey)gateOpen=true;
   else nx=gate.x-23;
  }
  hero.x=nx;
  const oldY=hero.y;
  hero.vy+=960*dt;hero.y+=hero.vy*dt;hero.grounded=false;
- for(const p of platforms){
+ for(const p of r.platforms){
   if(hero.x+10>=p.x&&hero.x-10<=p.x+p.w&&hero.vy>=0&&oldY<=p.y+.6&&hero.y>=p.y){hero.y=p.y;hero.vy=0;hero.grounded=true;break;}
  }
- if(stage===0&&hero.x>=224)next(1);
- if(stage===1&&hero.x>475&&hero.grounded){spawn=486;next(2);}
- if(!hasKey&&Math.abs(hero.x-key.x)<24&&Math.abs(hero.y-22-key.y)<22){hasKey=true;spawn=486;next(3);}
- if(gateOpen&&hero.x>=flag.x-8){won=true;status(stage);}
+ if(stage===0&&hero.x>=r.from)next(1);
+ if(stage===1&&hero.x>r.to&&hero.grounded){spawn=r.spawn;next(2);}
+ if(stage===2&&!hasKey&&Math.abs(hero.x-key.x)<25&&Math.abs(hero.y-23-key.y)<23){hasKey=true;spawn=r.return?key.x:r.spawn;next(3);}
+ if(hasKey&&(r.return?hero.x<=flag.x+9&&hero.grounded:gateOpen&&hero.x>=flag.x-8)){
+  won=true;keyboard.clear();pointers.clear();updateButtons();status(stage);
+ }
  if(hero.y>H+55)respawn();
 }
 function frame(t){const dt=previousTime?Math.min((t-previousTime)/1000,.034):0;previousTime=t;tick(dt);draw();requestAnimationFrame(frame);}
@@ -150,19 +203,21 @@ for(const button of document.querySelectorAll('[data-character]'))button.addEven
  document.querySelectorAll('[data-character]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
  draw();
 });
+by('nextRoom').addEventListener('click',()=>{if(!won||level>=rooms.length-1)return;level+=1;reset();canvas.focus();});
 by('reset').addEventListener('click',()=>{reset();canvas.focus();});
 canvas.addEventListener('pointerdown',()=>canvas.focus());
 if(english){
  document.documentElement.lang='en';
  document.querySelector('header .tag').textContent='Think Freely · Gaming English';
- document.querySelector('header p').textContent='A short platform game with no time limit. Read each instruction, then try it in the game.';
+ document.querySelector('header p').textContent='Four places, no time limit. Read each English instruction, try it in the game, and keep going.';
  document.querySelector('.card').setAttribute('aria-label','Game');
  canvas.setAttribute('aria-label','Game map. Use the left and right arrows to move and the space bar to jump.');
  const pad=document.querySelector('.pad');pad.setAttribute('aria-label','Game controls');
  for(const [k,text] of [['left','Move left'],['right','Move right'],['jump','Jump']])pad.querySelector('[data-key='+k+']').setAttribute('aria-label',text);
  pad.querySelector('[data-key=jump]').textContent='↑ Jump';
  by('characterLabel').textContent='Character:';
- by('reset').textContent='Start again';
+ by('reset').textContent='Retry this room';
+ by('nextRoom').textContent='Next room →';
  by('hint').textContent='Click the game or press Tab to focus it. Use ← → and the space bar. On a touchscreen, hold an arrow and tap Jump with another finger. If you fall, you start again from the last marker.';
  by('glossary').querySelector('summary').textContent='Help: English–Czech glossary';
  by('glossary').querySelector('ul').lang='cs';
@@ -171,7 +226,6 @@ if(english){
  by('note').textContent='A fictional game scene. No account needed.';
  by('backToLesson').href='./?lang=en&sample=game-english#winter-example';
  by('backToLesson').textContent='Garage mission and gaming glossary';
- status(0);
 }
-draw();requestAnimationFrame(frame);
+reset();draw();requestAnimationFrame(frame);
 </script></body></html>

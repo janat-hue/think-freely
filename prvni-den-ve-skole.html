@@ -29,6 +29,21 @@ details{margin-top:.65rem}summary{cursor:pointer;font-weight:750;padding:.36rem 
 .mutedDoor{background:#eee9dd!important;color:#37463c}.sticker{font-size:.85em;font-weight:650}
 @media(max-width:720px){.wings{grid-template-columns:1fr}}
 @media(max-width:360px){.wing .floor{grid-template-columns:1fr}}
+
+.hall-stage{background:#e8eee1;border:1px solid #718a7a;border-radius:15px;overflow:hidden}
+.hall-head{padding:.75rem 1rem;background:#d1e2d0;border-bottom:1px solid #839789}
+.hall-head p{margin:0}.hall-head #hallInstruction{margin-top:.35rem;padding-top:.35rem;border-top:1px solid #8da289;font-weight:650}.hall-head #hallNow{font-weight:770;font-size:1.04rem}
+.hall-track{list-style:none;padding:.75rem .45rem .4rem;margin:0;display:grid;grid-template-columns:repeat(var(--stops,4),minmax(0,1fr));gap:.3rem;background:linear-gradient(to bottom,#f5edd9 0 75%,#c9b29b 75% 100%);text-align:center}
+.hall-track li{min-width:0;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:4px;padding-block:.3rem;border-radius:7px;overflow-wrap:anywhere}
+.hall-track li.active{background:#ffdfaa;outline:2px solid #765534;outline-offset:-2px}
+.hall-door{display:block;width:min(34px,70%);height:45px;border:2px solid #665646;background:#bc946f;border-radius:4px 4px 0 0;position:relative}
+.hall-door:after{content:'';position:absolute;top:22px;right:4px;width:5px;height:5px;background:#3f3227;border-radius:100%}
+.hall-door.blue{background:#96c1ea;border-color:#385d85}.hall-door.corridor{width:min(44px,85%);background:#d9e7d0;border-style:dashed}
+.hall-name{font-size:clamp(.65rem,1.9vw,.85rem);line-height:1.2;font-weight:650;align-self:start;padding:0 2px}
+.hall-avatar{height:20px;line-height:20px;font-size:.74rem;font-weight:800}.hall-avatar:empty:after{content:'\00a0'}
+.hall-actions{padding:.45rem .6rem;display:flex;flex-wrap:wrap;gap:.45rem;background:#fffaf0;margin:0}.hall-actions button:disabled{opacity:.52}
+.hall-focus{margin:.5rem 0}.inside{margin:.4rem .7rem .75rem;padding:.45rem .6rem;background:#fffaf0;border:1px solid #839789;border-radius:10px}
+@media(max-width:405px){.hall-track{font-size:.72rem}.hall-track .hall-name{font-size:.64rem}}
 </style>
 </head>
 <body><main>
@@ -53,10 +68,21 @@ details{margin-top:.65rem}summary{cursor:pointer;font-weight:750;padding:.36rem 
 <div class="answers"><button id="next" type="button" hidden>Další pokyn →</button><button id="reset" type="button">Začít znovu</button></div>
 </section>
 <section class="shell" aria-labelledby="mapTitle">
-<h2 id="mapTitle" tabindex="-1">Mapa školy</h2>
+<h2 id="mapTitle" tabindex="-1">Procházka školou</h2>
+<div class="answers" id="viewOptions" role="group" aria-label="Způsob průchodu / Navigation view">
+<button type="button" id="walkMode" aria-pressed="true">Projít školu</button>
+<button type="button" id="mapMode" aria-pressed="false">Jen mapa</button>
+</div>
 <p class="corridor" id="connections"></p>
 <p id="position" class="quiet"></p>
-<div id="wings" class="wings"></div>
+<div id="hall" class="hall-stage" tabindex="0" aria-describedby="hallHint">
+<div class="hall-head"><p id="hallWhere"></p><p id="hallNow" aria-live="polite"></p><p id="hallInstruction" lang="en" aria-hidden="true"></p></div>
+<ol id="hallTrack" class="hall-track" aria-hidden="true"></ol>
+<p id="inside" class="inside" hidden></p>
+<div class="hall-actions"><button type="button" id="walkLeft">← Jdi vlevo</button><button type="button" id="walkRight">Jdi vpravo →</button><button type="button" id="enterDoor">Vstoupit</button></div>
+</div>
+<p id="hallHint" class="quiet"></p>
+<div id="wings" class="wings" hidden></div>
 </section>
 <details class="shell"><summary id="transferTitle"></summary><p id="transferBody"></p><p lang="en"><b>Go past… / Take the connecting corridor to… / It’s next to…</b></p></details>
 <footer><p id="fiction"></p><a id="backToGames" href="./?lang=cs&amp;sample=game-english#winter-example">Zpět na herní angličtinu v Think Freely</a></footer>
@@ -72,7 +98,8 @@ const labels={
  intro:pair('Zorientuj se ve škole se čtyřmi propojenými pavilony. Pokyny jsou anglicky. Nápovědu si rozbal, kdykoli ji potřebuješ.','Find your way around a school with four connected wings. Read the English instructions. Open the help if you need it.'),
  missionTitle:pair('Tvoje mise','Your mission'),helpLabel:pair('Česká nápověda','Help in simpler English'),
  goMap:pair('Přejít na mapu ↓','Go to the map ↓'),reset:pair('Začít znovu','Start again'),
- mapTitle:pair('Mapa školy','School map'),
+ walkMode:pair('Projít školu','Walk the halls'),mapMode:pair('Jen mapa','Map only'),
+ hallHint:pair('Použij tlačítka. Nebo vyber chodbu klávesou Tab a použij ← → a Enter. Hra nepočítá čas.','Use the buttons, or focus the corridor with Tab and use ← → and Enter. There is no timer.'),
  connections:pair('A ⇄ B ⇄ C ⇄ D · Spojovací chodby jsou v přízemí.','A ⇄ B ⇄ C ⇄ D · The connecting corridors are on the ground floor.'),
  transferTitle:pair('Přeneste misi do vlastní školy','Try a mission in your own school'),
  transferBody:pair('Ve dvojici navrhněte trasu pro někoho, kdo je ve škole poprvé. Ověřte ji krok po kroku. Přidejte, kde se dá zeptat a kudy se dá jít bez schodů. Používejte názvy míst a rolí, ne osobní údaje.','Work with a partner to design a route for a new pupil. Check it step by step. Say where to ask for help and how to get there without stairs. Use place names and job titles, not personal details.'),
@@ -89,8 +116,14 @@ const rooms={
  library:['D','Knihovna','Library'],blue:['D','Modré dveře','Blue door'],psych:['D','Školní psycholog','School psychologist'],special:['D','Speciální pedagog','Special education teacher']
 };
 const stages=[
- {task:'You’re new here. Go to reception in Wing A and ask for directions.',hint:pair('Jsi tu poprvé. Na recepci v pavilonu A se zeptej na cestu.','Find the reception desk in A. Ask where to go.'),room:'reception',tip:pair('Zkus: “Hi, could you tell me where my classroom is?”','Try: “Hi, could you tell me where my classroom is?”')},
- {task:'The receptionist points to Wing B. Take the connecting corridor to B and find the science lab.',hint:pair('Projdi spojovací chodbou do B a najdi přírodovědnou učebnu.','Walk from A to B through the connecting corridor. Find the science room.'),room:'science',tip:pair('Tady probíhají pokusy. V počítačové učebně se pracuje na počítačích.','This is where you do experiments. You use computers in the computer lab.')},
+ {task:'You’re new here. Go to reception in Wing A and ask for directions.',hint:pair('Jsi tu poprvé. Na recepci v pavilonu A se zeptej na cestu.','Find the reception desk in A. Ask where to go.'),room:'reception',tip:pair('Jsi na recepci. Vyber větu, která ti pomůže najít třídu.','You’re at reception. Which question will help you find your classroom?'),choices:[
+ ['Could you tell me where my classroom is?','Můžete mi říct, kde je moje třída?',true,pair('Na recepci tě nasměrovali do pavilonu B.','Reception points you towards Wing B.')],
+ ['Could I borrow this book?','Mohl/a bych si vypůjčit tuhle knihu?',false,pair('Tohle se hodí v knihovně. Teď potřebuješ zjistit, kde máš třídu.','That’s useful in the library. You need to ask where your classroom is.')]
+ ]},
+ {task:'The receptionist points to Wing B. Take the connecting corridor to B and find the science lab.',hint:pair('Projdi spojovací chodbou do B a najdi přírodovědnou učebnu.','Walk from A to B through the connecting corridor. Find the science room.'),room:'science',tip:pair('Jsi v odborné učebně. Který pokyn se sem hodí?','You’re in the lab. Which instruction fits this room?'),choices:[
+ ['Put on your safety goggles before the experiment.','Před pokusem si nasaď ochranné brýle.',true,pair('“Before” říká, co musí přijít dřív.','“Before” tells you what needs to happen first.')],
+ ['Leave your library books at the desk.','Nech knížky z knihovny na pultu.',false,pair('Tady se chystáte na pokus, ne vracet knihy.','You’re getting ready for an experiment, not returning books.')]
+ ]},
  {task:'Your next class is upstairs. Go to the classroom on the first floor in Wing B.',hint:pair('Další hodinu máš v prvním patře v pavilonu B. Najdi třídu.','Stay in Wing B. Find the classroom one floor above the ground floor.'),room:'classroom',tip:pair('Jsi o patro výš. “Ground floor” je přízemí, “first floor” je v britské angličtině patro nad ním.','You’re one floor up. In British English, the first floor is above the ground floor.')},
  {task:'It’s lunchtime. Go down to the ground floor. Choose a safe route that works for you.',hint:pair('Je čas oběda. Vyber bezpečnou a dostupnou cestu do přízemí.','Go to the floor below. What’s a good way to get there?'),position:'ground',choices:[
   ['Use the stairs and hold the handrail.','Sejdi po schodech a drž se zábradlí.',true,pair('Nespěchej a nech ostatním místo.','Take your time and leave room for other people.')],
@@ -104,9 +137,13 @@ const stages=[
  ]},
  {task:'A classmate wants someone to talk to about worries. Go to Wing D and find the school psychologist.',hint:pair('Spolužák si chce promluvit o tom, co ho trápí. Najdi školního psychologa v pavilonu D.','Find the person in Wing D who can listen and help with worries.'),room:'psych',tip:pair('Můžeš začít: “Can I talk to you about something?”','You can start with: “Can I talk to you about something?”')},
  {task:'Reading instructions takes you a long time. Find the special education teacher in Wing D and ask what could help.',hint:pair('Čtení pokynů ti trvá dlouho. V D se zeptej speciálního pedagoga, co by ti pomohlo.','Find the person in D who can help you try a different way of working.'),room:'special',tip:pair('Zkus: “Could we go through the first step together?”','Try: “Could we go through the first step together?”')},
- {task:'The guide says: “Find the blue door next to the library. You can open this one.”',hint:pair('Průvodce tě posílá k modrým dveřím vedle knihovny. Tyhle dveře smíš otevřít.','Find the library in D. Open the blue door beside it.'),room:'blue',tip:pair('Překvapení: Chilling Room! Můžeš si tu chvíli odpočinout. Knihovna je vedle.','Surprise: the Chilling Room! You can take a quiet break here. The library is next door.')}
+ {task:'The guide says: “Find the blue door next to the library. You can open this one.”',hint:pair('Průvodce tě posílá k modrým dveřím vedle knihovny. Tyhle dveře smíš otevřít.','Find the library in D. Open the blue door beside it.'),room:'blue',tip:pair('Překvapení: Chilling Room! Co tu můžeš dělat?','Surprise: the Chilling Room! What can you do here?'),choices:[
+ ['Take a quiet break.','Dej si chvíli klidu.',true,pair('Chvíle klidu se hodí i ve školní misi. Knihovna je vedle.','Even on a school mission, it’s good to take a break. The library is next door.')],
+ ['Return a book to the librarian.','Vrať knihu knihovníkovi nebo knihovnici.',false,pair('To vyřídíš v knihovně. Tahle místnost je na klid a odpočinek.','Do that at the library. This room is for quiet breaks.')]
+ ]}
 ];
 let step=0,wing='A',position='entrance',arrived=false,solved=false,done=false,feedback=null;
+let view=new URLSearchParams(location.search).get('view')==='map'?'map':'walk',walkAt=0;
 const el=(tag,txt)=>{const a=document.createElement(tag);if(txt)a.textContent=txt;return a;};
 const btn=(label,fn)=>{const a=el('button',label);a.type='button';a.onclick=fn;return a;};
 const wingOf=id=>rooms[id]?.[0];
@@ -119,15 +156,79 @@ function chooseRoom(target){
  if(!s.room||arrived){warn(pair('Teď vyber jednu z možností pod pokynem.','Choose an option below the instruction.'));return;}
  if(wingOf(target)!==wing){warn(pair('Nejdřív projdi spojovací chodbou do správného pavilonu.','Use the connecting corridor to reach the right wing first.'));return;}
  if(target!==s.room){warn(pair('Tohle není hledané místo. Zkus si znovu přečíst pokyn.','This isn’t the place you need. Reread the instruction and try again.'));return;}
- position=target;arrived=true;
+ position=target;arrived=true;walkAt=Math.max(0,hallStops().findIndex(o=>o.id===target));
  if(s.choices){feedback=s.tip;render();by('answers').querySelector('button').focus();}
  else complete(s.tip);
 }
-function connect(target){
+function connect(target,fromWalk=false){
  if(done||solved)return;
  if(position==='classroom'){warn(pair('Ze třídy nejdřív sejdi nebo sjeď do přízemí.','Go down to the ground floor before changing wings.'));return;}
- wing=target;position='corridor';feedback=pair('Jsi v pavilonu '+wing+'.','You’re in Wing '+wing+'.');render();by('wing-'+wing).focus();
+ const previous=wing;wing=target;position='corridor';
+ const stops=hallStops();
+ walkAt=Math.max(0,stops.findIndex(o=>o.to===previous));
+ feedback=pair('Jsi v pavilonu '+wing+'.','You’re in Wing '+wing+'.');render();by(fromWalk?'hall':'wing-'+wing).focus();
 }
+function hallStops(){
+ const n=wing.charCodeAt(0),to=k=>String.fromCharCode(k);
+ const left=n>65?[{to:to(n-1)}]:[],right=n<68?[{to:to(n+1)}]:[];
+ const inWing=Object.entries(rooms).filter(([,r])=>r[0]===wing).map(([id])=>({id}));
+ return [...left,...inWing,...right];
+}
+function stopName(stop){
+ if(stop.to)return t(pair('Chodba do '+stop.to,'Corridor to '+stop.to));
+ return rooms[stop.id][lang==='cs'?1:2];
+}
+function renderHall(){
+ const walking=view==='walk';
+ by('hall').hidden=by('hallHint').hidden=!walking;
+ by('position').hidden=walking;
+ by('wings').hidden=walking;
+ by('walkMode').setAttribute('aria-pressed',String(walking));by('mapMode').setAttribute('aria-pressed',String(!walking));
+ by('mapTitle').textContent=walking?t(pair('Procházka školou','Walk the halls')):t(pair('Mapa školy','School map'));
+ by('goMap').textContent=walking?t(pair('Přejít na chodbu ↓','Go to the corridor ↓')):t(pair('Přejít na mapu ↓','Go to the map ↓'));
+ if(!walking)return;
+ const stops=hallStops();
+ walkAt=Math.min(walkAt,stops.length-1);
+ const current=stops[walkAt];
+ by('hallWhere').textContent=t(pair('Pavilon '+wing+' · chodba','Wing '+wing+' · corridor'));
+ by('hallNow').textContent=t(pair('Stojíš u: ','You’re by: '))+stopName(current);
+ by('hallInstruction').textContent=done?'Mission complete!':stages[step].task;
+ const track=by('hallTrack');track.style.setProperty('--stops',stops.length);
+ track.replaceChildren(...stops.map((stop,j)=>{
+  const li=el('li');if(j===walkAt)li.className='active';
+  const door=el('span');door.className='hall-door'+(stop.to?' corridor':'')+(stop.id==='blue'?' blue':'');
+  const label=el('span',stopName(stop));label.className='hall-name';
+  const player=el('span',j===walkAt?t(pair('TY','YOU')):'');player.className='hall-avatar';
+  li.append(door,label,player);return li;
+ }));
+ const room=by('inside'),inside=arrived&&Boolean(rooms[position]);
+ room.hidden=!inside;
+ room.textContent=inside?t(pair('Uvnitř: ','Inside: '))+rooms[position][lang==='cs'?1:2]:'';
+ const freeze=done||solved||arrived||!stages[step].room;
+ by('walkLeft').textContent=t(pair('← Jdi vlevo','← Walk left'));
+ by('walkRight').textContent=t(pair('Jdi vpravo →','Walk right →'));
+ by('enterDoor').textContent=current.to?t(pair('Projít do '+current.to,'Go to '+current.to)):t(pair('Vstoupit','Enter'));
+ by('walkLeft').disabled=freeze||walkAt===0;
+ by('walkRight').disabled=freeze||walkAt===stops.length-1;
+ by('enterDoor').disabled=freeze;
+}
+function stepHall(change){
+ const b=by(change<0?'walkLeft':'walkRight');if(b.disabled)return;
+ walkAt+=change;renderHall();if(b.disabled)by('hall').focus();
+}
+by('walkLeft').onclick=()=>stepHall(-1);by('walkRight').onclick=()=>stepHall(1);
+by('enterDoor').onclick=()=>{
+ if(by('enterDoor').disabled)return;
+ const at=hallStops()[walkAt];if(at.to)connect(at.to,true);else chooseRoom(at.id);
+};
+by('hall').onkeydown=e=>{
+ if(e.target!==by('hall'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepHall(e.key==='ArrowLeft'?-1:1);}
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();by('enterDoor').click();}
+};
+by('goMap').onclick=e=>{e.preventDefault();by(view==='walk'?'hall':'mapTitle').focus();};
+by('walkMode').onclick=()=>{view='walk';render();};
+by('mapMode').onclick=()=>{view='map';render();};
 function renderMap(){
  const dest=by('wings');dest.replaceChildren();
  for(const [key,name] of Object.entries(wings)){
@@ -169,7 +270,7 @@ function render(){
  const help=by('help');help.hidden=done;help.querySelector('ul')?.remove();
  if(lang==='cs'&&visibleChoices.length){const list=el('ul');for(const [,cs] of visibleChoices)list.append(el('li',cs));help.append(list);}
  by('goMap').hidden=done||solved||!s.room||arrived;
- by('actionHint').textContent=done||solved?'':visibleChoices.length?t(pair('Vyber jednu z možností.','Choose one option.')):t(pair('Najdi místo nebo projdi spojovací chodbou.','Choose a place or take a connecting corridor.'));
+ by('actionHint').textContent=done||solved?'':visibleChoices.length?t(pair('Vyber jednu z možností.','Choose one option.')):view==='walk'?t(pair('Jdi chodbou ke dveřím a vstup, až najdeš správné místo.','Walk to the right door, then enter.')):t(pair('Najdi místo nebo projdi spojovací chodbou.','Choose a place or take a connecting corridor.'));
  const out=by('answers');out.replaceChildren();
  for(const [word,,ok,msg] of visibleChoices){
   const b=btn(word,()=>{if(solved||done)return;if(!ok){warn(msg);return;}if(s.position)position=s.position;complete(msg);});b.lang='en';out.append(b);
@@ -177,12 +278,12 @@ function render(){
  by('response').textContent=feedback?t(feedback):'';
  by('next').hidden=done||!solved;
  by('next').textContent=step===stages.length-1?t(pair('Dokončit misi','Finish the mission')):t(pair('Další pokyn →','Next instruction →'));
- renderMap();
+ renderMap();renderHall();
 }
 function newStep(){arrived=solved=false;feedback=null;by('help').open=false;render();by('prompt').focus();}
 by('next').onclick=()=>{if(!solved)return;if(step+1<stages.length){step++;newStep();return;}
  done=true;feedback=pair('Jak bys anglicky pomohl nebo pomohla novému žákovi najít cestu z A do jídelny?','How would you tell a new pupil how to get from A to the cafeteria?');render();by('prompt').focus();};
-by('reset').onclick=()=>{step=0;wing='A';position='entrance';done=false;newStep();};
+by('reset').onclick=()=>{step=0;wing='A';position='entrance';walkAt=0;done=false;newStep();};
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render();});
 render();
 </script></body></html>
