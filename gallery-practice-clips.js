@@ -11,7 +11,7 @@ const pondCamp=(lang,id)=>Boolean(window.ThinkFreelyPondCamp?.has(lang,id));
 const flowerKit=(lang,id)=>Boolean(window.ThinkFreelyFlowerKit?.has(lang,id));
 const dressKit=(lang,id)=>Boolean(window.ThinkFreelyDressKit?.has(lang,id));
 const supported=(lang,id)=>dressKit(lang,id)||flowerKit(lang,id)||pondCamp(lang,id)||originalSupported(lang,id);
-const packet=(lang,id)=>dressKit(lang,id)?lang+'/dress-realistic.json':
+const packet=(lang,id)=>dressKit(lang,id)?lang+(window.ThinkFreelyDressKit.youngClip?.(id)?'/dress-realistic-young.json':'/dress-realistic.json'):
  flowerKit(lang,id)?lang+'/flower-kit.json':pondCamp(lang,id)?lang+'/pond-camp-kit.json':
  originalSupported(lang,id)?lang+'/'+String(window.ThinkFreelyGalleryPackIndex[lang][id]).padStart(2,'0')+'.json':null;
 function clip(lang,id,name){
