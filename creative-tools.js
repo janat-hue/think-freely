@@ -82,7 +82,12 @@ Object.assign(groups,{
 });
 const seasonal=window.ThinkFreelySeasonal;
 if(seasonal){Object.assign(groups,seasonal.groups);groups.People=seasonal.people}
-for(const [category,items] of Object.entries(photo.catalogue))(groups[category]??=[]).unshift(...items);
+for(const [category,items] of Object.entries(photo.catalogue)){
+ const ids=new Set(items.map(row=>row[0]));
+ groups[category]=[...items,...(groups[category]||[]).filter(row=>!ids.has(row[0]))];
+}
+const hideSeasonalTile=id=>window.ThinkFreelySeasonIllustrations?.shouldHideFromGallery(id)||
+ window.ThinkFreelyHolidayArt?.hideGalleryIds.includes(id);
 const seasonalKinds=new Set(Object.values(seasonal?.groups||{}).flat().map(x=>x[0]));
 const om=Object.fromEntries(Object.values(groups).flat().map(x=>[x[0],x]));
 const originalStamp=stamp;stamp=function(o){let item=om[o.kind];let [x,y]=objectPoint(o);if(photo.has(o.kind))return photo.stamp(ctx,o.kind,x,y,itemScale(o));if(pond.has(o.kind))return pond.stamp(ctx,o.kind,x,y,itemScale(o));if(seasonal?.figures[o.kind])return seasonal.drawPerson(ctx,seasonal.figures[o.kind],x,y,itemScale(o));if(item?.[2]?.startsWith('@'))return seasonal.drawSeasonal(ctx,item[2].slice(1),x,y,itemScale(o));if(!item?.[2])return originalStamp(o);ctx.save();ctx.translate(x,y);ctx.scale(itemScale(o),itemScale(o));ctx.font='94px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#263a43';ctx.fillText(item[2],0,0);ctx.restore()};
@@ -200,7 +205,7 @@ function populate(){
   if(cat.value&&cat.value!==category)continue;
   const items=groups[category];
   const localGroup=galleryGroupLabel(category);
-  const found=items.filter(row=>normaliseSearch([row.join(' '),category,localGroup,galleryObjectLabel(row[0]),objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),...newTerms('ThinkFreelyNewObjectTerms',row[0]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
+  const found=items.filter(row=>!hideSeasonalTile(row[0])&&normaliseSearch([row.join(' '),category,localGroup,galleryObjectLabel(row[0]),objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),...newTerms('ThinkFreelyNewObjectTerms',row[0]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
   if(!found.length)continue;
   const og=E('optgroup',{label:localGroup,lang:galleryLocale(),'data-ui-preserve':''});
   for(const [id,,glyph] of found){

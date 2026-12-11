@@ -8,8 +8,9 @@ const limit=5;
 const originalSupported=(lang,id)=>Object.hasOwn(window.ThinkFreelyGalleryPackIndex||{},lang)&&
  Object.hasOwn(window.ThinkFreelyGalleryPackIndex[lang],id);
 const pondCamp=(lang,id)=>Boolean(window.ThinkFreelyPondCamp?.has(lang,id));
-const supported=(lang,id)=>pondCamp(lang,id)||originalSupported(lang,id);
-const packet=(lang,id)=>pondCamp(lang,id)?lang+'/pond-camp-kit.json':
+const flowerKit=(lang,id)=>Boolean(window.ThinkFreelyFlowerKit?.has(lang,id));
+const supported=(lang,id)=>flowerKit(lang,id)||pondCamp(lang,id)||originalSupported(lang,id);
+const packet=(lang,id)=>flowerKit(lang,id)?lang+'/flower-kit.json':pondCamp(lang,id)?lang+'/pond-camp-kit.json':
  originalSupported(lang,id)?lang+'/'+String(window.ThinkFreelyGalleryPackIndex[lang][id]).padStart(2,'0')+'.json':null;
 function clip(lang,id,name){
  const path=packet(lang,id), pack=path&&packs.get(path)?.data;
