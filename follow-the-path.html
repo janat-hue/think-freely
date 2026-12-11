@@ -23,7 +23,7 @@ footer{padding-top:.75rem;font-size:.88rem}.hint{font-size:.92rem}
 <header>
 <div class="tag">Think Freely · Herní angličtina</div>
 <h1 lang="en">Follow the Path</h1>
-<p>Čtyři místa, žádný časový limit. Přečti si anglický pokyn, zkus ho ve hře a pokračuj dál.</p>
+<p>Pět míst, žádný časový limit. Přečti si anglický pokyn, zkus ho ve hře a pokračuj dál.</p>
 </header>
 <section class="card" aria-label="Hra">
 <div class="row characters" role="group" aria-labelledby="characterLabel"><strong id="characterLabel">Postava:</strong><button type="button" data-character="alex" aria-pressed="true">Alex</button><button type="button" data-character="mia" aria-pressed="false">Mia</button></div>
@@ -73,7 +73,11 @@ const rooms=[
  {cs:'Tělocvična',en:'Gym',theme:'gym',platforms:[...ground(276,448),raised(293,239,135),raised(541,224,79,'crate')],
  from:214,to:460,spawn:474,key:{x:580,y:198},gate:{x:737},flag:{x:852},item:'bib',
  signs:[[140,218,'Cones'],[360,184,'Mat'],[735,164,'Gate'],[851,190,'Finish']],
- lines:['Go past the cones until you reach the mat.','Jump onto the mat and cross to the other side.','Pick up the bib before you go to the finish.','Once you’ve got the bib, go through the gate and stop at the flag.']}
+ lines:['Go past the cones until you reach the mat.','Jump onto the mat and cross to the other side.','Pick up the bib before you go to the finish.','Once you’ve got the bib, go through the gate and stop at the flag.']},
+ {cs:'Garáž školního autobusu',en:'School bus garage',theme:'garage',platforms:[...ground(278,452),raised(297,248,137),raised(546,231,77,'crate')],
+ from:214,to:466,spawn:480,key:{x:584,y:204},gate:null,flag:{x:690},item:'card',bus:true,
+ signs:[[133,203,'Bus stop'],[360,184,'Low step'],[583,161,'Route card'],[804,153,'Bus 6']],
+ lines:['Follow the yellow path past the bus stop sign.','Jump onto the low step, then cross to the other side.','Pick up the route card from the shelf before you go to the bus.','Your card says Bus 6. Walk to Bus 6 and stop behind the yellow line.']}
 ];
 let level=0;
 const room=()=>rooms[level];
@@ -106,7 +110,7 @@ function backdrop(theme){
   c.fillStyle='#bad6b6';c.beginPath();c.moveTo(0,251);c.quadraticCurveTo(120,165,275,236);c.quadraticCurveTo(505,80,705,234);c.quadraticCurveTo(830,170,912,212);c.lineTo(912,295);c.lineTo(0,295);c.fill();
   rect(274,307,213,53,'#79b9bd');for(let i=278;i<479;i+=34)round(i,328+i%11,23,3,1,'#c4e7de');
  }else{
-  const walls={workshop:'#f2dfc8',library:'#eee6d0',gym:'#dce8df'};
+  const walls={workshop:'#f2dfc8',library:'#eee6d0',gym:'#dce8df',garage:'#dce7e6'};
   rect(0,0,W,H,walls[theme]);rect(0,73,W,6,'#dec7a9');rect(0,271,W,13,'#c3a78a');
   for(const x of [115,385,659]){round(x,95,142,88,7,'#c49d79');round(x+7,102,128,74,5,'#c7e4e6');rect(x+69,102,4,74,'#fff4d8');rect(x+7,136,128,5,'#fff4d8');}
   const colors=['#8c6652','#728866','#a75034','#5c7383'];
@@ -115,6 +119,11 @@ function backdrop(theme){
    round(81,263,112,18,8,'#aa6549');
   }
   if(theme==='workshop'){round(109,249,63,29,6,'#a55940');rect(129,241,24,7,'#64503f');rect(109,254,63,4,'#dca473');}
+  if(theme==='garage'){
+   rect(32,262,234,7,'#c38b18');
+   rect(129,221,6,56,'#406273');round(115,215,34,22,4,'#35647a');label(132,232,'B','#fff9ec');
+   rect(460,262,236,7,'#c38b18');
+  }
   if(theme==='gym'){
    for(const x of [112,153,191]){c.beginPath();c.moveTo(x,246);c.lineTo(x-15,280);c.lineTo(x+15,280);c.closePath();c.fillStyle='#b46132';c.fill();rect(x-9,263,18,4,'#ffe9c2');}
    c.strokeStyle='#8a694e';c.lineWidth=4;c.strokeRect(415,91,63,39);c.beginPath();c.arc(446,143,16,0,Math.PI*2);c.stroke();
@@ -138,7 +147,16 @@ function draw(){
   rect(gate.x-11,207,7,79,'#6f523d');rect(gate.x+23,207,7,79,'#6f523d');
   if(!gateOpen){round(gate.x-4,221,27,64,3,'#a86645');for(let y=230;y<279;y+=13)rect(gate.x-2,y,23,3,'#efbd82');round(gate.x+2,247,13,12,4,'#42504a');}
  }
- if(r.return){round(flag.x-20,252,42,30,4,'#4e7869');rect(flag.x-21,249,44,5,'#305d51');label(flag.x,269,hasKey?'✓':'←','#fff9ec');}
+ if(r.bus){
+  const busX=731,busY=211;
+  round(busX,busY,167,61,9,'#6d5123');round(busX+3,busY+3,161,53,7,'#edbb57');
+  round(busX+11,busY+10,115,23,4,'#c4e6ed');round(busX+132,busY+10,23,23,4,'#c4e6ed');
+  for(const x of [busX+45,busX+79,busX+113])rect(x,busY+9,3,26,'#70592f');
+  for(const x of [busX+28,busX+136]){disk(x,busY+59,11,'#385055');disk(x,busY+59,4,'#c4cecd');}
+  round(busX+74,busY+37,40,17,4,'#fff2bf');label(busX+94,busY+51,'6','#514528');
+  rect(flag.x+16,248,7,37,'#a5730b');rect(flag.x+18,249,3,35,'#ffd966');
+  if(won){round(flag.x-39,207,75,30,7,'#e5f1d7');label(flag.x-1,228,'Ready','#315945');}
+ }else if(r.return){round(flag.x-20,252,42,30,4,'#4e7869');rect(flag.x-21,249,44,5,'#305d51');label(flag.x,269,hasKey?'✓':'←','#fff9ec');}
  else {rect(flag.x,215,5,71,'#365b4b');c.fillStyle=won?'#f49146':'#d87651';c.beginPath();c.moveTo(flag.x+3,216);c.lineTo(flag.x+43,227);c.lineTo(flag.x+3,240);c.fill();}
  if(!hasKey){
   if(r.item==='key'){disk(key.x-7,key.y,7,'#a97722');disk(key.x-7,key.y,3,'#e1eddd');round(key.x-2,key.y-2,21,5,2,'#a97722');rect(key.x+14,key.y,4,7,'#a97722');}
@@ -164,7 +182,7 @@ function tick(dt){
  hero.vx=move*246;
  if(!down('jump'))jumpReady=true;
  if(down('jump')&&hero.grounded&&jumpReady){hero.vy=-450;hero.grounded=false;jumpReady=false;}
- let nx=Math.max(16,Math.min(W-16,hero.x+hero.vx*dt));
+ let nx=Math.max(16,Math.min(r.bus?flag.x+2:W-16,hero.x+hero.vx*dt));
  if(gate&&!gateOpen&&nx+14>=gate.x-9&&hero.x<gate.x){
   if(hasKey)gateOpen=true;
   else nx=gate.x-23;
@@ -178,7 +196,7 @@ function tick(dt){
  if(stage===0&&hero.x>=r.from)next(1);
  if(stage===1&&hero.x>r.to&&hero.grounded){spawn=r.spawn;next(2);}
  if(stage===2&&!hasKey&&Math.abs(hero.x-key.x)<25&&Math.abs(hero.y-23-key.y)<23){hasKey=true;spawn=r.return?key.x:r.spawn;next(3);}
- if(hasKey&&(r.return?hero.x<=flag.x+9&&hero.grounded:gateOpen&&hero.x>=flag.x-8)){
+ if(hasKey&&(r.return?hero.x<=flag.x+9&&hero.grounded:r.bus?hero.x>=flag.x-2&&hero.grounded:gateOpen&&hero.x>=flag.x-8)){
   won=true;keyboard.clear();pointers.clear();updateButtons();status(stage);
  }
  if(hero.y>H+55)respawn();
@@ -209,7 +227,7 @@ canvas.addEventListener('pointerdown',()=>canvas.focus());
 if(english){
  document.documentElement.lang='en';
  document.querySelector('header .tag').textContent='Think Freely · Gaming English';
- document.querySelector('header p').textContent='Four places, no time limit. Read each English instruction, try it in the game, and keep going.';
+ document.querySelector('header p').textContent='Five places, no time limit. Read each English instruction, try it in the game, and keep going.';
  document.querySelector('.card').setAttribute('aria-label','Game');
  canvas.setAttribute('aria-label','Game map. Use the left and right arrows to move and the space bar to jump.');
  const pad=document.querySelector('.pad');pad.setAttribute('aria-label','Game controls');

@@ -44,6 +44,8 @@ details{margin-top:.65rem}summary{cursor:pointer;font-weight:750;padding:.36rem 
 .hall-actions{padding:.45rem .6rem;display:flex;flex-wrap:wrap;gap:.45rem;background:#fffaf0;margin:0}.hall-actions button:disabled{opacity:.52}
 .hall-focus{margin:.5rem 0}.inside{margin:.4rem .7rem .75rem;padding:.45rem .6rem;background:#fffaf0;border:1px solid #839789;border-radius:10px}
 @media(max-width:405px){.hall-track{font-size:.72rem}.hall-track .hall-name{font-size:.64rem}}
+.bus-bay{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.45rem .7rem .75rem;padding:.5rem .65rem;background:#fff2cf;border:2px solid #816331;border-radius:10px}
+.bus-bay svg{width:128px;max-width:100%;height:auto}.hall-door.garage{background:#e8c473;border-color:#785522;box-shadow:inset 0 7px #c39b53}
 </style>
 </head>
 <body><main>
@@ -79,6 +81,14 @@ details{margin-top:.65rem}summary{cursor:pointer;font-weight:750;padding:.36rem 
 <div class="hall-head"><p id="hallWhere"></p><p id="hallNow" aria-live="polite"></p><p id="hallInstruction" lang="en" aria-hidden="true"></p></div>
 <ol id="hallTrack" class="hall-track" aria-hidden="true"></ol>
 <p id="inside" class="inside" hidden></p>
+<div id="busBay" class="bus-bay" hidden>
+<svg viewBox="0 0 154 76" width="154" height="76" aria-hidden="true">
+<rect x="3" y="12" width="145" height="45" rx="8" fill="#eab654" stroke="#675023" stroke-width="3"/>
+<path d="M17 22h90v19H17zm103 0h16l6 19h-22z" fill="#c1e1ea" stroke="#675023" stroke-width="2"/>
+<path d="M45 22v19m30-19v19" stroke="#675023" stroke-width="2"/>
+<circle cx="32" cy="58" r="10" fill="#374448"/><circle cx="121" cy="58" r="10" fill="#374448"/>
+<path d="M3 73h145" stroke="#bc880e" stroke-width="5" stroke-dasharray="14 5"/>
+</svg><strong id="busBayLabel"></strong></div>
 <div class="hall-actions"><button type="button" id="walkLeft">← Jdi vlevo</button><button type="button" id="walkRight">Jdi vpravo →</button><button type="button" id="enterDoor">Vstoupit</button></div>
 </div>
 <p id="hallHint" class="quiet"></p>
@@ -112,7 +122,7 @@ const wings={
 const rooms={
  entrance:['A','Vchod','Entrance'],reception:['A','Recepce','Reception'],office:['A','Ředitelna','Headteacher’s office'],staffroom:['A','Sborovna','Staffroom'],
  classroom:['B','Třída · 1. patro','Classroom · First floor'],science:['B','Přírodovědná učebna','Science lab'],computers:['B','Počítačová učebna','Computer lab'],cafeteria:['B','Jídelna','Cafeteria'],
- gym:['C','Tělocvična','Gym'],changing:['C','Šatny','Changing rooms'],pool:['C','Vysněný bazén · jednou možná','Dream pool · maybe someday'],
+ gym:['C','Tělocvična','Gym'],changing:['C','Šatny','Changing rooms'],garage:['C','Garáž školního autobusu','School bus garage'],pool:['C','Vysněný bazén · jednou možná','Dream pool · maybe someday'],
  library:['D','Knihovna','Library'],blue:['D','Modré dveře','Blue door'],psych:['D','Školní psycholog','School psychologist'],special:['D','Speciální pedagog','Special education teacher']
 };
 const stages=[
@@ -134,6 +144,11 @@ const stages=[
  {task:'After lunch, cross to Wing C and find the gym. Ask someone where to change.',hint:pair('Po obědě projdi do C, najdi tělocvičnu a zeptej se, kde jsou šatny.','Go from B to C and find the gym. Who can show you the changing rooms?'),room:'gym',tip:pair('Koho se zeptáš tady v tělocvičně?','Who should you ask here in the gym?'),choices:[
   ['The PE teacher','Učitel nebo učitelka tělocviku',true,pair('Zkus: “Excuse me, where are the changing rooms?”','Try: “Excuse me, where are the changing rooms?”')],
   ['The librarian','Knihovník nebo knihovnice',false,pair('Tady je praktičtější zeptat se člověka, který má na starosti tělocvičnu.','Here in the gym, ask the person in charge of PE.')]
+ ]},
+ {task:'Go past the gym to the school bus garage. Find the sign for Bus 6 and wait behind the yellow line.',hint:pair('Projdi kolem tělocvičny ke garáži školního autobusu. Najdi značku pro autobus číslo 6 a počkej za žlutou čárou.','Go to the bus garage just past the gym. Find bus number six. Stay behind the yellow line.'),room:'garage',tip:pair('Jsi u garáže. Autobus č. 6 čeká. Kde se postavíš?','You’re at the bus garage. Bus 6 is waiting. Where do you stand?'),choices:[
+ ['At Stop 6, behind the yellow line.','U zastávky 6, za žlutou čárou.',true,pair('Dobře. Počkej za čárou, až vám řidič dovolí nastoupit.','Good. Stay behind the line until the driver invites you to get on.')],
+ ['At Stop 9, behind the yellow line.','U zastávky 9, za žlutou čárou.',false,pair('Za čárou je to správně. V pokynu je ale jiné číslo autobusu.','Behind the line is right, but check the bus number in the instruction.')],
+ ['In front of Bus 6.','Před autobusem 6.',false,pair('Autobus máš správně. Před něj nechoď, počkej za žlutou čárou.','You found the right bus. Don’t stand in front of it. Wait behind the yellow line.')]
  ]},
  {task:'A classmate wants someone to talk to about worries. Go to Wing D and find the school psychologist.',hint:pair('Spolužák si chce promluvit o tom, co ho trápí. Najdi školního psychologa v pavilonu D.','Find the person in Wing D who can listen and help with worries.'),room:'psych',tip:pair('Můžeš začít: “Can I talk to you about something?”','You can start with: “Can I talk to you about something?”')},
  {task:'Reading instructions takes you a long time. Find the special education teacher in Wing D and ask what could help.',hint:pair('Čtení pokynů ti trvá dlouho. V D se zeptej speciálního pedagoga, co by ti pomohlo.','Find the person in D who can help you try a different way of working.'),room:'special',tip:pair('Zkus: “Could we go through the first step together?”','Try: “Could we go through the first step together?”')},
@@ -196,13 +211,15 @@ function renderHall(){
  const track=by('hallTrack');track.style.setProperty('--stops',stops.length);
  track.replaceChildren(...stops.map((stop,j)=>{
   const li=el('li');if(j===walkAt)li.className='active';
-  const door=el('span');door.className='hall-door'+(stop.to?' corridor':'')+(stop.id==='blue'?' blue':'');
+  const door=el('span');door.className='hall-door'+(stop.to?' corridor':'')+(stop.id==='blue'?' blue':stop.id==='garage'?' garage':'');
   const label=el('span',stopName(stop));label.className='hall-name';
   const player=el('span',j===walkAt?t(pair('TY','YOU')):'');player.className='hall-avatar';
   li.append(door,label,player);return li;
  }));
  const room=by('inside'),inside=arrived&&Boolean(rooms[position]);
  room.hidden=!inside;
+ by('busBay').hidden=!(inside&&position==='garage');
+ by('busBayLabel').textContent=t(pair('Autobus 6 · žlutá čára','Bus 6 · yellow line'));
  room.textContent=inside?t(pair('Uvnitř: ','Inside: '))+rooms[position][lang==='cs'?1:2]:'';
  const freeze=done||solved||arrived||!stages[step].room;
  by('walkLeft').textContent=t(pair('← Jdi vlevo','← Walk left'));
