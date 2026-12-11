@@ -60,12 +60,17 @@ function supports(parent){
  bank.append(bankTitle,terms);check.append(checkTitle,steps,challenge);
  const lexicon=node('details'), lexiconTitle=node('summary'), entries=node('div');
  lexicon.append(lexiconTitle,entries);
- root.append(heading,mission,bank,check,lexicon);parent.append(root);
+ const playLine=node('p'), play=node('a');
+ play.target='_blank';play.rel='noopener';
+ playLine.append(play);
+ root.append(heading,mission,bank,check,lexicon,playLine);parent.append(root);
  return visible=>{
   if(!visible)bank.open=check.open=lexicon.open=false;
   root.hidden=!visible;
   const s=strings(), cz=s===cs;
   heading.textContent=s[7];bankTitle.textContent=s[8];checkTitle.textContent=s[9];challenge.textContent=s[10];root.lang=cz?'cs':'en';
+  play.href='follow-the-path.html?lang='+(cz?'cs':'en');
+  play.textContent=cz?'Zahrát si plošinovku Follow the Path (nová karta)':'Play Follow the Path (opens in a new tab)';
   terms.replaceChildren(...words.flatMap(([label,translation,gloss])=>{
    const term=node('dt',label);term.lang='en';return [term,node('dd',cz?translation:gloss)];
   }));
