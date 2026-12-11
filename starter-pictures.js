@@ -443,20 +443,23 @@ const solarCopy={
  it:['Metti in ordine i pianeti','Il Sole e otto pianeti in disordine su uno sfondo stellato.','I pianeti sono in disordine. Disponili dal più vicino al Sole al più lontano.','Sposta il pianeta più vicino accanto al Sole. Poi aggiungi gli altri in ordine.','Aggiungi i nomi oppure indica un pianeta e racconta come lo riconosci.','È uno schema: le dimensioni e le distanze non sono in scala.','Dove metteresti la Luna? Attorno a che cosa orbita?']
 };
 const game=window.ThinkFreelyGameEnglish, gameId='game-english';
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',...(atmosphere?[atmosphereId]:[]),...(game?[gameId]:[])];
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',...(atmosphere?[atmosphereId]:[])];
 for(const [locale,extra] of Object.entries(window.ThinkFreelyStarterLocales||{})){
  for(const [key,target] of Object.entries({copy,gallery,oceanCopy,marketCopy,clinicCopy,photoCopy,dogCopy,triangleCopy,objectRemixCopy})){
   if(extra[key])target[locale]=extra[key];
  }
 }
 const valid=id=>ids.includes(id);
-const requested=valid(params.get('example'))?params.get('example'):null;
+const requested=valid(params.get('example'))||(game&&params.get('example')===gameId)?params.get('example'):null;
+const gamesHub=document.getElementById('gaming-english');
+const hubSummary=gamesHub?.querySelector('summary');
+const legacyHub=Boolean(gamesHub&&params.get('sample')===gameId&&!params.get('example'));
 const atmospherePreview=atmosphere?.supports(root.querySelector('.winterExampleBody')||root)||(()=>{});
 const boardExtra=document.createElement('div');boardExtra.className='winterBoardNote';boardExtra.hidden=true;
 tag.after(boardExtra);
 const atmosphereBoard=atmosphere?.supports(boardExtra)||(()=>{});
 
-const gamePreview=game?.supports(root.querySelector('.winterExampleBody')||root)||(()=>{});
+const gameHub=gamesHub&&(game?.supports(gamesHub.querySelector('.winterExampleBody')||gamesHub,{hub:true})||(()=>{}));
 const gameBoard=game?.supports(boardExtra)||(()=>{});
 
 let selected=valid(params.get('sample'))?params.get('sample'):'winter';
@@ -498,14 +501,14 @@ function render(){
  img.width=isPhoto?1336:960;img.height=isPhoto?1350:720;
  document.getElementById('photoThinkingCredit').hidden=!isPhoto;
  atmospherePreview(selected===atmosphereId);
- gamePreview(selected===gameId);
+ if(gameHub){
+  hubSummary.textContent=locale==='cs'?'Herní angličtina':'Gaming English';
+  gameHub(true);
+ }
  boardExtra.hidden=!(requested===gameId||requested===atmosphereId)||boardMessage!=='badge';
  atmosphereBoard(!boardExtra.hidden&&requested===atmosphereId);
  gameBoard(!boardExtra.hidden&&requested===gameId);
- if(selected===gameId){
-  const c=game.strings();
-  ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=c[i+2];el.hidden=false;});
- }else if(selected===atmosphereId){
+ if(selected===atmosphereId){
   const c=atmosphere.strings();
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{
    const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=c[i+2];el.hidden=false;
@@ -540,12 +543,17 @@ function render(){
  }
 }
 function openExample(){
+ if(gamesHub&&(location.hash==='#gaming-english'||(legacyHub&&(location.hash==='#winter-example'||!location.hash)))){
+  document.getElementById('first-lesson').open=true;gamesHub.open=true;
+  requestAnimationFrame(()=>gamesHub.scrollIntoView({block:'start'}));
+  return;
+ }
  if(location.hash!=='#winter-example')return;
  document.getElementById('first-lesson').open=true;root.open=true;
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected===gameId?game.src:selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
+ const src=selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp';
  if(root.open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{

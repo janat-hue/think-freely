@@ -52,13 +52,11 @@ const exampleSentences=[
  'Take the main exit unless the gate is closed.'
 ];
 const node=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
-function supports(parent){
+function supports(parent,{hub=false}={}){
  const root=node('section');root.className='atmosphere-support';root.setAttribute('data-ui-preserve','');root.hidden=true;
  const heading=node('h3'), mission=node('p',instruction);mission.lang='en';
  const subtitle=node('p');subtitle.className='game-english-subtitle';subtitle.hidden=true;subtitle.setAttribute('data-ui-preserve','');
- const previewTitle=parent.querySelector('#starterPictureTitle');
- if(previewTitle)previewTitle.after(subtitle);
- else root.prepend(subtitle);
+ if(!hub)root.prepend(subtitle);
  const bank=node('details'), bankTitle=node('summary'), terms=node('dl');
  const check=node('details'), checkTitle=node('summary'), steps=node('ol'), challenge=node('p');
  bank.append(bankTitle,terms);check.append(checkTitle,steps,challenge);
@@ -73,7 +71,9 @@ function supports(parent){
  const dayLine=node('p'), day=node('a');
  day.target='_blank';day.rel='noopener';dayLine.append(day);
  const vocabHint=node('p');
- root.append(heading,mission,bank,check,lexicon,playLine,schoolLine,dayLine,vocabHint);parent.append(root);
+ if(hub)root.append(heading,playLine,schoolLine,dayLine,lexicon,vocabHint);
+ else root.append(heading,mission,bank,check,lexicon,playLine,schoolLine,dayLine,vocabHint);
+ parent.append(root);
  return visible=>{
   if(!visible)bank.open=check.open=lexicon.open=false;
   root.hidden=!visible;
@@ -82,7 +82,7 @@ function supports(parent){
   subtitle.lang=isCzech?'cs':'en';
   subtitle.textContent=isCzech?'Hra: zjisti, co to umí.':'A game: see what it can do.';
   const s=strings(), cz=s===cs;
-  heading.textContent=s[7];bankTitle.textContent=s[8];checkTitle.textContent=s[9];challenge.textContent=s[10];root.lang=cz?'cs':'en';
+  heading.textContent=hub?(cz?'Vyber si hru':'Choose a game'):s[7];bankTitle.textContent=s[8];checkTitle.textContent=s[9];challenge.textContent=s[10];root.lang=cz?'cs':'en';
   play.href='follow-the-path.html?lang='+(cz?'cs':'en');
   play.textContent=cz?'Zahrát si plošinovku Follow the Path (nová karta)':'Play Follow the Path (opens in a new tab)';
   school.href='prvni-den-ve-skole.html?lang='+(cz?'cs':'en');
