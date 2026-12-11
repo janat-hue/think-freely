@@ -66,7 +66,10 @@ function supports(parent){
  const schoolLine=node('p'), school=node('a');
  school.target='_blank';school.rel='noopener';
  schoolLine.append(school);
- root.append(heading,mission,bank,check,lexicon,playLine,schoolLine);parent.append(root);
+ const dayLine=node('p'), day=node('a');
+ day.target='_blank';day.rel='noopener';dayLine.append(day);
+ const vocabHint=node('p');
+ root.append(heading,mission,bank,check,lexicon,playLine,schoolLine,dayLine,vocabHint);parent.append(root);
  return visible=>{
   if(!visible)bank.open=check.open=lexicon.open=false;
   root.hidden=!visible;
@@ -76,6 +79,9 @@ function supports(parent){
   play.textContent=cz?'Zahrát si plošinovku Follow the Path (nová karta)':'Play Follow the Path (opens in a new tab)';
   school.href='prvni-den-ve-skole.html?lang='+(cz?'cs':'en');
   school.textContent=cz?'Zkusit školní misi: První den v nové škole (nová karta)':'Try the school mission: First Day at a New School (opens in a new tab)';
+  day.href='naplanuj-si-den.html?lang='+(cz?'cs':'en');
+  day.textContent=cz?'Zahrát si Naplánuj si den (nová karta)':'Play Plan Your Day (opens in a new tab)';
+  vocabHint.textContent=cz?'Kartičky na tabuli: v Objektech vyber Školní mise · slovíčka, Herní mise · slovíčka nebo Plánování dne · slovíčka.':'Find the cards in Objects → School mission vocabulary, Gaming mission vocabulary or Time planning vocabulary.';
   terms.replaceChildren(...words.flatMap(([label,translation,gloss])=>{
    const term=node('dt',label);term.lang='en';return [term,node('dd',cz?translation:gloss)];
   }));

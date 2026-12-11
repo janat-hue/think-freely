@@ -1,0 +1,166 @@
+<!doctype html><html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naplánuj si den · Think Freely</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#25382e;background:#f7f4e9;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:clamp(12px,4vw,36px)}h1{font-size:clamp(2rem,6vw,3rem);margin:.1rem 0 .45rem;line-height:1.04}h2{font-size:1.2rem;margin:.5rem 0}p{margin:.5rem 0}
+.tag{color:#315b48;font-size:.81rem;font-weight:760;text-transform:uppercase;letter-spacing:.06em}
+.panel{padding:clamp(12px,2.4vw,20px);border:1px solid #aeb8a9;border-radius:20px;background:#fffaf0;margin-block:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:8px}
+button{color:#25382e;background:#ffe5c7;border:2px solid #6f7666;border-radius:11px;min-height:48px;padding:.5rem .7rem;font:inherit;font-weight:700;cursor:pointer;text-align:left;overflow-wrap:anywhere}button:hover{background:#ffdab0}
+button[aria-pressed=true]{background:#295744;color:#fff}button:disabled{opacity:.64;cursor:default}
+.tasks button{background:#e5efdc}.tasks button[aria-pressed=true]{background:#295744;color:#fff}
+.timeline{list-style:none;padding:0;margin:.5rem 0}.timeline li{display:grid;grid-template-columns:5.7rem minmax(0,1fr);gap:8px;align-items:center;border-top:1px solid #a8b7ab;padding:.4rem 0}
+.timeline li div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.timeline time{font-weight:750}.timeline button{background:#fffaf0}
+.chip{display:inline-block;background:#e6efdf;border:1px solid #93aa96;border-radius:7px;padding:4px 8px;overflow-wrap:anywhere}.chip.fixed{background:#ffe5c7;border-color:#946a48}.chip.conflict{background:#ffebda;border:2px dashed #9b4931}
+.status{background:#e7f0dc;border-left:5px solid #477955;border-radius:7px;padding:.6rem .75rem;min-height:3em}.event{background:#ffe3c3;padding:.6rem .75rem;border-radius:8px}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.boards>section{border:1px solid #9fae9f;border-radius:10px;padding:0 12px}.boards ul{padding-left:1.3rem}
+button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #294c9e;outline-offset:3px}
+summary{font-weight:750;cursor:pointer}select{max-width:100%;min-height:48px;padding:4px 9px;border:2px solid #6f7666;border-radius:8px;background:#fff;color:#25382e;font:inherit}
+[hidden]{display:none!important}.small{font-size:.9em}@media(max-width:600px){.boards{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr;gap:1px}}
+</style></head>
+<body><main>
+<header><div class="tag">Think Freely · <span id="tag"></span></div><h1 id="title"></h1><p id="intro"></p>
+<div class="row" role="group" aria-label="Jazyk / Language"><button lang="cs" type="button" data-lang="cs">Česky</button><button lang="en" type="button" data-lang="en">English</button></div></header>
+<section class="panel" aria-labelledby="turn">
+<label for="scenario" id="scenarioLabel"></label> <select id="scenario"></select>
+<h2 id="turn"></h2><p id="goal"></p><p class="event" id="event" hidden></p>
+<p id="guide"></p><div id="activities" class="row tasks" role="group"></div>
+<p class="small" id="selection" aria-live="polite"></p>
+<h2 id="timeTitle" tabindex="-1"></h2><ol class="timeline" id="timeline"></ol>
+<div class="row">
+<button type="button" id="change"></button><button type="button" id="check"></button>
+<button type="button" id="undo"></button><button type="button" id="reset"></button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite" tabindex="-1"></p>
+</section>
+<section class="panel" id="comparison" hidden><h2 id="compareTitle"></h2><div class="boards">
+<section><h3 id="beforeTitle"></h3><ul id="beforeList"></ul></section><section><h3 id="afterTitle"></h3><ul id="afterList"></ul></section></div><p id="reflect"></p></section>
+<details class="panel"><summary id="englishTitle"></summary><p id="englishTip"></p><ul lang="en">
+<li>I need to ___ before ___.</li><li>I left ___ free in case ___.</li><li>If ___ changes, I’ll ___ instead.</li><li>I kept ___ because ___.</li>
+</ul></details>
+<aside class="panel"><h2 lang="en">How Much Time Is Really Mine?</h2><p id="reflectLink"></p></aside><footer class="small"><p id="foot"></p><a id="backToGames" href="./?lang=cs&amp;sample=game-english#winter-example">Zpět na herní angličtinu v Think Freely</a></footer>
+</main><script>
+'use strict';
+const by=id=>document.getElementById(id);
+const pair=(cs,en)=>[cs,en];
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'cs';
+const t=p=>p[lang==='cs'?0:1];
+const labels={
+ tag:pair('Hra na tahy','Turn-based game'),title:pair('Naplánuj si den','Plan Your Day'),
+ intro:pair('Který čas patří tobě? Rozlož si odpoledne, pak zkus změnit plán, když tě něco překvapí. Hraješ po jednom tahu, bez odpočtu.','Which parts of your day are yours? Plan an afternoon, then adapt it when something unexpected happens. Take one turn at a time, with no countdown.'),
+ scenarioLabel:pair('Vyber situaci:','Choose a situation:'),timeTitle:pair('Časová osa','Timeline'),
+ change:pair('Co se změnilo?','What changed?'),check:pair('Podívat se na plán','Review my plan'),
+ undo:pair('Zpět o jeden tah','Undo one turn'),reset:pair('Začít znovu','Start again'),
+ compareTitle:pair('Co ses rozhodl/a změnit?','What did you decide to change?'),
+ reflectLink:pair("Navazuje na lekci v Learning Menu. Podívej se na oba plány: co bylo dané a o čem jsi mohl/a rozhodnout?","Connect this to the Learning Menu lesson. Look at both plans: what was fixed, and what could you decide?"),
+ beforeTitle:pair('První plán','First plan'),afterTitle:pair('Teď','Your plan now'),
+ reflect:pair('Co zůstalo? Co jsi posunul/a nebo vypustil/a? Který čas jsi mohl/a ovlivnit? Liší se tvůj plán od plánu spolužáka?','What stayed? What did you move or drop? Which parts of the day could you control? How does your plan differ from a classmate’s?'),
+ englishTitle:pair('Zkus to vysvětlit anglicky','Explain your choices in English'),
+ englishTip:pair('Nevysvětluj každý detail. Vyber jedno rozhodnutí a řekni, proč dává smysl.','Pick one decision. Explain why it makes sense for you.'),
+ foot:pair('Volná mezera může být čas pro sebe i rezerva. Žádné body, žádný účet. Po zavření stránky se plán neukládá.','An empty slot can be time for yourself or a buffer. No scores or accounts. Closing this page clears the plan.')
+};
+const scenarios=[
+ {name:pair('Po škole: autobus a úkol','After school: bus and homework'),
+ goal:pair('Domů jedeš autobusem. Potřebuješ cestou nebo doma najít čas na krátký úkol. O zbytku rozhoduješ ty.','You’re taking the bus home. Find time before you travel or at home to finish a short assignment. The rest is up to you.'),
+ must:'work',fixed:{at:1,len:1,label:pair('Cesta domů autobusem','Bus ride home')},
+ changed:{at:2,len:1,label:pair('Opožděný autobus','Delayed bus')},
+ event:pair('Autobus má půl hodiny zpoždění. Čas cesty se posunul. Co to udělá s tvým plánem?','The bus is half an hour late. The journey moves to a later slot. What happens to your plan?'),
+ tasks:[['work',1,pair('Krátký úkol','Short assignment')],['rest',1,pair('Pauza','Take a break')],['sport',2,pair('Být venku','Spend time outside')],['friend',1,pair('Ozvat se kamarádovi','Check in with a friend')]]},
+ {name:pair('Skupinový projekt: společný čas','Group project: finding time together'),
+ goal:pair('Na společný hovor je domluvený jeden čas. Připrav si podklady ještě před ním. Ostatní časy jsou tvoje.','There’s one agreed time for a group call. Prepare your notes before it. The rest of the day is yours to plan.'),
+ must:'prep',before:true,fixed:{at:4,len:1,label:pair('Hovor s týmem','Team call')},
+ changed:{at:2,len:1,label:pair('Hovor s týmem dřív','Earlier team call')},
+ event:pair('Tým zvládne hovor jen o hodinu dřív. Stihneš připravit podklady před ním, nebo potřebuješ s týmem domluvit jiný plán?','The team can only meet an hour earlier. Can you prepare in time, or do you need to agree on a different plan with them?'),
+ tasks:[['prep',2,pair('Připravit podklady','Prepare my notes')],['food',1,pair('Svačina','Have a snack')],['read',1,pair('Přečíst si něco pro radost','Read for fun')],['make',2,pair('Něco tvořit','Make something')]]},
+ {name:pair('Návštěva: čas i pro sebe','A visit: making time for yourself'),
+ goal:pair('Čekáš návštěvu. Než přijde, chceš mít chvíli pro sebe. Nemusíš vyplnit každou volnou chvíli.','You’re expecting a visit. You want some quiet time before they arrive. You don’t have to fill every slot.'),
+ must:'quiet',before:true,fixed:{at:5,len:1,label:pair('Návštěva','Visit')},
+ changed:{at:3,len:1,label:pair('Návštěva přijde dřív','Visit starts earlier')},
+ event:pair('Návštěva přijde o hodinu dřív. Můžeš zachovat chvíli pro sebe a posunout něco jiného?','Your visitor will arrive an hour earlier. Can you keep some quiet time and move something else?'),
+ tasks:[['quiet',1,pair('Chvíle pro sebe','Quiet time')],['tidy',1,pair('Připravit místo','Get the room ready')],['walk',2,pair('Procházka','Go for a walk')],['food',1,pair('Svačina','Have a snack')]]}
+];
+const N=8;
+const newPlan=()=>({map:{},event:false,before:null,selected:null,undo:[],note:null});
+const plans=scenarios.map(newPlan);let i=0;
+const clock=k=>String(14+Math.floor(k/2))+':'+(k%2?'30':'00');
+const task=id=>scenarios[i].tasks.find(a=>a[0]===id);
+const overlaps=(x,n,y,m)=>x<y+m&&y<x+n;
+const fixed=()=>plans[i].event?scenarios[i].changed:scenarios[i].fixed;
+const conflicts=id=>{const p=plans[i],f=fixed();return overlaps(p.map[id],task(id)[1],f.at,f.len)};
+const el=(tag,txt)=>{const a=document.createElement(tag);if(txt)a.textContent=txt;return a;};
+const btn=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=fn;return b;};
+function save(){const p=plans[i];p.undo.push({map:{...p.map},event:p.event,before:p.before});}
+function notify(text){plans[i].note=text;by('status').textContent=t(text);by('status').focus();}
+function tryPlace(k){
+ const p=plans[i],f=fixed();if(!p.selected){notify(pair('Nejdřív vyber činnost.','Choose an activity first.'));return;}
+ const id=p.selected,n=task(id)[1];
+ if(k+n>N){notify(pair('Na konci dne není dost času. Vyber dřívější začátek.','There isn’t enough time at the end of the day. Pick an earlier start.'));return;}
+ if(overlaps(k,n,f.at,f.len)){notify(pair('Tady už je pevný bod. Zkus jiný začátek.','There’s already a fixed commitment here. Try a different start.'));return;}
+ if(Object.entries(p.map).some(([other,at])=>other!==id&&overlaps(k,n,at,task(other)[1]))){notify(pair('Činnosti by se překrývaly. Vyber jiné místo nebo něco přesuň.','Those activities would overlap. Choose another slot or move something.'));return;}
+ save();p.map[id]=k;p.selected=null;p.note=pair('Jeden tah hotový. Kam dáš další činnost, nebo co necháš volné?','One turn done. Where will the next activity go, or what will you keep free?');render();by('activities').querySelector('[data-id="'+id+'"]').focus();
+}
+function review(){
+ const p=plans[i],s=scenarios[i],f=fixed(),hit=Object.keys(p.map).filter(conflicts);
+ if(hit.length){notify(pair('Po změně se něco překrývá. Přesuň označenou činnost nebo ji vynech.','The change created a clash. Move or remove the marked activity.'));return;}
+ if(!(s.must in p.map)){notify(pair('Ještě chybí to, co sis dal/a za cíl v zadání. Co by tomu mohlo uvolnit místo?','Your main goal is not in the plan yet. What could you move to make room?'));return;}
+ if(s.before&&p.map[s.must]+task(s.must)[1]>f.at){notify(pair('Tohle chceš stihnout před pevným bodem. Dá se přesunout, nebo je potřeba nová domluva?','That needs to happen before the fixed commitment. Can you move it, or do you need a new agreement?'));return;}
+ const occupied=new Set();
+ for(let k=f.at;k<f.at+f.len;k++)occupied.add(k);
+ for(const [id,k] of Object.entries(p.map))for(let j=k;j<k+task(id)[1];j++)occupied.add(j);
+ const free=(N-occupied.size)*30;
+ notify(pair('Plán se vejde. Volných zůstává '+free+' minut. Jakou část si chceš nechat jako rezervu nebo čas pro sebe?','The plan fits. You have '+free+' minutes free. How much will you keep as a buffer or time for yourself?'));
+}
+function showCompare(snapshot,f,list){
+ const rows=[[f.at,clock(f.at)+'–'+clock(f.at+f.len)+' · '+t(f.label)]];
+ for(const [id,k] of Object.entries(snapshot))rows.push([k,clock(k)+'–'+clock(k+task(id)[1])+' · '+t(task(id)[2])]);
+ rows.sort((a,b)=>a[0]-b[0]);list.replaceChildren(...rows.map(([,line])=>el('li',line)));
+}
+function render(){
+ document.documentElement.lang=lang;
+ const p=plans[i],s=scenarios[i],f=fixed();
+ for(const [key,value] of Object.entries(labels))by(key).textContent=t(value);
+ by('backToGames').href='./?lang='+lang+'&sample=game-english#winter-example';
+ by('backToGames').textContent=t(pair('Zpět na herní angličtinu v Think Freely','Back to Gaming English in Think Freely'));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ const sel=by('scenario');sel.replaceChildren(...scenarios.map((x,j)=>new Option(t(x.name),j)));sel.value=i;
+ by('turn').textContent=t(p.event?pair('Druhé kolo: uprav plán','Round 2: adapt your plan'):pair('První kolo: postav plán','Round 1: build a plan'));
+ by('goal').textContent=t(s.goal);by('event').hidden=!p.event;by('event').textContent=t(s.event);
+ by('guide').textContent=t(pair('Vyber činnost a klepni na čas, kdy má začít. Pevný bod je na ose označený. Dalším tahem můžeš činnost přesunout nebo odebrat.','Choose an activity, then select its start time. The fixed commitment is marked on the timeline. On a later turn you can move or remove an activity.'));
+ const selection=t(p.selected?pair('Vybráno: ','Selected: '):pair('Zatím není vybraná žádná činnost.','No activity selected yet.'));
+ by('selection').textContent=selection+(p.selected?t(task(p.selected)[2]):'');
+ const act=by('activities');act.setAttribute('aria-label',t(pair('Činnosti','Activities')));
+ act.replaceChildren(...s.tasks.map(([id,n,label])=>{
+  const b=btn(t(label)+' · '+(n*30)+' min',()=>{p.selected=id;render();by('activities').querySelector('[data-id="'+id+'"]').focus();});
+  b.dataset.id=id;b.setAttribute('aria-pressed',String(p.selected===id));return b;
+ }));
+ const timeline=by('timeline');timeline.replaceChildren();
+ for(let k=0;k<N;k++){
+  const row=el('li'),time=el('time',clock(k)+'–'+clock(k+1));time.dateTime=clock(k);
+  const items=el('div'),locked=k>=f.at&&k<f.at+f.len;
+  if(locked){const badge=el('span',t(pair('Pevně: ','Fixed: '))+t(f.label));badge.className='chip fixed';items.append(badge);}
+  for(const [id,at] of Object.entries(p.map)){
+   const n=task(id)[1];if(k<at||k>=at+n)continue;
+   const bad=conflicts(id),badge=el('span',(bad?t(pair('Překryv: ','Clash: ')):'')+t(task(id)[2]));
+   badge.className='chip'+(bad?' conflict':'');items.append(badge);
+   if(k===at){
+    const remove=btn(t(pair('Odebrat','Remove')),()=>{save();delete p.map[id];p.note=pair('Čas je zase volný.','That time is free again.');render();by('activities').querySelector('[data-id="'+id+'"]').focus();});
+    remove.setAttribute('aria-label',t(pair('Odebrat: ','Remove: '))+t(task(id)[2]));items.append(remove);
+   }
+  }
+  if(!locked){const place=btn(t(p.selected?pair('Začít tady','Start here'):pair('Vybrat čas','Choose this time')),()=>tryPlace(k));place.dataset.slot=k;place.setAttribute('aria-label',t(pair('Čas od ','Time from '))+clock(k));items.append(place);}
+  row.append(time,items);timeline.append(row);
+ }
+ by('change').hidden=p.event;by('change').disabled=!(s.must in p.map);
+ by('undo').disabled=!p.undo.length;by('status').textContent=t(p.note||pair('Můžeš začít. Co v odpoledni potřebuješ stihnout?','Start here. What do you need to get done this afternoon?'));
+ by('comparison').hidden=!p.event;
+ if(p.event){showCompare(p.before,s.fixed,by('beforeList'));showCompare(p.map,f,by('afterList'));}
+}
+by('scenario').onchange=e=>{i=Number(e.target.value);render();by('scenario').focus();};
+by('change').onclick=()=>{const p=plans[i];if(by('change').disabled||p.event)return;save();p.before={...p.map};p.event=true;p.note=pair('Přečti si, co se změnilo, a zkontroluj časovou osu.','Read what changed, then check the timeline.');render();by('status').focus();};
+by('check').onclick=review;
+by('undo').onclick=()=>{const p=plans[i],prev=p.undo.pop();if(!prev)return;Object.assign(p,prev,{selected:null,note:pair('Vrátil/a ses o jeden tah.','You went back one turn.')});render();if(by('undo').disabled)by('status').focus();};
+by('reset').onclick=()=>{plans[i]=newPlan();render();by('status').focus();};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render();});
+render();
+</script></body></html>
