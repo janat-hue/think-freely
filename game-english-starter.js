@@ -63,7 +63,10 @@ function supports(parent){
  const playLine=node('p'), play=node('a');
  play.target='_blank';play.rel='noopener';
  playLine.append(play);
- root.append(heading,mission,bank,check,lexicon,playLine);parent.append(root);
+ const schoolLine=node('p'), school=node('a');
+ school.target='_blank';school.rel='noopener';
+ schoolLine.append(school);
+ root.append(heading,mission,bank,check,lexicon,playLine,schoolLine);parent.append(root);
  return visible=>{
   if(!visible)bank.open=check.open=lexicon.open=false;
   root.hidden=!visible;
@@ -71,6 +74,8 @@ function supports(parent){
   heading.textContent=s[7];bankTitle.textContent=s[8];checkTitle.textContent=s[9];challenge.textContent=s[10];root.lang=cz?'cs':'en';
   play.href='follow-the-path.html?lang='+(cz?'cs':'en');
   play.textContent=cz?'Zahrát si plošinovku Follow the Path (nová karta)':'Play Follow the Path (opens in a new tab)';
+  school.href='prvni-den-ve-skole.html?lang='+(cz?'cs':'en');
+  school.textContent=cz?'Zkusit školní misi: První den v nové škole (nová karta)':'Try the school mission: First Day at a New School (opens in a new tab)';
   terms.replaceChildren(...words.flatMap(([label,translation,gloss])=>{
    const term=node('dt',label);term.lang='en';return [term,node('dd',cz?translation:gloss)];
   }));

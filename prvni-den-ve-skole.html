@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Day at School · Think Freely</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4e9;color:#23372f;font:1rem/1.53 system-ui,sans-serif}
+main{width:min(1060px,100%);margin:auto;padding:clamp(12px,4vw,36px)}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.04;margin:.25rem 0 .45rem}h2{font-size:1.2rem;margin:.5rem 0}
+p{margin:.5rem 0}.tag{color:#315b48;font-size:.82rem;font-weight:750;letter-spacing:.055em;text-transform:uppercase}
+.shell{padding:clamp(12px,2.4vw,22px);border:1px solid #aeb8a9;border-radius:20px;background:#fffaf0;margin-block:16px}
+.progress{font-weight:750;color:#315b48;font-size:.9rem}.prompt{font-size:clamp(1.12rem,3vw,1.35rem);font-weight:750;line-height:1.35;margin:.38rem 0}
+.response{min-height:3.2em;border-inline-start:5px solid #577b62;padding:.4rem .65rem;background:#e8f0df;border-radius:5px;margin-block:.6rem;overflow-wrap:anywhere}
+button{color:#23372f;background:#ffe5c7;border:2px solid #6f7666;border-radius:11px;min-height:48px;padding:.5rem .7rem;font:inherit;font-weight:710;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+button:hover{background:#ffdab0}button[aria-pressed=true]{background:#295744;color:#fff;outline:2px solid #295744;outline-offset:2px}
+.answers{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}.floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:stretch}
+.floor button{min-height:76px;background:#e2edde}.floor button:hover{background:#c9e2c7}.floor button[aria-pressed=true]{background:#295744;color:#fff}
+.floor button small{display:block;font-weight:550;font-size:.78em;margin-top:3px}
+.floor button.blue{background:#e2edf9;border-color:#446c92;color:#24456c}.floor button.blue[aria-pressed=true]{background:#315c89;color:#fff}
+.floor button.staff{background:#f4e1d5;border-color:#a3725c}
+.corridor{padding:.3rem .6rem;border-block:1px dashed #829480;background:#f0f3e8;margin-block:8px;font-size:.85rem}
+details{margin-top:.65rem}summary{cursor:pointer;font-weight:750;padding:.36rem 0}
+:focus-visible{outline:3px solid #2e5097;outline-offset:3px}[hidden]{display:none!important}.quiet{font-size:.92em}a{color:#154e3c}.map-jump{display:inline-block;margin:.15rem 0 .45rem;font-weight:700}footer{font-size:.88rem}
+@media(max-width:600px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.wings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wing{border:1px solid #839789;border-radius:12px;padding:10px;min-width:0;background:#f5f6e8}
+.wing.current{border:3px solid #456b55;padding:8px}.wing h3{margin:.15rem 0 .45rem}
+.wing .floor{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mutedDoor{background:#eee9dd!important;color:#37463c}.sticker{font-size:.85em;font-weight:650}
+@media(max-width:720px){.wings{grid-template-columns:1fr}}
+@media(max-width:360px){.wing .floor{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="tag" id="tagline">Think Freely · Herní angličtina</div>
+<h1 id="pageTitle">První den v nové škole</h1>
+<p id="intro"></p>
+<div class="answers" id="language" aria-label="Jazyk / Language">
+<button type="button" lang="cs" data-lang="cs" aria-pressed="true">Česky</button>
+<button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+</div>
+</header>
+<section class="shell" aria-labelledby="missionTitle">
+<h2 id="missionTitle">Tvoje mise</h2>
+<p id="progress" class="progress"></p>
+<p id="prompt" class="prompt" lang="en" tabindex="-1"></p>
+<details id="help"><summary id="helpLabel">Nápověda</summary><p id="translation"></p></details>
+<p id="actionHint" class="quiet"></p>
+<a id="goMap" class="map-jump" href="#mapTitle">Přejít na mapu ↓</a>
+<div id="answers" class="answers"></div>
+<div id="response" class="response" tabindex="-1" role="status" aria-live="polite"></div>
+<div class="answers"><button id="next" type="button" hidden>Další pokyn →</button><button id="reset" type="button">Začít znovu</button></div>
+</section>
+<section class="shell" aria-labelledby="mapTitle">
+<h2 id="mapTitle" tabindex="-1">Mapa školy</h2>
+<p class="corridor" id="connections"></p>
+<p id="position" class="quiet"></p>
+<div id="wings" class="wings"></div>
+</section>
+<details class="shell"><summary id="transferTitle"></summary><p id="transferBody"></p><p lang="en"><b>Go past… / Take the connecting corridor to… / It’s next to…</b></p></details>
+<footer><p id="fiction"></p><a id="backToGames" href="./?lang=cs&amp;sample=game-english#winter-example">Zpět na herní angličtinu v Think Freely</a></footer>
+</main><script>
+'use strict';
+const by=id=>document.getElementById(id);
+const pair=(cs,en)=>[cs,en];
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'cs';
+const t=p=>p[lang==='cs'?0:1];
+const labels={
+ tagline:pair('Think Freely · Herní angličtina','Think Freely · Gaming English'),
+ pageTitle:pair('První den v nové škole','First Day at a New School'),
+ intro:pair('Zorientuj se ve škole se čtyřmi propojenými pavilony. Pokyny jsou anglicky. Nápovědu si rozbal, kdykoli ji potřebuješ.','Find your way around a school with four connected wings. Read the English instructions. Open the help if you need it.'),
+ missionTitle:pair('Tvoje mise','Your mission'),helpLabel:pair('Česká nápověda','Help in simpler English'),
+ goMap:pair('Přejít na mapu ↓','Go to the map ↓'),reset:pair('Začít znovu','Start again'),
+ mapTitle:pair('Mapa školy','School map'),
+ connections:pair('A ⇄ B ⇄ C ⇄ D · Spojovací chodby jsou v přízemí.','A ⇄ B ⇄ C ⇄ D · The connecting corridors are on the ground floor.'),
+ transferTitle:pair('Přeneste misi do vlastní školy','Try a mission in your own school'),
+ transferBody:pair('Ve dvojici navrhněte trasu pro někoho, kdo je ve škole poprvé. Ověřte ji krok po kroku. Přidejte, kde se dá zeptat a kudy se dá jít bez schodů. Používejte názvy míst a rolí, ne osobní údaje.','Work with a partner to design a route for a new pupil. Check it step by step. Say where to ask for help and how to get there without stairs. Use place names and job titles, not personal details.'),
+ fiction:pair('Mapa, rozmístění místností i bazén jsou vymyšlené. Ve skutečné škole se řiď místním značením a pokyny.','This map, the room layout and the pool are fictional. At school, follow the signs and local instructions.')
+};
+const wings={
+ A:pair('Vstup a vedení','Entrance and school office'),B:pair('Učebny a jídelna','Classrooms and cafeteria'),
+ C:pair('Pohyb a sport','PE and sports'),D:pair('Podpora a klid','Support and quiet spaces')
+};
+const rooms={
+ entrance:['A','Vchod','Entrance'],reception:['A','Recepce','Reception'],office:['A','Ředitelna','Headteacher’s office'],staffroom:['A','Sborovna','Staffroom'],
+ classroom:['B','Třída · 1. patro','Classroom · First floor'],science:['B','Přírodovědná učebna','Science lab'],computers:['B','Počítačová učebna','Computer lab'],cafeteria:['B','Jídelna','Cafeteria'],
+ gym:['C','Tělocvična','Gym'],changing:['C','Šatny','Changing rooms'],pool:['C','Vysněný bazén · jednou možná','Dream pool · maybe someday'],
+ library:['D','Knihovna','Library'],blue:['D','Modré dveře','Blue door'],psych:['D','Školní psycholog','School psychologist'],special:['D','Speciální pedagog','Special education teacher']
+};
+const stages=[
+ {task:'You’re new here. Go to reception in Wing A and ask for directions.',hint:pair('Jsi tu poprvé. Na recepci v pavilonu A se zeptej na cestu.','Find the reception desk in A. Ask where to go.'),room:'reception',tip:pair('Zkus: “Hi, could you tell me where my classroom is?”','Try: “Hi, could you tell me where my classroom is?”')},
+ {task:'The receptionist points to Wing B. Take the connecting corridor to B and find the science lab.',hint:pair('Projdi spojovací chodbou do B a najdi přírodovědnou učebnu.','Walk from A to B through the connecting corridor. Find the science room.'),room:'science',tip:pair('Tady probíhají pokusy. V počítačové učebně se pracuje na počítačích.','This is where you do experiments. You use computers in the computer lab.')},
+ {task:'Your next class is upstairs. Go to the classroom on the first floor in Wing B.',hint:pair('Další hodinu máš v prvním patře v pavilonu B. Najdi třídu.','Stay in Wing B. Find the classroom one floor above the ground floor.'),room:'classroom',tip:pair('Jsi o patro výš. “Ground floor” je přízemí, “first floor” je v britské angličtině patro nad ním.','You’re one floor up. In British English, the first floor is above the ground floor.')},
+ {task:'It’s lunchtime. Go down to the ground floor. Choose a safe route that works for you.',hint:pair('Je čas oběda. Vyber bezpečnou a dostupnou cestu do přízemí.','Go to the floor below. What’s a good way to get there?'),position:'ground',choices:[
+  ['Use the stairs and hold the handrail.','Sejdi po schodech a drž se zábradlí.',true,pair('Nespěchej a nech ostatním místo.','Take your time and leave room for other people.')],
+  ['Take the lift to the ground floor.','Sjeď výtahem do přízemí.',true,pair('V téhle škole vede výtah do přízemí bez schodů.','The lift takes you down without using any stairs.')],
+  ['Run down the stairs.','Rozběhni se po schodech dolů.',false,pair('Na schodech není potřeba spěchat. Zkus klidnější trasu.','There’s no rush. Try a safer way down.')]
+ ]},
+ {task:'Stay in Wing B. Go past the computer lab to the cafeteria.',hint:pair('Zůstaň v B. Projdi kolem počítačové učebny do jídelny.','The cafeteria is in B, just beyond the computer lab on the map.'),room:'cafeteria',tip:pair('“Go past” znamená projít kolem, ne vstoupit.','“Go past” means walk by a place, not into it.')},
+ {task:'After lunch, cross to Wing C and find the gym. Ask someone where to change.',hint:pair('Po obědě projdi do C, najdi tělocvičnu a zeptej se, kde jsou šatny.','Go from B to C and find the gym. Who can show you the changing rooms?'),room:'gym',tip:pair('Koho se zeptáš tady v tělocvičně?','Who should you ask here in the gym?'),choices:[
+  ['The PE teacher','Učitel nebo učitelka tělocviku',true,pair('Zkus: “Excuse me, where are the changing rooms?”','Try: “Excuse me, where are the changing rooms?”')],
+  ['The librarian','Knihovník nebo knihovnice',false,pair('Tady je praktičtější zeptat se člověka, který má na starosti tělocvičnu.','Here in the gym, ask the person in charge of PE.')]
+ ]},
+ {task:'A classmate wants someone to talk to about worries. Go to Wing D and find the school psychologist.',hint:pair('Spolužák si chce promluvit o tom, co ho trápí. Najdi školního psychologa v pavilonu D.','Find the person in Wing D who can listen and help with worries.'),room:'psych',tip:pair('Můžeš začít: “Can I talk to you about something?”','You can start with: “Can I talk to you about something?”')},
+ {task:'Reading instructions takes you a long time. Find the special education teacher in Wing D and ask what could help.',hint:pair('Čtení pokynů ti trvá dlouho. V D se zeptej speciálního pedagoga, co by ti pomohlo.','Find the person in D who can help you try a different way of working.'),room:'special',tip:pair('Zkus: “Could we go through the first step together?”','Try: “Could we go through the first step together?”')},
+ {task:'The guide says: “Find the blue door next to the library. You can open this one.”',hint:pair('Průvodce tě posílá k modrým dveřím vedle knihovny. Tyhle dveře smíš otevřít.','Find the library in D. Open the blue door beside it.'),room:'blue',tip:pair('Překvapení: Chilling Room! Můžeš si tu chvíli odpočinout. Knihovna je vedle.','Surprise: the Chilling Room! You can take a quiet break here. The library is next door.')}
+];
+let step=0,wing='A',position='entrance',arrived=false,solved=false,done=false,feedback=null;
+const el=(tag,txt)=>{const a=document.createElement(tag);if(txt)a.textContent=txt;return a;};
+const btn=(label,fn)=>{const a=el('button',label);a.type='button';a.onclick=fn;return a;};
+const wingOf=id=>rooms[id]?.[0];
+function warn(message,where='response'){feedback=message;by('response').textContent=t(message);by(where).focus();}
+function complete(message){solved=true;feedback=message;render();by('next').focus();}
+function chooseRoom(target){
+ const s=stages[step];if(done||solved)return;
+ if(target==='pool'){warn(pair('Bazén je zatím jen sen. V téhle misi se do něj nejde.','The pool is only a dream for now. It isn’t part of the route.'));return;}
+ if(target==='staffroom'){warn(pair('Sborovna je prostor pro učitele. Zaklepej, pokud někoho hledáš. Pro tuhle misi vyber jiné místo.','The staffroom is for staff. Knock if you need to speak to someone. Choose a different room for this mission.'));return;}
+ if(!s.room||arrived){warn(pair('Teď vyber jednu z možností pod pokynem.','Choose an option below the instruction.'));return;}
+ if(wingOf(target)!==wing){warn(pair('Nejdřív projdi spojovací chodbou do správného pavilonu.','Use the connecting corridor to reach the right wing first.'));return;}
+ if(target!==s.room){warn(pair('Tohle není hledané místo. Zkus si znovu přečíst pokyn.','This isn’t the place you need. Reread the instruction and try again.'));return;}
+ position=target;arrived=true;
+ if(s.choices){feedback=s.tip;render();by('answers').querySelector('button').focus();}
+ else complete(s.tip);
+}
+function connect(target){
+ if(done||solved)return;
+ if(position==='classroom'){warn(pair('Ze třídy nejdřív sejdi nebo sjeď do přízemí.','Go down to the ground floor before changing wings.'));return;}
+ wing=target;position='corridor';feedback=pair('Jsi v pavilonu '+wing+'.','You’re in Wing '+wing+'.');render();by('wing-'+wing).focus();
+}
+function renderMap(){
+ const dest=by('wings');dest.replaceChildren();
+ for(const [key,name] of Object.entries(wings)){
+  const section=el('section');section.className='wing'+(key===wing?' current':'');
+  const title=el('h3',key+' · '+t(name));title.id='wing-'+key;title.tabIndex=-1;section.setAttribute('aria-labelledby',title.id);
+  const marker=el('p',key===wing?t(pair('Jsi v tomto pavilonu','You are in this wing')):'');marker.className='sticker';marker.hidden=key!==wing;
+  const cells=el('div');cells.className='floor';
+  for(const [id,[w,cs,en]] of Object.entries(rooms)){
+   if(w!==key)continue;
+   const b=btn('',()=>chooseRoom(id));b.dataset.room=id;b.setAttribute('aria-pressed',String(id===position));
+   const eng=el('span',en);eng.lang='en';b.append(eng);
+   if(lang==='cs')b.append(el('small',cs));
+   if(id==='blue')b.classList.add('blue');if(id==='pool')b.classList.add('mutedDoor');
+   cells.append(b);
+  }
+  section.append(title,marker,cells);
+  if(key===wing&&!done&&!solved){
+   const links=el('div');links.className='answers';
+   for(const to of Object.keys(wings).filter(other=>Math.abs(other.charCodeAt(0)-key.charCodeAt(0))===1)){
+    const b=btn(t(pair('Chodbou do '+to,'Take the corridor to '+to)),()=>connect(to));b.dataset.to=to;links.append(b);
+   }
+   section.append(links);
+  }
+  dest.append(section);
+ }
+ const loc=rooms[position]?.[lang==='cs'?1:2]||t(pair('chodba v přízemí','ground-floor corridor'));
+ by('position').textContent=t(pair('Právě jsi tady: '+wing+' · '+loc+'.','You are here: '+wing+' · '+loc+'.'));
+}
+function render(){
+ document.documentElement.lang=lang;
+ for(const [id,label] of Object.entries(labels))by(id).textContent=t(label);
+ by('backToGames').href='./?lang='+lang+'&sample=game-english#winter-example';
+ by('backToGames').textContent=t(pair('Zpět na herní angličtinu v Think Freely','Back to Gaming English in Think Freely'));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ const s=stages[step], visibleChoices=(!s.room||arrived)&&!done?s.choices||[]:[];
+ by('progress').textContent=t(pair('Úkol '+(step+1)+' z '+stages.length,'Task '+(step+1)+' of '+stages.length));
+ by('prompt').textContent=done?'Mission complete!':s.task;
+ by('translation').textContent=t(s.hint);
+ const help=by('help');help.hidden=done;help.querySelector('ul')?.remove();
+ if(lang==='cs'&&visibleChoices.length){const list=el('ul');for(const [,cs] of visibleChoices)list.append(el('li',cs));help.append(list);}
+ by('goMap').hidden=done||solved||!s.room||arrived;
+ by('actionHint').textContent=done||solved?'':visibleChoices.length?t(pair('Vyber jednu z možností.','Choose one option.')):t(pair('Najdi místo nebo projdi spojovací chodbou.','Choose a place or take a connecting corridor.'));
+ const out=by('answers');out.replaceChildren();
+ for(const [word,,ok,msg] of visibleChoices){
+  const b=btn(word,()=>{if(solved||done)return;if(!ok){warn(msg);return;}if(s.position)position=s.position;complete(msg);});b.lang='en';out.append(b);
+ }
+ by('response').textContent=feedback?t(feedback):'';
+ by('next').hidden=done||!solved;
+ by('next').textContent=step===stages.length-1?t(pair('Dokončit misi','Finish the mission')):t(pair('Další pokyn →','Next instruction →'));
+ renderMap();
+}
+function newStep(){arrived=solved=false;feedback=null;by('help').open=false;render();by('prompt').focus();}
+by('next').onclick=()=>{if(!solved)return;if(step+1<stages.length){step++;newStep();return;}
+ done=true;feedback=pair('Jak bys anglicky pomohl nebo pomohla novému žákovi najít cestu z A do jídelny?','How would you tell a new pupil how to get from A to the cafeteria?');render();by('prompt').focus();};
+by('reset').onclick=()=>{step=0;wing='A';position='entrance';done=false;newStep();};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render();});
+render();
+</script></body></html>
