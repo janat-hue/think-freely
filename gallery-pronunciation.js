@@ -389,25 +389,63 @@ const copy={
 const select=document.getElementById('object'),add=document.getElementById('addObject'),panel=document.getElementById('createPanel'),drawer=document.getElementById('drawer');
 if(!select||!add||!panel||!drawer)return;
 const tools=document.createElement('div');tools.className='galleryListenTools';tools.setAttribute('data-ui-preserve','');
-const languageField=document.createElement('label');languageField.className='galleryListenLanguageField';
-const languageCaption=document.createElement('span');
-const language=document.createElement('select');language.id='galleryListenLanguage';
-const automatic=new Option('', 'auto');
-language.append(automatic);
-for(const [code,caption] of Object.entries({cs:'Čeština',en:'English',de:'Deutsch',fr:'Français',es:'Español',sk:'Slovenčina',it:'Italiano',uk:'Українська'})){
- const option=new Option(caption,code);option.lang=code;language.append(option);
+const languages={cs:'Čeština',en:'English',de:'Deutsch',fr:'Français',es:'Español',sk:'Slovenčina',it:'Italiano',uk:'Українська'};
+function languageControl(id,initial){
+ const field=document.createElement('label');field.className='galleryListenLanguageField';
+ const caption=document.createElement('span');
+ const picker=document.createElement('select');picker.id=id;
+ const first=new Option('',initial);picker.append(first);
+ for(const [code,name] of Object.entries(languages)){
+  const option=new Option(name,code);option.lang=code;picker.append(option);
+ }
+ picker.value=initial;field.append(caption,picker);
+ return {field,caption,picker,first};
 }
-language.value='auto';
-languageField.append(languageCaption,language);
+const study=languageControl('galleryListenLanguage','auto'),help=languageControl('gallerySupportLanguage','none');
+const language=study.picker,support=help.picker;
+const pickers=document.createElement('div');pickers.className='galleryLanguagePickers';pickers.append(study.field,help.field);
+const actions=document.createElement('div');actions.className='galleryLanguageActions';
 const button=document.createElement('button');button.type='button';button.id='galleryPronunciation';button.hidden=true;
+const reveal=document.createElement('button');reveal.type='button';reveal.id='galleryTranslationToggle';reveal.hidden=true;
+reveal.setAttribute('aria-controls','galleryTranslation');reveal.setAttribute('aria-expanded','false');
+const translation=document.createElement('p');translation.id='galleryTranslation';translation.className='galleryTranslation';translation.hidden=true;
+const translatedWord=document.createElement('strong');
+translation.append(translatedWord);
 const status=document.createElement('span');status.className='muted';status.setAttribute('role','status');status.hidden=true;
-tools.append(languageField,button,status);add.after(tools);
+actions.append(button,reveal);
+tools.append(pickers,actions,translation,status);
+const gallery=select.closest('.field')?.querySelector('.objectGalleryDetails');
+if(gallery)gallery.before(tools);else add.after(tools);
 const chooserCopy={
- cs:['Jazyk galerie','Automaticky'],en:['Gallery language','Automatic'],
- uk:['Мова галереї','Автоматично'],de:['Sprache der Galerie','Automatisch'],
- fr:['Langue de la galerie','Automatique'],es:['Idioma de la galería','Automático'],
- sk:['Jazyk galérie','Automaticky'],it:['Lingua della galleria','Automatico']
+ cs:['Co si chci procvičit?','Automaticky','Jazyk nápovědy','Bez překladu','Ukázat překlad','Skrýt překlad','Překlad není k dispozici.'],
+ en:['What do I want to practise?','Automatic','Help language','No translation','Show translation','Hide translation','Translation not available.'],
+ uk:['Яку мову я хочу практикувати?','Автоматично','Мова підказки','Без перекладу','Показати переклад','Приховати переклад','Перекладу немає.'],
+ de:['Was möchte ich üben?','Automatisch','Sprache der Hilfe','Keine Übersetzung','Übersetzung anzeigen','Übersetzung ausblenden','Keine Übersetzung verfügbar.'],
+ fr:['Quelle langue pratiquer ?','Automatique','Langue de l’aide','Sans traduction','Afficher la traduction','Masquer la traduction','Traduction indisponible.'],
+ es:['¿Qué idioma quiero practicar?','Automático','Idioma de ayuda','Sin traducción','Mostrar traducción','Ocultar traducción','Traducción no disponible.'],
+ sk:['Čo si chcem precvičiť?','Automaticky','Jazyk nápovedy','Bez prekladu','Ukázať preklad','Skryť preklad','Preklad nie je k dispozícii.'],
+ it:['Che lingua voglio praticare?','Automatico','Lingua di supporto','Senza traduzione','Mostra la traduzione','Nascondi la traduzione','Traduzione non disponibile.']
 };
+let translationKey='',translationOpen=false;
+function renderTranslation(locale,id){
+ const [practiceLabel,autoLabel,supportLabel,noneLabel,show,hide,missing]=chooserCopy[locale]||chooserCopy.en;
+ study.caption.textContent=practiceLabel;study.first.textContent=autoLabel;
+ help.caption.textContent=supportLabel;help.first.textContent=noneLabel;
+ const helpLang=support.value, key=helpLang+':'+id;
+ if(translationKey!==key){translationOpen=false;translationKey=key;}
+ const displayLang=language.value==='auto'?locale:language.value;
+ const usable=Boolean(id&&helpLang!=='none'&&helpLang!==displayLang);
+ if(!usable)translationOpen=false;
+ reveal.hidden=!usable;
+ reveal.textContent=translationOpen?hide:show;
+ reveal.setAttribute('aria-expanded',String(translationOpen));
+ translation.hidden=!translationOpen;
+ if(translationOpen){
+  const gloss=helpLang==='en'?window.ThinkFreelyEnglishObjectLabel?.(id):window.ThinkFreelyObjectLocales?.label(id,'',helpLang);
+  translatedWord.lang=gloss?helpLang:locale;
+  translatedWord.textContent=gloss||missing;
+ }else translatedWord.textContent='';
+}
 window.ThinkFreelyGalleryDisplayLanguage=()=>language.value==='auto'?null:language.value;
 const player=window.ThinkFreelyWordClips;
 const ui=()=>copy[document.documentElement.lang]||copy.en;
@@ -454,8 +492,7 @@ function loadPack(){
 }
 function render(){
  const locale=document.documentElement.lang;
- const [caption,defaultCaption]=chooserCopy[locale]||chooserCopy.en;
- languageCaption.textContent=caption;automatic.textContent=defaultCaption;
+ renderTranslation(locale,select.value);
  const currentPractice=window.ThinkFreelyGalleryLanguage?.()??window.ThinkFreelyPracticeLanguage?.()??'en';
  const id=select.value,lang=language.value==='auto'?currentPractice:language.value;
  const isEn=lang==='en',packed=!!clips?.supported(lang,id);
@@ -491,7 +528,10 @@ button.addEventListener('click',()=>{
  }
  clearMessage();player.play(button,source,setError);
 });
+reveal.addEventListener('click',()=>{translationOpen=!translationOpen;renderTranslation(document.documentElement.lang,select.value);});
+support.addEventListener('change',()=>renderTranslation(document.documentElement.lang,select.value));
 language.addEventListener('change',()=>{
+ translationOpen=false;
  document.dispatchEvent(new Event('thinkfreely:gallery-language'));
  render();
 });

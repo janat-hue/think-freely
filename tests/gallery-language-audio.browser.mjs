@@ -25,7 +25,7 @@ try {
  const practice=async lang=>id('practiceLanguage').evaluate((e,lang)=>{e.value=lang;e.dispatchEvent(new Event('change'));},lang);
  await id('createToggle').tap();
  const galleryLanguage=id('galleryListenLanguage');
- assert.equal(await p.getByRole('combobox',{name:'Jazyk galerie'}).count(),1);
+ assert.equal(await p.getByRole('combobox',{name:'Co si chci procvičit?'}).count(),1);
  assert.deepEqual(await galleryLanguage.locator('option').evaluateAll(ns=>ns.map(n=>n.value)),
   ['auto','cs','en','de','fr','es','sk','it','uk']);
  assert.equal(await galleryLanguage.inputValue(),'auto');
@@ -86,7 +86,7 @@ try {
  await practice('de');
  await waitLabel('Poslechnout ukrajinsky: Собака');
  await id('interfaceLanguage').selectOption('uk');
- assert.equal(await p.getByRole('combobox',{name:'Мова галереї'}).count(),1);
+ assert.equal(await p.getByRole('combobox',{name:'Яку мову я хочу практикувати?'}).count(),1);
  await waitLabel('Послухати українською: Собака');
  assert.equal(await galleryLanguage.inputValue(),'uk','interface change does not reset audio language');
  await id('interfaceLanguage').selectOption('cs');

@@ -32,10 +32,16 @@
   .create-board-preview button { min-width:0; max-width:58%; padding-inline:.55rem; overflow-wrap:anywhere; }
 }
 
-.galleryListenTools { display:flex; flex:1 1 100%; flex-wrap:wrap; align-items:flex-end; gap:.4rem .6rem; min-width:0; }
-.galleryListenLanguageField { display:grid; gap:.15rem; flex:0 1 auto; min-width:0; max-width:100%; }
-.galleryListenLanguageField > span { font-size:.875em; }
-.galleryListenLanguageField select, #galleryPronunciation { min-height:44px; max-width:100%; }
-#galleryPronunciation { white-space:normal; overflow-wrap:anywhere; }
+/* Keep both language choices just before the object tiles. */
+.galleryListenTools { display:grid; gap:.45rem; min-width:0; margin:.4rem 0 .55rem; }
+.galleryLanguagePickers { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.45rem; }
+.galleryListenLanguageField { display:grid; align-content:start; gap:.22rem; min-width:0; padding:.45rem .55rem; border:1px solid #827545; border-radius:.6rem; color:#25362b; background:#fff0d6; }
+.galleryListenLanguageField + .galleryListenLanguageField { background:#e9f1df; border-color:#6e825c; }
+.galleryListenLanguageField > span { color:inherit; font-size:.94em; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+.galleryListenLanguageField select { width:100%; min-width:0; max-width:100%; }
+.galleryLanguageActions { display:flex; flex-wrap:wrap; gap:.35rem .5rem; min-width:0; }
+.galleryLanguageActions:has(> button[hidden] + button[hidden]) { display:none; }
+.galleryListenLanguageField select, .galleryLanguageActions button { min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
 #galleryPronunciation[aria-disabled=true] { opacity:.65; cursor:progress; }
-.galleryListenTools > [role=status] { flex:1 1 100%; }
+.galleryTranslation { margin:0; padding:.45rem .65rem; border-inline-start:3px solid #6e825c; background:#e9f1df; color:#25362b; overflow-wrap:anywhere; }
+.contrast .galleryListenTools :is(.galleryListenLanguageField,.galleryTranslation) { background:var(--paper); color:var(--ink); border-color:currentColor; }
