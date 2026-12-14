@@ -1,0 +1,10 @@
+.scienceStarters{scroll-margin-block:12px}
+#science-starter-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:.8rem;padding:.7rem}
+.science-starter-card{display:grid;align-content:start;gap:.65rem;min-width:0;padding:clamp(.65rem,2vw,1.1rem);background:var(--paper);border:1px solid var(--control-line);border-radius:14px}
+.science-starter-card h3{margin:0;font-size:1.26em}
+.science-starter-card img{display:block;width:100%;height:auto;border-radius:8px;max-width:48rem}
+.science-starter-card ol,.science-starter-card ul{margin:.25rem 0;padding-inline-start:1.45em}
+.science-starter-card .science-link{display:inline-flex;align-items:center;justify-self:start;min-height:44px;padding:5px 10px;border:1px solid currentColor;border-radius:10px;font-weight:700}
+.science-starter-card .science-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.science-starter-card details{padding-top:.1rem}
+.science-starter-card details p+p{margin-top:.55rem}

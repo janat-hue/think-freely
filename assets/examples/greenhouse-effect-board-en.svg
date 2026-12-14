@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title description">
+<title id="title">The greenhouse and Earth</title><desc id="description">Left: sunlight warms a greenhouse with tomatoes. Right: sunlight warms the ground; some heat radiation reaches space and some is sent back towards the surface.</desc>
+<defs><marker id="sun-tip" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M1 1l8 4-8 4z" fill="#806100"/></marker><marker id="heat-tip" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M1 1l8 4-8 4z" fill="#ae3726"/></marker>
+<g id="sun"><circle r="32" fill="#ffdc72" stroke="#996600" stroke-width="3"/><path d="M0 -46v-13M0 46v13M46 0h13M-46 0h-13M32 32l10 10M32-32l10-10M-32 32l-10 10M-32-32l-10-10" fill="none" stroke="#996600" stroke-linecap="round" stroke-width="5"/></g>
+<g id="plant" fill="none" stroke="#3b7149" stroke-width="6" stroke-linecap="round"><path d="M0 0c-3-22-9-53-4-89"/><path d="M-5-70q-38-4-36-26 30-7 36 26zM-1-51q26-32 48-18-11 24-48 18z" fill="#73a067"/><circle cx="-24" cy="-49" r="13" fill="#d94b34" stroke="#a42f26" stroke-width="2"/><circle cx="23" cy="-30" r="15" fill="#e67641" stroke="#a42f26" stroke-width="2"/><path d="M-28-63l7 3m39 14 9 2" stroke-width="4"/><path d="M-20 1h43l-8 28h-28z" fill="#d69862" stroke="#95572e" stroke-width="3"/></g></defs>
+<rect width="1000" height="650" rx="32" fill="#fff5e3"/>
+<rect x="28" y="98" width="452" height="430" rx="30" fill="#e9f4e7" stroke="#a0baa1" stroke-width="2"/><rect x="520" y="98" width="452" height="430" rx="30" fill="#e8f4fd" stroke="#a7bfd2" stroke-width="2"/>
+<g fill="#23362d" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle"><text x="500" y="64" font-size="40">The greenhouse and Earth</text><text x="254" y="148" font-size="31">Closed greenhouse</text><text x="746" y="148" font-size="31">Earth and its atmosphere</text></g>
+<use href="#sun" transform="translate(116 233)"/><use href="#sun" transform="translate(604 218)"/>
+<path d="M164 258l87 88m393-99 93 183" fill="none" stroke="#806100" stroke-width="6" stroke-linecap="round" marker-end="url(#sun-tip)"/>
+<path d="M78 454h353" stroke="#69805d" stroke-width="5" stroke-linecap="round"/>
+<path d="M136 455V329l120-78 121 78v126z" fill="#b9ddc9" fill-opacity=".72" stroke="#396049" stroke-width="7" stroke-linejoin="round"/>
+<path d="M136 329h241m-121-78v78m-73 0v125m145-125v125" stroke="#54806a" stroke-width="4" fill="none"/>
+<path d="M228 455v-85h58v85m-10-43h3" stroke="#396049" stroke-width="4" fill="none" stroke-linecap="round"/>
+<use href="#plant" transform="translate(210 419) scale(.67)"/><use href="#plant" transform="translate(312 419) scale(.67)"/>
+<path d="M573 454Q747 312 925 454" fill="none" stroke="#4781a7" stroke-opacity=".25" stroke-width="42" stroke-linecap="round"/><path d="M558 484Q746 373 934 484" fill="#7fae7a" stroke="#395f44" stroke-width="5" stroke-linecap="round"/>
+<path d="M759 426c-17-10 15-17 1-28s13-14 3-25 16-14 7-25 16-16 13-27" fill="none" stroke="#ae3726" stroke-width="5" stroke-linecap="round" marker-end="url(#heat-tip)"/>
+<path d="M797 316c-12-10 17-11 9-21s13-13 9-24 13-13 8-24 15-13 12-29" fill="none" stroke="#ae3726" stroke-width="5" stroke-linecap="round" marker-end="url(#heat-tip)"/>
+<path d="M800 333c17-8 7 15 24 11s8 13 22 11 8 14 19 14 4 14 16 24" fill="none" stroke="#ae3726" stroke-width="5" stroke-linecap="round" marker-end="url(#heat-tip)"/>
+<circle cx="794" cy="324" r="7" fill="#ae3726"/><path d="M851 308h22" stroke="#4781a7" stroke-width="4"/><text x="933" y="312" text-anchor="end" font-family="system-ui,sans-serif" font-weight="700" font-size="19" fill="#24465d">air</text>
+<g font-family="system-ui,sans-serif" font-weight="700" font-size="24" fill="#23362d"><path d="M140 572h45" stroke="#806100" stroke-width="5" marker-end="url(#sun-tip)"/><text x="205" y="580">sunlight</text><path d="M550 572q12-12 24 0t24 0" fill="none" stroke="#ae3726" stroke-width="5" marker-end="url(#heat-tip)"/><text x="620" y="580">heat radiation</text></g>
+</svg>

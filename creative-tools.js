@@ -786,6 +786,14 @@ window.ThinkFreelyStarterReference=async function(key){
   change(()=>{state.format='classic';state.reference=map.data;state.boardItems=items;});
   setMode('boardMove');return true;
  }
+ if(window.ThinkFreelyScience?.has(key)){
+  if(hasWork())return false;
+  const {data,image}=await window.ThinkFreelyScience.background(key);
+  if(hasWork())return false;
+  images.set(data,image);
+  change(()=>{state.format='classic';state.reference=data;});
+  setMode('pen');return true;
+ }
  if(key==='atmosphere'){
   if(hasWork())return false;
   const activity=window.ThinkFreelyAtmosphere;
