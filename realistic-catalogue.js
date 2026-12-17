@@ -1654,6 +1654,7 @@ window.ThinkFreelyGalleryCatalogue=Object.freeze({
 "photo-food-lentils":["Lentils","Food & drink",[0,0,210,210],78,"food-christmas.svg"],
 "photo-food-green-peas":["Green peas","Food & drink",[210,0,210,210],80,"food-christmas.svg"],
 "photo-food-cabbage":["White cabbage","Food & drink",[420,0,210,210],87,"food-christmas.svg"],
+"photo-food-poppy-seeds":["Poppy seeds","Food & drink",[0,0,210,210],83,"food-poppy-seeds.svg"],
 "photo-food-sauerkraut":["Sauerkraut","Food & drink",[0,0,210,210],92,"food-pantry.svg"],
 "photo-food-dried-mushrooms":["Dried mushrooms","Food & drink",[210,0,210,210],88,"food-pantry.svg"],
 "photo-food-mashed-potatoes":["Mashed potatoes","Food & drink",[420,0,210,210],97,"food-pantry.svg"],

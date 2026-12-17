@@ -183,6 +183,7 @@ const ingredientSearchTerms={
  'photo-food-pickled-cucumbers':'nakladane okurky okurka kysela okurky kysely uhorky cornichons gherkins',
  'photo-food-green-peas':'hrach hrasek',
  'photo-food-cabbage':'hlavkove zeli kapusta cerstve zeli zelne listy',
+ 'photo-food-poppy-seeds':'modry mak mlety mak makova napln mak na peceni makova seminka poppyseed',
  'photo-food-sauerkraut':'kysele zeli kysane zeli na polevku zelnacka nakladane zeli kysla kapusta',
  'photo-food-dried-mushrooms':'susene hriby houby na polevku dried porcini',
  'photo-food-mashed-potatoes':'bramborove pyre kase mash potato purée',
