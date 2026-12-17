@@ -510,7 +510,11 @@ function render(){
  title.textContent=current.name; img.alt=current.alt;
  const isScience=science?.has(selected);
  title.lang=img.lang=current.lang||locale;
- science?.renderTask(scienceTask,selected);
+ const scienceLesson=isScience&&selected===requested;
+ const sciencePreview=isScience&&!scienceLesson;
+ science?.renderTask(scienceTask,selected,scienceLesson);
+ root.querySelector('.winterExampleActions').hidden=sciencePreview;
+ root.querySelector('[data-winter="privacy"]').hidden=sciencePreview;
  const triangle=triangleCopy[locale]||triangleCopy.en,objectRemix=objectRemixCopy[locale]||objectRemixCopy.en;
  const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en,dog=dogCopy[locale]||dogCopy.en;
  img.classList.toggle('starterPortrait',isPhoto);
@@ -548,7 +552,7 @@ function render(){
  open.href=scienceOnBoard?'#art':link(true);
  if(scienceOnBoard){open.removeAttribute('target');open.textContent=current.draw;open.lang=current.lang;}
  else{open.target='_blank';open.removeAttribute('lang');}
- if(message){status.textContent=d[message];status.hidden=false;}
+ if(message&&!sciencePreview){status.textContent=d[message];status.hidden=false;}
  if(boardMessage){
   const shown=sample(locale,requested);
   tag.textContent=boardMessage==='badge'?shown.prefix+': '+shown.name+'. '+shown.alt:boardMessage==='error'?shown.error:d[boardMessage];

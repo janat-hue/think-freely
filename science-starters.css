@@ -3,3 +3,4 @@
 #science-starters details{margin-block:.5rem}
 #science-starters summary{cursor:pointer;min-height:44px;align-content:center}
 #science-starters details p+p{margin-top:.55rem}
+#science-starters a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}

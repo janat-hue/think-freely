@@ -4,7 +4,7 @@
 const ids=['water-cycle','greenhouse-effect'], has=id=>ids.includes(id);
 const copy={
 cs:{
- check:'Až to zkusíš: vysvětlení', connections:'Jak Země „dýchá“ a co ji chrání?', draw:'Přejít k obrázku na tabuli',
+ lesson:'Otevřít celou lekci',check:'Až to zkusíš: vysvětlení', connections:'Jak Země „dýchá“ a co ji chrání?', draw:'Přejít k obrázku na tabuli',
  'water-cycle':[
  'Koloběh vody: kam zmizela louže?',
  'Slunce, jezero a dva mraky. Šipka 1 stoupá od jezera, 2 je u mraku, 3 míří s deštěm k zemi a 4 vede po řece zpět k jezeru.',
@@ -23,7 +23,7 @@ cs:{
  ['Co jí škodí?','Přirozený skleníkový efekt pomáhá udržet Zemi obyvatelnou. Když spalováním uhlí, ropy a plynu přidáváme do vzduchu další oxid uhličitý, účinek zesiluje a Země se otepluje. Co by to mohlo znamenat pro zahradu během horkého a suchého léta?']]
 },
 en:{
- check:'After you try: the explanation',connections:'How does Earth “breathe” and what protects it?',draw:'Go to the picture on the board',
+ lesson:'Open the full lesson',check:'After you try: the explanation',connections:'How does Earth “breathe” and what protects it?',draw:'Go to the picture on the board',
  'water-cycle':[
  'The water cycle: where did the puddle go?','A lake, the Sun and two clouds. Arrow 1 rises from the lake, 2 is by a cloud, 3 falls with the rain and 4 follows the river back to the lake.',
  'A puddle was here after the rain. By the afternoon it was gone. Where did the water go, and why?',
@@ -40,7 +40,7 @@ en:{
  ['What harms it?','The natural greenhouse effect helps keep Earth habitable. Burning coal, oil and gas adds carbon dioxide and strengthens it, warming Earth. What might this mean for a garden during a hot, dry summer?']]
 },
 uk:{
- check:'Після спроби: пояснення',connections:'Як Земля «дихає» і що її захищає?',draw:'Перейти до малюнка на дошці',
+ lesson:'Відкрити весь урок',check:'Після спроби: пояснення',connections:'Як Земля «дихає» і що її захищає?',draw:'Перейти до малюнка на дошці',
  'water-cycle':[
  'Кругообіг води: куди поділася калюжа?','Озеро, Сонце й дві хмари. Стрілка 1 іде від озера вгору, 2 біля хмари, 3 вниз із дощем, а 4 уздовж річки до озера.',
  'Після дощу тут була калюжа. По обіді її вже не було. Куди поділася вода й чому?',
@@ -76,13 +76,26 @@ function preview(id){
    width:id==='water-cycle'?1200:1000,height:id==='water-cycle'?720:650,
    draw:copy[lang].draw};
 }
-function renderTask(host,id){
+function renderTask(host,id,full){
  const wasOpen=host.dataset.picture===id?[...host.querySelectorAll('details[open]')].map(e=>e.dataset.scienceToggle):[];
  host.hidden=!has(id);
  if(host.hidden){host.replaceChildren();delete host.dataset.picture;return;}
  const lang=language(),c=copy[lang];
  const [,,lead,tasks,answers]=c[id];
  host.lang=lang;
+ if(!full){
+  delete host.dataset.picture;
+  const url=new URL('.',location.href);
+  url.searchParams.set('lang',document.documentElement.lang);
+  url.searchParams.set('example',id);
+  url.hash='science-starters';
+  const link=el('a',c.lesson);
+  link.href=url.href;
+  link.target='_blank';link.rel='noopener';
+  const action=el('p');action.append(link);
+  host.replaceChildren(el('p',lead),action);
+  return;
+ }
  host.dataset.picture=id;
  const list=el('ol');list.append(...tasks.map(t=>el('li',t)));
  const details=el('details');details.dataset.scienceToggle='answer';
