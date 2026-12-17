@@ -777,6 +777,20 @@ imp.onchange=async()=>{let file=imp.files[0];imp.value='';if(!file)return;if(!['
 // Built-in pictures only. This never loads a URL supplied by the user.
 window.ThinkFreelyStarterReference=async function(key){
  const hasWork=()=>past.length||future.length||current||state.scene!=='blank'||state.reference||state.objects.length||state.strokes.length||state.boardItems?.length||window.ThinkFreelyPDF?.hasDocuments();
+ if(key==='household-budget'){
+  if(hasWork())return false;
+  const image=new Image();
+  await new Promise((ok,no)=>{image.onload=ok;image.onerror=no;image.src='assets/examples/household-budget-board.svg'});
+  const canvas=document.createElement('canvas');
+  canvas.width=960;canvas.height=720;
+  canvas.getContext('2d').drawImage(image,0,0);
+  const data=canvas.toDataURL('image/png'), ready=new Image();
+  await new Promise((ok,no)=>{ready.onload=ok;ready.onerror=no;ready.src=data});
+  if(hasWork())return false;
+  images.set(data,ready);
+  change(()=>{state.format='classic';state.reference=data;});
+  setMode('pen');return true;
+ }
  if(key==='triangle'){
   if(hasWork())return false;
   change(()=>{

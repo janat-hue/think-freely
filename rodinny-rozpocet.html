@@ -14,7 +14,7 @@
 <script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en'</script>
 </head>
 <body><main>
-<nav class="top noprint" aria-label="Think Freely"><a id="back" href="./?lang=cs#finance-lesson">‹ Think Freely</a><div class="actions"><a href="?lang=cs" lang="cs" hreflang="cs">Česky</a><a href="?lang=en" lang="en" hreflang="en">English</a></div></nav>
+<nav class="top noprint" aria-label="Think Freely"><a id="back" href="./?lang=cs&amp;sample=household-budget#winter-example">‹ Think Freely</a><div class="actions"><a href="?lang=cs" lang="cs" hreflang="cs">Česky</a><a href="?lang=en" lang="en" hreflang="en">English</a></div></nav>
 <header class="hero">
 <div><p class="kicker"><span class="tr" lang="cs">Finanční gramotnost · starší žáci</span><span class="tr" lang="en">Financial literacy · older pupils</span></p>
 <h1><span class="tr" lang="cs">Kam mizí peníze?</span><span class="tr" lang="en">Where does the money go?</span></h1>
@@ -93,7 +93,7 @@
 const en=document.documentElement.lang==='en';
 if(en){
  document.title='Where does the money go? · Think Freely';
- document.getElementById('back').href='./?lang=en#finance-lesson';
+ document.getElementById('back').href='./?lang=en&sample=household-budget#winter-example';
 }
 const choices=document.getElementById('choices');
 const options=[...choices.querySelectorAll('button')];

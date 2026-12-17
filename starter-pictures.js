@@ -442,8 +442,16 @@ const solarCopy={
  sk:['Poskladaj Slnečnú sústavu','Slnko a osem pomiešaných planét na tmavom hviezdnom pozadí.','Planéty sa pomiešali. Zoraď ich od najbližšej k Slnku po najvzdialenejšiu.','Presuň prvú planétu vedľa Slnka. Potom pridávaj ďalšie podľa vzdialenosti.','Pridaj popisy alebo ukáž planétu a povedz, podľa čoho ju spoznáš.','Je to schéma. Veľkosti ani vzdialenosti nie sú v mierke.','Kam by si dal/a Mesiac? Okolo čoho obieha?'],
  it:['Metti in ordine i pianeti','Il Sole e otto pianeti in disordine su uno sfondo stellato.','I pianeti sono in disordine. Disponili dal più vicino al Sole al più lontano.','Sposta il pianeta più vicino accanto al Sole. Poi aggiungi gli altri in ordine.','Aggiungi i nomi oppure indica un pianeta e racconta come lo riconosci.','È uno schema: le dimensioni e le distanze non sono in scala.','Dove metteresti la Luna? Attorno a che cosa orbita?']
 };
+const budgetId='household-budget';
+const budgetSrc='assets/examples/household-budget-board.svg';
+const budgetCopy={
+ cs:['Kam mizí peníze?','Školní oběd za 110 Kč. Domácnosti zbývá 4 000 Kč. Oprava pračky stojí 2 500 Kč, mobil 7 000 Kč, hra 1 500 Kč.','Co bys zaplatil/a hned a co může počkat?','Představ si, že po běžných výdajích zbývá 4 000 Kč.','Na tabuli zakroužkuj svou volbu a připiš, kolik peněz zůstane.','U oběda za 110 Kč zkus pojmenovat, co se spotřebovalo, i když ho nikdo nesní.','','Otevřít celou lekci','cs'],
+ en:['Where does the money go?','A school lunch costs CZK 110. A household has CZK 4,000 left. Washing machine repair costs CZK 2,500, a phone CZK 7,000 and a game CZK 1,500.','What would you pay for now? What can wait?','Imagine you have CZK 4,000 left after the usual bills.','Circle your choice on the board and write how much money is left.','What was used to make the CZK 110 lunch, even if nobody eats it?','','Open the full lesson','en'],
+ sk:['Kam miznú peniaze?','Školský obed za 110 Kč. Domácnosti zostáva 4 000 Kč. Oprava práčky stojí 2 500 Kč, mobil 7 000 Kč a hra 1 500 Kč.','Čo by si zaplatil/a hneď a čo môže počkať?','Predstav si, že po bežných výdavkoch zostalo 4 000 Kč.','Na tabuli zakrúžkuj svoju voľbu a pripíš, koľko peňazí zostane.','Čo sa spotrebovalo na prípravu školského obeda, aj keď ho nikto nezje?','','Otvoriť celú lekciu po česky','cs'],
+ uk:['Куди йдуть гроші?','Шкільний обід коштує 110 чеських крон. У сім’ї залишилося 4 000. Ремонт пральної машини коштує 2 500, телефон — 7 000, гра — 1 500.','За що заплатиш одразу? Що може зачекати?','Уяви, що після звичних витрат залишилося 4 000 чеських крон.','Обведи свій вибір на дошці й напиши, скільки грошей залишиться.','Що витратили на приготування обіду, навіть якщо його ніхто не з’їсть?','','Відкрити урок англійською','en']
+};
 const game=window.ThinkFreelyGameEnglish, gameId='game-english';
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',...(atmosphere?[atmosphereId]:[])];
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',budgetId,...(atmosphere?[atmosphereId]:[])];
 for(const [locale,extra] of Object.entries(window.ThinkFreelyStarterLocales||{})){
  for(const [key,target] of Object.entries({copy,gallery,oceanCopy,marketCopy,clinicCopy,photoCopy,dogCopy,triangleCopy,objectRemixCopy})){
   if(extra[key])target[locale]=extra[key];
@@ -473,7 +481,7 @@ function sample(locale,id){
  const index=ids.indexOf(id);
  if(id===gameId){const [name,alt]=game.strings();return {prefix,error,name,alt};}
  if(id===atmosphereId){const [name,alt]=atmosphere.strings();return {prefix,error,name,alt};}
- const special=id==='solar-system'?solarCopy:id==='soup'?soupCopy:id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
+ const special=id===budgetId?budgetCopy:id==='solar-system'?solarCopy:id==='soup'?soupCopy:id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
  if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
@@ -488,11 +496,14 @@ function link(example){
 }
 function render(){
  const d=dictionary(),locale=document.documentElement.lang;
- const [heading,label]=gallery[locale]||gallery.en;
+ const [,label]=gallery[locale]||gallery.en;
  const ocean=oceanCopy[locale]||oceanCopy.en,market=marketCopy[locale]||marketCopy.en,clinic=clinicCopy[locale]||clinicCopy.en;
- const current=sample(locale,selected);
- for(const n of root.querySelectorAll('[data-winter]')){n.textContent=d[n.dataset.winter];if(n.dataset.winter==='ask')n.hidden=false;}
- root.querySelector('summary').textContent=heading;choice.textContent=label;
+ const current=sample(locale,selected),budget=budgetCopy[locale]||budgetCopy.en;
+ const finance=document.getElementById('finance-lesson'), financeLink=document.getElementById('openFinanceLesson');
+ finance.hidden=selected!==budgetId;
+ financeLink.textContent=budget[7];financeLink.href='rodinny-rozpocet.html?lang='+budget[8];
+ for(const n of root.querySelectorAll('[data-winter]')){n.textContent=d[n.dataset.winter];n.hidden=false;}
+ choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; img.alt=current.alt;
  const triangle=triangleCopy[locale]||triangleCopy.en,objectRemix=objectRemixCopy[locale]||objectRemixCopy.en;
@@ -513,6 +524,8 @@ function render(){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{
    const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=c[i+2];el.hidden=false;
   });
+ }else if(selected===budgetId){
+  ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=budget[i+2];el.hidden=!el.textContent});
  }else if(selected===triangleId){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=triangle[i+2]||'';el.hidden=!el.textContent});
  }else if(selected===objectRemixId){
@@ -539,6 +552,7 @@ function render(){
   if(requested===atmosphereId&&boardMessage==='badge'){const c=atmosphere.strings();tag.textContent=c[2]+' '+c[4];}
   if(requested==='solar-system'&&boardMessage==='badge'){const solar=solarCopy[locale]||solarCopy.en;tag.textContent=solar[2]+' '+solar[5];}
   if(requested==='soup'&&boardMessage==='badge'){const soup=soupCopy[locale]||soupCopy.en;tag.textContent=soup[2]+' '+soup[4];}
+  if(requested===budgetId&&boardMessage==='badge')tag.textContent=budget[2]+' '+budget[4];
   if(requested==='clinic'&&boardMessage==='badge')tag.textContent=clinic[2]+' '+clinic[4];
  }
 }
@@ -548,20 +562,21 @@ function openExample(){
   requestAnimationFrame(()=>gamesHub.scrollIntoView({block:'start'}));
   return;
  }
- if(location.hash!=='#winter-example')return;
- document.getElementById('first-lesson').open=true;root.open=true;
+ if(location.hash!=='#winter-example'&&location.hash!=='#finance-lesson')return;
+ if(location.hash==='#finance-lesson'){selected=budgetId;select.value=selected;render()}
+ document.getElementById('first-lesson').open=true;showImage();
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp'+(['summer','autumn'].includes(selected)?'?v=natural-scenes-1':'');
- if(root.open&&img.getAttribute('src')!==src)img.src=src;
+ const src=selected===budgetId?budgetSrc:selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp'+(['summer','autumn'].includes(selected)?'?v=natural-scenes-1':'');
+ if(document.getElementById('first-lesson').open&&img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{
  if(!valid(select.value))return;
  selected=select.value;message='';status.hidden=true;input.hidden=true;
  render();showImage();
 });
-root.addEventListener('toggle',showImage);
+document.getElementById('first-lesson').addEventListener('toggle',showImage);
 window.addEventListener('hashchange',openExample);
 document.addEventListener('thinkfreely:interface-language',render);
 document.getElementById('copyWinterLink').addEventListener('click',async()=>{
