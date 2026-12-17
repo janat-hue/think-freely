@@ -182,7 +182,16 @@ const ingredientSearchTerms={
  'photo-food-red-tomato':'rajcata',
  'photo-food-pickled-cucumbers':'nakladane okurky okurka kysela okurky kysely uhorky cornichons gherkins',
  'photo-food-green-peas':'hrach hrasek',
- 'photo-food-cabbage':'hlavkove zeli kapusta',
+ 'photo-food-cabbage':'hlavkove zeli kapusta cerstve zeli zelne listy',
+ 'photo-food-sauerkraut':'kysele zeli kysane zeli na polevku zelnacka nakladane zeli kysla kapusta',
+ 'photo-food-dried-mushrooms':'susene hriby houby na polevku dried porcini',
+ 'photo-food-mashed-potatoes':'bramborove pyre kase mash potato purée',
+ 'photo-food-fries':'pecene hranolky french fries chips pommes',
+ 'photo-food-ketchup':'rajcatovy kecup tomato ketchup',
+ 'photo-food-mustard':'plnotucna horcice horcica',
+ 'photo-food-frankfurters':'parek parky frankfurtske parky wieners hot dog',
+ 'photo-food-grilled-sausage':'klobasa klobasy bratwurst',
+ 'photo-food-smoked-sausage':'klobasa klobasy uzena klobasa klobasa do polevky polska kielbasa',
  'photo-food-bell-pepper':'sladka paprika bell pepper capsicum'
 };
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}

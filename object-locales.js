@@ -450,6 +450,14 @@ photo-food-whole-carrot|mrkev|морква|carotte|Karotte|Zanahoria|mrkva|Carot
 photo-food-lentils|Čočka|Сочевиця|Lentilles|Linsen|Lentejas|Šošovica|Lenticchie
 photo-food-green-peas|Hrášek|Зелений горошок|Petits pois|Grüne Erbsen|Guisantes|Hrášok|Piselli
 photo-food-cabbage|Bílé zelí|Білокачанна капуста|Chou blanc|Weißkohl|Repollo blanco|Biela kapusta|Cavolo cappuccio bianco
+photo-food-sauerkraut|Kysané zelí|Квашена капуста|Choucroute|Sauerkraut|Chucrut|Kyslá kapusta|Crauti
+photo-food-dried-mushrooms|Sušené houby|Сушені гриби|Champignons séchés|Getrocknete Pilze|Setas secas|Sušené huby|Funghi secchi
+photo-food-mashed-potatoes|Bramborová kaše|Картопляне пюре|Purée de pommes de terre|Kartoffelpüree|Puré de patatas|Zemiaková kaša|Purè di patate
+photo-food-fries|Hranolky|Картопля фрі|Frites|Pommes frites|Patatas fritas|Hranolky|Patatine fritte
+photo-food-ketchup|Kečup|Кетчуп|Ketchup|Ketchup|Kétchup|Kečup|Ketchup
+photo-food-mustard|Hořčice|Гірчиця|Moutarde|Senf|Mostaza|Horčica|Senape
+photo-food-frankfurters|Párky|Сосиски|Saucisses de Francfort|Wiener Würstchen|Salchichas tipo Frankfurt|Párky|Würstel
+photo-food-smoked-sausage|Uzená klobása|Копчена ковбаса|Saucisse fumée|Geräucherte Wurst|Salchicha ahumada|Údená klobása|Salsiccia affumicata
 photo-food-pickled-cucumbers|Kyselé okurky|Мариновані огірки|Cornichons au vinaigre|Gewürzgurken|Pepinillos en vinagre|Kyslé uhorky|Cetriolini sott’aceto
 photo-food-mayonnaise|Majonéza|Майонез|Mayonnaise|Mayonnaise|Mayonesa|Majonéza|Maionese
 photo-food-fried-carp|Smažený kapr|Смажений короп|Carpe frite|Gebratener Karpfen|Carpa frita|Vyprážaný kapor|Carpa fritta
