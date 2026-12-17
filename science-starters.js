@@ -4,7 +4,7 @@
 const ids=['water-cycle','greenhouse-effect'], has=id=>ids.includes(id);
 const copy={
 cs:{
- menu:'Hotové obrázky a úkoly: voda a Země',open:'Otevřít obrázek na samostatné tabuli', check:'Až to zkusíš: vysvětlení', connections:'Jak Země „dýchá“ a co ji chrání?', draw:'Přejít k obrázku na tabuli',failed:'Obrázek se nepodařilo vložit. Nahoře si ho můžeš prohlédnout nebo ho otevřít na samostatné tabuli.',
+ check:'Až to zkusíš: vysvětlení', connections:'Jak Země „dýchá“ a co ji chrání?', draw:'Přejít k obrázku na tabuli',
  'water-cycle':[
  'Koloběh vody: kam zmizela louže?',
  'Slunce, jezero a dva mraky. Šipka 1 stoupá od jezera, 2 je u mraku, 3 míří s deštěm k zemi a 4 vede po řece zpět k jezeru.',
@@ -23,7 +23,7 @@ cs:{
  ['Co jí škodí?','Přirozený skleníkový efekt pomáhá udržet Zemi obyvatelnou. Když spalováním uhlí, ropy a plynu přidáváme do vzduchu další oxid uhličitý, účinek zesiluje a Země se otepluje. Co by to mohlo znamenat pro zahradu během horkého a suchého léta?']]
 },
 en:{
- menu:'Ready-made science pictures: water and Earth',open:'Open the picture on a separate board',check:'After you try: the explanation',connections:'How does Earth “breathe” and what protects it?',draw:'Go to the picture on the board',failed:'The picture could not be placed on the board. See it above or open it on a separate board.',
+ check:'After you try: the explanation',connections:'How does Earth “breathe” and what protects it?',draw:'Go to the picture on the board',
  'water-cycle':[
  'The water cycle: where did the puddle go?','A lake, the Sun and two clouds. Arrow 1 rises from the lake, 2 is by a cloud, 3 falls with the rain and 4 follows the river back to the lake.',
  'A puddle was here after the rain. By the afternoon it was gone. Where did the water go, and why?',
@@ -40,7 +40,7 @@ en:{
  ['What harms it?','The natural greenhouse effect helps keep Earth habitable. Burning coal, oil and gas adds carbon dioxide and strengthens it, warming Earth. What might this mean for a garden during a hot, dry summer?']]
 },
 uk:{
- menu:'Готові малюнки й завдання: вода та Земля',open:'Відкрити малюнок на окремій дошці',check:'Після спроби: пояснення',connections:'Як Земля «дихає» і що її захищає?',draw:'Перейти до малюнка на дошці',failed:'Не вдалося додати малюнок на дошку. Подивися на нього вище або відкрий на окремій дошці.',
+ check:'Після спроби: пояснення',connections:'Як Земля «дихає» і що її захищає?',draw:'Перейти до малюнка на дошці',
  'water-cycle':[
  'Кругообіг води: куди поділася калюжа?','Озеро, Сонце й дві хмари. Стрілка 1 іде від озера вгору, 2 біля хмари, 3 вниз із дощем, а 4 уздовж річки до озера.',
  'Після дощу тут була калюжа. По обіді її вже не було. Куди поділася вода й чому?',
@@ -69,57 +69,32 @@ async function background(id){
  ctx.drawImage(source,(c.width-source.width*scale)/2,(c.height-source.height*scale)/2,source.width*scale,source.height*scale);
  const data=c.toDataURL('image/png');return {data,image:await load(data)};
 }
-window.ThinkFreelyScience=Object.freeze({has,background});
-const q=new URLSearchParams(location.search),requested=q.get('example');
-const section=document.getElementById('science-starters'),body=document.getElementById('science-starter-body');
-const active=has(requested);
-let state='waiting';
-function card(id,lang,c,showAll){
- const [title,alt,lead,tasks,answers]=c[id];
- const a=el('section');a.className='science-starter-card';a.lang=lang;
- const h=el('h3',title);h.id='science-title-'+id;a.setAttribute('aria-labelledby',h.id);a.append(h);
- if(!showAll||state==='failed'){const image=el('img');image.alt=alt;image.loading='lazy';image.width=id==='water-cycle'?1200:1000;image.height=id==='water-cycle'?720:650;image.src=src(id,lang);a.append(image);}
- a.append(el('p',lead));
- const list=el('ol');list.append(...tasks.map(t=>el('li',t)));a.append(list);
- const details=el('details');details.dataset.scienceToggle=id;
- details.append(el('summary',c.check),...answers.map(t=>el('p',t)));a.append(details);
+function preview(id){
+ const lang=language();
+ const [name,alt,lead,tasks]=copy[lang][id];
+ return {name,alt,lead,firstTask:tasks[0],src:src(id,lang),lang,
+   width:id==='water-cycle'?1200:1000,height:id==='water-cycle'?720:650,
+   draw:copy[lang].draw};
+}
+function renderTask(host,id){
+ const wasOpen=host.dataset.picture===id?[...host.querySelectorAll('details[open]')].map(e=>e.dataset.scienceToggle):[];
+ host.hidden=!has(id);
+ if(host.hidden){host.replaceChildren();delete host.dataset.picture;return;}
+ const lang=language(),c=copy[lang];
+ const [,,lead,tasks,answers]=c[id];
+ host.lang=lang;
+ host.dataset.picture=id;
+ const list=el('ol');list.append(...tasks.map(t=>el('li',t)));
+ const details=el('details');details.dataset.scienceToggle='answer';
+ details.append(el('summary',c.check),...answers.map(t=>el('p',t)));
+ host.replaceChildren(el('p',lead),list,details);
  if(id==='greenhouse-effect'){
   const parallels=el('details');parallels.dataset.scienceToggle='parallels';
   parallels.append(el('summary',c.connections));
   for(const [heading,body] of c.parallels){const p=el('p');p.append(el('strong',heading),document.createTextNode(' '+body));parallels.append(p);}
-  a.append(parallels);
+  host.append(parallels);
  }
- if(showAll){
-  const read=el('details');read.dataset.scienceToggle='picture';
-  read.append(el('summary',lang==='cs'?'Popis obrázku':lang==='uk'?'Опис малюнка':'Picture description'),el('p',alt));a.append(read);
- }
- const link=el('a',showAll&&state==='ready'?c.draw:c.open);link.className='science-link';
- if(showAll&&state==='ready')link.href='#art';
- else{
-  const url=new URL('.',location.href);url.searchParams.set('lang',document.documentElement.lang);url.searchParams.set('example',id);
-  url.hash='science-starters';link.href=url.href;
-  link.target='_blank';link.rel='noopener';
- }
- a.append(link);
- if(showAll&&state==='failed'){const p=el('p',c.failed);p.setAttribute('role','status');a.append(p);}
- return a;
+ for(const e of host.querySelectorAll('details'))e.open=wasOpen.includes(e.dataset.scienceToggle);
 }
-function render(){
- const lang=language(),c=copy[lang],previous=[...body.querySelectorAll('details[open]')].map(e=>e.dataset.scienceToggle);
- section.querySelector('summary').textContent=c.menu;section.lang=lang;
- body.replaceChildren(...(active?[card(requested,lang,c,true)]:ids.map(id=>card(id,lang,c,false))));
- for(const e of body.querySelectorAll('details'))e.open=previous.includes(e.dataset.scienceToggle);
- section.hidden=false;
-}
-render();
-if(active||location.hash==='#science-starters')section.open=true;
-window.addEventListener('hashchange',()=>{if(location.hash==='#science-starters')section.open=true;});
-document.addEventListener('thinkfreely:interface-language',render);
-window.addEventListener('DOMContentLoaded',async()=>{
- if(!active)return;
- try{state=await window.ThinkFreelyStarterReference(requested)?'ready':'failed';}
- catch{state='failed';}
- render();
- if(location.hash==='#science-starters')requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
-});
+window.ThinkFreelyScience=Object.freeze({ids:Object.freeze(ids),has,background,preview,renderTask});
 })();
