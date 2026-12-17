@@ -240,12 +240,29 @@ function comicPreview(host){
  return {image,title,prompt,link,explore};
 }
 const quickCard=comicPreview(document.querySelector('#boardHelp .dogStartPreview'));
+const financeCopy={
+ cs:['Kam mizí peníze?','Od školního oběda k rozpočtu domácnosti. Hotová lekce pro starší žáky.','Otevřít lekci','cs'],
+ en:['Where does the money go?','From school lunch to a household budget. A ready-to-use lesson for older pupils.','Open the lesson','en'],
+ sk:['Kam miznú peniaze?','Od školského obeda k rozpočtu domácnosti. Lekcia pre starších žiakov je po česky.','Otvoriť lekciu po česky','cs'],
+ uk:['Куди йдуть гроші?','Від шкільного обіду до сімейного бюджету. Урок для старших учнів доступний англійською та чеською.','Відкрити урок англійською','en'],
+ de:['Wofür geben wir Geld aus?','Vom Schulessen zum Haushaltsbudget. Die Unterrichtseinheit für ältere Lernende gibt es auf Englisch und Tschechisch.','Unterrichtseinheit auf Englisch öffnen','en'],
+ fr:['Où va l’argent ?','Du repas à la cantine au budget du foyer. Cette activité pour les élèves plus âgés est disponible en anglais et en tchèque.','Ouvrir en anglais','en'],
+ es:['¿En qué se va el dinero?','Del menú escolar al presupuesto del hogar. Actividad para alumnado de más edad, en inglés y checo.','Abrir en inglés','en'],
+ it:['Dove vanno i soldi?','Dal pranzo a scuola al bilancio familiare. Attività per studenti più grandi, in inglese e in ceco.','Apri in inglese','en']
+};
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  const tips=languageUsage[lang]||languageUsage.en;
  const [pictures,guides]=menuCopy[lang]||menuCopy.en;
  const [title,prompt,open,more,explore]=dogStart[lang]||dogStart.en;
  nodes.get('toggle').textContent=pictures;
+ const [financeTitle,financeIntro,financeOpen,financeLang]=financeCopy[lang]||financeCopy.en;
+ document.getElementById('financeLessonTitle').textContent=financeTitle;
+ document.getElementById('financeLessonIntro').textContent=financeIntro;
+ const financeLink=document.getElementById('openFinanceLesson');
+ financeLink.textContent=financeOpen;
+ financeLink.href='rodinny-rozpocet.html?lang='+financeLang;
+
  document.getElementById('stepGuidesTitle').textContent=guides;
  document.querySelector('#boardHelpMore > summary').textContent=more;
  quickCard.image.alt=writingImageAlt[lang]||writingImageAlt.en;
@@ -303,12 +320,12 @@ nodes.get('back').addEventListener('click',()=>{
  document.getElementById('backgroundToggle').focus();
 });
 function openLinkedLesson(){
- const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#family-ideas':'family-ideas','#audio-download-guide':'first-lesson','#creative-writing-example':'pupil-ideas'};
+ const sections={'#first-lesson':'first-lesson','#pupil-ideas':'pupil-ideas','#teacher-ideas':'teacher-ideas','#family-ideas':'family-ideas','#audio-download-guide':'first-lesson','#creative-writing-example':'pupil-ideas','#finance-lesson':'first-lesson'};
  const section=sections[location.hash];
  if(!section)return;
  root.open=true;
  document.getElementById(section).open=true;
- const target=['#creative-writing-example','#audio-download-guide'].includes(location.hash)?document.getElementById(location.hash.slice(1)):document.getElementById(section);
+ const target=['#creative-writing-example','#audio-download-guide','#finance-lesson'].includes(location.hash)?document.getElementById(location.hash.slice(1)):document.getElementById(section);
  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 window.addEventListener('hashchange',openLinkedLesson);

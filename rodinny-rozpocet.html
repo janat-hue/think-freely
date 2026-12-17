@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kam mizí peníze? · Think Freely</title>
+<meta name="description" content="Finanční gramotnost pro starší žáky: od oběda v jídelně k modelovému rozpočtu domácnosti.">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f8f6ed;color:#203a32;font:1rem/1.55 system-ui,sans-serif}main{max-width:62rem;margin:auto;padding:clamp(.85rem,4vw,2.4rem)}h1,h2,h3,p{margin:0 0 .65rem}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.04;letter-spacing:-.04em}h2{font-size:clamp(1.3rem,4vw,1.9rem);line-height:1.2}.kicker{color:#315c4d;font-weight:800;letter-spacing:.035em}.top,.actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}.actions{justify-content:flex-start}.hero,section,details{margin-top:1.1rem;border-radius:20px;padding:clamp(.85rem,3.8vw,1.65rem);border:1px solid #c8c9b9;background:#fff}.hero{background:#e8efdf;display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;align-items:center}.hero svg{display:block;width:100%;max-width:16rem;margin:auto;color:#203a32}a{color:#245e4b;text-underline-offset:.18em}button,.top a{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-weight:700;color:inherit;background:#fce5cc;border:1px solid #6f725c;border-radius:10px;padding:.42rem .75rem;cursor:pointer}button[aria-pressed=true]{background:#245541;color:#fff}button:hover,.top a:hover{border-color:#24352b;text-decoration:underline}:focus-visible{outline:3px solid #2649aa;outline-offset:3px}.steps,.totals,.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.unit,.card{background:#f7f5eb;border-radius:12px;padding:.65rem .75rem}.unit b,.card b{display:block;font-variant-numeric:tabular-nums}.unit b{font-size:1.4rem}.unit:nth-child(3){background:#fce5cc}.cards{list-style:none;padding:0}.card{border-left:4px solid #638773}.card small{display:block;color:#38584a}.chart{display:flex;gap:3px;margin:1rem 0 .3rem;height:1.45rem;border-radius:6px;overflow:hidden}.chart span:first-child{width:92%;background:#28604c}.chart span:last-child{width:8%;background:#df963f;border:1px solid #76501f}.chartNote,.small{font-size:.92rem}.decision{background:#fdf0dd}.result{margin:.8rem 0;font-weight:750}.home{background:#edf3e6}summary{cursor:pointer;font-weight:750;min-height:32px}.write{min-height:2.5rem;border-bottom:1px solid #838b80;margin-bottom:1rem}footer{margin-top:1rem}.paper{display:none}html[lang=cs] [lang=en].tr,html[lang=en] [lang=cs].tr{display:none}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:425px){.totals{grid-template-columns:1fr}.totals .unit{display:flex;justify-content:space-between;align-items:center;gap:.75rem}}
+@media print{body,main{background:white;margin:0;padding:0;color:#111;max-width:none}.top,.noprint,.hero svg,footer,.teacher{display:none!important}.hero,section,details{background:white;border:0;padding:.3rem 0;margin:.35rem 0}.hero{display:block}.unit,.card{background:white!important;border:1px solid #aaa}.cards{grid-template-columns:repeat(3,1fr)}section,.card{break-inside:avoid}.paper{display:block}.write{min-height:1.35rem}.chart{display:none}.chartNote{display:none}}
+</style>
+<script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en'</script>
+</head>
+<body><main>
+<nav class="top noprint" aria-label="Think Freely"><a id="back" href="./?lang=cs#finance-lesson">‹ Think Freely</a><div class="actions"><a href="?lang=cs" lang="cs" hreflang="cs">Česky</a><a href="?lang=en" lang="en" hreflang="en">English</a></div></nav>
+<header class="hero">
+<div><p class="kicker"><span class="tr" lang="cs">Finanční gramotnost · starší žáci</span><span class="tr" lang="en">Financial literacy · older pupils</span></p>
+<h1><span class="tr" lang="cs">Kam mizí peníze?</span><span class="tr" lang="en">Where does the money go?</span></h1>
+<p class="tr" lang="cs">Zkus si naplánovat měsíc jedné domácnosti. Co musí zaplatit? Co může počkat? A co udělá, když se něco pokazí?</p>
+<p class="tr" lang="en">Plan a month for one household. What has to be paid? What can wait? And what happens when something breaks?</p></div>
+<svg viewBox="0 0 260 175" aria-hidden="true" focusable="false">
+<rect x="7" y="12" width="246" height="151" rx="26" fill="#d7e6cb"/>
+<path d="M37 85 81 49l44 36v54H37z" fill="#f3a761" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M27 88 81 43l55 45" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M72 138v-38h21v38" fill="#fdf2d9" stroke="currentColor" stroke-width="4"/>
+<rect x="137" y="59" width="94" height="61" rx="13" transform="rotate(8 137 59)" fill="#347058" stroke="currentColor" stroke-width="4"/>
+<circle cx="185" cy="93" r="13" fill="#c6dfbe"/><path d="m210 124 30 5-18 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="193" cy="135" r="14" fill="#f5c27b" stroke="currentColor" stroke-width="3"/><path d="m190 130 6 8m-7-2 8-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg></header>
+<section aria-labelledby="lunch">
+<h2 id="lunch"><span class="tr" lang="cs">1. Vyhodil/a bys 110 Kč?</span><span class="tr" lang="en">1. Would you throw away CZK 110?</span></h2>
+<p class="tr" lang="cs">Představ si, že příprava jednoho oběda stojí celkem 110 Kč. Co všechno už se spotřebovalo, i když oběd zůstane na talíři? Kdo se může podílet na úhradě? Cena přípravy není nutně stejná jako částka, kterou platí žák.</p>
+<p class="tr" lang="en">Imagine that preparing a school lunch costs CZK 110 in total. What has already been used if the meal stays on the plate? Who might help pay for it? The cost of making lunch is not necessarily what a pupil pays.</p>
+<p class="tr" lang="cs"><strong>Promysli:</strong> Pět takových obědů je 550 Kč. Jak by šlo omezit plýtvání, aniž by se někdo musel nutit do jídla? Zvaž třeba menší první porci, pokud to jídelna umožňuje.</p>
+<p class="tr" lang="en"><strong>Think:</strong> Five such lunches cost CZK 550. How could we waste less without pressuring anyone to eat? Could the canteen offer a smaller first serving?</p>
+</section>
+<section aria-labelledby="model">
+<h2 id="model"><span class="tr" lang="cs">2. Jeden měsíc, čtyři lidé</span><span class="tr" lang="en">2. One month, four people</span></h2>
+<p class="tr" lang="cs">Dva dospělí a dvě děti bydlí v nájmu. Částky jsou vymyšlené pro tuto aktivitu, všechny v Kč za měsíc. Nejsou to aktuální ceny ani doporučený rozpočet. Domácnost má auto; jiná mít nemusí.</p>
+<p class="tr" lang="en">Two adults and two children rent their home. These are made-up monthly figures in Czech crowns, not current prices or a recommended budget. This household has a car; others may not.</p>
+<div class="totals">
+<div class="unit"><span class="tr" lang="cs">Čistý příjem</span><span class="tr" lang="en">Take-home income</span><b>50 000 Kč</b></div>
+<div class="unit"><span class="tr" lang="cs">Výdaje a rezerva</span><span class="tr" lang="en">Spending and savings</span><b>46 000 Kč</b></div>
+<div class="unit"><span class="tr" lang="cs">Zbývá</span><span class="tr" lang="en">Left to decide</span><b>4 000 Kč</b></div>
+</div>
+<div class="chart" aria-hidden="true"><span></span><span></span></div>
+<p class="chartNote"><span class="tr" lang="cs">92 % už má svůj účel. O zbývajících 8 % může domácnost rozhodnout.</span><span class="tr" lang="en">92% is already spoken for. The household can decide what to do with the remaining 8%.</span></p>
+<ul class="cards">
+<li class="card"><span lang="cs" class="tr">Nájem</span><span lang="en" class="tr">Rent</span><b>16 500 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Energie, voda a služby</span><span lang="en" class="tr">Energy, water and services</span><b>4 300 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Jídlo pro rodinu včetně obědů</span><span lang="en" class="tr">Food for the family, including lunches</span><b>12 000 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Internet a telefonní služby</span><span lang="en" class="tr">Internet and phone plans</span><b>800 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Auto: palivo, servis a pojištění</span><span lang="en" class="tr">Car: fuel, servicing and insurance</span><b>4 000 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Jízdné a peníze na cestování</span><span lang="en" class="tr">Fares and money set aside for trips</span><b>2 200 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Kroužky a sport</span><span lang="en" class="tr">Clubs and sports</span><b>1 500 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Drogerie, oblečení, zdraví</span><span lang="en" class="tr">Toiletries, clothing and health</span><b>1 200 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Kultura a volný čas</span><span lang="en" class="tr">Culture and leisure</span><b>1 000 Kč</b></li>
+<li class="card"><span lang="cs" class="tr">Odloženo do rezervy</span><span lang="en" class="tr">Set aside for emergencies</span><b>2 500 Kč</b></li>
+</ul>
+<p class="tr" lang="cs"><strong>Najdi:</strong> Co se platí každý měsíc? Co se může měnit? Kterou roční platbu je užitečné rozdělit na 12 dílů, aby s ní rozpočet počítal?</p>
+<p class="tr" lang="en"><strong>Find:</strong> What gets paid every month? What can vary? Which annual bill would you divide by 12 so the budget allows for it?</p>
+</section>
+<section class="decision" aria-labelledby="choose">
+<h2 id="choose"><span lang="cs" class="tr">3. Koupit teď, nebo počkat?</span><span lang="en" class="tr">3. Buy now or wait?</span></h2>
+<p class="tr" lang="cs">Zbývají 4 000 Kč. Pračka se porouchala, oprava stojí 2 500 Kč. Mobil, který pořád funguje, by někdo rád vyměnil za nový za 7 000 Kč. Hra stojí 1 500 Kč. Vyzkoušej, co se stane, když některé položky vybereš. Zatím nehýbej s rezervou.</p>
+<p class="tr" lang="en">CZK 4,000 is left. The washing machine breaks, and repair costs CZK 2,500. Someone wants to replace a phone that still works with a new one for CZK 7,000. A game costs CZK 1,500. Try choosing some items. Leave emergency savings untouched for now.</p>
+<div class="actions noprint" id="choices" hidden>
+<button type="button" aria-pressed="false" data-cost="2500"><span class="tr" lang="cs">Oprava · 2 500 Kč</span><span class="tr" lang="en">Repair · CZK 2,500</span></button>
+<button type="button" aria-pressed="false" data-cost="7000"><span class="tr" lang="cs">Mobil · 7 000 Kč</span><span class="tr" lang="en">Phone · CZK 7,000</span></button>
+<button type="button" aria-pressed="false" data-cost="1500"><span class="tr" lang="cs">Hra · 1 500 Kč</span><span class="tr" lang="en">Game · CZK 1,500</span></button>
+</div>
+<p id="result" class="result noprint" role="status"></p>
+<p class="tr" lang="cs"><strong>Vysvětli volbu:</strong> Pokud zaplatíš opravu, co se dá udělat s tím, co zbyde? Kdyby mobil přestal fungovat a byl potřeba do školy, změnila by se tvoje volba? Stačí dvě věty, náčrt nebo krátké ústní vysvětlení.</p>
+<p class="tr" lang="en"><strong>Explain your choice:</strong> If you pay for the repair, what could you do with what remains? Would your choice change if the phone broke and you needed it for school? Use two sentences, a sketch, or a short spoken explanation.</p>
+<p class="paper write"></p>
+</section>
+<section class="home" aria-labelledby="home">
+<h2 id="home"><span class="tr" lang="cs">Doma: rozhovor, pokud chcete</span><span class="tr" lang="en">At home: an optional conversation</span></h2>
+<p class="tr" lang="cs">Zeptej se rodiče nebo jiného dospělého doma: „Které výdaje se u nás opakují? Na co myslíme jen párkrát do roka?“ Když budete chtít, sečtěte spolu měsíční náklady na domácnost. Klidně použijte zaokrouhlené nebo vymyšlené částky. Můžete zůstat jen u rozhovoru.</p>
+<p class="tr" lang="en">Ask a parent, carer or another adult at home: “Which costs repeat? Which ones come up only a few times a year?” If you both want to, add up the monthly costs together. Rounded or made-up numbers are fine. You can also just talk.</p>
+<p class="tr" lang="cs">Rodinné částky, příjmy ani doklady se do školy nenosí ani nikam nezadávají. Pokud si chceš něco odnést, stačí jedna věta bez čísel: „Překvapilo mě, že…“</p>
+<p class="tr" lang="en">Don’t bring family figures, income details or bills to school or enter them anywhere. If you want to share a takeaway, one sentence without numbers is enough: “I was surprised that…”</p>
+</section>
+<details class="teacher">
+<summary><span class="tr" lang="cs">Pro učitele</span><span class="tr" lang="en">For teachers</span></summary>
+<p class="tr" lang="cs">Nechte žáky nejdřív odhadnout dvě položky a pak své odhady porovnat s modelem. Ptejte se na důvody, ne na to, kdo má doma kolik. Po opravě zůstane 1 500 Kč; hra se do rozpočtu vejde, ale nic z volných peněz už nezbude. Odložená rezerva zůstává. Vedle „koupit“ nechte zaznít i „počkat“, „šetřit“ nebo „opravit“. Domácí rozhovor je dobrovolné pokračování bez odevzdávání údajů.</p>
+<p class="tr" lang="en">Ask pupils to estimate two costs before comparing with the model. Ask for their reasoning, not how much anyone has at home. Paying for the repair leaves CZK 1,500; the game fits but uses all the remaining money. The emergency savings stay intact. Invite options such as waiting, saving and repairing. The home conversation is optional and no figures are collected.</p>
+</details>
+<footer class="actions noprint"><button type="button" id="print" hidden><span aria-hidden="true">▤&nbsp;</span><span class="tr" lang="cs">Vytisknout / uložit jako PDF</span><span class="tr" lang="en">Print / save as PDF</span></button></footer>
+</main>
+<script>
+'use strict';
+const en=document.documentElement.lang==='en';
+if(en){
+ document.title='Where does the money go? · Think Freely';
+ document.getElementById('back').href='./?lang=en#finance-lesson';
+}
+const choices=document.getElementById('choices');
+const options=[...choices.querySelectorAll('button')];
+const result=document.getElementById('result');
+const fmt=n=>n.toLocaleString(en?'en-GB':'cs-CZ');
+function tally(){
+ const used=options.reduce((sum,b)=>sum+(b.getAttribute('aria-pressed')==='true'?Number(b.dataset.cost):0),0);
+ const left=4000-used;
+ result.textContent=en?(left<0?'Over budget by CZK ':'Left to decide: CZK ')+fmt(Math.abs(left)):(left<0?'Chybí ':'Zbývá ')+fmt(Math.abs(left))+' Kč';
+}
+options.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));tally()});
+tally();
+choices.hidden=false;
+const print=document.getElementById('print');print.hidden=false;print.onclick=()=>window.print();
+</script>
+</body></html>
