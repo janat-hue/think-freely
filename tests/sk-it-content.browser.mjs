@@ -20,7 +20,7 @@ try {
   await p.goto(base+'?lang='+lang+'&sample=triangle#winter-example');
   assert.match(await p.locator('#tellToggle').innerText(),new RegExp(panel));
   assert.equal(await p.locator('#starterPictureTitle').innerText(),prompt);
-  assert.equal(await p.locator('[data-lesson=title]').textContent(),guide);
+  assert.equal(await p.locator('#boardHelp .dogStartPreview strong').textContent(),guide);
   assert.equal(await p.locator('#materialsLicenseTitle').innerText(),license);
   await p.evaluate(()=>{window.localContent=window.ThinkFreelyStarterLocales;});
   const localized=await p.evaluate(l=>localContent[l],lang);

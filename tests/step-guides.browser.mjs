@@ -42,7 +42,7 @@ try{
  assert.equal(await start.getByRole('status').textContent(),'Krok 7 z 7');
  assert.equal(await slides.count(),1);
  await slides.getByRole('link',{name:'Jak uložit projekt'}).tap();
- assert.equal(await p.locator('#project-video-guide').getAttribute('open'),'');
+ await p.waitForFunction(()=>document.getElementById('project-video-guide').open);
  assert.equal(await p.locator('#project-video-guide [data-guide-step]:visible h3').textContent(),'Ulož upravitelný projekt');
  await p.evaluate(()=>{location.hash='tools-video-guide';});
  const tools=p.locator('#tools-video-guide');
@@ -74,6 +74,7 @@ try{
  await english.context.close();
 
  const plain=await open('?lang=cs',{javaScriptEnabled:false});
+ await plain.p.locator('#stepGuidesTitle').tap();
  const read=plain.p.locator('#step-guides-cs');
  await read.locator(':scope > summary').tap();
  await read.locator('#video-guide > summary').tap();

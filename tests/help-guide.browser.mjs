@@ -61,6 +61,7 @@ try{
  }
  const summary=guide.locator(':scope > summary'), quick=guide.locator('.dogStartPreview');
  assert.equal(await quick.isVisible(),false);
+ assert.equal(await lesson.locator('.dogStartPreview').count(),0);
  for(const width of [320,393,768,1280]){
   await p.setViewportSize({width,height:800});
   assert.equal(await p.evaluate(()=>{
@@ -81,10 +82,11 @@ try{
  for(const [lang,[heading,tools,parents,teachers,pupils,dogTitle]] of Object.entries(words)){
   await id('interfaceLanguage').selectOption(lang);
   assert.equal(await summary.textContent(),heading);
+  assert.equal(await quick.locator('strong').textContent(),dogTitle);
   const items=guide.locator('li');assert.equal(await items.count(),4);
   for(const name of motionLabels[lang]) assert.ok((await items.nth(1).innerText()).includes(name),lang+': '+name);
   assert.ok((await items.first().innerText()).includes(tools),lang+' uses guide words');
-  for(const [k,q] of [['parents',parents],['teachers',teachers],['next',pupils],['title',dogTitle]]){
+  for(const [k,q] of [['parents',parents],['teachers',teachers],['next',pupils]]){
    assert.ok(await text(k).isVisible(),lang+': '+k);
    assert.ok((await text(k).textContent()).toLowerCase().includes(q.toLowerCase()),lang+': '+k);
   }

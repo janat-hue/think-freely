@@ -9,15 +9,25 @@ const text={
  uk:["Для батьків та опікунів","Нехай дитина складе сцену, наприклад біля пекарні, і додасть персонажа. Запитайте: «Що тут відбувається?» або «Що змінилося б, якби персонаж запізнився?» Послухайте пояснення дитини, замість того щоб виправляти малюнок.","Для вчителів","Почніть із запитання, на яке можна відповісти малюнком і коротким поясненням: «Як розпізнати прямий кут?» або «Що потрібно жабі біля ставка?» На уроці історії порівняйте реконструкцію з джерелом тієї доби. У парі одна дитина створює сцену, а інша запитує, чому саме так.","Для учнів: що спробувати далі","Створи схему електричного кола або придумай день вигаданого персонажа. Додай стрілки, числа чи слова, щоб показати, що важливо й чому. Або почни власний ілюстрований словничок: підпиши зображення новим словом і запиши речення з ним.","Назад до дошки"],
  es:["Para familias y personas cuidadoras","Deja que tu peque cree una escena, por ejemplo delante de una panadería, y añada un personaje. Pregunta: «¿Qué está pasando aquí?» o «¿Qué cambiaría si el personaje llegara tarde?». Escucha su explicación en lugar de corregir el dibujo.","Para docentes","Empieza con una pregunta que pueda responderse con un dibujo y una explicación breve: «¿Cómo reconoces un ángulo recto?» o «¿Qué necesita una rana junto al estanque?». En historia, compara una reconstrucción con una fuente de la época. Por parejas, una persona crea y la otra pregunta por qué.","Para el alumnado: qué puedes probar después","Dibuja un circuito eléctrico o imagina el día de un personaje ficticio. Añade flechas, números o palabras para mostrar qué importa y por qué. O empieza tu diccionario ilustrado: escribe una palabra nueva junto a una imagen y graba una frase en la que la uses.","Volver a la pizarra"],
 };
+const menuCopy={
+ en:["Ready-made pictures and ideas","Step by step"],
+ cs:["Hotové obrázky a nápady","Krok za krokem"],
+ uk:["Готові зображення та ідеї","Крок за кроком"],
+ de:["Fertige Bilder und Ideen","Schritt für Schritt"],
+ fr:["Images et idées pour commencer","Pas à pas"],
+ es:["Imágenes e ideas para empezar","Paso a paso"],
+ sk:["Hotové obrázky a nápady","Krok za krokom"],
+ it:["Immagini e idee per cominciare","Passo dopo passo"],
+};
 const dogStart={
- en:["Try the board","When the dog speaks","Change what the dog says. What is the girl thinking? Edit one bubble or tell the next bit in your own words.","Open the comic on a new board","More tips"],
- cs:["Vyzkoušej si tabuli","Když pes promluví","Otevři komiks a klepni na bublinu. Změň, co pes říká, nebo napiš, co si dívka pomyslí.","Otevřít komiks na nové tabuli","Další tipy"],
- uk:["Спробуй дошку","Коли пес заговорив","Зміни репліку пса. Про що думає дівчинка? Відредагуй одну бульбашку або вигадай продовження.","Відкрити комікс на новій дошці","Більше порад"],
- de:["Probiere die Tafel aus","Wenn der Hund spricht","Ändere, was der Hund sagt. Was denkt das Mädchen? Bearbeite eine Blase oder erfinde die Fortsetzung.","Comic auf einer neuen Tafel öffnen","Weitere Tipps"],
- fr:["Essaie le tableau","Quand le chien parle","Change ce que dit le chien. À quoi pense la fille ? Modifie une bulle ou imagine la suite.","Ouvrir la BD sur un nouveau tableau","Autres conseils"],
- es:["Prueba la pizarra","Cuando el perro habla","Cambia lo que dice el perro. ¿Qué piensa la niña? Edita un bocadillo o inventa qué pasa después.","Abrir el cómic en una pizarra nueva","Más consejos"],
- sk:["Vyskúšaj si tabuľu","Keď pes prehovorí","Zmeň, čo pes hovorí. Čo si dievča pomyslí? Uprav jednu bublinu alebo vymysli, čo sa stane ďalej.","Otvoriť komiks na novej tabuli","Ďalšie tipy"],
- it:["Prova la lavagna","Quando il cane parla","Cambia quello che dice il cane. A cosa pensa la ragazza? Modifica un fumetto o inventa cosa succede dopo.","Apri il fumetto su una nuova lavagna","Altri suggerimenti"],
+ en:["When the dog speaks","Tap a bubble and change one line.","Open the comic on a new board","More tips","When you’re ready, try another tool. What can you do with it your own way?"],
+ cs:["Když pes promluví","Klepni na bublinu a změň jednu větu.","Otevřít komiks na nové tabuli","Další tipy","Až budeš chtít, vyzkoušej další nástroj. Co s ním můžeš udělat po svém?"],
+ uk:["Коли пес заговорив","Натисни на бульбашку й зміни одне речення.","Відкрити комікс на новій дошці","Більше порад","Як захочеш, спробуй інший інструмент. Що ти можеш зробити з ним по-своєму?"],
+ de:["Wenn der Hund spricht","Tippe auf eine Blase und ändere einen Satz.","Comic auf einer neuen Tafel öffnen","Weitere Tipps","Wenn du magst, probiere ein anderes Werkzeug aus. Was kannst du damit auf deine Art machen?"],
+ fr:["Quand le chien parle","Touche une bulle et change une phrase.","Ouvrir la BD sur un nouveau tableau","Autres conseils","Quand tu veux, essaie un autre outil. Que peux-tu en faire à ta façon ?"],
+ es:["Cuando el perro habla","Toca un bocadillo y cambia una frase.","Abrir el cómic en una pizarra nueva","Más consejos","Cuando quieras, prueba otra herramienta. ¿Qué puedes hacer con ella a tu manera?"],
+ sk:["Keď pes prehovorí","Ťukni na bublinu a zmeň jednu vetu.","Otvoriť komiks na novej tabuli","Ďalšie tipy","Keď budeš chcieť, vyskúšaj ďalší nástroj. Čo s ním môžeš urobiť po svojom?"],
+ it:["Quando il cane parla","Tocca un fumetto e cambia una frase.","Apri il fumetto su una nuova lavagna","Altri suggerimenti","Quando vuoi, prova un altro strumento. Che cosa puoi fare a modo tuo?"],
 };
 const pupilIdeas={
 en:[
@@ -223,25 +233,27 @@ const startByRole={
 function comicPreview(host){
  const image=document.createElement('img');image.src='assets/examples/talking-dog-comic.webp';
  image.width=960;image.height=720;image.loading='lazy';image.decoding='async';
- const copy=document.createElement('div'), prompt=document.createElement('p'), link=document.createElement('a');
+ const copy=document.createElement('div'), title=document.createElement('strong'), prompt=document.createElement('p'), link=document.createElement('a'), explore=document.createElement('p');
  link.target='_blank';link.rel='noopener';link.className='ideaSource';
- copy.append(prompt,link);host.append(image,copy);
- return {image,prompt,link};
+ explore.className='boardExplore';
+ copy.append(title,prompt,link,explore);host.append(image,copy);
+ return {image,title,prompt,link,explore};
 }
-const quickCards=[...document.querySelectorAll('.dogStartPreview')].map(comicPreview);
+const quickCard=comicPreview(document.querySelector('#boardHelp .dogStartPreview'));
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  const tips=languageUsage[lang]||languageUsage.en;
- const [start,title,prompt,open,more]=dogStart[lang]||dogStart.en;
- nodes.get('toggle').textContent=start;
- nodes.get('title').textContent=title;
+ const [pictures,guides]=menuCopy[lang]||menuCopy.en;
+ const [title,prompt,open,more,explore]=dogStart[lang]||dogStart.en;
+ nodes.get('toggle').textContent=pictures;
+ document.getElementById('stepGuidesTitle').textContent=guides;
  document.querySelector('#boardHelpMore > summary').textContent=more;
- for(const {image,prompt:line,link} of quickCards){
-  image.alt=writingImageAlt[lang]||writingImageAlt.en;
-  line.textContent=prompt;
-  link.href='?lang='+encodeURIComponent(lang)+'&example=talking-dog#art';
-  link.textContent=open;
- }
+ quickCard.image.alt=writingImageAlt[lang]||writingImageAlt.en;
+ quickCard.title.textContent=title;
+ quickCard.prompt.textContent=prompt;
+ quickCard.link.href='?lang='+encodeURIComponent(lang)+'&example=talking-dog#art';
+ quickCard.link.textContent=open;
+ quickCard.explore.textContent=explore;
  for(const el of root.querySelectorAll('[data-usage-tip]')){
   const role=el.dataset.usageTip;
   el.textContent=(startByRole[lang]||startByRole.en)[role]+' '+tips[role];
