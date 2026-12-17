@@ -894,7 +894,7 @@ window.ThinkFreelyStarterReference=async function(key){
  if(!isDog&&!['winter','spring','summer','autumn','classroom','bedroom','see-think-wonder','object-remix'].includes(key))throw Error('Unknown example');
  if(isDog&&hasWork())return false;
  if(key==='object-remix'&&hasWork())return false;
- const result=await fetch(isDog?'assets/examples/talking-dog-comic-art.webp':'assets/examples/'+key+'-board.webp'+(key==='see-think-wonder'?'?v=2':''));
+ const result=await fetch(isDog?'assets/examples/talking-dog-comic-art.webp':'assets/examples/'+key+'-board.webp'+(key==='see-think-wonder'?'?v=2':['summer','autumn'].includes(key)?'?v=natural-scenes-1':''));
  if(!result.ok)throw Error('Example unavailable');
  const blob=await result.blob();
  const data=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob)});
