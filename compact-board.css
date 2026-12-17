@@ -17,3 +17,16 @@
 
 .compactQuickColours { display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; max-width:100%; }
 .compact-board .drawbar #brushTools .compactQuickColours .swatch { padding:5px; }
+
+/* Collapsed help sits at the start of the board controls on every screen. */
+.compact-board .boardHelp { padding:0 12px; border-block-end:1px solid var(--line); }
+.compact-board .boardHelp > summary { min-height:44px; align-content:center; font-size:1em; }
+.compact-board .boardHelp > summary:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.compact-board .boardHelp > details { padding-block-start:5px; }
+.dogStartPreview { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; padding:.5rem 0; }
+.dogStartPreview img { width:min(230px,100%); height:auto; border-radius:9px; }
+.dogStartPreview > div { flex:1 1 190px; min-width:0; }
+.dogStartPreview a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
+.firstLesson .dogStartPreview img { width:min(330px,100%); }
+.firstLessonAudioGuide { margin-block:.6rem; }
+@media print { .compact-board .boardHelp { display:none !important; } }

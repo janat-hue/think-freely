@@ -7,12 +7,12 @@ const base=process.env.TF_LIVE_URL||'https://think-freely-help.test/';
 const live=!!process.env.TF_LIVE_URL;
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox',...(live&&process.env.HTTPS_PROXY?['--proxy-server='+process.env.HTTPS_PROXY]:[])]});
 const words={
- en:['How to use Think Freely','historical reconstructions','outside a bakery','source from the period','circuit','frog'],
- cs:['Jak používat Think Freely','dobové rekonstrukce','před pekárnou','dobovým pramenem','elektrického obvodu','žábu'],
- uk:['Як користуватися Think Freely','історичні реконструкції','біля пекарні','джерелом тієї доби','електричного кола','жабу'],
- fr:['Comment utiliser Think Freely','reconstitutions historiques','devant une boulangerie','source d’époque','circuit électrique','grenouille'],
- de:['So funktioniert Think Freely','historische Rekonstruktionen','vor einer Bäckerei','Quelle aus der Zeit','Stromkreis','Frosch'],
- es:['Cómo usar Think Freely','reconstrucciones históricas','delante de una panadería','fuente de la época','circuito eléctrico','rana'],
+ en:['How to use Think Freely','historical scenes','outside a bakery','source from the period','circuit','When the dog speaks'],
+ cs:['Jak používat Think Freely','dobové scény','před pekárnou','dobovým pramenem','elektrického obvodu','Když pes promluví'],
+ uk:['Як користуватися Think Freely','Історичні сцени','біля пекарні','джерелом тієї доби','електричного кола','Коли пес заговорив'],
+ fr:['Comment utiliser Think Freely','scènes historiques','devant une boulangerie','source d’époque','circuit électrique','Quand le chien parle'],
+ de:['So funktioniert Think Freely','historische Szenen','vor einer Bäckerei','Quelle aus der Zeit','Stromkreis','Wenn der Hund spricht'],
+ es:['Cómo usar Think Freely','escenas históricas','delante de una panadería','fuente de la época','circuito eléctrico','Cuando el perro habla'],
 };
 const subjects={
  en:['Physics','Maths and geometry','Chemistry','Biology','Geography','History','Health and wellbeing','Creative writing: What if your dog spoke?'],
@@ -59,18 +59,37 @@ try{
   await text(k).scrollIntoViewIfNeeded();
   await text(k).press('Enter');
  }
- await guide.locator('summary').scrollIntoViewIfNeeded();
- await guide.locator('summary').tap();
- for(const [lang,[heading,tools,parents,teachers,pupils,frog]] of Object.entries(words)){
+ const summary=guide.locator(':scope > summary'), quick=guide.locator('.dogStartPreview');
+ assert.equal(await quick.isVisible(),false);
+ for(const width of [320,393,768,1280]){
+  await p.setViewportSize({width,height:800});
+  assert.equal(await p.evaluate(()=>{
+   const help=document.querySelector('#boardHelp'), stage=document.querySelector('#stage');
+   return help.getBoundingClientRect().bottom<=stage.getBoundingClientRect().top
+     && Boolean(help.compareDocumentPosition(stage)&Node.DOCUMENT_POSITION_FOLLOWING);
+  }),true,'help precedes stage at '+width+'px');
+ }
+ await p.setViewportSize({width:320,height:780});
+ await summary.press('Enter');
+ assert.equal(await quick.isVisible(),true);
+ await quick.locator('img').evaluate(img=>img.decode());
+ assert.equal(await guide.locator('#boardHelpMore').evaluate(e=>e.open),false);
+ await guide.locator('#boardHelpMore > summary').tap();
+
+ for(const [lang,[heading,tools,parents,teachers,pupils,dogTitle]] of Object.entries(words)){
   await id('interfaceLanguage').selectOption(lang);
-  assert.equal(await guide.locator('summary').textContent(),heading);
+  assert.equal(await summary.textContent(),heading);
   const items=guide.locator('li');assert.equal(await items.count(),4);
   for(const name of motionLabels[lang]) assert.ok((await items.nth(1).innerText()).includes(name),lang+': '+name);
   assert.ok((await items.first().innerText()).includes(tools),lang+' uses guide words');
-  for(const [k,q] of [['parents',parents],['teachers',teachers],['next',pupils],['title',frog]]){
+  for(const [k,q] of [['parents',parents],['teachers',teachers],['next',pupils],['title',dogTitle]]){
    assert.ok(await text(k).isVisible(),lang+': '+k);
    assert.ok((await text(k).textContent()).toLowerCase().includes(q.toLowerCase()),lang+': '+k);
   }
+  const destination=new URL(await quick.locator('a').getAttribute('href'),base);
+  assert.equal(destination.searchParams.get('lang'),lang);
+  assert.equal(destination.searchParams.get('example'),'talking-dog');
+  assert.equal(await quick.locator('a').getAttribute('target'),'_blank');
   const [note,voice,dictionary]=noteWords[lang];
   assert.ok((await guide.innerText()).includes(note),lang+' illustrated notes');
   assert.ok((await guide.innerText()).includes(voice),lang+' voice comment');
@@ -87,6 +106,13 @@ try{
 
 
  }
+ await id('interfaceLanguage').selectOption('cs');
+ const [board]=await Promise.all([p.waitForEvent('popup'),quick.locator('a').tap()]);
+ await board.waitForFunction(()=>state.boardItems?.length===3);
+ assert.deepEqual(await board.evaluate(()=>state.boardItems.slice(1).map(it=>it.bubble)),['speech','thought']);
+ await board.close();
+ await summary.press('Enter');
+ assert.equal(await quick.isVisible(),false);
  assert.equal(await p.evaluate(()=>JSON.stringify(state)),original);
  const direct=new URL(url.href);direct.hash='pupil-ideas';
  await p.goto(direct.href);

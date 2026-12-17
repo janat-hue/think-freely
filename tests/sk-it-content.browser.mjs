@@ -14,8 +14,8 @@ try {
  });
  const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));
  for(const [lang,panel,prompt,license,privacy,guide] of [
-  ['sk','Píš alebo hovor','Nie je to len trojuholník. Môže to byť…','Licencia na výučbové materiály','Údaje a súkromie','Kam dáš žabu?'],
-  ['it','Scrivi o parla','Non è solo un triangolo. Potrebbe essere…','Licenza dei materiali didattici','Dati e privacy','Dove metti la rana?']
+  ['sk','Píš alebo hovor','Nie je to len trojuholník. Môže to byť…','Licencia na výučbové materiály','Údaje a súkromie','Keď pes prehovorí'],
+  ['it','Scrivi o parla','Non è solo un triangolo. Potrebbe essere…','Licenza dei materiali didattici','Dati e privacy','Quando il cane parla']
  ]){
   await p.goto(base+'?lang='+lang+'&sample=triangle#winter-example');
   assert.match(await p.locator('#tellToggle').innerText(),new RegExp(panel));

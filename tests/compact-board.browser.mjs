@@ -13,7 +13,7 @@ try {
  });
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(7500);
- await page.goto(base+'?lang=cs');
+ await page.goto(base+'?lang=cs#art');
  const id=name=>page.locator('#'+name);
  const canvas=id('canvas');
  assert.equal(await id('colourToggle').innerText(),'Barva');

@@ -34,7 +34,7 @@ primary.append($('pen'),$('erase'),$('boardTypeText'),$('lassoTool'),$('undo'),i
 const bottom=art.querySelector('.artbottom');
 bottom.prepend($('sceneLabel'));
 const help=art.querySelector('.boardHelp');
-if(help)bottom.append(help);
+if(help)drawbar.before(help);
 art.querySelector('.artbar')?.remove();
 art.classList.add('compact-board');
 

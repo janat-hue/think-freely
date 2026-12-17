@@ -2,83 +2,22 @@
 (()=>{
 'use strict';
 const text={
- en:[
-'Try the board (10 minutes)','Where will you put the frog?','Put your story together and ask: “How do you see it?”',
-'Think Freely is a board for showing how you think. An image can help you find words, change an idea or tell a story. You don’t need the prettiest picture or the right answer.',
-'Build a scene.','In Backgrounds, choose By the pond. Open Objects to add the tent and the frog, then move the frog. Does that change what might happen next? You can draw a track in the grass or add a note.',
-'Write or record two sentences.','Open Write / speak. First say what you see, then imagine what happens next. Use any language or the one you’re learning. For example:',
-'I can see a frog next to the tent. Nobody has noticed it yet.',
-'Notice one detail.','Read your sentences or listen to the recording. Which detail helps someone picture the scene? Can you make something clearer? Ask someone else: “How do you see it? What did you notice first?” You can open Note after listening below the recording.',
-'Decide what to share.','You can save the picture without sending your recording. If your group has opened a Word cloud, you can contribute one word about the mood. The cloud gets the word, not your picture or voice.',
-"For parents and carers","Let your child build a scene, for example outside a bakery, and add a character. Ask: “What’s happening here?” or “What would change if this person arrived late?” Listen to their explanation rather than correcting the picture.",
-'For teachers',"Start with a question pupils can answer with a picture and a short explanation: “How can you tell it’s a right angle?” or “What does a frog need by the pond?” In history, compare a reconstruction with a source from the period. In pairs, one pupil builds and the other asks why.",
-"For pupils: what to try next","Build and draw a circuit, or plan a fictional character’s day. Add arrows, numbers or words to show what matters and explain why. Or start a picture dictionary: add a new word next to a picture and record yourself using it in a sentence.",'Back to the board'],
- cs:[
-'Vyzkoušej si tabuli (10 minut)','Kam dáš žábu?','Poskládej svůj příběh a zeptej se: „Jak to vidíš ty?“',
-'Think Freely je tabule, na které můžeš ukázat, jak přemýšlíš. Obrázek ti může pomoct najít slova, změnit nápad nebo vyprávět příběh. Nejde o nejhezčí obrázek ani o jednu správnou odpověď.',
-'Poskládej scénu.','V Pozadí vyber U rybníka. Pak otevři Objekty a přidej stan a žábu. Žábu přesuň jinam. Změnilo se tím, co by se v příběhu mohlo stát? Když chceš, dokresli stopu do trávy nebo něco připiš.',
-'Napiš nebo nahraj dvě věty.','Otevři Piš nebo mluv. V první větě řekni, co vidíš. Ve druhé vymysli, co se stane dál. Klidně česky nebo v jazyce, který se učíš. Anglicky můžeš začít třeba takhle:',
-'I can see a frog next to the tent. Nobody has noticed it yet.',
-'Všimni si jednoho detailu.','Přečti si svoje věty nebo si poslechni nahrávku. Co pomáhá druhému představit si scénu? Chceš něco upřesnit? Zeptej se někoho: „Jak to vidíš ty? Co tě zaujalo jako první?“ Pod nahrávkou si můžeš otevřít Poznámku po poslechu.',
-'Vyber, co chceš sdílet.','Obrázek si můžeš uložit a nahrávku nikomu posílat nemusíš. Pokud někdo otevřel společný Mrak slov, můžeš přidat jedno slovo pro náladu svého příběhu. Do mraku se pošle jen to slovo, ne tvůj obrázek ani hlas.',
-"Pro rodiče a další pečující","Nechte dítě poskládat scénu, třeba před pekárnou, a přidat postavu. Zeptejte se: „Co se tu děje?“ nebo „Co by se změnilo, kdyby postava přišla pozdě?“ Poslechněte si jeho vysvětlení, místo abyste obrázek opravovali.",
-'Pro učitele',"Začněte otázkou, na kterou žáci odpoví obrázkem a krátkým vysvětlením: „Jak poznáš pravý úhel?“ nebo „Co potřebuje žába u rybníka?“ V dějepise porovnejte rekonstrukci s dobovým pramenem. Ve dvojici jeden žák tvoří, druhý se ptá na důvod.",
-"Pro žáky: co zkusit dál","Sestav nákres elektrického obvodu nebo vymysli den fiktivní postavy. Přidej šipky, čísla nebo slova, aby bylo jasné, co je důležité a proč. Nebo začni vlastní obrázkový slovníček: k obrázku připiš nové slovo a nahraj větu, ve které ho použiješ.",'Zpět k tabuli'],
- de:[
-'Probiere die Tafel aus (10 Minuten)','Wohin setzt du den Frosch?','Baue deine Geschichte und frag: „Wie siehst du das?“',
-'Auf der Tafel von Think Freely kannst du zeigen, wie du denkst. Ein Bild kann dir helfen, Worte zu finden, eine Idee zu ändern oder eine Geschichte zu erzählen. Es geht weder um das schönste Bild noch um eine einzige richtige Antwort.',
-'Gestalte eine Szene.','Wähle unter Hintergründe die Szene Am Teich. Füge unter Objekte das Zelt und den Frosch hinzu. Verschiebe den Frosch. Ändert sich dadurch deine Geschichte? Wenn du magst, zeichne eine Spur ins Gras oder schreibe etwas dazu.',
-'Schreibe oder sprich zwei Sätze.','Öffne Schreiben / Sprechen. Sage zuerst, was du siehst. Denke dir dann aus, was als Nächstes passiert. Verwende eine Sprache deiner Wahl oder die Sprache, die du lernst. Zum Beispiel:',
-'Ich sehe einen Frosch neben dem Zelt. Niemand hat ihn bisher bemerkt.',
-'Achte auf ein Detail.','Lies deine Sätze noch einmal oder hör dir deine Aufnahme an. Welches Detail hilft anderen, sich die Szene vorzustellen? Möchtest du etwas genauer beschreiben? Frag jemanden: „Wie siehst du das? Was ist dir zuerst aufgefallen?“ Unter der Aufnahme kannst du eine Notiz nach dem Anhören öffnen.',
-'Entscheide, was du teilen möchtest.','Du kannst dein Bild speichern, ohne jemandem die Aufnahme zu schicken. Wenn deine Gruppe eine Wortwolke geöffnet hat, kannst du ein Wort zur Stimmung deiner Geschichte beitragen. Nur dieses Wort gelangt in die Wolke, nicht dein Bild oder deine Stimme.',
-"Für Eltern und Bezugspersonen","Lassen Sie Ihr Kind eine Szene gestalten, etwa vor einer Bäckerei, und eine Figur hinzufügen. Fragen Sie: „Was passiert hier?“ oder „Was wäre anders, wenn die Figur zu spät käme?“ Hören Sie sich lieber die Erklärung an, statt das Bild zu korrigieren.",
-'Für Lehrkräfte',"Beginnen Sie mit einer Frage, die sich mit einem Bild und einer kurzen Erklärung beantworten lässt: „Woran erkennst du einen rechten Winkel?“ oder „Was braucht ein Frosch am Teich?“ Vergleichen Sie im Geschichtsunterricht eine Rekonstruktion mit einer Quelle aus der Zeit. Zu zweit gestaltet ein Kind, das andere fragt nach dem Warum.",
-"Für Schülerinnen und Schüler: Was du als Nächstes ausprobieren kannst","Zeichne einen Stromkreis oder plane den Tag einer erfundenen Figur. Zeig mit Pfeilen, Zahlen oder Wörtern, worauf es ankommt und warum. Oder beginne ein eigenes Bildwörterbuch: Schreib ein neues Wort neben ein Bild und nimm einen Satz mit dem Wort auf.",'Zurück zur Tafel'],
- fr:[
-'Essaie le tableau (10 minutes)','Où vas-tu mettre la grenouille ?','Compose ton histoire et demande : « Et toi, comment tu vois les choses ? »',
-'Think Freely est un tableau où tu peux montrer comment tu réfléchis. Une image peut t’aider à trouver les mots, à changer d’idée ou à raconter une histoire. Pas besoin de faire le plus beau dessin ni de trouver une seule bonne réponse.',
-'Compose une scène.','Dans Décors, choisis Au bord de l’étang. Dans Objets, ajoute la tente et la grenouille, puis déplace la grenouille. Est-ce que cela change ton histoire ? Si tu veux, dessine une trace dans l’herbe ou ajoute une note.',
-'Écris ou enregistre deux phrases.','Ouvre Écrire ou parler. Dans la première phrase, dis ce que tu vois. Dans la deuxième, imagine la suite. Utilise la langue de ton choix ou celle que tu apprends. Par exemple :',
-'Je vois une grenouille à côté de la tente. Personne ne l’a encore remarquée.',
-'Remarque un détail.','Relis tes phrases ou écoute ton enregistrement. Quel détail aide à se représenter la scène ? Veux-tu préciser quelque chose ? Demande à quelqu’un : « Et toi ? Qu’est-ce que tu as remarqué en premier ? » Tu peux ouvrir la Note après l’écoute sous l’enregistrement.',
-'Choisis ce que tu veux partager.','Tu peux garder ton image sans envoyer ton enregistrement. Si ton groupe a ouvert un Nuage de mots, tu peux y ajouter un mot pour décrire l’ambiance. Seul ce mot est envoyé au nuage, pas ton image ni ta voix.',
-"Pour les parents et les proches","Laissez votre enfant composer une scène, par exemple devant une boulangerie, et y placer un personnage. Demandez : « Que se passe-t-il ici ? » ou « Qu’est-ce qui changerait si le personnage arrivait en retard ? » Écoutez son explication plutôt que de corriger l’image.",
-'Pour les enseignants',"Commencez par une question à laquelle les élèves peuvent répondre avec un dessin et une courte explication : « Comment reconnais-tu un angle droit ? » ou « De quoi une grenouille a-t-elle besoin près de l’étang ? » En histoire, comparez une reconstitution à une source d’époque. En binôme, un élève crée et l’autre demande pourquoi.",
-"Pour les élèves : à essayer ensuite","Compose le schéma d’un circuit électrique ou imagine la journée d’un personnage fictif. Ajoute des flèches, des nombres ou des mots pour montrer ce qui compte et pourquoi. Ou commence ton dictionnaire illustré : écris un mot nouveau à côté d’une image et enregistre une phrase où tu l’utilises.",'Retour au tableau'],
- uk:[
-'Спробуй дошку (10 хвилин)','Куди ти посадиш жабу?','Склади свою історію й запитай: «А як це бачиш ти?»',
-'На дошці Think Freely можна показати, як ти думаєш. Малюнок може допомогти знайти слова, змінити задум або розповісти історію. Тут не треба створювати найкращий малюнок чи шукати одну правильну відповідь.',
-'Створи сцену.','У розділі «Тло» вибери «Біля ставка». У розділі «Об’єкти» додай намет і жабу. Пересунь жабу. Чи змінилося те, що може статися у твоїй історії? Якщо хочеш, намалюй слід у траві або щось допиши.',
-'Напиши або запиши два речення.','Відкрий Пиши або говори. У першому реченні скажи, що бачиш. У другому вигадай, що станеться далі. Використай будь-яку мову або ту, яку вивчаєш. Ось приклад англійською:',
-'I can see a frog next to the tent. Nobody has noticed it yet.',
-'Зверни увагу на одну деталь.','Перечитай речення або послухай свій запис. Яка деталь допоможе іншій людині уявити сцену? Хочеш щось уточнити? Запитай когось: «А як це бачиш ти? Що ти помітив чи помітила спочатку?» Під записом можна відкрити нотатку після прослуховування.',
-'Обери, чим хочеш поділитися.','Можеш зберегти малюнок і нікому не надсилати запис. Якщо ваша група відкрила Хмару слів, можеш додати одне слово про настрій історії. До хмари потрапить тільки це слово, а не твій малюнок чи голос.',
-"Для батьків та опікунів","Нехай дитина складе сцену, наприклад біля пекарні, і додасть персонажа. Запитайте: «Що тут відбувається?» або «Що змінилося б, якби персонаж запізнився?» Послухайте пояснення дитини, замість того щоб виправляти малюнок.",
-'Для вчителів',"Почніть із запитання, на яке можна відповісти малюнком і коротким поясненням: «Як розпізнати прямий кут?» або «Що потрібно жабі біля ставка?» На уроці історії порівняйте реконструкцію з джерелом тієї доби. У парі одна дитина створює сцену, а інша запитує, чому саме так.",
-"Для учнів: що спробувати далі","Створи схему електричного кола або придумай день вигаданого персонажа. Додай стрілки, числа чи слова, щоб показати, що важливо й чому. Або почни власний ілюстрований словничок: підпиши зображення новим словом і запиши речення з ним.",'Назад до дошки'],
- es:[
-  "Prueba la pizarra (10 minutos)",
-  "¿Dónde pondrás la rana?",
-  "Crea tu historia y pregunta: «¿Y tú cómo lo ves?»",
-  "Think Freely es una pizarra en la que puedes mostrar cómo piensas. Una imagen puede ayudarte a encontrar palabras, cambiar una idea o contar una historia. No hace falta dibujar mejor que nadie ni dar con una única respuesta correcta.",
-  "Crea una escena.",
-  "En Fondos, elige Junto al estanque. En Objetos, añade la tienda de campaña y la rana. Cambia la rana de sitio. ¿Cambia lo que podría pasar después? Si quieres, dibuja un rastro en la hierba o añade una nota.",
-  "Escribe o graba dos frases.",
-  "Abre Escribe o habla. Primero di lo que ves y luego imagina qué pasa después. Usa el idioma que prefieras o el que estés aprendiendo. Por ejemplo:",
-  "Veo una rana al lado de la tienda de campaña. Todavía nadie la ha visto.",
-  "Fíjate en un detalle.",
-  "Lee tus frases o escucha tu grabación. ¿Qué detalle ayuda a otra persona a imaginar la escena? ¿Puedes explicar algo mejor? Pregunta a alguien: «¿Y tú cómo lo ves? ¿En qué te fijaste primero?». Debajo de la grabación puedes abrir la Nota después de escuchar.",
-  "Decide qué quieres compartir.",
-  "Puedes guardar la imagen sin enviar tu grabación. Si tu grupo ha abierto una Nube de palabras, puedes añadir una palabra sobre el ambiente de tu historia. Solo se envía esa palabra, no tu dibujo ni tu voz.",
-  "Para familias y personas cuidadoras",
-  "Deja que tu peque cree una escena, por ejemplo delante de una panadería, y añada un personaje. Pregunta: «¿Qué está pasando aquí?» o «¿Qué cambiaría si el personaje llegara tarde?». Escucha su explicación en lugar de corregir el dibujo.",
-  "Para docentes",
-  "Empieza con una pregunta que pueda responderse con un dibujo y una explicación breve: «¿Cómo reconoces un ángulo recto?» o «¿Qué necesita una rana junto al estanque?». En historia, compara una reconstrucción con una fuente de la época. Por parejas, una persona crea y la otra pregunta por qué.",
-  "Para el alumnado: qué puedes probar después",
-  "Dibuja un circuito eléctrico o imagina el día de un personaje ficticio. Añade flechas, números o palabras para mostrar qué importa y por qué. O empieza tu diccionario ilustrado: escribe una palabra nueva junto a una imagen y graba una frase en la que la uses.",
-  "Volver a la pizarra"
-]
+ en:["For parents and carers","Let your child build a scene, for example outside a bakery, and add a character. Ask: “What’s happening here?” or “What would change if this person arrived late?” Listen to their explanation rather than correcting the picture.","For teachers","Start with a question pupils can answer with a picture and a short explanation: “How can you tell it’s a right angle?” or “What does a frog need by the pond?” In history, compare a reconstruction with a source from the period. In pairs, one pupil builds and the other asks why.","For pupils: what to try next","Build and draw a circuit, or plan a fictional character’s day. Add arrows, numbers or words to show what matters and explain why. Or start a picture dictionary: add a new word next to a picture and record yourself using it in a sentence.","Back to the board"],
+ cs:["Pro rodiče a další pečující","Nechte dítě poskládat scénu, třeba před pekárnou, a přidat postavu. Zeptejte se: „Co se tu děje?“ nebo „Co by se změnilo, kdyby postava přišla pozdě?“ Poslechněte si jeho vysvětlení, místo abyste obrázek opravovali.","Pro učitele","Začněte otázkou, na kterou žáci odpoví obrázkem a krátkým vysvětlením: „Jak poznáš pravý úhel?“ nebo „Co potřebuje žába u rybníka?“ V dějepise porovnejte rekonstrukci s dobovým pramenem. Ve dvojici jeden žák tvoří, druhý se ptá na důvod.","Pro žáky: co zkusit dál","Sestav nákres elektrického obvodu nebo vymysli den fiktivní postavy. Přidej šipky, čísla nebo slova, aby bylo jasné, co je důležité a proč. Nebo začni vlastní obrázkový slovníček: k obrázku připiš nové slovo a nahraj větu, ve které ho použiješ.","Zpět k tabuli"],
+ de:["Für Eltern und Bezugspersonen","Lassen Sie Ihr Kind eine Szene gestalten, etwa vor einer Bäckerei, und eine Figur hinzufügen. Fragen Sie: „Was passiert hier?“ oder „Was wäre anders, wenn die Figur zu spät käme?“ Hören Sie sich lieber die Erklärung an, statt das Bild zu korrigieren.","Für Lehrkräfte","Beginnen Sie mit einer Frage, die sich mit einem Bild und einer kurzen Erklärung beantworten lässt: „Woran erkennst du einen rechten Winkel?“ oder „Was braucht ein Frosch am Teich?“ Vergleichen Sie im Geschichtsunterricht eine Rekonstruktion mit einer Quelle aus der Zeit. Zu zweit gestaltet ein Kind, das andere fragt nach dem Warum.","Für Schülerinnen und Schüler: Was du als Nächstes ausprobieren kannst","Zeichne einen Stromkreis oder plane den Tag einer erfundenen Figur. Zeig mit Pfeilen, Zahlen oder Wörtern, worauf es ankommt und warum. Oder beginne ein eigenes Bildwörterbuch: Schreib ein neues Wort neben ein Bild und nimm einen Satz mit dem Wort auf.","Zurück zur Tafel"],
+ fr:["Pour les parents et les proches","Laissez votre enfant composer une scène, par exemple devant une boulangerie, et y placer un personnage. Demandez : « Que se passe-t-il ici ? » ou « Qu’est-ce qui changerait si le personnage arrivait en retard ? » Écoutez son explication plutôt que de corriger l’image.","Pour les enseignants","Commencez par une question à laquelle les élèves peuvent répondre avec un dessin et une courte explication : « Comment reconnais-tu un angle droit ? » ou « De quoi une grenouille a-t-elle besoin près de l’étang ? » En histoire, comparez une reconstitution à une source d’époque. En binôme, un élève crée et l’autre demande pourquoi.","Pour les élèves : à essayer ensuite","Compose le schéma d’un circuit électrique ou imagine la journée d’un personnage fictif. Ajoute des flèches, des nombres ou des mots pour montrer ce qui compte et pourquoi. Ou commence ton dictionnaire illustré : écris un mot nouveau à côté d’une image et enregistre une phrase où tu l’utilises.","Retour au tableau"],
+ uk:["Для батьків та опікунів","Нехай дитина складе сцену, наприклад біля пекарні, і додасть персонажа. Запитайте: «Що тут відбувається?» або «Що змінилося б, якби персонаж запізнився?» Послухайте пояснення дитини, замість того щоб виправляти малюнок.","Для вчителів","Почніть із запитання, на яке можна відповісти малюнком і коротким поясненням: «Як розпізнати прямий кут?» або «Що потрібно жабі біля ставка?» На уроці історії порівняйте реконструкцію з джерелом тієї доби. У парі одна дитина створює сцену, а інша запитує, чому саме так.","Для учнів: що спробувати далі","Створи схему електричного кола або придумай день вигаданого персонажа. Додай стрілки, числа чи слова, щоб показати, що важливо й чому. Або почни власний ілюстрований словничок: підпиши зображення новим словом і запиши речення з ним.","Назад до дошки"],
+ es:["Para familias y personas cuidadoras","Deja que tu peque cree una escena, por ejemplo delante de una panadería, y añada un personaje. Pregunta: «¿Qué está pasando aquí?» o «¿Qué cambiaría si el personaje llegara tarde?». Escucha su explicación en lugar de corregir el dibujo.","Para docentes","Empieza con una pregunta que pueda responderse con un dibujo y una explicación breve: «¿Cómo reconoces un ángulo recto?» o «¿Qué necesita una rana junto al estanque?». En historia, compara una reconstrucción con una fuente de la época. Por parejas, una persona crea y la otra pregunta por qué.","Para el alumnado: qué puedes probar después","Dibuja un circuito eléctrico o imagina el día de un personaje ficticio. Añade flechas, números o palabras para mostrar qué importa y por qué. O empieza tu diccionario ilustrado: escribe una palabra nueva junto a una imagen y graba una frase en la que la uses.","Volver a la pizarra"],
+};
+const dogStart={
+ en:["Try the board","When the dog speaks","Change what the dog says. What is the girl thinking? Edit one bubble or tell the next bit in your own words.","Open the comic on a new board","More tips"],
+ cs:["Vyzkoušej si tabuli","Když pes promluví","Otevři komiks a klepni na bublinu. Změň, co pes říká, nebo napiš, co si dívka pomyslí.","Otevřít komiks na nové tabuli","Další tipy"],
+ uk:["Спробуй дошку","Коли пес заговорив","Зміни репліку пса. Про що думає дівчинка? Відредагуй одну бульбашку або вигадай продовження.","Відкрити комікс на новій дошці","Більше порад"],
+ de:["Probiere die Tafel aus","Wenn der Hund spricht","Ändere, was der Hund sagt. Was denkt das Mädchen? Bearbeite eine Blase oder erfinde die Fortsetzung.","Comic auf einer neuen Tafel öffnen","Weitere Tipps"],
+ fr:["Essaie le tableau","Quand le chien parle","Change ce que dit le chien. À quoi pense la fille ? Modifie une bulle ou imagine la suite.","Ouvrir la BD sur un nouveau tableau","Autres conseils"],
+ es:["Prueba la pizarra","Cuando el perro habla","Cambia lo que dice el perro. ¿Qué piensa la niña? Edita un bocadillo o inventa qué pasa después.","Abrir el cómic en una pizarra nueva","Más consejos"],
+ sk:["Vyskúšaj si tabuľu","Keď pes prehovorí","Zmeň, čo pes hovorí. Čo si dievča pomyslí? Uprav jednu bublinu alebo vymysli, čo sa stane ďalej.","Otvoriť komiks na novej tabuli","Ďalšie tipy"],
+ it:["Prova la lavagna","Quando il cane parla","Cambia quello che dice il cane. A cosa pensa la ragazza? Modifica un fumetto o inventa cosa succede dopo.","Apri il fumetto su una nuova lavagna","Altri suggerimenti"],
 };
 const pupilIdeas={
 en:[
@@ -188,13 +127,13 @@ const ideaResources=[
  {href:'https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids',text:{
   en:'Perimeter and area · OpenStax',cs:'Obvod a obsah · OpenStax (anglicky)',uk:'Периметр і площа · OpenStax (англійською)',fr:'Périmètre et aire · OpenStax (en anglais)',de:'Umfang und Flächeninhalt · OpenStax (Englisch)',es:'Perímetro y área · OpenStax (en inglés)'}}
 ];
-const keys='toggle title subtitle purpose buildTitle build writeTitle write example noticeTitle notice shareTitle share parentsTitle parents teachersTitle teachers nextTitle next back'.split(' ');
+const keys='parentsTitle parents teachersTitle teachers nextTitle next back'.split(' ');
 const root=document.getElementById('first-lesson');
 const nodes=new Map([...root.querySelectorAll('[data-lesson]')].map(el=>[el.dataset.lesson,el]));
 const privacyLink=document.getElementById("dataPrivacyLink");
 const privacyText={"cs":["Data a soukromí","Otevírá se v nové kartě, tvoje rozpracovaná tabule zůstane otevřená.","data-privacy.cs.html"],"en":["Data & Privacy","Opens in a new tab so your board stays open.","data-privacy.html"],"de":["Daten und Datenschutz","Öffnet einen neuen Tab. Deine Tafel bleibt geöffnet.","data-privacy.de.html"],"fr":["Données et vie privée","S’ouvre dans un nouvel onglet pour que ton tableau reste ouvert.","data-privacy.fr.html"],"uk":["Дані та приватність","Відкриється в новій вкладці, а твоя дошка залишиться відкритою.","data-privacy.uk.html"],"es":["Datos y privacidad","Se abre en otra pestaña para que tu pizarra siga abierta.","data-privacy.es.html"],"sk":["Údaje a súkromie","Otvorí sa na novej karte, tvoja tabuľa zostane otvorená.","data-privacy.sk.html"],"it":["Dati e privacy","Si apre in una nuova scheda, così la tua lavagna resta aperta.","data-privacy.it.html"]};
 for(const [locale,extra] of Object.entries(window.ThinkFreelyIntroLocales||{})){
- text[locale]=extra.text;pupilIdeas[locale]=extra.pupilIdeas;writingImageAlt[locale]=extra.writingImageAlt;teacherComic[locale]=extra.teacherComic;
+ text[locale]=extra.text.slice(13);pupilIdeas[locale]=extra.pupilIdeas;writingImageAlt[locale]=extra.writingImageAlt;teacherComic[locale]=extra.teacherComic;
  extra.resources.forEach((value,i)=>{ideaResources[i].text[locale]=value;});
 }
 const languageUsage={
@@ -281,9 +220,28 @@ const startByRole={
   "teacher": "На початку покажіть лише одну кнопку: «Тло» для вибору сцени або «Об’єкти» для пошуку в галереї."
  }
 };
+function comicPreview(host){
+ const image=document.createElement('img');image.src='assets/examples/talking-dog-comic.webp';
+ image.width=960;image.height=720;image.loading='lazy';image.decoding='async';
+ const copy=document.createElement('div'), prompt=document.createElement('p'), link=document.createElement('a');
+ link.target='_blank';link.rel='noopener';link.className='ideaSource';
+ copy.append(prompt,link);host.append(image,copy);
+ return {image,prompt,link};
+}
+const quickCards=[...document.querySelectorAll('.dogStartPreview')].map(comicPreview);
 function localize(){
  const lang=document.documentElement.lang, words=text[lang]||text.en;
  const tips=languageUsage[lang]||languageUsage.en;
+ const [start,title,prompt,open,more]=dogStart[lang]||dogStart.en;
+ nodes.get('toggle').textContent=start;
+ nodes.get('title').textContent=title;
+ document.querySelector('#boardHelpMore > summary').textContent=more;
+ for(const {image,prompt:line,link} of quickCards){
+  image.alt=writingImageAlt[lang]||writingImageAlt.en;
+  line.textContent=prompt;
+  link.href='?lang='+encodeURIComponent(lang)+'&example=talking-dog#art';
+  link.textContent=open;
+ }
  for(const el of root.querySelectorAll('[data-usage-tip]')){
   const role=el.dataset.usageTip;
   el.textContent=(startByRole[lang]||startByRole.en)[role]+' '+tips[role];
@@ -319,7 +277,6 @@ function localize(){
  document.getElementById('lessonDigitalHeading').textContent=translate("Digital culture and hygiene");
  document.getElementById('lessonDigitalWarning').textContent=translate("Ask before you record someone else. Don’t send or post a recording anywhere, not even in the class chat, unless everyone you can hear knows about it and has explicitly agreed.");
  document.getElementById('lessonDigitalOthers').textContent=translate("Ask before sharing someone else’s work or photo, too.");
- nodes.get('example').lang=['fr','de','es','sk','it'].includes(lang)?lang:'en';
  if(privacyLink){
   const [title,note,href]=privacyText[lang]||privacyText.en;
   privacyLink.href=href;

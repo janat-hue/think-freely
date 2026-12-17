@@ -21,8 +21,8 @@ try {
  assert.equal(await id('dataPrivacyLink').locator('span').first().textContent(),'Datos y privacidad');
  assert.equal(await id('openWordCloud').innerText(),'Nube de palabras');
  await p.locator('#first-lesson > summary').tap();
- assert.equal(await p.locator('[data-lesson=example]').getAttribute('lang'),'es');
- assert.match(await p.locator('[data-lesson=example]').textContent(),/^Veo una rana/);
+ assert.equal(await p.locator('[data-lesson=title]').textContent(),'Cuando el perro habla');
+ assert.match(await p.locator('#first-lesson .dogStartPreview p').textContent(),/^Cambia lo que dice el perro/);
  await p.locator('#first-lesson > summary').tap();
  await id('tellToggle').tap();
  await p.locator('#supportDetails summary').tap();

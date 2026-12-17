@@ -13,10 +13,13 @@ const canLayerPhoto=it=>it?.type==='image'&&it.layer!=='paper'&&!['pdf-page','wo
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
 const finite=(v,fallback)=>Number.isFinite(Number(v))?Number(v):fallback;
 let selected=-1,drag=null,textPoint=null,active=null;
-const help=el('details',{class:'boardHelp'});
+const help=el('details',{class:'boardHelp',id:'boardHelp'});
+const helpMore=el('details',{id:'boardHelpMore'});
+const quickStart=el('div',{class:'dogStartPreview','data-ui-preserve':''});
 const helpRow=(lead,text)=>{const li=el('li');li.append(el('strong',{},lead),document.createTextNode(' '+text));return li};
 const helpSteps=el('ul');helpSteps.append(helpRow("Create a scene or a sketch.","Draw, write and move objects. Find characters, shapes and lab equipment in Objects. Find historical scenes in Backgrounds."),helpRow("Bring the scene to life.","Select a figure, animal, car or another object from the gallery. “Animate an object” moves it briefly, then returns it to its starting point. To move it somewhere else, choose “Move to a spot” and tap where you want it to stay."),helpRow("Add your own materials.","Use Insert to add a picture or a PDF. Turn pages on the board and draw on them. Use Insert → Notation for a fraction or formula."),helpRow("Explain it in your own words.","In Write / speak, write an explanation or record and listen to a voice comment about your picture. Open Words & sentences if you want language support."));
-help.append(el("summary",{},"How to use Think Freely"),el("p",{},"Use the board to show how you think. Make illustrated notes, build your own picture dictionary or keep lesson notes in a way that works for you."),helpSteps,el("p",{},"Save the project to continue later. You choose whether to share your work. In Accessibility, you can increase the text size or contrast."),el("p",{},"If your interactive whiteboard supports touch in the browser, you can draw, erase and move objects directly on it in Think Freely."));
+helpMore.append(el("summary",{"data-ui-preserve":""},"More tips"),el("p",{},"Use the board to show how you think. Make illustrated notes, build your own picture dictionary or keep lesson notes in a way that works for you."),helpSteps,el("p",{},"Save the project to continue later. You choose whether to share your work. In Accessibility, you can increase the text size or contrast."),el("p",{},"If your interactive whiteboard supports touch in the browser, you can draw, erase and move objects directly on it in Think Freely."));
+help.append(el('summary',{},'How to use Think Freely'),quickStart,helpMore);
 $('art').prepend(help);
 const boardPanel=el('section',{id:'boardPanel',class:'boardPanel',hidden:'','aria-label':'Whiteboard tools'});
 const boardToggle=button('Board tools',()=>{boardPanel.hidden=!boardPanel.hidden;boardToggle.setAttribute('aria-expanded',String(!boardPanel.hidden));if(!boardPanel.hidden)format.focus()});
