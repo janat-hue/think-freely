@@ -450,6 +450,9 @@ photo-food-whole-carrot|mrkev|морква|carotte|Karotte|Zanahoria|mrkva|Carot
 photo-food-lentils|Čočka|Сочевиця|Lentilles|Linsen|Lentejas|Šošovica|Lenticchie
 photo-food-green-peas|Hrášek|Зелений горошок|Petits pois|Grüne Erbsen|Guisantes|Hrášok|Piselli
 photo-food-cabbage|Bílé zelí|Білокачанна капуста|Chou blanc|Weißkohl|Repollo blanco|Biela kapusta|Cavolo cappuccio bianco
+photo-food-quark|Tvaroh|Кисломолочний сир|Fromage blanc|Quark|Queso quark|Tvaroh|Quark
+photo-food-bryndza|Bryndza|Бринза|Bryndza (fromage de brebis)|Bryndza (Schafskäse)|Bryndza (queso de oveja)|Bryndza|Bryndza (formaggio di pecora)
+photo-food-cottage-cheese|Cottage sýr|Зернистий сир|Cottage cheese|Körniger Frischkäse|Queso cottage|Cottage syr|Fiocchi di latte
 photo-food-poppy-seeds|Mák|Мак|Graines de pavot|Mohn|Semillas de amapola|Mak|Semi di papavero
 photo-food-sauerkraut|Kysané zelí|Квашена капуста|Choucroute|Sauerkraut|Chucrut|Kyslá kapusta|Crauti
 photo-food-dried-mushrooms|Sušené houby|Сушені гриби|Champignons séchés|Getrocknete Pilze|Setas secas|Sušené huby|Funghi secchi
