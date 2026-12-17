@@ -489,6 +489,10 @@ photo-food-stock-cube|Kostka bujónu|Бульйонний кубик|Cube de bou
 photo-food-soup-noodles|Polévkové nudle|Локшина для супу|Vermicelles pour la soupe|Suppennudeln|Fideos para sopa|Polievkové rezance|Tagliolini da brodo
 photo-food-liver-dumplings|Játrové knedlíčky|Печінкові кнедлики|Boulettes de foie|Leberknödel|Albóndigas de hígado|Pečeňové halušky do polievky|Canederli di fegato
 photo-food-table-salt|Kuchyňská sůl|Кухонна сіль|Sel de table|Speisesalz|Sal de mesa|Kuchynská soľ|Sale da cucina
+photo-food-ground-paprika|Mletá paprika|Мелена паприка|Paprika moulu|Paprikapulver|Pimentón molido|Mletá paprika|Paprica macinata
+photo-food-caraway|Kmín|Кмин|Graines de carvi|Kümmel|Alcaravea|Rasca|Semi di carvi
+photo-food-marjoram|Majoránka|Сушений майоран|Marjolaine séchée|Getrockneter Majoran|Mejorana seca|Majorán|Maggiorana essiccata
+photo-food-grill-seasoning|Grilovací koření|Приправа для гриля|Mélange d’épices pour grillades|Grillgewürz|Condimento para parrilla|Grilovacie korenie|Miscela di spezie per griglia
 photo-food-black-pepper|Černý pepř|Чорний перець|Poivre noir|Schwarzer Pfeffer|Pimienta negra|Čierne korenie|Pepe nero
 photo-food-glass-water|sklenice vody|склянка води|verre d’eau|Glas Wasser|Vaso de agua|pohár vody|Bicchiere d’acqua
 @Kitchen & cooking|Kuchyň a vaření|Кухня й готування|Cuisine et ustensiles|Küche und Kochen|Cocina y utensilios|Kuchyňa a varenie|Cucina e utensili

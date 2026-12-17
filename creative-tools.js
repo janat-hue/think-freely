@@ -196,6 +196,10 @@ const ingredientSearchTerms={
  'photo-food-frankfurters':'parek parky frankfurtske parky wieners hot dog',
  'photo-food-grilled-sausage':'klobasa klobasy bratwurst',
  'photo-food-smoked-sausage':'klobasa klobasy uzena klobasa klobasa do polevky polska kielbasa',
+ 'photo-food-ground-paprika':'cervena paprika susena mleta susena mleta paprika cervena mleta paprika mleta cervena paprika paprika koreni paprika powder ground red paprika sweet paprika pimenton',
+ 'photo-food-caraway':'cely kmin kmin koreni rasca caraway carvi',
+ 'photo-food-marjoram':'susena majoranka majoran koreni marjoram dried herb',
+ 'photo-food-grill-seasoning':'grilovaci koreni smes na gril grilovaci smes bbq seasoning barbecue rub bbq rub',
  'photo-food-bell-pepper':'sladka paprika bell pepper capsicum'
 };
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
