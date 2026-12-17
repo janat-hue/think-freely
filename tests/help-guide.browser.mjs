@@ -65,9 +65,11 @@ try{
   await p.setViewportSize({width,height:800});
   assert.equal(await p.evaluate(()=>{
    const help=document.querySelector('#boardHelp'), stage=document.querySelector('#stage');
-   return help.getBoundingClientRect().bottom<=stage.getBoundingClientRect().top
+   const first=document.querySelector('header').nextElementSibling;
+   return first===help && document.querySelectorAll('.boardHelp').length===1
+     && help.getBoundingClientRect().bottom<=stage.getBoundingClientRect().top
      && Boolean(help.compareDocumentPosition(stage)&Node.DOCUMENT_POSITION_FOLLOWING);
-  }),true,'help precedes stage at '+width+'px');
+  }),true,'help is first after the header at '+width+'px');
  }
  await p.setViewportSize({width:320,height:780});
  await summary.press('Enter');

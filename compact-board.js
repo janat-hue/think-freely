@@ -33,8 +33,6 @@ boardPanel.setAttribute('aria-label','More tools');
 primary.append($('pen'),$('erase'),$('boardTypeText'),$('lassoTool'),$('undo'),insert,more,quick,colourButton);
 const bottom=art.querySelector('.artbottom');
 bottom.prepend($('sceneLabel'));
-const help=art.querySelector('.boardHelp');
-if(help)drawbar.before(help);
 art.querySelector('.artbar')?.remove();
 art.classList.add('compact-board');
 
