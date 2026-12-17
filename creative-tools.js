@@ -177,6 +177,14 @@ function localizeCellComparison(){
 const previewGlyph={person:'♙',bird:'♧',moon:'☾',tree:'♧',star:'☆',door:'▯',boat:'⛵'};
 function syncGallery(){for(const b of gallery.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.object===obj.value));document.dispatchEvent(new Event('thinkfreely:gallery-selection'));}
 obj.addEventListener('change',syncGallery);
+const ingredientSearchTerms={
+ 'photo-food-whole-cucumber':'cerstva okurka salatova cerstve okurky',
+ 'photo-food-red-tomato':'rajcata',
+ 'photo-food-pickled-cucumbers':'nakladane okurky okurka kysela okurky kysely uhorky cornichons gherkins',
+ 'photo-food-green-peas':'hrach hrasek',
+ 'photo-food-cabbage':'hlavkove zeli kapusta',
+ 'photo-food-bell-pepper':'sladka paprika bell pepper capsicum'
+};
 function normaliseSearch(value){return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')}
 function objectPreview(id,glyph){if(photo.has(id))return photo.preview(id);if(pond.has(id))return pond.preview(id);if(seasonal?.figures[id]||glyph?.startsWith('@')){const pic=E('canvas',{'aria-hidden':'true',class:'objectFigure'});pic.width=100;pic.height=140;pic.style.width='44px';pic.style.height='62px';const c=pic.getContext('2d');if(seasonal.figures[id])seasonal.drawPerson(c,seasonal.figures[id],50,77,.85);else seasonal.drawSeasonal(c,glyph.slice(1),50,73,.85);return pic}return E('span',{'aria-hidden':'true',class:'objectGlyph'},glyph||previewGlyph[id]||'◇')}
 function populate(){
@@ -205,7 +213,7 @@ function populate(){
   if(cat.value&&cat.value!==category)continue;
   const items=groups[category];
   const localGroup=galleryGroupLabel(category);
-  const found=items.filter(row=>!hideGalleryTile(row[0])&&normaliseSearch([row.join(' '),category,localGroup,galleryObjectLabel(row[0]),objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),...newTerms('ThinkFreelyNewObjectTerms',row[0]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
+  const found=items.filter(row=>!hideGalleryTile(row[0])&&normaliseSearch([row.join(' '),ingredientSearchTerms[row[0]]||'',category,localGroup,galleryObjectLabel(row[0]),objectLabel(row[0]),...fromLocal(extraTerms[row[0]]),...fromSpanish(esObjectTerms[row[0]]),...newTerms('ThinkFreelyNewObjectTerms',row[0]),waterSearchTags[row[0]]?.[{en:0,cs:1,uk:2,fr:3,de:4,es:5}[uiLocale()]]||''].join(' ')).includes(q));
   if(!found.length)continue;
   const og=E('optgroup',{label:localGroup,lang:galleryLocale(),'data-ui-preserve':''});
   for(const [id,,glyph] of found){

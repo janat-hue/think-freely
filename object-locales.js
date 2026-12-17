@@ -447,8 +447,15 @@ photo-food-whole-orange|pomeranč|апельсин|orange|Orange|Naranja|pomaran
 photo-food-green-pear|hruška|груша|poire|Birne|Pera verde|hruška|Pera
 photo-food-strawberries|jahody|полуниця|fraises|Erdbeeren|Fresas|jahody|Fragole
 photo-food-whole-carrot|mrkev|морква|carotte|Karotte|Zanahoria|mrkva|Carota
-photo-food-whole-cucumber|okurka|огірок|concombre|Gurke|Pepino|uhorka|Cetriolo
-photo-food-red-tomato|rajče|помідор|tomate|Tomate|Tomate|paradajka|Pomodoro
+photo-food-lentils|Čočka|Сочевиця|Lentilles|Linsen|Lentejas|Šošovica|Lenticchie
+photo-food-green-peas|Hrášek|Зелений горошок|Petits pois|Grüne Erbsen|Guisantes|Hrášok|Piselli
+photo-food-cabbage|Bílé zelí|Білокачанна капуста|Chou blanc|Weißkohl|Repollo blanco|Biela kapusta|Cavolo cappuccio bianco
+photo-food-pickled-cucumbers|Kyselé okurky|Мариновані огірки|Cornichons au vinaigre|Gewürzgurken|Pepinillos en vinagre|Kyslé uhorky|Cetriolini sott’aceto
+photo-food-mayonnaise|Majonéza|Майонез|Mayonnaise|Mayonnaise|Mayonesa|Majonéza|Maionese
+photo-food-fried-carp|Smažený kapr|Смажений короп|Carpe frite|Gebratener Karpfen|Carpa frita|Vyprážaný kapor|Carpa fritta
+photo-food-bell-pepper|Červená paprika|Червоний солодкий перець|Poivron rouge|Rote Paprika|Pimiento rojo|Červená paprika|Peperone rosso
+photo-food-whole-cucumber|Okurka salátová|огірок|concombre|Gurke|Pepino|uhorka|Cetriolo
+photo-food-red-tomato|Rajče|помідор|tomate|Tomate|Tomate|paradajka|Pomodoro
 photo-food-green-salad|zelený salát|зелений салат|salade verte|grüner Salat|Ensalada verde|zelený šalát|Insalata verde
 photo-food-bowl-rice|rýže|рис|riz|Reis|Cuenco de arroz|ryža|Riso
 photo-food-spaghetti-plate|špagety|спагеті|spaghettis|Spaghetti|Plato de espaguetis|špagety|Spaghetti
