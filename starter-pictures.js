@@ -442,6 +442,22 @@ const solarCopy={
  sk:['Poskladaj Slnečnú sústavu','Slnko a osem pomiešaných planét na tmavom hviezdnom pozadí.','Planéty sa pomiešali. Zoraď ich od najbližšej k Slnku po najvzdialenejšiu.','Presuň prvú planétu vedľa Slnka. Potom pridávaj ďalšie podľa vzdialenosti.','Pridaj popisy alebo ukáž planétu a povedz, podľa čoho ju spoznáš.','Je to schéma. Veľkosti ani vzdialenosti nie sú v mierke.','Kam by si dal/a Mesiac? Okolo čoho obieha?'],
  it:['Metti in ordine i pianeti','Il Sole e otto pianeti in disordine su uno sfondo stellato.','I pianeti sono in disordine. Disponili dal più vicino al Sole al più lontano.','Sposta il pianeta più vicino accanto al Sole. Poi aggiungi gli altri in ordine.','Aggiungi i nomi oppure indica un pianeta e racconta come lo riconosci.','È uno schema: le dimensioni e le distanze non sono in scala.','Dove metteresti la Luna? Attorno a che cosa orbita?']
 };
+const homeLabels={
+ cs:'Na hlavní stránku Think Freely', en:'Think Freely home', sk:'Na hlavnú stránku Think Freely',
+ uk:'На головну сторінку Think Freely', de:'Zur Think-Freely-Startseite', fr:'Accueil de Think Freely',
+ es:'Inicio de Think Freely', it:'Pagina iniziale di Think Freely'
+};
+function homeLink(){
+ const link=document.createElement('a');
+ link.href='#think-freely-home';link.className='starterHome';
+ // A same-page return preserves the board, edits and undo history.
+ return link;
+}
+const boardHome=homeLink(),lessonHome=homeLink();
+boardHome.id='starterBoardHome';lessonHome.id='starterLessonHome';
+boardHome.classList.add('starterBoardReturn');
+boardHome.hidden=true;tag.after(boardHome);
+root.querySelector('.winterExampleActions').after(lessonHome);
 const budgetId='household-budget';
 const budgetSrc='assets/examples/household-budget-board.svg';
 const budgetCopy={
@@ -514,6 +530,8 @@ function render(){
  const sciencePreview=isScience&&!scienceLesson;
  science?.renderTask(scienceTask,selected,scienceLesson);
  root.querySelector('.winterExampleActions').hidden=sciencePreview;
+ boardHome.hidden=!requested;
+ for(const link of [lessonHome,boardHome])link.textContent=homeLabels[locale]||homeLabels.en;
  root.querySelector('[data-winter="privacy"]').hidden=sciencePreview;
  const triangle=triangleCopy[locale]||triangleCopy.en,objectRemix=objectRemixCopy[locale]||objectRemixCopy.en;
  const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en,dog=dogCopy[locale]||dogCopy.en;
