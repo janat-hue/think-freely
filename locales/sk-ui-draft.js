@@ -116,6 +116,9 @@ Choose support|Vyber jazykovú podporu
 No support|Bez podpory
 Keep / share →|Uložiť alebo zdieľať →
 Save picture|Uložiť obrázok
+Save picture (PNG)|Uložiť obrázok (PNG)
+Save picture (JPEG)|Uložiť obrázok (JPEG)
+Could not save JPEG. Try saving a PNG instead.|JPEG sa nepodarilo uložiť. Skús uložiť obrázok ako PNG.
 Save text|Uložiť text
 Save audio|Uložiť zvuk
 Share selected work|Zdieľať vybrané časti práce
@@ -157,7 +160,9 @@ Czech and Ukrainian provide support for parents, carers and students with less e
 With the Czech or Ukrainian interface, words and example sentences are in English. Choose French, German or Spanish to practise that language instead.|V českom alebo ukrajinskom rozhraní sú slová a príklady viet v angličtine. Ak si chceš precvičovať francúzštinu, nemčinu alebo španielčinu, vyber si príslušný jazyk.
 Learning Menu · Visible Evidence of Thinking|Learning Menu · Viditeľné stopy premýšľania
 Artwork. Choose Move items to drag objects, text or pictures. Arrow keys move the selected item. Placement controls are also available.|Tvorivá plocha. Vyber „Presunúť prvky“ a potiahni predmet, text alebo obrázok. Vybraný prvok presunieš aj šípkami. Použiť môžeš aj ovládanie polohy.
-For your personal portfolio or to print, choose “Save picture”. To keep working on the board later, open “Continue another day” and choose “Save editable project”.|Do osobného portfólia alebo na tlač použi „Uložiť obrázok“. Ak chceš na tabuli pracovať neskôr, otvor „Pokračovať inokedy“ a vyber „Uložiť projekt na ďalšie úpravy“.
+Download the result|Stiahni si výsledok
+Pick what you need: a picture (PNG or JPEG) to view or print, text (TXT) to read, or a recording (MP3) to listen to. These files won’t let you move objects on the board.|Vyber si, čo potrebuješ: obrázok (PNG alebo JPEG) na prezeranie alebo tlač, text (TXT) na čítanie alebo nahrávku (MP3) na počúvanie. Z týchto súborov už jednotlivé objekty na tabuli nepresunieš.
+Want to keep editing? Save an editable project (.json), then open it in Think Freely with Open project. Don’t open it as a picture or a document. Save recordings separately.|Chceš na tabuli pokračovať? Ulož si upraviteľný projekt (.json). Keď sa k nemu vrátiš, v Think Freely vyber Otvoriť projekt. Súbor neotváraj ako obrázok ani ako dokument. Nahrávku ulož zvlášť.
 Use the board to show how you think. Make illustrated notes, build your own picture dictionary or keep lesson notes in a way that works for you.|Ukáž na tabuli, ako premýšľaš. Rob si obrázkové poznámky, vytvor si vlastný obrázkový slovník alebo si zapisuj poznámky z hodiny tak, ako ti to vyhovuje.
 Create a scene or a sketch.|Zostav scénu alebo niečo načrtni.
 Draw, write and move objects. Find characters, shapes and lab equipment in Objects. Find historical scenes in Backgrounds.|Kresli, píš a presúvaj predmety. V Predmetoch nájdeš postavy, tvary a laboratórne pomôcky. V Pozadiach nájdeš historické scény.

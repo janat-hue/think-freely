@@ -115,6 +115,9 @@ Choose support|Scegli il livello di aiuto
 No support|Nessun aiuto
 Keep / share →|Salva o condividi →
 Save picture|Salva l’immagine
+Save picture (PNG)|Salva l’immagine (PNG)
+Save picture (JPEG)|Salva l’immagine (JPEG)
+Could not save JPEG. Try saving a PNG instead.|Non è stato possibile salvare il JPEG. Prova a salvare l’immagine in PNG.
 Save text|Salva il testo
 Save audio|Salva l’audio
 Share selected work|Condividi ciò che hai selezionato
@@ -427,7 +430,9 @@ Slovak practice level|Livello di slovacco
 Czech and Ukrainian provide support for parents, carers and students with less experience of English. Teachers of other subjects can also use these versions to find inspiration or introduce an activity in their lessons.|Il ceco e l’ucraino aiutano genitori, persone che si prendono cura dei ragazzi e studenti con meno esperienza in inglese. Anche chi insegna altre materie può usare queste versioni per trovare idee o presentare un’attività in classe.
 With the Czech or Ukrainian interface, words and example sentences are in English. Choose French, German or Spanish to practise that language instead.|Se l’interfaccia è in ceco o ucraino, il lessico e le frasi di esempio sono in inglese. Per esercitarti in francese, tedesco o spagnolo, scegli la lingua corrispondente.
 Learning Menu · Visible Evidence of Thinking|Learning Menu · Tracce visibili del pensiero
-For your personal portfolio or to print, choose “Save picture”. To keep working on the board later, open “Continue another day” and choose “Save editable project”.|Per il tuo portfolio personale o per stampare, scegli «Salva l’immagine». Per riprendere il lavoro più tardi, apri «Continua un altro giorno» e scegli «Salva il progetto modificabile».
+Download the result|Scarica il risultato
+Pick what you need: a picture (PNG or JPEG) to view or print, text (TXT) to read, or a recording (MP3) to listen to. These files won’t let you move objects on the board.|Scegli ciò che ti serve: un’immagine (PNG o JPEG) da vedere o stampare, un testo (TXT) da leggere o una registrazione (MP3) da ascoltare. Questi file non ti permettono di spostare gli oggetti sulla lavagna.
+Want to keep editing? Save an editable project (.json), then open it in Think Freely with Open project. Don’t open it as a picture or a document. Save recordings separately.|Vuoi continuare a modificare il lavoro? Salva un progetto modificabile (.json), poi scegli «Apri progetto» in Think Freely. Non aprire il file come immagine o documento. Salva le registrazioni separatamente.
 Use the board to show how you think. Make illustrated notes, build your own picture dictionary or keep lesson notes in a way that works for you.|Usa la lavagna per mostrare come ragioni. Prendi appunti illustrati, crea un dizionario per immagini o prendi appunti di lezione nel modo che preferisci.
 Create a scene or a sketch.|Crea una scena o uno schizzo.
 Draw, write and move objects. Find characters, shapes and lab equipment in Objects. Find historical scenes in Backgrounds.|Disegna, scrivi e sposta gli oggetti. In Oggetti trovi personaggi, forme e strumenti di laboratorio; in Sfondi trovi scene storiche.
