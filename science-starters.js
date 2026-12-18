@@ -39,6 +39,25 @@ en:{
  ['What protects it?','The ozone layer works a bit like a sunshade: it absorbs much harmful UV. That is different from the greenhouse effect, which concerns heat radiation from Earth.'],
  ['What harms it?','The natural greenhouse effect helps keep Earth habitable. Burning coal, oil and gas adds carbon dioxide and strengthens it, warming Earth. What might this mean for a garden during a hot, dry summer?']]
 },
+de:{
+ lesson:'Ganze Aktivität öffnen',check:'Nach dem Ausprobieren: die Erklärung',connections:'Wie „atmet“ die Erde, und was schützt sie?',draw:'Zum Bild auf der Tafel',
+ 'water-cycle':[
+ 'Der Wasserkreislauf: Wohin ist die Pfütze verschwunden?',
+ 'Ein See, die Sonne und zwei Wolken. Pfeil 1 führt vom See nach oben. Pfeil 2 steht an der Wolke, Pfeil 3 führt mit dem Regen zum Boden und Pfeil 4 am Fluss entlang zurück zum See.',
+ 'Morgens war auf dem Hof eine Pfütze. Nachmittags war sie weg. Wohin ist das Wasser verschwunden und warum?',
+ ['Finde den Pfeil, der zeigt, wie Wasser in die Luft gelangt.','Stell dir vor, du bist ein Wassertropfen. Zeichne oder beschreibe einen Weg zurück in den See.','Ergänze: Das Wasser aus der Pfütze ist …, weil …'],
+ ['Das Wasser ist nicht weg. Ein Teil ist verdunstet: Aus flüssigem Wasser wurde unsichtbarer Wasserdampf. Wärme beschleunigt meist die Verdunstung. Auf unbefestigtem Boden kann ein Teil auch versickern.','1 Verdunstung · 2 Kondensation: Wasserdampf kühlt ab, winzige Tropfen entstehen. Wolken können auch Eiskristalle enthalten. · 3 Niederschlag · 4 Wasser fließt oberirdisch ab oder versickert.']],
+ 'greenhouse-effect':[
+ 'Der Treibhauseffekt: von den Tomaten zur Erde',
+ 'Links erwärmt die Sonne ein geschlossenes Gewächshaus mit Tomaten. Rechts erwärmt sie die Erdoberfläche. Rote Pfeile zeigen: Ein Teil der Wärmestrahlung entweicht ins All, ein Teil gelangt aus der Atmosphäre zurück zur Erdoberfläche.',
+ 'Stell dir vor, du ziehst Tomaten im Gewächshaus. Was brauchen sie, damit sie wachsen und Früchte tragen?',
+ ['Wähle aus, was ihnen hilft: Licht, Wasser, Luft, Nährstoffe und eine passende Temperatur. Begründe eine Wahl. Wie könnte der Pollen im geschlossenen Gewächshaus an die richtige Stelle in der Blüte gelangen?','Was passiert mit der Temperatur, wenn du die Tür öffnest und es draußen kühler ist? Zeichne oder beschreibe, wohin die Luft strömt.','Vergleiche die Bilder: Was bewirken die Wände des Gewächshauses? Was bewirken die Treibhausgase?'],
+ ['Wände und Dach bremsen die Vermischung von warmer Innenluft und kühlerer Außenluft. Wenn es drinnen zu warm wird, hilft Lüften.','Die Erde hat kein Glasdach. Sonnenlicht wärmt die Oberfläche. Sie gibt unsichtbare Wärmestrahlung ab. Treibhausgase nehmen einen Teil davon auf und geben Strahlung in verschiedene Richtungen ab, auch zurück zur Oberfläche. Ein Teil der Energie entweicht weiterhin ins All.']],
+ parallels:[
+ ['Wie „atmet“ die Erde?','Die Erde hat keine Lunge. Ein Wald tauscht aber Gase mit seiner Umgebung aus. Bei Licht nehmen Pflanzen für die Fotosynthese Kohlendioxid auf und geben Sauerstoff ab. Sie atmen außerdem bei Tag und bei Nacht.'],
+ ['Was schützt sie?','Die Ozonschicht wirkt ein bisschen wie ein Sonnenschirm: Sie hält viel schädliche UV-Strahlung zurück. Beim Treibhauseffekt geht es dagegen um Wärmestrahlung von der Erdoberfläche.'],
+ ['Was schadet ihr?','Der natürliche Treibhauseffekt hält die Erde bewohnbar. Beim Verbrennen von Kohle, Erdöl und Erdgas gelangt zusätzliches Kohlendioxid in die Luft. Es verstärkt den Effekt und die Erde wird wärmer. Was könnte das für einen Garten in einem heißen, trockenen Sommer bedeuten?']]
+},
 uk:{
  lesson:'Відкрити весь урок',check:'Після спроби: пояснення',connections:'Як Земля «дихає» і що її захищає?',draw:'Перейти до малюнка на дошці',
  'water-cycle':[

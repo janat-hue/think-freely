@@ -107,6 +107,22 @@ const gallery={
   ['En la nieve: ¿en qué te fijas?','Primavera en el jardín','Verano junto al estanque','Otoño en el bosque','En el aula','Mi habitación'],
   ['Tulipanes, una regadera, una mariposa y un caracol en un jardín.','Una tienda de campaña, un pescador con una red cerca y una rana junto al estanque.','Una ardilla, dos setas, una hoja de roble y bellotas en un claro del bosque en otoño.','Una maestra, una mochila y un pupitre con un cuaderno abierto en el aula.','Una habitación con un oso de peluche, una guitarra, un balón y unas zapatillas de estar en casa.']]
 };
+const sceneTasks={
+ de:{
+  spring:['Was ist im Garten nach dem Winter wieder zu sehen?','Beschrifte zwei Dinge auf dem Bild.','Zeichne, was die Tulpen zum Wachsen brauchen.','Schreib oder sag: „Im Frühling sehe ich …“','Was könnte die Schnecke hier finden?'],
+  summer:['Stell dir vor, du verbringst einen Nachmittag am Teich.','Beschrifte das Zelt, den Kescher oder etwas anderes, das du entdeckst.','Zeichne einen Platz ein, an dem der Frosch sich verstecken könnte.','Erzähl: Was passiert als Nächstes? Du kannst es schreiben oder aufnehmen.','Was würdet ihr beim Zelten am Teich mitnehmen? Vergleicht eure Ideen.'],
+  autumn:['Woran erkennst du, dass es Herbst ist?','Markiere und beschrifte zwei Hinweise.','Zeichne, wo das Eichhörnchen eine Eichel verstecken könnte.','Schreib oder sag: „Ich erkenne den Herbst an …“','Was wäre an genau diesem Ort im Frühling anders?'],
+  classroom:['Die Stunde beginnt gleich. Was passiert in deinem Klassenzimmer?','Beschrifte zwei Dinge, die du im Unterricht brauchst.','Ergänze einen Gegenstand und zeig, wo er liegen soll.','Erfinde einen kurzen Dialog. Schreib ihn in Sprechblasen oder nimm ihn auf.','Was würde jemandem helfen, der heute neu in der Klasse ist?'],
+  bedroom:['Gestalte das Zimmer so, dass jemand darin gern Zeit verbringt.','Beschrifte zwei Gegenstände.','Räum einen Gegenstand um oder ergänze etwas, das dir fehlt.','Beschreib, wo etwas steht: „Neben … steht …“','Welche deiner Änderungen macht den größten Unterschied? Warum?']
+ },
+ uk:{
+  spring:['Що знову з’явилося в саду після зими?','Підпиши два предмети на малюнку.','Домалюй те, що потрібно тюльпанам для росту.','Напиши або скажи: «Навесні я бачу…»','Що тут може знайти равлик?'],
+  summer:['Уяви, що ти проводиш день біля ставка.','Підпиши намет, підсак або щось інше, що помітиш.','Познач місце, де може сховатися жаба.','Розкажи, що станеться далі. Можеш написати або записати голосом.','Що ви взяли б із собою до ставка, якби залишалися в наметі? Порівняйте ідеї.'],
+  autumn:['За якими ознаками ти впізнаєш осінь?','Познач і підпиши дві ознаки.','Намалюй, де білка могла б сховати жолудь.','Напиши або скажи: «Я впізнаю осінь за…»','Що було б інакше на цьому ж місці навесні?'],
+  classroom:['Зараз почнеться урок. Що відбувається у твоєму класі?','Підпиши дві речі, які потрібні на уроці.','Додай один предмет і покажи, де він має бути.','Вигадай короткий діалог: впиши репліки в бульбашки або запиши голосом.','Що допомогло б людині, яка сьогодні вперше в цьому класі?'],
+  bedroom:['Зроби кімнату такою, щоб у ній хотілося проводити час.','Підпиши два предмети.','Пересунь одну річ або додай те, чого бракує.','Опиши, де стоїть предмет: «Поруч із… стоїть…»','Яка зі змін найбільше вплинула на кімнату? Чому?']
+ }
+};
 const oceanCopy={
  "cs": [
   "Kdo se musí vynořit?",
@@ -464,7 +480,8 @@ const budgetCopy={
  cs:['Kam mizí peníze?','Školní oběd za 110 Kč. Domácnosti zbývá 4 000 Kč. Oprava pračky stojí 2 500 Kč, mobil 7 000 Kč, hra 1 500 Kč.','Co bys zaplatil/a hned a co může počkat?','Představ si, že po běžných výdajích zbývá 4 000 Kč.','Na tabuli zakroužkuj svou volbu a připiš, kolik peněz zůstane.','U oběda za 110 Kč zkus pojmenovat, co se spotřebovalo, i když ho nikdo nesní.','','Otevřít celou lekci','cs'],
  en:['Where does the money go?','A school lunch costs CZK 110. A household has CZK 4,000 left. Washing machine repair costs CZK 2,500, a phone CZK 7,000 and a game CZK 1,500.','What would you pay for now? What can wait?','Imagine you have CZK 4,000 left after the usual bills.','Circle your choice on the board and write how much money is left.','What was used to make the CZK 110 lunch, even if nobody eats it?','','Open the full lesson','en'],
  sk:['Kam miznú peniaze?','Školský obed za 110 Kč. Domácnosti zostáva 4 000 Kč. Oprava práčky stojí 2 500 Kč, mobil 7 000 Kč a hra 1 500 Kč.','Čo by si zaplatil/a hneď a čo môže počkať?','Predstav si, že po bežných výdavkoch zostalo 4 000 Kč.','Na tabuli zakrúžkuj svoju voľbu a pripíš, koľko peňazí zostane.','Čo sa spotrebovalo na prípravu školského obeda, aj keď ho nikto nezje?','','Otvoriť celú lekciu po česky','cs'],
- uk:['Куди йдуть гроші?','Шкільний обід коштує 110 чеських крон. У сім’ї залишилося 4 000. Ремонт пральної машини коштує 2 500, телефон — 7 000, гра — 1 500.','За що заплатиш одразу? Що може зачекати?','Уяви, що після звичних витрат залишилося 4 000 чеських крон.','Обведи свій вибір на дошці й напиши, скільки грошей залишиться.','Що витратили на приготування обіду, навіть якщо його ніхто не з’їсть?','','Відкрити урок англійською','en']
+ de:['Wofür geben wir Geld aus?','Das Schulessen kostet 110 Kč. Dem Haushalt bleiben 4 000 Kč. Die Reparatur der Waschmaschine kostet 2 500 Kč, das Handy 7 000 Kč und das Spiel 1 500 Kč.','Was würdest du sofort bezahlen? Was kann warten?','Stell dir vor, nach den üblichen Ausgaben bleiben 4 000 Kč übrig.','Kreise auf der Tafel deine Auswahl ein. Schreib dazu, wie viel Geld übrig bleibt.','Überlege: Was wurde für das Schulessen verbraucht, auch wenn es niemand isst?','','Ganze Aktivität öffnen','de'],
+ uk:['Куди йдуть гроші?','Шкільний обід коштує 110 чеських крон. У сім’ї залишилося 4 000. Ремонт пральної машини коштує 2 500, телефон — 7 000, гра — 1 500.','За що заплатиш одразу? Що може зачекати?','Уяви, що після звичних витрат залишилося 4 000 чеських крон.','Обведи свій вибір на дошці й напиши, скільки грошей залишиться.','Що витратили на приготування обіду, навіть якщо його ніхто не з’їсть?','','Відкрити весь урок','uk']
 };
 const science=window.ThinkFreelyScience, scienceTask=document.getElementById('science-starters');
 const game=window.ThinkFreelyGameEnglish, gameId='game-english';
@@ -564,7 +581,14 @@ function render(){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=soup[i+2]});
  }else if(selected===dogId||isPhoto||selected==='ocean'||selected==='market'||selected==='clinic'){
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{root.querySelector('[data-winter="'+key+'"]').textContent=(selected===dogId?dog:isPhoto?photo:selected==='clinic'?clinic:selected==='market'?market:ocean)[i+2]});
- }else if(selected!=='winter')root.querySelector('[data-winter="words"]').textContent=current.words;
+ }else if(sceneTasks[locale]?.[selected]){
+  for(const [i,key] of ['lead','words','draw','tell','ask'].entries()){
+   root.querySelector('[data-winter="'+key+'"]').textContent=sceneTasks[locale][selected][i];
+  }
+ }else if(selected!=='winter'){
+  // Keep the generic prompt relevant when the selected picture is not the winter default.
+  root.querySelector('[data-winter="words"]').textContent=current.words;
+ }
  input.setAttribute('aria-label',d.link);
  const scienceOnBoard=isScience&&selected===requested&&boardMessage==='badge';
  open.href=scienceOnBoard?'#art':link(true);
