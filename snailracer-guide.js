@@ -14,8 +14,8 @@ const text={
  ['Kde najdu hotový úkol?','Otevři Hotové obrázky a nápady pro začátek. V nabídce Vyber obrázek si zvol téma.'],
  ["Jak uložím práci?","V nabídce Uložit / otevřít projekt vyber Uložit upravitelný projekt. Stáhne se soubor .json, který můžeš později znovu otevřít."],
  ["Jak stáhnu MP3?","V Piš nebo mluv nahraj nebo přidej zvuk. Pak zvol Sdílej a pokračuj → Uložit nahrávku. Stažení z přehrávače může uložit jiný formát než MP3.","Ukázat první krok","Návod na MP3 krok za krokem"],
- ["Kam mám ukládat stažené soubory?","Hledej je ve Stažených souborech. Na iPhonu nebo iPadu se podívej do aplikace Soubory. Vytvoř si složku Think Freely a přesuň do ní projekt .json i nahrávku .mp3, pokud ji máš. Zvuk se ukládá zvlášť.","Ukázat tip ke složce"],
- ["Jak pokračuju v rozpracovaném projektu?","Zvol Uložit / otevřít projekt → Otevřít projekt a vyber stažený soubor .json. PNG je jen obrázek. Jestli máš na tabuli jinou rozpracovanou práci, nejdřív ji ulož.","Ukázat Otevřít projekt"],
+ ["Kde najdu stažené soubory?", "Windows: Průzkumník → Stažené soubory. Mac: Finder → Stažené. Android: Soubory → Stažené. iPhone nebo iPad: Soubory → Stažené. Když soubor nevidíš, zkontroluj seznam stažených souborů v prohlížeči. Projekt .json si můžeš dát do vlastní složky. MP3 ulož zvlášť.", "Ukázat tip ke složce"],
+ ["Jak pokračuju v projektu na stejném nebo jiném zařízení?", "Přenes stažený projekt (.json), třeba přes USB nebo schválené úložiště. Na druhém zařízení otevři Think Freely v prohlížeči a zvol Uložit / otevřít projekt → Otevřít projekt. Vyber soubor .json. Na stejném zařízení přenos přeskoč. PNG není upravitelný projekt. Jinou rozpracovanou práci nejdřív ulož.", "Ukázat Otevřít projekt", "Návod krok za krokem"],
  ]},
  en:{
  label:'Where do I find it?',intro:'What would you like to do on the board?',back:'Another question',show:'Show me',error:'This step isn’t available right now. Try a different question or “How to use Think Freely”.',
@@ -26,8 +26,8 @@ const text={
  ['Where are the ready-made tasks?','Open Ready-made pictures and ideas to start with. Use Choose a picture to pick a topic.'],
  ["How do I save my work?","Under Save / open project, choose Save editable project. That downloads a .json file you can open again later."],
  ["How do I download an MP3?","First record or add audio in Write / speak. Then choose Share & continue → Save audio. Downloading from the audio player may save a file in a different format.","Show me the first step","MP3 guide, step by step"],
- ["Where should I keep my downloads?","Look in Downloads. On an iPhone or iPad, check the Files app. Make a Think Freely folder and move your .json project and any .mp3 recording there. Audio is saved separately.","Show me the folder tip"],
- ["How do I continue a project?","Choose Save / open project → Open project, then pick the downloaded .json file. A PNG is just a picture. Save any other work on the board before opening the project.","Show me Open project"],
+ ["Where are my downloads?", "Windows: File Explorer → Downloads. Mac: Finder → Downloads. Android: Files → Downloads. iPhone or iPad: Files → Downloads. If the file isn’t there, check your browser’s downloads list. You can keep the .json project in your own folder. Save MP3 audio separately.", "Show me the folder tip"],
+ ["How do I continue on the same or another device?", "Copy your downloaded .json project to the other device, for example via USB or approved storage. Open Think Freely in a browser there and choose Save / open project → Open project. Select the .json file. On the same device, skip the transfer. A PNG isn’t editable. Save any other work on the board first.", "Show me Open project", "Step-by-step guide"],
  ]},
  uk:{
  label:'Де що знайти?',intro:'Що ти хочеш зробити на дошці?',back:'Інше запитання',show:'Покажи мені',error:'Зараз не вдалося відкрити цей крок. Обери інше запитання або відкрий інструкцію з користування Think Freely.',
@@ -38,8 +38,8 @@ const text={
  ['Де знайти готове завдання?','Відкрий розділ «Готові зображення та ідеї» й обери тему зі списку малюнків.'],
  ["Як зберегти роботу?","У меню збереження й відкриття обери «Зберегти проєкт для редагування». Файл .json можна буде відкрити знову."],
  ["Як завантажити MP3?","Спершу запиши або додай звук у розділі «Пиши або говори». Потім у меню збереження та поширення обери «Зберегти аудіо». Плеєр може зберегти файл в іншому форматі.","Покажи перший крок","Покрокова інструкція англійською"],
- ["Де зберігати завантажені файли?","Шукай їх у папці завантажень. На iPhone або iPad відкрий програму «Файли». Створи папку Think Freely і перенеси туди проєкт .json та запис .mp3, якщо він є. Аудіо зберігається окремо.","Покажи пораду щодо папки"],
- ["Як продовжити роботу над проєктом?","У меню збереження й відкриття обери «Відкрити проєкт» та вибери файл .json. PNG — це лише зображення. Якщо на дошці є інша незавершена робота, спочатку збережи її.","Покажи, де відкрити проєкт"],
+ ["Де знайти завантажені файли?", "Windows: Провідник → Завантаження. Mac: Finder → Завантаження. Android: Файли → Завантаження. iPhone або iPad: Файли → Завантаження. Якщо файлу там немає, перевір список завантажень у браузері. Проєкт .json можна зберегти у власній папці, а запис MP3 — окремо.", "Покажи пораду щодо папки"],
+ ["Як продовжити роботу на цьому або іншому пристрої?", "Перенеси завантажений проєкт .json на інший пристрій, наприклад через USB або дозволене сховище. Відкрий там Think Freely у браузері та обери «Зберегти / відкрити проєкт» → «Відкрити проєкт». Вибери файл .json. На тому самому пристрої переносити нічого не потрібно. PNG — лише зображення. Спочатку збережи іншу незавершену роботу на дошці.", "Покажи, де відкрити проєкт", "Покрокова інструкція англійською"],
  ]}
 };
 const make=(tag,attrs={})=>{const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
@@ -75,9 +75,9 @@ function audioFirst(){
  if(by('sharePanel').hidden||by('drawer').hidden)by('shareToggle').click();
  return by('saveAudio');
 }
-function mp3Guide(){
+function stepGuide(cs,en){
  closeDrawer();
- const guide=by(host.lang==='cs'?'mp3-guide-cs':'mp3-guide-en');
+ const guide=by(host.lang==='cs'?cs:en);
  for(let parent=guide;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
  return guide.querySelector('summary');
 }
@@ -90,9 +90,9 @@ const paths=[
  [()=>{closeDrawer();return by('interfaceLanguage')},()=>fromObjects('galleryListenLanguage'),()=>fromObjects('gallerySupportLanguage')],
  [()=>{closeDrawer();by('first-lesson').open=true;return by('starterPicture')}],
  [()=>project('saveProjectQuick')],
- [audioFirst,mp3Guide],
+ [audioFirst,()=>stepGuide('mp3-guide-cs','mp3-guide-en')],
  [()=>project('projectFolderTip')],
- [()=>project('openProjectQuick')]
+ [()=>project('openProjectQuick'),()=>stepGuide('project-video-guide','project-guide-en')]
 ];
 function open(on,focus=false){
  panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));

@@ -44,6 +44,11 @@ try{
  await slides.getByRole('link',{name:'Jak uložit projekt'}).tap();
  await p.waitForFunction(()=>document.getElementById('project-video-guide').open);
  assert.equal(await p.locator('#project-video-guide [data-guide-step]:visible h3').textContent(),'Ulož upravitelný projekt');
+ const project=p.locator('#project-video-guide'),projectNext=project.getByRole('button',{name:'Další →'});
+ await projectNext.tap();
+ for(const os of ['Windows','Mac','Android','iPhone nebo iPad'])assert.match(await project.locator('[data-guide-step]:visible').textContent(),new RegExp(os));
+ await projectNext.tap();
+ assert.equal(await project.locator('[data-guide-step]:visible h3').textContent(),'Přenes soubor, pokud měníš zařízení');
  await p.evaluate(()=>{location.hash='tools-video-guide';});
  const tools=p.locator('#tools-video-guide');
  await tools.locator('[data-guide-jump] select').selectOption('4');
@@ -54,7 +59,7 @@ try{
   return e.right<=window.innerWidth&&b.height>=44;
  }),'controls stay readable within a narrow phone viewport');
  assert.equal(await p.locator('[data-step-guide]').count(),8);
- assert.equal(await p.locator('[data-guide-step]').count(),52);
+ assert.equal(await p.locator('[data-guide-step]').count(),54);
  for (const href of await p.locator('.step-guide-old a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))))await access(root+href);
  for (const src of await p.locator('.step-guide-image').evaluateAll(ns=>ns.map(n=>n.getAttribute('src'))))await access(root+src);
  assert.ok(!requests.some(r=>r.endsWith('.mp4')),'previous videos are not downloaded while reading');
@@ -81,5 +86,5 @@ try{
  assert.equal(await read.locator('#video-guide [data-guide-step]:visible').count(),7);
  assert.equal(await read.locator('#video-guide [data-guide-nav]').isVisible(),false);
  await plain.context.close();
- console.log('PASS 8 readable guides, 52 steps, mobile touch, keyboard, direct links, English and no-JavaScript fallback');
+ console.log('PASS 8 readable guides, 54 steps, mobile touch, keyboard, direct links, English and no-JavaScript fallback');
 }finally{await browser.close();}
