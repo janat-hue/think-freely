@@ -1,4 +1,4 @@
-.snail-guide{padding:.45rem .65rem;background:var(--paper);border-block-end:1px solid var(--control-line)}
+.snail-guide{padding:.45rem .65rem;background:var(--paper);border:1px solid var(--control-line);border-radius:.7rem;margin-block-end:.4rem}
 .snail-guide [hidden]{display:none!important}
 .snail-guide button{min-height:44px;text-align:start;white-space:normal;overflow-wrap:anywhere}
 .snail-guide__toggle{display:inline-flex;align-items:center;gap:.45rem;font-weight:750}
@@ -10,3 +10,5 @@
 .snail-guide__actions{display:flex;flex-wrap:wrap;gap:.4rem}
 .snail-guide__answer{padding:.7rem;background:var(--paper);border:1px solid var(--control-line);border-inline-start:4px solid var(--accent);border-radius:.5rem}
 .snail-guide__target{outline:3px solid var(--focus)!important;outline-offset:3px;scroll-margin-block:1.2rem}
+
+#snailGuide + .layout #art{scroll-margin-block-start:5rem}
