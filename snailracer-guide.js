@@ -1,7 +1,6 @@
 /* Local wayfinding: only opens controls already on the page. No input, AI or network calls. */
 (()=>{
 'use strict';
-if(new URLSearchParams(location.search).get('guide')!=='1')return;
 const by=id=>document.getElementById(id);
 const layout=by('art')?.closest('.layout');
 if(!layout)return;
