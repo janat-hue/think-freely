@@ -31,7 +31,7 @@ const panel=E('section',{id:'mediaPanel',class:'boardPanel',hidden:'','aria-labe
 const toggle=B('Insert',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.scrollIntoView({block:'nearest'})});toggle.id='mediaToggle';toggle.setAttribute('aria-controls','mediaPanel');toggle.setAttribute('aria-expanded','false');$('boardToggle').after(toggle);($('pdfToolbar')||$('stage')).before(panel);
 const msg=E('p',{id:'mediaStatus',class:'status',role:'status'}),menu=E('div',{class:'tools mediaMenu'}),forms=E('div');panel.append(E('h3',{},'Insert on the board'),menu,forms,msg);
 const entries=new Map();
-function entry(name,id,build){const body=E('section',{id,hidden:''});const btn=B(name,()=>{for(const [b,d]of entries){d.hidden=b!==btn;b.setAttribute('aria-pressed',String(b===btn))}say('');body.querySelector('input,textarea,button')?.focus()});btn.setAttribute('aria-pressed','false');menu.append(btn);entries.set(btn,body);forms.append(body);build(body)}
+function entry(name,id,build){const body=E('section',{id,hidden:''});const btn=B(name,()=>{for(const [b,d]of entries){d.hidden=b!==btn;b.setAttribute('aria-pressed',String(b===btn))}say('');body.querySelector('input,textarea,button')?.focus()});btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-controls',id);menu.append(btn);entries.set(btn,body);forms.append(body);build(body)}
 const say=(key,vars)=>message(msg,key,vars);
 function report(e,key='This item could not be opened.'){say(e instanceof MediaInputError?e.message:key)}
 function center(type,more){const [x,y]=board.position();return {type,x,y,...more}}
