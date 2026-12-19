@@ -96,17 +96,12 @@ function close(toBoard=false){
   art.tabIndex=-1;art.focus({preventScroll:true});art.scrollIntoView({block:'start'});
  }
 }
-function showWelcome(focus=false){
+function showWelcome(){
  initScene();mood=null;render();
  if(root.hidden){
   root.hidden=tray.hidden=false;
   gatherTools();
   observer?.observe(mainTools,{childList:true});
- }
- if(focus){
-  const heading=by('welcome-heading');
-  heading.tabIndex=-1;heading.focus({preventScroll:true});
-  root.scrollIntoView({block:'start'});
  }
 }
 tray.addEventListener('click',()=>close(),true);
@@ -120,16 +115,5 @@ listen.addEventListener('click',()=>{close();by('createToggle').click();});
 document.addEventListener('thinkfreely:interface-language',()=>{if(!root.hidden)render();});
 window.addEventListener('hashchange',()=>{if(location.hash)close();});
 avatar.src='assets/examples/object-remix-board.webp';
-document.addEventListener('click',e=>{
- if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!e.target.closest?.('a.starterHome[href="#think-freely-home"]'))return;
- e.preventDefault();
- // Return to the welcome without touching the live board or loading the old example again on refresh.
- const home=new URL(location.href);
- home.searchParams.delete('example');
- home.searchParams.delete('sample');
- home.hash='';
- try{history.replaceState(history.state,'',home.href);}catch{}
- showWelcome(true);
-});
 if(startWithWelcome)showWelcome();
 })();

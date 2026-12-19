@@ -463,10 +463,32 @@ const homeLabels={
  uk:'На головну сторінку Think Freely', de:'Zur Think-Freely-Startseite', fr:'Accueil de Think Freely',
  es:'Inicio de Think Freely', it:'Pagina iniziale di Think Freely'
 };
+const homeLeave={
+ cs:'Vrátit se na hlavní stránku? Tabule se vyprázdní. Pokud si chceš práci uložit, zvol Zrušit.',
+ en:'Return to the home page? The work on this board will close. Choose Cancel if you want to save it first.',
+ sk:'Vrátiť sa na hlavnú stránku? Práca na tabuli sa zavrie. Ak si ju chceš najprv uložiť, vyber Zrušiť.',
+ de:'Zur Startseite zurückkehren? Deine Arbeit auf der Tafel wird geschlossen. Wähle Abbrechen, wenn du sie zuerst speichern möchtest.',
+ fr:'Revenir à l’accueil ? Ton travail sur le tableau sera fermé. Choisis Annuler si tu veux d’abord l’enregistrer.',
+ es:'¿Volver al inicio? Se cerrará el trabajo de la pizarra. Pulsa Cancelar si quieres guardarlo antes.',
+ it:'Tornare alla pagina iniziale? Il lavoro sulla lavagna verrà chiuso. Scegli Annulla se vuoi salvarlo prima.',
+ uk:'Повернутися на головну сторінку? Роботу на дошці буде закрито. Якщо хочеш спершу зберегти її, обери «Скасувати».'
+};
+const blankBoard=JSON.stringify(state);
+let starterBoard=blankBoard;
+function hasWorkToKeep(){
+ const board=JSON.stringify(state);
+ return (board!==blankBoard&&board!==starterBoard)
+  || Boolean(document.getElementById('story')?.value.trim()||document.getElementById('visualNote')?.value.trim()
+    || document.getElementById('reflection')?.value.trim()||audioBlob||recorder?.state==='recording'||versions.length
+    || window.ThinkFreelyPDF?.hasDocuments());
+}
 function homeLink(){
  const link=document.createElement('a');
- link.href='#think-freely-home';link.className='starterHome';
- // A same-page return preserves the board, edits and undo history.
+ link.className='starterHome';
+ link.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(hasWorkToKeep()&&!window.confirm(homeLeave[document.documentElement.lang]||homeLeave.en))event.preventDefault();
+ });
  return link;
 }
 const boardHome=homeLink(),lessonHome=homeLink();
@@ -548,7 +570,11 @@ function render(){
  science?.renderTask(scienceTask,selected,scienceLesson);
  root.querySelector('.winterExampleActions').hidden=sciencePreview;
  boardHome.hidden=!requested;
- for(const link of [lessonHome,boardHome])link.textContent=homeLabels[locale]||homeLabels.en;
+ const home=new URL('.',location.href);
+ home.searchParams.set('lang',locale);
+ for(const link of [lessonHome,boardHome]){
+  link.href=home.href;link.textContent=homeLabels[locale]||homeLabels.en;
+ }
  root.querySelector('[data-winter="privacy"]').hidden=sciencePreview;
  const triangle=triangleCopy[locale]||triangleCopy.en,objectRemix=objectRemixCopy[locale]||objectRemixCopy.en;
  const isPhoto=selected===photoId,photo=photoCopy[locale]||photoCopy.en,dog=dogCopy[locale]||dogCopy.en;
@@ -645,5 +671,5 @@ document.getElementById('copyWinterLink').addEventListener('click',async()=>{
  render();
 });
 render();openExample();showImage();
-if(requested)window.ThinkFreelyStarterReference(requested).then(loaded=>{boardMessage=loaded?'badge':'busy';render();}).catch(()=>{boardMessage='error';render();});
+if(requested)window.ThinkFreelyStarterReference(requested).then(loaded=>{if(loaded)starterBoard=JSON.stringify(state);boardMessage=loaded?'badge':'busy';render();}).catch(()=>{boardMessage='error';render();});
 })();
