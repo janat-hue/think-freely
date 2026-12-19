@@ -463,7 +463,7 @@ const homeLabels={
  uk:'На головну сторінку Think Freely', de:'Zur Think-Freely-Startseite', fr:'Accueil de Think Freely',
  es:'Inicio de Think Freely', it:'Pagina iniziale di Think Freely'
 };
-const homeLeave={
+const homeFallback={
  cs:'Vrátit se na hlavní stránku? Tabule se vyprázdní. Pokud si chceš práci uložit, zvol Zrušit.',
  en:'Return to the home page? The work on this board will close. Choose Cancel if you want to save it first.',
  sk:'Vrátiť sa na hlavnú stránku? Práca na tabuli sa zavrie. Ak si ju chceš najprv uložiť, vyber Zrušiť.',
@@ -472,6 +472,64 @@ const homeLeave={
  es:'¿Volver al inicio? Se cerrará el trabajo de la pizarra. Pulsa Cancelar si quieres guardarlo antes.',
  it:'Tornare alla pagina iniziale? Il lavoro sulla lavagna verrà chiuso. Scegli Annulla se vuoi salvarlo prima.',
  uk:'Повернутися на головну сторінку? Роботу на дошці буде закрито. Якщо хочеш спершу зберегти її, обери «Скасувати».'
+};
+const homeChoices={
+ "cs": [
+  "Chceš si práci uložit, nebo začít znovu?",
+  "Když začneš znovu, otevře se prázdná tabule.",
+  "Uložit práci",
+  "Začít znovu",
+  "Zůstat na tabuli"
+ ],
+ "en": [
+  "Save your work or start over?",
+  "Starting over opens a blank board.",
+  "Save my work",
+  "Start over",
+  "Stay on this board"
+ ],
+ "sk": [
+  "Chceš si prácu uložiť alebo začať odznova?",
+  "Ak začneš odznova, otvorí sa prázdna tabuľa.",
+  "Uložiť prácu",
+  "Začať odznova",
+  "Zostať na tabuli"
+ ],
+ "de": [
+  "Möchtest du deine Arbeit speichern oder neu beginnen?",
+  "Wenn du neu beginnst, öffnet sich eine leere Tafel.",
+  "Arbeit speichern",
+  "Neu beginnen",
+  "Auf dieser Tafel bleiben"
+ ],
+ "fr": [
+  "Veux-tu enregistrer ton travail ou recommencer ?",
+  "Si tu recommences, un tableau vide s’ouvrira.",
+  "Enregistrer mon travail",
+  "Recommencer",
+  "Rester sur ce tableau"
+ ],
+ "es": [
+  "¿Quieres guardar tu trabajo o empezar de nuevo?",
+  "Si empiezas de nuevo, se abrirá una pizarra en blanco.",
+  "Guardar mi trabajo",
+  "Empezar de nuevo",
+  "Quedarme en esta pizarra"
+ ],
+ "it": [
+  "Vuoi salvare il tuo lavoro o ricominciare?",
+  "Se ricominci, si aprirà una lavagna vuota.",
+  "Salva il mio lavoro",
+  "Ricomincia",
+  "Resta su questa lavagna"
+ ],
+ "uk": [
+  "Хочеш зберегти роботу чи почати спочатку?",
+  "Якщо почнеш спочатку, відкриється порожня дошка.",
+  "Зберегти роботу",
+  "Почати спочатку",
+  "Залишитися на цій дошці"
+ ]
 };
 const blankBoard=JSON.stringify(state);
 let starterBoard=blankBoard;
@@ -482,12 +540,46 @@ function hasWorkToKeep(){
     || document.getElementById('reflection')?.value.trim()||audioBlob||recorder?.state==='recording'||versions.length
     || window.ThinkFreelyPDF?.hasDocuments());
 }
+let homeDialog,homeQuestion,homeNote,homeSave,homeStart,homeStay,homeDestination;
+function showHomeChoices(href){
+ if(!homeDialog){
+  homeDialog=document.createElement('dialog');
+  homeDialog.id='starterHomeDialog';
+  homeDialog.setAttribute('data-ui-preserve','');
+  homeDialog.setAttribute('aria-labelledby','starterHomeQuestion');
+  homeDialog.setAttribute('aria-describedby','starterHomeNote');
+  homeQuestion=document.createElement('h2');homeQuestion.id='starterHomeQuestion';
+  homeNote=document.createElement('p');homeNote.id='starterHomeNote';
+  const actions=document.createElement('div');actions.className='actions';
+  homeSave=document.createElement('button');homeSave.type='button';homeSave.className='primary';
+  homeStart=document.createElement('button');homeStart.type='button';
+  homeStay=document.createElement('button');homeStay.type='button';
+  actions.append(homeSave,homeStart,homeStay);homeDialog.append(homeQuestion,homeNote,actions);
+  document.body.append(homeDialog);
+  homeStay.onclick=()=>homeDialog.close();
+  homeStart.onclick=()=>{homeDialog.close();location.assign(homeDestination);};
+  homeSave.onclick=()=>{
+   homeDialog.close();
+   if(!document.getElementById('drawer').hidden)document.getElementById('closeDrawer').click();
+   if(document.getElementById('projectQuickPanel').hidden)document.getElementById('projectToggle').click();
+   const save=document.getElementById('saveProjectQuick');
+   save.focus({preventScroll:true});save.scrollIntoView({block:'center'});
+  };
+ }
+ const labels=homeChoices[document.documentElement.lang]||homeChoices.en;
+ [homeQuestion,homeNote,homeSave,homeStart,homeStay].forEach((el,i)=>{el.textContent=labels[i]});
+ homeDestination=href;
+ homeDialog.showModal();homeSave.focus();
+}
 function homeLink(){
  const link=document.createElement('a');
  link.className='starterHome';
  link.addEventListener('click',event=>{
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  if(hasWorkToKeep()&&!window.confirm(homeLeave[document.documentElement.lang]||homeLeave.en))event.preventDefault();
+  if(!hasWorkToKeep())return;
+  if(typeof HTMLDialogElement!=='undefined'&&typeof HTMLDialogElement.prototype.showModal==='function'){
+   event.preventDefault();showHomeChoices(link.href);
+  }else if(!window.confirm(homeFallback[document.documentElement.lang]||homeFallback.en))event.preventDefault();
  });
  return link;
 }
