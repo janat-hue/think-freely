@@ -10,7 +10,7 @@
 @media(max-width:620px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:425px){.totals{grid-template-columns:1fr}.totals .unit{display:flex;justify-content:space-between;align-items:center;gap:.75rem}}
 @media print{body,main{background:white;margin:0;padding:0;color:#111;max-width:none}.top,.noprint,.hero svg,footer,.teacher{display:none!important}.hero,section,details{background:white;border:0;padding:.3rem 0;margin:.35rem 0}.hero{display:block}.unit,.card{background:white!important;border:1px solid #aaa}.cards{grid-template-columns:repeat(3,1fr)}section,.card{break-inside:avoid}.paper{display:block}.write{min-height:1.35rem}.chart{display:none}.chartNote{display:none}}
-</style>
+#budgetCurrencyTools label{display:block;font-weight:750}#budgetCurrencyTools select{font:inherit;color:inherit;min-height:44px;padding:.3rem .6rem;margin:.35rem 0;border:1px solid currentColor;border-radius:.5rem;background:white}</style>
 <script>{const lang=new URLSearchParams(location.search).get('lang');if(['cs','sk','en','de','uk'].includes(lang))document.documentElement.lang=lang}</script>
 </head>
 <body><main>
@@ -27,6 +27,14 @@
 <circle cx="185" cy="93" r="13" fill="#c6dfbe"/><path d="m210 124 30 5-18 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="193" cy="135" r="14" fill="#f5c27b" stroke="currentColor" stroke-width="3"/><path d="m190 130 6 8m-7-2 8-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
 </svg></header>
+<section class="noprint" aria-labelledby="currency-label" id="budgetCurrencyTools" hidden>
+<label id="currency-label" for="budgetCurrency"><span class="tr" lang="cs">Měna modelu</span><span class="tr" lang="sk">Mena modelu</span><span class="tr" lang="en">Model currency</span><span class="tr" lang="de">Währung für das Beispiel</span><span class="tr" lang="uk">Валюта прикладу</span></label>
+<select id="budgetCurrency">
+ <option value="CZK">Kč · CZK</option><option value="EUR">€ · EUR</option><option value="UAH">₴ · UAH</option>
+</select>
+<p><span class="tr" lang="cs">Částky jsou vymyšlené pro tuto úlohu, nejde o přepočet podle kurzu.</span><span class="tr" lang="sk">Sumy sme vymysleli pre túto úlohu, nejde o prepočet podľa kurzu.</span><span class="tr" lang="en">These are classroom examples, not currency conversions.</span><span class="tr" lang="de">Die Beträge sind für diese Übung erfunden und keine Währungsumrechnung.</span><span class="tr" lang="uk">Суми вигадані для цієї вправи, а не перераховані за курсом.</span></p>
+<a id="budgetBoard" href="./?lang=cs&amp;example=household-budget#art" target="_blank" rel="noopener"><span class="tr" lang="cs">Otevřít obrázek na tabuli</span><span class="tr" lang="sk">Otvoriť obrázok na tabuli</span><span class="tr" lang="en">Open the picture on the board</span><span class="tr" lang="de">Bild auf der Tafel öffnen</span><span class="tr" lang="uk">Відкрити зображення на дошці</span></a>
+</section>
 <section aria-labelledby="lunch">
 <h2 id="lunch"><span class="tr" lang="cs">1. Vyhodil/a bys 110 Kč?</span><span class="tr" lang="sk">1. Vyhodíš 110 Kč?</span><span class="tr" lang="en">1. Would you throw away CZK 110?</span><span class="tr" lang="de">1. Würdest du 110 Kč wegwerfen?</span><span class="tr" lang="uk">1. Ти б викинув чи викинула 110 Kč?</span></h2>
 <p class="tr" lang="cs">Představ si, že příprava jednoho oběda stojí celkem 110 Kč. Co všechno už se spotřebovalo, i když oběd zůstane na talíři? Kdo se může podílet na úhradě? Cena přípravy není nutně stejná jako částka, kterou platí žák.</p><p class="tr" lang="sk">Predstav si, že príprava jedného obeda stojí spolu 110 Kč. Čo všetko sa už spotrebovalo, aj keby obed zostal na tanieri? Kto sa môže podieľať na úhrade? Príprava obeda nemusí stáť toľko, koľko zaň platí žiak.</p>
@@ -36,8 +44,8 @@
 </section>
 <section aria-labelledby="model">
 <h2 id="model"><span class="tr" lang="cs">2. Jeden měsíc, čtyři lidé</span><span class="tr" lang="sk">2. Jeden mesiac, štyria ľudia</span><span class="tr" lang="en">2. One month, four people</span><span class="tr" lang="de">2. Ein Monat, vier Personen</span><span class="tr" lang="uk">2. Один місяць, четверо людей</span></h2>
-<p class="tr" lang="cs">Dva dospělí a dvě děti bydlí v nájmu. Částky jsou vymyšlené pro tuto aktivitu, všechny v Kč za měsíc. Nejsou to aktuální ceny ani doporučený rozpočet. Domácnost má auto; jiná mít nemusí.</p><p class="tr" lang="sk">Dvaja dospelí a dve deti bývajú v prenájme. Mesačné sumy v českých korunách sme vymysleli pre túto úlohu. Nie sú to aktuálne ceny ani odporúčaný rozpočet. Táto domácnosť má auto, iná ho mať nemusí.</p>
-<p class="tr" lang="en">Two adults and two children rent their home. These are made-up monthly figures in Czech crowns, not current prices or a recommended budget. This household has a car; others may not.</p><p class="tr" lang="de">Zwei Erwachsene und zwei Kinder wohnen zur Miete. Die Monatsbeträge in tschechischen Kronen sind für diese Aktivität ausgedacht. Sie sind weder aktuelle Preise noch ein empfohlener Finanzplan. Dieser Haushalt hat ein Auto. Andere kommen vielleicht ohne aus.</p><p class="tr" lang="uk">Двоє дорослих і двоє дітей орендують житло. Щомісячні суми в чеських кронах вигадані для вправи. Це не чинні ціни й не рекомендований бюджет. У цієї родини є автомобіль, а інші родини можуть обходитися без нього.</p>
+<p class="tr" lang="cs">Dva dospělí a dvě děti bydlí v nájmu. Částky jsou vymyšlené pro tuto aktivitu, všechny za měsíc ve zvolené měně. Nejsou to aktuální ceny ani doporučený rozpočet. Domácnost má auto; jiná mít nemusí.</p><p class="tr" lang="sk">Dvaja dospelí a dve deti bývajú v prenájme. Mesačné sumy vo zvolenej mene sme vymysleli pre túto úlohu. Nie sú to aktuálne ceny ani odporúčaný rozpočet. Táto domácnosť má auto, iná ho mať nemusí.</p>
+<p class="tr" lang="en">Two adults and two children rent their home. These are made-up monthly figures in the selected currency, not current prices or a recommended budget. This household has a car; others may not.</p><p class="tr" lang="de">Zwei Erwachsene und zwei Kinder wohnen zur Miete. Die Monatsbeträge in der gewählten Währung sind für diese Aktivität ausgedacht. Sie sind weder aktuelle Preise noch ein empfohlener Finanzplan. Dieser Haushalt hat ein Auto. Andere kommen vielleicht ohne aus.</p><p class="tr" lang="uk">Двоє дорослих і двоє дітей орендують житло. Щомісячні суми у вибраній валюті вигадані для вправи. Це не чинні ціни й не рекомендований бюджет. У цієї родини є автомобіль, а інші родини можуть обходитися без нього.</p>
 <div class="totals">
 <div class="unit"><span class="tr" lang="cs">Čistý příjem</span><span class="tr" lang="sk">Čistý príjem</span><span class="tr" lang="en">Take-home income</span><span class="tr" lang="de">Nettoeinkommen</span><span class="tr" lang="uk">Чистий дохід</span><b>50 000 Kč</b></div>
 <div class="unit"><span class="tr" lang="cs">Výdaje a rezerva</span><span class="tr" lang="sk">Výdavky a rezerva</span><span class="tr" lang="en">Spending and savings</span><span class="tr" lang="de">Ausgaben und Rücklagen</span><span class="tr" lang="uk">Витрати й резерв</span><b>46 000 Kč</b></div>
@@ -88,6 +96,7 @@
 </details>
 <footer class="actions noprint"><button type="button" id="print" hidden><span aria-hidden="true">▤&nbsp;</span><span class="tr" lang="cs">Vytisknout / uložit jako PDF</span><span class="tr" lang="sk">Vytlačiť / uložiť ako PDF</span><span class="tr" lang="en">Print / save as PDF</span><span class="tr" lang="de">Drucken / als PDF speichern</span><span class="tr" lang="uk">Надрукувати / зберегти як PDF</span></button></footer>
 </main>
+<script src="budget-currencies.js?v=1"></script>
 <script>
 'use strict';
 const lang=document.documentElement.lang;
@@ -100,18 +109,39 @@ const copy={
 };
 const [heading,remaining,missing,locale]=copy[lang];
 document.title=heading+' · Think Freely';
-document.getElementById('back').href='./?lang='+lang+'&sample=household-budget#winter-example';
+const model=window.ThinkFreelyBudget;
+const currencySelect=document.getElementById('budgetCurrency');
+let currency=model.code(new URLSearchParams(location.search).get('currency'));
+const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+const original=[];
+for(let node=walker.nextNode();node;node=walker.nextNode())if(node.parentElement.closest('header.hero,section:not(#budgetCurrencyTools),details.teacher'))original.push([node,node.data]);
+function updateCurrency(){
+ currencySelect.value=currency;
+ for(const [node,base] of original)node.data=model.text(base,currency,locale);
+ const currencyQuery=currency==='CZK'?'':'&currency='+currency;
+ document.getElementById('back').href='./?lang='+lang+'&sample=household-budget'+currencyQuery+'#winter-example';
+ document.getElementById('budgetBoard').href='./?lang='+lang+'&example=household-budget'+currencyQuery+'#art';
+ for(const link of document.querySelectorAll('nav a[hreflang]'))link.href='?lang='+link.hreflang+currencyQuery;
+ tally();
+}
+currencySelect.onchange=()=>{
+ currency=model.code(currencySelect.value);
+ const url=new URL(location.href);
+ if(currency==='CZK')url.searchParams.delete('currency');else url.searchParams.set('currency',currency);
+ history.replaceState(history.state,'',url);
+ updateCurrency();
+};
+document.getElementById('budgetCurrencyTools').hidden=false;
 const choices=document.getElementById('choices');
 const options=[...choices.querySelectorAll('button')];
 const result=document.getElementById('result');
-const fmt=n=>n.toLocaleString(locale);
 function tally(){
- const used=options.reduce((sum,b)=>sum+(b.getAttribute('aria-pressed')==='true'?Number(b.dataset.cost):0),0);
- const left=4000-used;
- result.textContent=(left<0?missing:remaining)+fmt(Math.abs(left))+' Kč';
+ const used=options.reduce((sum,b)=>sum+(b.getAttribute('aria-pressed')==='true'?model.number(Number(b.dataset.cost),currency):0),0);
+ const left=model.number(4000,currency)-used;
+ result.textContent=(left<0?missing:remaining)+model.format(Math.abs(left),currency,locale);
 }
 options.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));tally()});
-tally();
+updateCurrency();
 choices.hidden=false;
 const print=document.getElementById('print');print.hidden=false;print.onclick=()=>window.print();
 </script>

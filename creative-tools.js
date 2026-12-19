@@ -797,7 +797,7 @@ window.ThinkFreelyStarterReference=async function(key){
  if(key==='household-budget'){
   if(hasWork())return false;
   const image=new Image();
-  await new Promise((ok,no)=>{image.onload=ok;image.onerror=no;image.src='assets/examples/household-budget-board.svg'});
+  await new Promise((ok,no)=>{image.onload=ok;image.onerror=no;image.src=window.ThinkFreelyBudget.art(new URLSearchParams(location.search).get('currency'))});
   const canvas=document.createElement('canvas');
   canvas.width=960;canvas.height=720;
   canvas.getContext('2d').drawImage(image,0,0);

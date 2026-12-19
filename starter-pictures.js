@@ -589,7 +589,9 @@ boardHome.classList.add('starterBoardReturn');
 boardHome.hidden=true;tag.after(boardHome);
 root.querySelector('.winterExampleActions').after(lessonHome);
 const budgetId='household-budget';
-const budgetSrc='assets/examples/household-budget-board.svg';
+const budgetModel=window.ThinkFreelyBudget;
+const budgetCurrency=budgetModel.code(new URLSearchParams(location.search).get('currency'));
+const budgetSrc=budgetModel.art(budgetCurrency);
 const budgetCopy={
  cs:['Kam mizí peníze?','Školní oběd za 110 Kč. Domácnosti zbývá 4 000 Kč. Oprava pračky stojí 2 500 Kč, mobil 7 000 Kč, hra 1 500 Kč.','Co bys zaplatil/a hned a co může počkat?','Představ si, že po běžných výdajích zbývá 4 000 Kč.','Na tabuli zakroužkuj svou volbu a připiš, kolik peněz zůstane.','U oběda za 110 Kč zkus pojmenovat, co se spotřebovalo, i když ho nikdo nesní.','','Otevřít celou lekci','cs'],
  en:['Where does the money go?','A school lunch costs CZK 110. A household has CZK 4,000 left. Washing machine repair costs CZK 2,500, a phone CZK 7,000 and a game CZK 1,500.','What would you pay for now? What can wait?','Imagine you have CZK 4,000 left after the usual bills.','Circle your choice on the board and write how much money is left.','What was used to make the CZK 110 lunch, even if nobody eats it?','','Open the full lesson','en'],
@@ -631,7 +633,7 @@ function sample(locale,id){
  if(id===atmosphereId){const [name,alt]=atmosphere.strings();return {prefix,error,name,alt};}
  if(science?.has(id))return {prefix,error,...science.preview(id)};
  const special=id===budgetId?budgetCopy:id==='solar-system'?solarCopy:id==='soup'?soupCopy:id===objectRemixId?objectRemixCopy:id===triangleId?triangleCopy:id===dogId?dogCopy:id===photoId?photoCopy:id==='clinic'?clinicCopy:id==='market'?marketCopy:id==='ocean'?oceanCopy:null;
- if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt};}
+ if(special){const [name,alt]=special[locale]||special.en;return {prefix,error,name,alt:id===budgetId?budgetModel.text(alt,budgetCurrency,locale):alt};}
  return {prefix,error,words,name:names[index],alt:index===0?(copy[locale]||copy.en)[1]:alts[index-1]};
 }
 let message='',boardMessage='';
@@ -641,16 +643,17 @@ function link(example){
  u.searchParams.set('lang',document.documentElement.lang);
  if(example){u.searchParams.set('example',selected);if(science?.has(selected))u.hash='art';}
  else {if(selected!=='winter')u.searchParams.set('sample',selected);u.hash='winter-example';}
+ if(selected===budgetId&&budgetCurrency!=='CZK')u.searchParams.set('currency',budgetCurrency);
  return u.href;
 }
 function render(){
  const d=dictionary(),locale=document.documentElement.lang;
  const [,label]=gallery[locale]||gallery.en;
  const ocean=oceanCopy[locale]||oceanCopy.en,market=marketCopy[locale]||marketCopy.en,clinic=clinicCopy[locale]||clinicCopy.en;
- const current=sample(locale,selected),budget=budgetCopy[locale]||budgetCopy.en;
+ const current=sample(locale,selected),budget=(budgetCopy[locale]||budgetCopy.en).map((text,index)=>index<7?budgetModel.text(text,budgetCurrency,locale):text);
  const finance=document.getElementById('finance-lesson'), financeLink=document.getElementById('openFinanceLesson');
  finance.hidden=selected!==budgetId;
- financeLink.textContent=budget[7];financeLink.href='rodinny-rozpocet.html?lang='+budget[8];
+ financeLink.textContent=budget[7];financeLink.href='rodinny-rozpocet.html?lang='+budget[8]+(budgetCurrency==='CZK'?'':'&currency='+budgetCurrency);
  for(const n of root.querySelectorAll('[data-winter]')){n.textContent=d[n.dataset.winter];n.hidden=false;}
  choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
