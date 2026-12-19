@@ -263,20 +263,20 @@ boardPanel.append(editor);
 // Use the original logical coordinates so existing drawings and projects remain compatible.
 // Canvas format changes intentionally scale the entire composition; export matches the chosen format.
 function textLayout(it){const font=clamp(finite(it.size,34),14,100);ctx.font=font+'px system-ui, sans-serif';const maxWidth=it.type==='note'?240:W*.84,lines=[];for(const paragraph of String(it.text||'').slice(0,2000).split('\n')){let part='';for(const word of paragraph.split(/\s+/)){let next=part?part+' '+word:word;if(part&&ctx.measureText(next).width>maxWidth){lines.push(part);part=word}else part=next}lines.push(part)}const height=font*1.25,width=Math.min(maxWidth,Math.max(font,...lines.map(t=>ctx.measureText(t).width)));return {font,lines,width,height,total:height*lines.length}}
-function bubbleLayout(it){
+function bubbleLayout(it,target=ctx){
  const max=370,parts=String(it.text||'').slice(0,bubbleLimit).split('\n');
  if(parts.length>8)parts.splice(7,parts.length-7,parts.slice(7).join(' '));
  let font=clamp(finite(it.size,34),18,44),lines=[];
  function wrap(){
-  ctx.font=font+'px system-ui, sans-serif';lines=[];
+  target.font=font+'px system-ui, sans-serif';lines=[];
   for(const paragraph of parts){
    let line='';
    for(const word of paragraph.split(/\s+/).filter(Boolean)){
     const combined=line?line+' '+word:word;
-    if(ctx.measureText(combined).width<=max){line=combined;continue}
+    if(target.measureText(combined).width<=max){line=combined;continue}
     if(line)lines.push(line);line='';
     for(const letter of word){
-     if(line&&ctx.measureText(line+letter).width>max){lines.push(line);line=''}
+     if(line&&target.measureText(line+letter).width>max){lines.push(line);line=''}
      line+=letter;
     }
    }
@@ -286,19 +286,19 @@ function bubbleLayout(it){
  wrap();
  while(lines.length*font*1.22>H-90&&font>18){font=Math.max(18,font-2);wrap();}
  const height=font*1.22;
- return {lines,height,w:Math.max(108,...lines.map(x=>Math.ceil(ctx.measureText(x).width)+54)),h:Math.max(66,lines.length*height+30),tail:29};
+ return {lines,height,w:Math.max(108,...lines.map(x=>Math.ceil(target.measureText(x).width)+54)),h:Math.max(66,lines.length*height+30),tail:29};
 }
-function drawBubble(it,b){
- const l=bubbleLayout(it),{x,y,w}=b,h=l.h,thought=it.bubble==='thought',radius=thought?Math.min(34,h/2):Math.min(21,h/2),bottom=y+h;
- ctx.fillStyle='#fffef9';ctx.strokeStyle='#253c42';ctx.lineWidth=3.5;ctx.lineJoin='round';
- ctx.beginPath();ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,bottom-radius);
- ctx.quadraticCurveTo(x+w,bottom,x+w-radius,bottom);
- if(!thought){ctx.lineTo(x+57,bottom);ctx.lineTo(x+26,bottom+24);ctx.lineTo(x+31,bottom);}
- ctx.lineTo(x+radius,bottom);ctx.quadraticCurveTo(x,bottom,x,bottom-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);
- ctx.closePath();ctx.fill();ctx.stroke();
- if(thought)for(const [dx,dy,r] of [[45,9,7],[25,22,4]]){ctx.beginPath();ctx.arc(x+dx,bottom+dy,r,0,Math.PI*2);ctx.fill();ctx.stroke();}
- ctx.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';ctx.textAlign='center';ctx.textBaseline='middle';
- l.lines.forEach((value,i)=>ctx.fillText(value,x+w/2,y+(h-l.lines.length*l.height)/2+l.height*(i+.5),w-40));
+function drawBubble(it,b,target=ctx){
+ const l=bubbleLayout(it,target),{x,y,w}=b,h=l.h,thought=it.bubble==='thought',radius=thought?Math.min(34,h/2):Math.min(21,h/2),bottom=y+h;
+ target.fillStyle='#fffef9';target.strokeStyle='#253c42';target.lineWidth=3.5;target.lineJoin='round';
+ target.beginPath();target.moveTo(x+radius,y);target.lineTo(x+w-radius,y);target.quadraticCurveTo(x+w,y,x+w,y+radius);target.lineTo(x+w,bottom-radius);
+ target.quadraticCurveTo(x+w,bottom,x+w-radius,bottom);
+ if(!thought){target.lineTo(x+57,bottom);target.lineTo(x+26,bottom+24);target.lineTo(x+31,bottom);}
+ target.lineTo(x+radius,bottom);target.quadraticCurveTo(x,bottom,x,bottom-radius);target.lineTo(x,y+radius);target.quadraticCurveTo(x,y,x+radius,y);
+ target.closePath();target.fill();target.stroke();
+ if(thought)for(const [dx,dy,r] of [[45,9,7],[25,22,4]]){target.beginPath();target.arc(x+dx,bottom+dy,r,0,Math.PI*2);target.fill();target.stroke();}
+ target.fillStyle=/^#[0-9a-f]{6}$/i.test(it.color)?it.color:'#253c42';target.textAlign='center';target.textBaseline='middle';
+ l.lines.forEach((value,i)=>target.fillText(value,x+w/2,y+(h-l.lines.length*l.height)/2+l.height*(i+.5),w-40));
 }
 function baseBounds(it){if(it.type==='ink-group'&&window.ThinkFreelyLasso)return window.ThinkFreelyLasso.baseBounds(it);const x=finite(it.x,W/2),y=finite(it.y,H/2);if(isBubble(it)){ctx.save();const l=bubbleLayout(it);ctx.restore();return {x:x-l.w/2,y:y-(l.h+l.tail)/2,w:l.w,h:l.h+l.tail}}if(isText(it)){ctx.save();const l=textLayout(it);ctx.restore();const w=it.type==='note'?280:l.width,h=it.type==='note'?Math.max(150,l.total+40):l.total;return {x:x-w/2,y:y-h/2,w,h}}const w=clamp(finite(it.width,200),30,900),format=formats[state.format]||formats.classic,ratio=it.labelType==='qr-code'?(format[0]/W)/(format[1]/H):finite(it.ratio,1),h=w*clamp(ratio,.05,20);return {x:x-w/2,y:y-h/2,w,h}}
 function bounds(it){const b=baseBounds(it),s=itemScale(it),x=finite(it.x,W/2),y=finite(it.y,H/2);return {x:x+(b.x-x)*s,y:y+(b.y-y)*s,w:b.w*s,h:b.h*s}}
@@ -579,6 +579,13 @@ $('textOnly').addEventListener('change',syncSelection);
 $('textOnly').addEventListener('change',()=>{const hide=$('textOnly').checked;boardToggle.hidden=hide;move.hidden=hide;arrow.hidden=hide;typeText.hidden=hide;if(hide){finishInline(true);boardPanel.hidden=true;boardToggle.setAttribute('aria-expanded','false')}refreshTextTools()});
 window.ThinkFreelyBoard=Object.freeze({
  add:addItem,notationKeys,items,bounds,label:itemLabel,redraw:()=>draw(),image:addLocalImage,eraseAt,
+ drawPreviewBubble:(target,it)=>{
+  target.save();
+  try{
+   const l=bubbleLayout(it,target);
+   drawBubble(it,{x:it.x-l.w/2,y:it.y-(l.h+l.tail)/2,w:l.w},target);
+  }finally{target.restore();}
+ },
  activeItem:()=>active?.kind==='board'?items()[active.i]:null,
  activeGalleryObject:()=>active?.kind==='object'?target(active):null,
  galleryObjectAt:p=>{const ref=hit(p);return ref?.kind==='object'?target(ref):null},

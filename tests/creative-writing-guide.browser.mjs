@@ -30,6 +30,7 @@ try {
   assert.ok((await tip.innerText()).includes(quote));
   const pic=tip.locator('img');
   await pic.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('.creativeWritingPicture')?.naturalWidth>0);
   await pic.evaluate(el=>el.decode());
   assert.equal(await pic.evaluate(el=>el.naturalWidth),960);
   assert.equal(await pic.evaluate(el=>el.naturalHeight),720);

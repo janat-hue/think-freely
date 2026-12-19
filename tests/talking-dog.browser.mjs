@@ -20,15 +20,28 @@ try {
  assert.ok(await id('winterExampleImage').isVisible());
  await id('winterExampleImage').evaluate(el=>el.decode());
  assert.equal(await id('starterPicture').inputValue(),'talking-dog');
- assert.ok((await id('winterExampleImage').getAttribute('src')).endsWith('talking-dog-comic.webp'));
- const titles={cs:'Když pes promluví',en:'When the dog speaks',uk:'Коли пес заговорив',fr:'Quand le chien parle',de:'Wenn der Hund spricht',es:'Cuando el perro habla'};
- for(const [lang,title] of Object.entries(titles)){
+ const titles={
+ cs:['Když pes promluví','Otevřeš okno?'],sk:['Keď pes prehovorí','Otvoríš okno?'],en:['When the dog speaks','opening the window?'],
+ uk:['Коли пес заговорив','Відчиниш вікно?'],fr:['Quand le chien parle','Tu ouvres la fenêtre ?'],de:['Wenn der Hund spricht','Machst du das Fenster auf?'],
+ es:['Cuando el perro habla','¿Abres la ventana?'],it:['Quando il cane parla','Apri la finestra?']};
+ const previewImages=new Set();
+ for(const [lang,[title,speech]] of Object.entries(titles)){
   await id('interfaceLanguage').selectOption(lang);
   assert.equal(await id('starterPictureTitle').innerText(),title);
   const u=new URL(await id('openWinterBoard').getAttribute('href'));
   assert.equal(u.searchParams.get('lang'),lang);
   assert.equal(u.searchParams.get('example'),'talking-dog');
+  assert.ok((await id('winterExampleImage').getAttribute('alt')).includes(speech));
+  const preview=await id('winterExampleImage').evaluate(async el=>{await el.decode();return el.src;});
+  assert.ok(preview.startsWith('data:image/'));previewImages.add(preview);
+  if(lang==='de')await id('winterExampleImage').screenshot({path:'/tmp/tf-dog-de.png'});
+  const localized=await context.newPage();localized.on('pageerror',e=>errors.push(e.message));
+  await localized.goto(u.href);
+  await localized.waitForFunction(()=>state.boardItems?.length===3);
+  assert.ok((await localized.evaluate(()=>state.boardItems[1].text.replaceAll('\n',' '))).includes(speech));
+  await localized.close();
  }
+ assert.equal(previewImages.size,8,'each language renders a distinct image');
  await id('interfaceLanguage').selectOption('cs');
  const [board]=await Promise.all([p.waitForEvent('popup'),id('openWinterBoard').tap()]);
  board.on('pageerror',e=>errors.push(e.message));
@@ -41,7 +54,7 @@ try {
  let b=await cv.boundingBox();
  await board.touchscreen.tap(b.x+b.width*679/960,b.y+b.height*137/720);
  await board.locator('#editSpeechBubble').tap();
- assert.match(await board.locator('#speechBubbleText').inputValue(),/Is he really/);
+ assert.match(await board.locator('#speechBubbleText').inputValue(),/vážně mluví/);
  await board.locator('#speechBubbleText').fill('Did I hear that right?');
  await board.locator('#saveSpeechBubble').tap();
  assert.equal(await board.evaluate(()=>state.boardItems[2].text),'Did I hear that right?');
@@ -49,14 +62,14 @@ try {
  b=await cv.boundingBox();
  await board.touchscreen.tap(b.x+b.width*252/960,b.y+b.height*147/720);
  await board.locator('#editSpeechBubble').tap();
- assert.match(await board.locator('#speechBubbleText').inputValue(),/How ’bout/);
+ assert.match(await board.locator('#speechBubbleText').inputValue(),/Otevřeš okno/);
  await board.locator('#speechBubbleText').fill('Can you see the snow?');
  await board.locator('#saveSpeechBubble').tap();
  assert.equal(await board.evaluate(()=>state.boardItems[1].text),'Can you see the snow?');
  assert.equal(await board.evaluate(()=>window.ThinkFreelyStarterReference('talking-dog')),false);
  assert.equal(await board.evaluate(()=>state.boardItems[1].text),'Can you see the snow?');
  await board.locator('#undo').tap();
- assert.match(await board.evaluate(()=>state.boardItems[1].text),/How ’bout/);
+ assert.match(await board.evaluate(()=>state.boardItems[1].text),/Otevřeš okno/);
  assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
- console.log('PASS starter preview, six locales, popup, editable speech and thought bubbles, export, undo and no overwrite');
+ console.log('PASS eight translated preview images and editable boards, popup, editable speech and thought bubbles, export, undo and no overwrite');
 }finally{await browser.close();}

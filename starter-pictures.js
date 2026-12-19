@@ -654,7 +654,7 @@ function render(){
  for(const n of root.querySelectorAll('[data-winter]')){n.textContent=d[n.dataset.winter];n.hidden=false;}
  choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
- title.textContent=current.name; img.alt=current.alt;
+ title.textContent=current.name; if(selected!==dogId)img.alt=current.alt;
  const isScience=science?.has(selected);
  title.lang=img.lang=current.lang||locale;
  const scienceLesson=isScience&&selected===requested;
@@ -745,8 +745,13 @@ function openExample(){
  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
 }
 function showImage(){
- const src=science?.has(selected)?science.preview(selected).src:selected===budgetId?budgetSrc:selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===dogId?'assets/examples/talking-dog-comic.webp':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp'+(['summer','autumn'].includes(selected)?'?v=natural-scenes-1':'');
- if(document.getElementById('first-lesson').open&&img.getAttribute('src')!==src)img.src=src;
+ const view=document.getElementById('first-lesson');
+ if(!view.open)return;
+ const dog=window.ThinkFreelyTalkingDog;
+ if(selected===dogId){dog.preview(img,document.documentElement.lang);return;}
+ dog.clear(img);
+ const src=science?.has(selected)?science.preview(selected).src:selected===budgetId?budgetSrc:selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp'+(['summer','autumn'].includes(selected)?'?v=natural-scenes-1':'');
+ if(img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{
  if(!valid(select.value))return;

@@ -231,7 +231,7 @@ const startByRole={
  }
 };
 function comicPreview(host){
- const image=document.createElement('img');image.src='assets/examples/talking-dog-comic.webp';
+ const image=document.createElement('img');
  image.width=960;image.height=720;image.loading='lazy';image.decoding='async';
  const copy=document.createElement('div'), title=document.createElement('strong'), prompt=document.createElement('p'), link=document.createElement('a'), explore=document.createElement('p');
  link.target='_blank';link.rel='noopener';link.className='ideaSource';
@@ -248,7 +248,7 @@ function localize(){
  nodes.get('toggle').textContent=pictures;
  document.getElementById('stepGuidesTitle').textContent=guides;
  document.querySelector('#boardHelpMore > summary').textContent=more;
- quickCard.image.alt=writingImageAlt[lang]||writingImageAlt.en;
+ window.ThinkFreelyTalkingDog.preview(quickCard.image,lang,true);
  quickCard.title.textContent=title;
  quickCard.prompt.textContent=prompt;
  quickCard.link.href='?lang='+encodeURIComponent(lang)+'&example=talking-dog#art';
@@ -272,8 +272,7 @@ function localize(){
   if(illustrated){
    item.id='creative-writing-example';
    const image=document.createElement('img');image.className='creativeWritingPicture';
-   image.src='assets/examples/talking-dog-comic.webp';
-   image.alt=writingImageAlt[lang]||writingImageAlt.en;
+   window.ThinkFreelyTalkingDog.preview(image,lang,true);
    image.loading='lazy';image.decoding='async';image.width=960;image.height=720;
    item.append(image);
   }

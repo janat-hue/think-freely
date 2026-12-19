@@ -75,6 +75,8 @@ try{
  await p.setViewportSize({width:320,height:780});
  await summary.press('Enter');
  assert.equal(await quick.isVisible(),true);
+ await quick.locator('img').scrollIntoViewIfNeeded();
+ await p.waitForFunction(()=>document.querySelector('.dogStartPreview img')?.naturalWidth>0);
  await quick.locator('img').evaluate(img=>img.decode());
  assert.equal(await guide.locator('#boardHelpMore').evaluate(e=>e.open),false);
  await guide.locator('#boardHelpMore > summary').tap();
