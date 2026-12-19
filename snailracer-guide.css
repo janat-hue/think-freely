@@ -12,3 +12,9 @@
 .snail-guide__target{outline:3px solid var(--focus)!important;outline-offset:3px;scroll-margin-block:1.2rem}
 
 #snailGuide + .layout #art{scroll-margin-block-start:5rem}
+
+.snail-guide__search{margin:0 0 .65rem}
+.snail-guide__search label{display:block;font-weight:700;margin-bottom:.3rem}
+.snail-guide__search-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch}
+.snail-guide__search-row input{min-height:44px;min-width:0;flex:1 1 13rem;width:100%}
+.snail-guide__search p{margin:.35rem 0 0}
