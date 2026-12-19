@@ -28,7 +28,7 @@ try{
  assert.equal(await p.locator('header #shareToggle').count(),0);
  assert.match(await id('welcome-avatar').getAttribute('alt'),/Pomerančový závodník/);
  assert.equal(await p.locator('.welcome-osr').textContent(),'OSR');
- assert.equal(await p.locator('.welcome-osr').getAttribute('title'),'Orange Snailracer');
+ assert.equal(await p.locator('.welcome-osr').getAttribute('title'),'Orange SnailRacer');
  assert.equal(await id('tf-welcome-board-tools').locator('#shareToggle').isVisible(),true);
  await p.locator('[data-welcome-mood="2"]').tap();
  assert.equal(await id('welcome-answer').textContent(),'Nemusíš nic vysvětlovat.');
@@ -39,7 +39,7 @@ try{
  for(const [lang,hi] of Object.entries({cs:'Ahoj!',en:'Hi!',uk:'Привіт!',de:'Hallo!',fr:'Salut !',es:'¡Hola!',sk:'Ahoj!',it:'Ciao!'})){
   await id('interfaceLanguage').selectOption(lang);
   assert.equal(await id('welcome-heading').textContent(),hi);
-  if(lang==='en')assert.match(await id('welcome-intro').textContent(),/Orange Snailracer/);
+  if(lang==='en')assert.match(await id('welcome-intro').textContent(),/Orange SnailRacer/);
   if(lang==='en')assert.match(await id('welcome-osr-motto').textContent(),/one idea per bend/);
   assert.equal(await id('welcome-response').isVisible(),true);
   assert.equal(new URL(await id('welcome-calm').getAttribute('href')).searchParams.get('lang'),lang);
@@ -71,6 +71,33 @@ try{
  await Promise.all([p.waitForURL(u=>u.searchParams.has('example')),id('welcome-play').tap()]);
  assert.equal(await id('tf-welcome').isVisible(),false,'the suggestion opens directly on the editable board');
  assert.ok(new URL(p.url()).searchParams.has('example'));
+ await p.goto(base+'?lang=cs&example=greenhouse-effect#art');
+ await p.waitForFunction(()=>state.reference?.startsWith('data:image/png'));
+ assert.equal(await id('tf-welcome').isVisible(),false);
+ await id('canvas').scrollIntoViewIfNeeded();
+ const canvas=await id('canvas').boundingBox();
+ const x=canvas.x+canvas.width*.55,y=canvas.y+canvas.height*.36;
+ await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+18,y+12,{steps:4});await p.mouse.up();
+ await p.waitForFunction(()=>state.strokes.length>0);
+ const snapshot=await p.evaluate(()=>JSON.stringify(state));
+ const home=id('starterBoardHome');
+ await home.tap();
+ assert.equal(new URL(p.url()).searchParams.has('example'),false);
+ assert.equal(await id('welcome-heading').evaluate(e=>e===document.activeElement),true);
+ assert.equal(await p.locator('[data-welcome-mood]:visible').count(),3);
+ assert.equal(await p.evaluate(()=>JSON.stringify(state)),snapshot);
+ await p.locator('[data-welcome-mood="2"]').tap();
+ await id('welcome-skip').tap();
+ assert.equal(await p.evaluate(()=>JSON.stringify(state)),snapshot);
+ await home.press('Enter');
+ assert.equal(await p.locator('[data-welcome-mood]:visible').count(),3,'return starts with a fresh choice');
+ await id('shareToggle').tap();
+ assert.equal(await id('tf-welcome').isVisible(),false,'board tool still works after reopening the welcome');
+ assert.equal(await id('sharePanel').isVisible(),true);
+ assert.equal(await p.evaluate(()=>JSON.stringify(state)),snapshot);
+ await p.reload();
+ assert.equal(await p.locator('[data-welcome-mood]:visible').count(),3);
+ assert.equal(await p.evaluate(()=>Boolean(state.reference)),false,'refreshing the home address does not reopen the greenhouse');
  await p.goto(base+'?lang=cs#step-guides-cs');
  assert.equal(await id('tf-welcome').isVisible(),false);
  assert.equal(await id('step-guides-cs').getAttribute('open'),'');
@@ -81,5 +108,5 @@ try{
  assert.equal(await plain.p.locator('#tf-welcome').isVisible(),false);
  assert.equal(await plain.p.locator('#art').isVisible(),true);
  await plain.context.close();
- console.log('PASS welcome response, rotating suggestions, eight languages, voluntary skip, gallery, direct examples and accessible fallback');
+ console.log('PASS welcome response, rotating suggestions, eight languages, voluntary skip, gallery, direct examples, repeat home return with edits intact, and accessible fallback');
 }finally{await browser.close();}

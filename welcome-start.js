@@ -3,7 +3,7 @@
 'use strict';
 const url=new URL(location.href);
 // Shared activities, projects linked elsewhere, and direct help links open without a detour.
-if(url.hash||[...url.searchParams.keys()].some(k=>!['lang','release','v'].includes(k)))return;
+const startWithWelcome=!url.hash&&[...url.searchParams.keys()].every(k=>['lang','release','v'].includes(k));
 const by=id=>document.getElementById(id);
 const root=by('tf-welcome'), tray=by('tf-welcome-board-tools'), art=by('art');
 if(!root||!tray||!art)return;
@@ -40,13 +40,17 @@ const osrMotto={
 const avatar=by('welcome-avatar');
 const avatarAlt={cs:'Pomerančový závodník, šnek s pomerančem místo ulity',en:'The Orange SnailRacer, a snail with an orange for a shell',uk:'Апельсиновий гонщик, равлик з апельсином замість мушлі',de:'Der Orangenflitzer, eine Schnecke mit einer Orange als Haus',fr:'Le bolide à l’orange, un escargot avec une orange pour coquille',es:'El caracol corredor con una naranja por concha',sk:'Pomarančový pretekár, slimák s pomarančom namiesto ulity',it:'La lumaca da corsa con un’arancia al posto del guscio'};
 const play=['talking-dog','object-remix','market'],calm=['triangle','winter','spring'];
-let scene=Math.floor(Math.random()*play.length);
-try{
- // This counter is only the index of the last pair of examples in this tab.
- const key='think-freely-welcome-example', old=sessionStorage.getItem(key);
- if(/^[0-2]$/.test(old??''))scene=(Number(old)+1)%play.length;
- sessionStorage.setItem(key,String(scene));
-}catch{}
+let scene;
+function initScene(){
+ if(scene!==undefined)return;
+ scene=Math.floor(Math.random()*play.length);
+ try{
+  // This counter is only the index of the last pair of examples in this tab.
+  const key='think-freely-welcome-example', old=sessionStorage.getItem(key);
+  if(/^[0-2]$/.test(old??''))scene=(Number(old)+1)%play.length;
+  sessionStorage.setItem(key,String(scene));
+ }catch{}
+}
 let mood=null;
 const check=by('welcome-checkin'),response=by('welcome-response'),answer=by('welcome-answer'),
  back=by('welcome-back'),skip=by('welcome-skip'),listen=by('welcome-listen');
@@ -73,7 +77,7 @@ function render(){
 }
 const mainTools=document.querySelector('header .toptools');
 const moved=[];
-let observer;
+const observer=mainTools?new MutationObserver(gatherTools):null;
 function gatherTools(){
  if(!mainTools)return;
  for(const el of [...mainTools.children]){
@@ -81,25 +85,33 @@ function gatherTools(){
   const placeholder=document.createComment('board tool');
   el.before(placeholder);tray.append(el);
   moved.push([el,placeholder]);
-  el.addEventListener('click',()=>close(),{once:true,capture:true});
  }
 }
 function close(toBoard=false){
  if(root.hidden)return;
  observer?.disconnect();
  root.hidden=tray.hidden=true;mood=null;
- for(const [el,placeholder] of moved)placeholder.replaceWith(el);
+ for(const [el,placeholder] of moved.splice(0))placeholder.replaceWith(el);
  if(toBoard){
   art.tabIndex=-1;art.focus({preventScroll:true});art.scrollIntoView({block:'start'});
  }
 }
-gatherTools();
-if(mainTools){
- observer=new MutationObserver(gatherTools);
- observer.observe(mainTools,{childList:true});
+function showWelcome(focus=false){
+ initScene();mood=null;render();
+ if(root.hidden){
+  root.hidden=tray.hidden=false;
+  gatherTools();
+  observer?.observe(mainTools,{childList:true});
+ }
+ if(focus){
+  const heading=by('welcome-heading');
+  heading.tabIndex=-1;heading.focus({preventScroll:true});
+  root.scrollIntoView({block:'start'});
+ }
 }
-art.addEventListener('click',()=>close(),{once:true});
-art.addEventListener('pointerup',()=>close(),{once:true});
+tray.addEventListener('click',()=>close(),true);
+art.addEventListener('click',()=>close());
+art.addEventListener('pointerup',()=>close());
 art.addEventListener('keydown',e=>{if(e.key!=='Tab')close();});
 moodButtons.forEach((b,i)=>b.addEventListener('click',()=>{mood=i;render();answer.focus({preventScroll:true});}));
 back.addEventListener('click',()=>{mood=null;render();moodButtons[0].focus();});
@@ -108,5 +120,16 @@ listen.addEventListener('click',()=>{close();by('createToggle').click();});
 document.addEventListener('thinkfreely:interface-language',()=>{if(!root.hidden)render();});
 window.addEventListener('hashchange',()=>{if(location.hash)close();});
 avatar.src='assets/examples/object-remix-board.webp';
-render();root.hidden=tray.hidden=false;
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!e.target.closest?.('a.starterHome[href="#think-freely-home"]'))return;
+ e.preventDefault();
+ // Return to the welcome without touching the live board or loading the old example again on refresh.
+ const home=new URL(location.href);
+ home.searchParams.delete('example');
+ home.searchParams.delete('sample');
+ home.hash='';
+ try{history.replaceState(history.state,'',home.href);}catch{}
+ showWelcome(true);
+});
+if(startWithWelcome)showWelcome();
 })();
