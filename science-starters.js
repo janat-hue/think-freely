@@ -3,6 +3,25 @@
 'use strict';
 const ids=['water-cycle','greenhouse-effect'], has=id=>ids.includes(id);
 const copy={
+sk:{
+ lesson:'Otvoriť celú lekciu',check:'Keď to skúsiš: vysvetlenie',connections:'Ako Zem „dýcha“ a čo ju chráni?',draw:'Prejsť na obrázok na tabuli',
+ 'water-cycle':[
+ 'Kolobeh vody: kam zmizla mláka?',
+ 'Slnko, jazero a dva oblaky. Šípka 1 stúpa od jazera, 2 je pri oblaku, 3 smeruje s dažďom k zemi a 4 vedie po rieke späť do jazera.',
+ 'Ráno bola na dvore mláka. Popoludní tam už nie je. Kam sa voda podela a prečo?',
+ ['Nájdi šípku, ktorá ukazuje vodu na ceste do vzduchu.','Predstav si, že si kvapka. Dokresli alebo opíš jednu cestu späť do jazera.','Doplň alebo povedz: Voda z mláky sa ___, pretože ___.'],
+ ['Voda nezmizla. Časť sa vyparila: z kvapalnej vody vznikla neviditeľná vodná para. Keď slnko vodu zohrieva, zvyčajne sa vyparuje rýchlejšie. Na nespevnenom povrchu sa časť vody môže vsiaknuť do pôdy.','1 Vyparovanie · 2 Kondenzácia: z pary v chladnejšom vzduchu vznikajú drobné kvapky; v oblakoch bývajú aj ľadové kryštáliky. · 3 Zrážky · 4 Voda odteká po povrchu alebo sa vsakuje.']],
+ 'greenhouse-effect':[
+ 'Skleníkový efekt: od paradajok k Zemi',
+ 'Vľavo slnko zohrieva zatvorený skleník s paradajkami. Vpravo slnko zohrieva povrch Zeme. Červené šípky ukazujú, že časť tepelného žiarenia uniká do vesmíru a časť sa z atmosféry vracia k povrchu.',
+ 'Predstav si, že v skleníku pestuješ paradajky. Čo potrebujú, aby rástli a mali plody?',
+ ['Vyber, čo im pomôže: svetlo, voda, vzduch, živiny, vhodná teplota. Vysvetli jednu voľbu. Ako sa peľ dostane v zatvorenom skleníku na správne miesto v kvete?','Predpovedz, čo sa stane s teplotou, keď otvoríš dvere a vonku je chladnejšie. Nakresli alebo opíš, kadiaľ bude prúdiť vzduch.','Porovnaj obrázky: ako pôsobia steny skleníka a ako pôsobia skleníkové plyny?'],
+ ['Steny a strecha skleníka spomaľujú miešanie teplého vzduchu s chladnejším vzduchom vonku. Preto treba vyvetrať, keď je vnútri príliš horúco.','Zem nemá sklenenú strechu. Slnko zohreje povrch a ten vyžaruje neviditeľné tepelné žiarenie. Skleníkové plyny časť tohto žiarenia pohltia a vyžiaria rôznymi smermi, aj späť k povrchu. Časť energie naďalej uniká do vesmíru.']],
+ parallels:[
+ ['Ako Zem „dýcha“?','Zem nemá pľúca. Les si však s okolím vymieňa plyny: na svetle rastliny pri fotosyntéze spotrebúvajú oxid uhličitý a uvoľňujú kyslík. Samy pritom dýchajú cez deň aj v noci.'],
+ ['Čo ju chráni?','Ozónová vrstva je ako slnečník: zachytí veľkú časť škodlivého UV žiarenia. To nie je to isté ako skleníkový efekt, ktorý súvisí s tepelným žiarením zo Zeme.'],
+ ['Čo jej škodí?','Prirodzený skleníkový efekt pomáha udržať Zem obývateľnú. Pri spaľovaní uhlia, ropy a plynu pridávame do ovzdušia viac oxidu uhličitého. Skleníkový efekt sa tým zosilňuje a Zem sa otepľuje. Čo by to mohlo znamenať pre záhradu počas horúceho a suchého leta?']]
+},
 cs:{
  lesson:'Otevřít celou lekci',check:'Až to zkusíš: vysvětlení', connections:'Jak Země „dýchá“ a co ji chrání?', draw:'Přejít k obrázku na tabuli',
  'water-cycle':[
