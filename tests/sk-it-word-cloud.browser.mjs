@@ -16,7 +16,7 @@ try {
  });
  const page=await context.newPage();
  page.on('pageerror',e=>errors.push(e.message));
- for(const locale of ['sk','it']){
+ for(const locale of Object.keys(languages)){
   const text=languages[locale];
   assert.deepEqual(Object.keys(text),Object.keys(languages.en));
   assert(Object.values(text).every(v=>typeof v==='string'&&v.trim()));
@@ -26,12 +26,14 @@ try {
   assert.equal(await page.locator('#lang').inputValue(),locale);
   assert.equal(await page.locator('h1:visible').innerText(),text.title);
   assert.equal(await page.locator('label[for=q]').innerText(),text.question);
-  await page.locator('#idea').tap();
-  assert.equal(await page.locator('#q').inputValue(),text.ideaLine);
+  assert.equal(await page.locator('#idea').count(),0);
+  assert.equal(await page.locator('#q').inputValue(),'');
+  await page.locator('#q').fill('Own question?');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
  await page.locator('#lang').selectOption('cs');
  assert.equal(await page.locator('h1:visible').innerText(),languages.cs.title);
+ assert.equal(await page.locator('#q').inputValue(),'Own question?');
  assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
- console.log('PASS Slovak and Italian Word Cloud strings, input, language switching and phone layout');
+ console.log('PASS eight Word Cloud languages, empty question, retained typed input and phone layout');
 } finally { await browser.close(); }

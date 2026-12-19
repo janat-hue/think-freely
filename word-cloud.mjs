@@ -25,7 +25,6 @@ function translate(){
   $('lang').value=lang;
   $('back').href='./?lang='+encodeURIComponent(lang);
   document.querySelectorAll('[data-wc]').forEach(x=>{x.textContent=msg(x.dataset.wc);});
-  $('idea').textContent=msg('ideaLine');
   $('preview').textContent=msg('demo');$('preview').hidden=!preview;
   $('words').setAttribute('aria-label',msg('cloudHeading'));
   if(current){signature='';paint(current);}
@@ -137,7 +136,6 @@ $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText($('guestLink').value);status('copied');}
   catch{$('guestLink').focus();$('guestLink').select();}
 });
-$('idea').addEventListener('click',()=>{$('q').value=msg('ideaLine');$('q').focus();});
 async function create(question,sample=false){
   if(active)return;active=1;status('');
   const button=sample?$('sample'):$('create').querySelector('button');

@@ -17,9 +17,12 @@ try{
   await host.locator('#shareToggle').click();
   assert.equal(await host.locator('#openWordCloud').innerText(),'Mrak slov');
   await host.goto(await host.locator('#openWordCloud').getAttribute('href').then(path=>new URL(path,origin).href));
-  await host.locator('#idea').click();
+  assert.equal(await host.locator('#idea').count(),0);
+  assert.equal(await host.locator('#q').inputValue(),'');
+  await host.locator('#q').fill('Co patří do zimní polévky?');
   await host.locator('#create button[type="submit"]').click();
   await host.locator('#qr').waitFor();
+  assert.equal(await host.locator('#question').textContent(),'Co patří do zimní polévky?');
   const invite=await host.locator('#guestLink').inputValue();
   const payload=await host.locator('#qr').evaluate(async img=>{
     await img.decode();const cn=document.createElement('canvas');
