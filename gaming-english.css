@@ -28,5 +28,11 @@
 .gta-play-choices button,.gta-play-reset{min-height:44px;max-width:100%;white-space:normal;font:inherit;font-weight:700}
 .gta-play-reset{justify-self:start}
 .gta-play button:focus-visible,.gta-play summary:focus-visible{outline:3px solid #237574;outline-offset:3px}
-.gta-play-message:not(:empty){border-left:4px solid #8a5a35;border-radius:.5rem;background:light-dark(#fff0db,#443220);padding:.55rem .65rem;font-weight:650}
+.gta-play-message:not(:empty){display:flex;align-items:flex-start;gap:.55rem;border:2px solid currentColor;border-radius:.65rem;padding:.5rem .62rem}
+.gta-play-message>span:first-child{font-size:1.28em;line-height:1;font-weight:850;margin-top:.17em}
+.gta-play-message strong,.gta-play-message strong+span{display:block}
+.gta-play-message strong+span{font-weight:550;line-height:1.4}
 .gta-play-message:empty{display:block;min-height:0}
+.gta-map-result{position:absolute;z-index:4;right:4%;top:5%;width:32px;height:32px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font:800 21px system-ui,sans-serif;pointer-events:none}
+.gta-play-message:is([data-result="ok"],[data-result="done"]),.gta-map-result:is([data-result="ok"],[data-result="done"]){color:light-dark(#194d33,#b8f5ce);background:light-dark(#e2f6e8,#214332)}
+.gta-play-message[data-result="retry"],.gta-map-result[data-result="retry"]{color:light-dark(#713419,#ffd3a3);background:light-dark(#fff0db,#443220)}

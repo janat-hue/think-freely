@@ -6,6 +6,7 @@ const text={
   heading:'Zahraj si doručovací misi',intro:'Přečti si pokyn. Klepni na značku v mapě nebo vyber možnost pod ní.',
   help:'Česky: co znamená pokyn?',choices:'Vyber na mapě',again:'Hrát znovu',driver:'Kurýr',
   hints:['Vyzvedni balík v obchodě.','Pokud je severní most zavřený, jeď místo něj přes jižní.','Doruč balík do přístavu.'],
+  verdict:{ok:'Správně',retry:'Ještě ne. Zkus druhou možnost.',done:'Mise splněna'},
   locations:{shop:'Obchod',garage:'Garáž',north:'Severní most',south:'Jižní most',marina:'Přístav'},
   notes:{
    pick:'Balík je v autě. Kudy pojedeš dál?',
@@ -20,6 +21,7 @@ const text={
   heading:'Play the delivery mission',intro:'Read the instruction. Tap a marker on the map or choose an option below it.',
   help:'A clue in simpler English',choices:'Choose a place on the map',again:'Play again',driver:'Courier',
   hints:['Collect the parcel at the shop.','Look at the sign on the north bridge. Which bridge is open?','Leave the parcel at the marina, where the boats are.'],
+  verdict:{ok:'That’s right',retry:'Not yet. Try the other option.',done:'Mission complete'},
   locations:{shop:'Shop',garage:'Garage',north:'North bridge',south:'South bridge',marina:'Marina'},
   notes:{
    pick:'The parcel is in the car. Which way will you go?',
@@ -51,10 +53,11 @@ function mount(img){
  const map=make('div');map.className='gta-play-map';
  const surface=make('div');surface.className='gta-play-overlay';surface.setAttribute('aria-hidden','true');
  const markers=[make('span','A'),make('span','B')];
- const car=make('span'),courier=make('span'),parcel=make('span');
+ const car=make('span'),courier=make('span'),parcel=make('span'),badge=make('span');
+ badge.className='gta-map-result';badge.hidden=true;
  markers.forEach((v,i)=>{v.className='gta-map-marker';v.onclick=()=>choose(i);});
  car.className='gta-map-car';courier.className='gta-map-courier';parcel.className='gta-map-parcel';
- surface.append(car,parcel,courier,...markers);map.append(img,surface);
+ surface.append(car,parcel,courier,...markers,badge);map.append(img,surface);
  const message=make('p');message.className='gta-play-message';message.setAttribute('role','status');message.setAttribute('aria-live','polite');message.setAttribute('aria-atomic','true');
  const choices=make('div');choices.className='gta-play-choices';choices.setAttribute('role','group');
  const answers=[make('button'),make('button')];answers.forEach((b,i)=>{b.type='button';b.onclick=()=>choose(i);});choices.append(...answers);
@@ -62,7 +65,7 @@ function mount(img){
  const reset=make('button');reset.type='button';reset.className='gta-play-reset';reset.onclick=()=>{
   step=0;feedback='';helper.open=false;setPosition(start);render();answers[0].focus({preventScroll:true});
  };
- section.append(title,lead,prompt,map,choices,message,helper,reset);
+ section.append(title,lead,prompt,map,message,choices,helper,reset);
  let step=0,feedback='',frame=0,point=start,copy=text.en,active=false;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const pin=(el,[x,y])=>{el.style.left=(x/9.6)+'%';el.style.top=(y/7.2)+'%';};
@@ -108,7 +111,16 @@ function mount(img){
    pin(markers[i],land[where]);
    answers[i].textContent=(i?'B':'A')+' · '+copy.locations[where];
   }
-  message.textContent=copy.notes[feedback]||'';
+  const result=!feedback?'':feedback==='done'?'done':['pick','cross'].includes(feedback)?'ok':'retry';
+  message.dataset.result=badge.dataset.result=result;
+  badge.hidden=!result;
+  if(result){
+   const symbol=result==='retry'?'↻':'✓';
+   badge.textContent=symbol;
+   const icon=make('span',symbol);icon.setAttribute('aria-hidden','true');
+   const copyBlock=make('span');copyBlock.append(make('strong',copy.verdict[result]),make('span',copy.notes[feedback]));
+   message.replaceChildren(icon,copyBlock);
+  }else message.replaceChildren();
   section.dataset.step=String(step);
  }
  function choose(i){
