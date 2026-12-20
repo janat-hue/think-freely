@@ -624,6 +624,7 @@ const gamePreview=game?.supports(root.querySelector('.winterExampleBody')||root)
 const zoom=document.createElement('a');zoom.className='game-picture-open';zoom.target='_blank';zoom.rel='noopener';zoom.hidden=true;img.after(zoom);
 const gtaHub=gamesHub&&gta?.mount(gamesHub.querySelector('.winterExampleBody')||gamesHub,'hub');
 const moreGamesHub=gamesHub&&window.ThinkFreelyMoreGames?.mount(gamesHub.querySelector('.winterExampleBody')||gamesHub);
+const gtaPlay=window.ThinkFreelyGtaPlay?.mount(img);
 const gtaPreview=gta?.mount(root.querySelector('.winterExampleBody')||root,'preview');
 const gtaBoard=gta?.mount(boardExtra,'board');
 
@@ -695,10 +696,15 @@ function render(){
  gamePreview(selected===gameId);
  zoom.hidden=selected!==gameId&&selected!==gtaId;
  if(!zoom.hidden){zoom.href=selected===gameId?game.src:gta.src;zoom.textContent=locale==='cs'?'Otevřít velkou mapu (nová karta)':'Open the full-size map (new tab)';}
+ gtaPlay?.(selected===gtaId);
  gtaPreview?.(selected===gtaId);
  gtaBoard?.(!boardExtra.hidden&&requested===gtaId);
  if(isScience){
   ['lead','words','draw','tell','ask'].forEach(key=>{root.querySelector('[data-winter="'+key+'"]').hidden=true;});
+ }else if(selected===gtaId&&gtaPlay){
+  for(const key of ['words','draw','tell','ask'])root.querySelector('[data-winter="'+key+'"]').hidden=true;
+  const lead=root.querySelector('[data-winter="lead"]');
+  lead.textContent=['cs','sk'].includes(locale)?'Chceš navrhnout vlastní trasu? Otevři si mapu na vlastní tabuli.':'Want to invent your own route? Open the map on your own board.';
  }else if(selected===atmosphereId||selected===gtaId||selected===gameId){
   const c=selected===gtaId?gta.strings():selected===gameId?game.strings():atmosphere.strings();
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{

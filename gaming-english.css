@@ -10,3 +10,23 @@
 .game-phrases li{margin:0;padding:.28rem .6rem;border:1px solid #799384;border-radius:.65rem;font-weight:750}
 .game-phrases li span{font-weight:500;display:block}
 .game-picture-open{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+
+.gta-play{display:grid;gap:.45rem;margin-block:.6rem 1rem}
+.gta-play h3,.gta-play p{margin:0}
+.gta-play-lead{line-height:1.35}
+.gta-play .gta-play-prompt{border-left:4px solid #347a72;background:light-dark(#edf7ec,#233c38);padding:.55rem .65rem;border-radius:.5rem;font-size:1.07em;font-weight:780}
+.gta-play-map{position:relative;isolation:isolate;width:100%;margin-top:.18rem}
+.gta-play-map #winterExampleImage{margin:0;width:100%;height:auto;max-height:none;object-fit:fill;display:block}
+.gta-play-overlay{position:absolute;inset:0}
+.gta-map-marker,.gta-map-car,.gta-map-courier,.gta-map-parcel{position:absolute;transform:translate(-50%,-50%);display:block}
+.gta-map-marker{display:grid;place-items:center;background:light-dark(#ffedc5,#ffedc5);color:#281b34;border:3px solid #281b34;width:44px;height:44px;border-radius:50%;font:800 18px system-ui,sans-serif;cursor:pointer;z-index:2;touch-action:manipulation}
+.gta-map-car,.gta-map-courier,.gta-map-parcel{pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:contain}
+.gta-map-car{width:37px;height:31px;background-image:url('assets/examples/game-english-car.svg')}
+.gta-map-courier{z-index:3;width:40px;height:40px;background-image:url('assets/examples/gta-courier.svg')}
+.gta-map-parcel{width:29px;height:26px;background-image:url('assets/examples/gta-parcel.svg')}
+.gta-play-choices{display:flex;flex-wrap:wrap;gap:.45rem}
+.gta-play-choices button,.gta-play-reset{min-height:44px;max-width:100%;white-space:normal;font:inherit;font-weight:700}
+.gta-play-reset{justify-self:start}
+.gta-play button:focus-visible,.gta-play summary:focus-visible{outline:3px solid #237574;outline-offset:3px}
+.gta-play-message:not(:empty){border-left:4px solid #8a5a35;border-radius:.5rem;background:light-dark(#fff0db,#443220);padding:.55rem .65rem;font-weight:650}
+.gta-play-message:empty{display:block;min-height:0}
