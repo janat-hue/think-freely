@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title">
+<title id="title">Delivery at sunset: original fictional city map</title>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8a26c"/><stop offset="1" stop-color="#fbe8ab"/></linearGradient><pattern id="water" width="90" height="65" patternUnits="userSpaceOnUse"><path d="M8 16h43m-25 34h54" stroke="#82e2d7" stroke-width="3" opacity=".55"/></pattern></defs>
+<rect width="960" height="720" rx="28" fill="#201a34"/>
+<path d="M16 28q0-12 12-12h904q12 0 12 12v120H16z" fill="url(#sky)"/>
+<circle cx="786" cy="68" r="44" fill="#fff4ba"/>
+<path d="M542 130v-26h31V81h41v36h22V51h31v61h34V89h37v44h38v-30h41v26h23V74h48v52h36v22H542z" fill="#855674"/>
+<path d="M16 144h928v547q0 12-12 12H28q-12 0-12-12z" fill="#edd4ae"/>
+<path d="M464 144h142l-7 130 40 158 4 120-30 151H474l20-135-10-126-36-164z" fill="#338a96"/>
+<path d="M464 144h142l-7 130 40 158 4 120-30 151H474l20-135-10-126-36-164z" fill="url(#water)"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M186 272h144l41-42h328l48 48v209H329l-60-60v-76l-83-79M369 230v114h-98" stroke="#332d47" stroke-width="66"/>
+ <path d="M186 272h144l41-42h328l48 48v209H329l-60-60v-76l-83-79M369 230v114h-98" stroke="#efdcb9" stroke-width="3" stroke-dasharray="16 14"/>
+</g>
+<rect x="114" y="346" width="108" height="86" rx="13" fill="#a84966"/><path d="m104 355 65-48 65 48z" fill="#51274a"/><path d="M139 427v-48h56v48" fill="#f2bc86"/>
+<rect x="281" y="554" width="109" height="76" rx="7" fill="#a84966"/><path d="M275 558h120l-12-31h-96z" fill="#51274a"/><path d="M300 625v-50h32v50m14-50h32v26h-32z" fill="#ffd5aa"/>
+<path d="M719 572h120v28H719zM761 562h22v104h-22zM804 562h22v104h-22z" fill="#684671"/><path d="M747 608c22 8 22 32 0 42-22-10-22-34 0-42zm90-18c22 8 22 32 0 42-22-10-22-34 0-42z" fill="#fff0bc" stroke="#684671" stroke-width="3"/>
+<g fill="#4a8d75" stroke="#3d695b" stroke-width="4"><circle cx="97" cy="564" r="19"/><circle cx="117" cy="589" r="22"/><circle cx="858" cy="354" r="20"/><circle cx="888" cy="377" r="25"/><circle cx="349" cy="664" r="17"/><circle cx="368" cy="648" r="21"/></g>
+<g><rect x="480" y="208" width="138" height="46" rx="7" fill="#a6385a" stroke="#fff4cd" stroke-width="4"/><path d="M495 240l19-20m15 20 19-20m15 20 19-20m15 20 10-11" stroke="#fff4cd" stroke-width="6"/></g>
+<g font-family="system-ui,sans-serif" fill="#261d35" font-weight="800">
+ <text x="54" y="70" font-size="51">DELIVERY AT SUNSET</text>
+ <text x="86" y="476" font-size="39">GARAGE</text><text x="220" y="666" font-size="39">SHOP</text><text x="690" y="550" font-size="39">MARINA</text>
+</g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#fff4cd" font-weight="800">
+ <rect x="380" y="151" width="342" height="52" rx="10" fill="#51274a"/><text x="551" y="188" font-size="33">NORTH · CLOSED</text>
+ <rect x="418" y="529" width="273" height="52" rx="10" fill="#244951"/><text x="554" y="566" font-size="31">SOUTH BRIDGE</text>
+</g>
+</svg>

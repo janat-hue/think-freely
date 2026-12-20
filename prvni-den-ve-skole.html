@@ -43,7 +43,7 @@ details{margin-top:.65rem}summary{cursor:pointer;font-weight:750;padding:.36rem 
 .hall-avatar{height:20px;line-height:20px;font-size:.74rem;font-weight:800}.hall-avatar:empty:after{content:'\00a0'}
 .hall-actions{padding:.45rem .6rem;display:flex;flex-wrap:wrap;gap:.45rem;background:#fffaf0;margin:0}.hall-actions button:disabled{opacity:.52}
 .hall-focus{margin:.5rem 0}.inside{margin:.4rem .7rem .75rem;padding:.45rem .6rem;background:#fffaf0;border:1px solid #839789;border-radius:10px}
-@media(max-width:405px){.hall-track{font-size:.72rem}.hall-track .hall-name{font-size:.64rem}}
+@media(max-width:480px){.hall-track{grid-template-columns:repeat(2,minmax(0,1fr));font-size:1rem;gap:.4rem;padding:.65rem}.hall-track .hall-name{font-size:1rem}.hall-track li{padding:.45rem .2rem}.hall-avatar{font-size:.9rem}.hall-door{height:40px}}
 .bus-bay{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.45rem .7rem .75rem;padding:.5rem .65rem;background:#fff2cf;border:2px solid #816331;border-radius:10px}
 .bus-bay svg{width:128px;max-width:100%;height:auto}.hall-door.garage{background:#e8c473;border-color:#785522;box-shadow:inset 0 7px #c39b53}
 </style>
@@ -95,7 +95,7 @@ details{margin-top:.65rem}summary{cursor:pointer;font-weight:750;padding:.36rem 
 <div id="wings" class="wings" hidden></div>
 </section>
 <details class="shell"><summary id="transferTitle"></summary><p id="transferBody"></p><p lang="en"><b>Go past… / Take the connecting corridor to… / It’s next to…</b></p></details>
-<footer><p id="fiction"></p><a id="backToGames" href="./?lang=cs&amp;sample=game-english#winter-example">Zpět na herní angličtinu v Think Freely</a></footer>
+<footer><p id="fiction"></p><a id="backToGames" href="./?lang=cs#gaming-english">Zpět na herní angličtinu v Think Freely</a></footer>
 </main><script>
 'use strict';
 const by=id=>document.getElementById(id);
@@ -277,7 +277,7 @@ function renderMap(){
 function render(){
  document.documentElement.lang=lang;
  for(const [id,label] of Object.entries(labels))by(id).textContent=t(label);
- by('backToGames').href='./?lang='+lang+'&sample=game-english#winter-example';
+ by('backToGames').href='./?lang='+lang+'#gaming-english';
  by('backToGames').textContent=t(pair('Zpět na herní angličtinu v Think Freely','Back to Gaming English in Think Freely'));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  const s=stages[step], visibleChoices=(!s.room||arrived)&&!done?s.choices||[]:[];

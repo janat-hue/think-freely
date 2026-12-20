@@ -62,17 +62,12 @@ function supports(parent,{hub=false}={}){
  bank.append(bankTitle,terms);check.append(checkTitle,steps,challenge);
  const lexicon=node('details'), lexiconTitle=node('summary'), entries=node('div');
  lexicon.append(lexiconTitle,entries);
- const playLine=node('p'), play=node('a');
- play.target='_blank';play.rel='noopener';
- playLine.append(play);
- const schoolLine=node('p'), school=node('a');
- school.target='_blank';school.rel='noopener';
- schoolLine.append(school);
- const dayLine=node('p'), day=node('a');
- day.target='_blank';day.rel='noopener';dayLine.append(day);
+ const play=node('a'), school=node('a'), day=node('a'), garage=node('a');
+ const cards=node('div');cards.className='game-cards';cards.append(play,school,day,garage);
+ const phrases=node('ul');phrases.className='game-phrases';
  const vocabHint=node('p');
- if(hub)root.append(heading,playLine,schoolLine,dayLine,lexicon,vocabHint);
- else root.append(heading,mission,bank,check,lexicon,playLine,schoolLine,dayLine,vocabHint);
+ if(hub)root.append(heading,cards,lexicon,vocabHint);
+ else root.append(heading,phrases,mission,bank,check,lexicon,vocabHint);
  parent.append(root);
  return visible=>{
   if(!visible)bank.open=check.open=lexicon.open=false;
@@ -83,12 +78,23 @@ function supports(parent,{hub=false}={}){
   subtitle.textContent=isCzech?'Hra: zjisti, co to umí.':'A game: see what it can do.';
   const s=strings(), cz=s===cs;
   heading.textContent=hub?(cz?'Vyber si hru':'Choose a game'):s[7];bankTitle.textContent=s[8];checkTitle.textContent=s[9];challenge.textContent=s[10];root.lang=cz?'cs':'en';
-  play.href='follow-the-path.html?lang='+(cz?'cs':'en');
-  play.textContent=cz?'Zahrát si plošinovku Follow the Path (nová karta)':'Play Follow the Path (opens in a new tab)';
-  school.href='prvni-den-ve-skole.html?lang='+(cz?'cs':'en');
-  school.textContent=cz?'Zkusit školní misi: První den v nové škole (nová karta)':'Try the school mission: First Day at a New School (opens in a new tab)';
-  day.href='naplanuj-si-den.html?lang='+(cz?'cs':'en');
-  day.textContent=cz?'Zahrát si Naplánuj si den (nová karta)':'Play Plan Your Day (opens in a new tab)';
+  const locale=encodeURIComponent(document.documentElement.lang);
+  const card=(a,icon,title,phrase,href)=>{
+   const sym=node('span',icon), body=node('span'), hint=node('span',phrase);
+   sym.className='game-icon';sym.setAttribute('aria-hidden','true');hint.lang='en';
+   body.append(node('strong',title),hint);a.href=href;a.replaceChildren(sym,body);
+  };
+  if(hub){
+   card(play,'🚩','Follow the Path','Follow · jump · reach','follow-the-path.html?lang='+locale);
+   card(school,'🚪',cz?'První den v nové škole':'First Day at a New School','Find · ask · go to','prvni-den-ve-skole.html?lang='+locale);
+   card(day,'🗓️',cz?'Naplánuj si den':'Plan Your Day','Plan · leave time · change','naplanuj-si-den.html?lang='+locale);
+   card(garage,'🔑',cz?'Mise v garáži':'Garage mission','Before · then · if','?lang='+locale+'&sample=game-english#winter-example');
+  }else if(!phrases.childElementCount){
+   for(const [word,tr] of [['Before','než'],['Then','potom'],['If','pokud']]){
+    const li=node('li'), term=node('strong',word);term.lang='en';li.append(term);
+    if(cz)li.append(node('span',tr));phrases.append(li);
+   }
+  }
   vocabHint.textContent=cz?'Kartičky na tabuli: v Objektech vyber Školní mise · slovíčka, Herní mise · slovíčka nebo Plánování dne · slovíčka.':'Find the cards in Objects → School mission vocabulary, Gaming mission vocabulary or Time planning vocabulary.';
   terms.replaceChildren(...words.flatMap(([label,translation,gloss])=>{
    const term=node('dt',label);term.lang='en';return [term,node('dd',cz?translation:gloss)];
@@ -109,7 +115,7 @@ function supports(parent,{hub=false}={}){
  };
 }
 async function raster(name,width,height){
- const svg=new Image();svg.src=base+name+'.svg';await svg.decode();
+ const svg=new Image();svg.src=base+name+'.svg?v=legible-1';await svg.decode();
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  canvas.getContext('2d').drawImage(svg,0,0,width,height);
  const data=canvas.toDataURL('image/png'),image=new Image();image.src=data;await image.decode();
@@ -120,5 +126,5 @@ async function load(){
  const asset=(img,label,x,y,width,ratio)=>({type:'image',data:img.data,label,x,y,width,ratio,layer:'object'});
  return {map,items:[asset(keys,'Keys',141,275,80,45/80),asset(car,'Car',287,206,120,101/120)]};
 }
-window.ThinkFreelyGameEnglish=Object.freeze({strings,supports,load,src:base+'board.svg'});
+window.ThinkFreelyGameEnglish=Object.freeze({strings,supports,load,src:base+'board.svg?v=legible-1'});
 })();

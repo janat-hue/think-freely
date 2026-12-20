@@ -1,0 +1,12 @@
+/* Big landmarks and phrases that stay readable when the map is small. */
+.game-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem;margin:.5rem 0 1rem}
+.game-cards a,.game-feature-link{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.65rem;min-height:64px;border:2px solid #799384;border-radius:14px;padding:.55rem .65rem;background:var(--panel,#fffaf0);color:inherit;text-decoration:none}
+.game-cards a:focus-visible,.game-feature-link:focus-visible{outline:3px solid #237574;outline-offset:3px}
+.game-cards a:hover,.game-feature-link:hover{border-color:#237574}
+.game-cards a strong,.game-feature-link strong{display:block;font-size:1.04em}
+.game-cards a span[lang],.game-feature-link span[lang]{display:block;line-height:1.32}
+.game-icon{font-size:1.65rem;line-height:1}
+.game-phrases{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:.55rem 0 .85rem}
+.game-phrases li{margin:0;padding:.28rem .6rem;border:1px solid #799384;border-radius:.65rem;font-weight:750}
+.game-phrases li span{font-weight:500;display:block}
+.game-picture-open{font-weight:700;display:inline-flex;align-items:center;min-height:44px}

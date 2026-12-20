@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {readFile} from 'node:fs/promises';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=fileURLToPath(new URL('../',import.meta.url));
+const base='https://think-freely-gta.test/';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try {
+ const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:320,height:780},acceptDownloads:true});
+ const errors=[];
+ await context.route('**/*',async route=>{
+  const u=new URL(route.request().url());
+  if(u.origin!==new URL(base).origin||route.request().method()!=='GET')return route.abort();
+  try{await route.fulfill({path:root+(u.pathname==='/'?'index.html':u.pathname.slice(1))});}
+  catch{await route.abort();}
+ });
+ const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(7500);
+ const id=name=>p.locator('#'+name);
+ await p.goto(base+'?lang=cs#gaming-english');
+ const hub=id('gaming-english'),entry=hub.getByRole('link',{name:/Otevřít misi a obrázek/});
+ await entry.waitFor();
+ assert.equal(await hub.locator('.game-cards a').count(),4);
+ assert.equal(await hub.locator('.game-cards a strong').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize))>=16,true);
+ const more=hub.locator('section').filter({has:p.getByRole('heading',{name:'Slovíčka z dalších her'})});
+ for (const game of ['Fortnite','Brawl Stars','Roblox','Minecraft']){
+  const section=more.locator('summary').filter({hasText:game});
+  await section.tap();assert.equal(await section.locator('..').locator('dt').count(),5);
+  await section.tap();
+ }
+ const challenge=more.getByText('Minivýzva: Ke které hře se pokyn hodí?',{exact:true});
+ await challenge.tap();
+ const clue=more.getByText('Mine some stone, then craft a tool.',{exact:true});
+ await clue.tap();assert.match(await clue.locator('..').innerText(),/Minecraft/);
+ await Promise.all([p.waitForURL(/sample=gta-english/),entry.tap()]);
+ await p.waitForFunction(()=>document.querySelector("#starterPicture")?.value==="gta-english");
+ assert.equal(await id('starterPicture').inputValue(),'gta-english');
+ assert.match(await id('starterPictureTitle').innerText(),/Doruč zásilku/);
+ await id('winterExampleImage').evaluate(e=>e.decode());
+ await p.getByRole('link',{name:'Otevřít velkou mapu (nová karta)'}).waitFor();
+ const preview=id('winter-example').locator('.atmosphere-support').filter({hasText:'Pokyny k misi'});
+ assert.match(await preview.innerText(),/Head to the shop and pick up the parcel/);
+ const answer=preview.getByText('Zkontroluj trasu až po vlastním pokusu');
+ assert.equal(await answer.locator('..').getAttribute('open'),null);
+ await answer.tap();
+ assert.match(await answer.locator('..').innerText(),/jižní/);
+ const bank=preview.getByText('Slovníček: GTA, GTA VI a herní chat');
+ await bank.tap();assert.equal(await bank.locator('..').locator('dt').count(),34);
+ assert.equal(await bank.locator('..').getByText('Vice City',{exact:true}).isVisible(),true);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile preview reflows');
+ if(process.env.EXPORT_MAP)await id('winterExampleImage').screenshot({path:process.env.EXPORT_MAP});
+ const link=await id('openWinterBoard').getAttribute('href');
+ await p.goto(link);await p.waitForFunction(()=>state.boardItems?.length===2);
+ assert.deepEqual(await p.evaluate(()=>state.boardItems.map(o=>o.label)),['Car','Parcel']);
+ await id('createToggle').tap();
+ await id('objectCategory').selectOption('GTA / GTA VI vocabulary');
+ assert.equal(await id('objectCategory').locator('option:checked').innerText(),'GTA / GTA VI · slovíčka');
+ const card=p.locator('.objectGallery [data-object="gta-pick-up"]');
+ await card.scrollIntoViewIfNeeded();
+ await p.waitForFunction(()=>{const c=document.querySelector('[data-photo-preview="gta-pick-up"]');return c&&c.getContext('2d').getImageData(48,50,1,1).data[3]>0});
+ await card.tap();await id('addObject').tap();
+ assert.equal(await p.evaluate(()=>state.objects.at(-1)?.kind),'gta-pick-up');
+ await id('objectCategory').selectOption('More games vocabulary');
+ assert.equal(await id('objectCategory').locator('option:checked').innerText(),'Další hry · slovíčka');
+ assert.equal(await p.locator('.objectGallery [data-object^="game-pack-"]').count(),20);
+ const craft=p.locator('.objectGallery [data-object="game-pack-minecraft-craft"]');
+ await craft.scrollIntoViewIfNeeded();
+ await p.waitForFunction(()=>{const c=document.querySelector('[data-photo-preview="game-pack-minecraft-craft"]');return c&&c.getContext('2d').getImageData(48,50,1,1).data[3]>0});
+ await id('closeDrawer').tap();
+ await id('projectToggle').tap();
+ const [download]=await Promise.all([p.waitForEvent('download'),id('saveProjectQuick').tap()]);
+ const saved=await readFile(await download.path());
+ await p.goto(base+'?lang=en&sample=gta-english#winter-example');
+ assert.match(await id('starterPictureTitle').innerText(),/Drop off the parcel/);
+ await id('projectToggle').tap();
+ const [chooser]=await Promise.all([p.waitForEvent('filechooser'),id('openProjectQuick').tap()]);
+ await chooser.setFiles({name:'delivery.json',mimeType:'application/json',buffer:saved});
+ await p.waitForFunction(()=>state.boardItems?.length===2&&state.objects.at(-1)?.kind==='gta-pick-up');
+ assert.deepEqual(errors,[]);
+ console.log('PASS 320px hub and board entry, bilingual mission, zoom, answers, 34 terms, real gallery canvas tile, project export and restore');
+}finally{await browser.close();}

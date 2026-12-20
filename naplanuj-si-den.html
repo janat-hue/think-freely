@@ -39,7 +39,7 @@ summary{font-weight:750;cursor:pointer}select{max-width:100%;min-height:48px;pad
 <details class="panel"><summary id="englishTitle"></summary><p id="englishTip"></p><ul lang="en">
 <li>I need to ___ before ___.</li><li>I left ___ free in case ___.</li><li>If ___ changes, I’ll ___ instead.</li><li>I kept ___ because ___.</li>
 </ul></details>
-<aside class="panel"><h2 lang="en">How Much Time Is Really Mine?</h2><p id="reflectLink"></p></aside><footer class="small"><p id="foot"></p><a id="backToGames" href="./?lang=cs&amp;sample=game-english#winter-example">Zpět na herní angličtinu v Think Freely</a></footer>
+<aside class="panel"><h2 lang="en">How Much Time Is Really Mine?</h2><p id="reflectLink"></p></aside><footer class="small"><p id="foot"></p><a id="backToGames" href="./?lang=cs#gaming-english">Zpět na herní angličtinu v Think Freely</a></footer>
 </main><script>
 'use strict';
 const by=id=>document.getElementById(id);
@@ -120,7 +120,7 @@ function render(){
  document.documentElement.lang=lang;
  const p=plans[i],s=scenarios[i],f=fixed();
  for(const [key,value] of Object.entries(labels))by(key).textContent=t(value);
- by('backToGames').href='./?lang='+lang+'&sample=game-english#winter-example';
+ by('backToGames').href='./?lang='+lang+'#gaming-english';
  by('backToGames').textContent=t(pair('Zpět na herní angličtinu v Think Freely','Back to Gaming English in Think Freely'));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  const sel=by('scenario');sel.replaceChildren(...scenarios.map((x,j)=>new Option(t(x.name),j)));sel.value=i;

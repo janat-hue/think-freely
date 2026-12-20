@@ -47,7 +47,7 @@ V tomto prohlížeči se herní mapa nedá zobrazit. Anglické pokyny najdeš po
 <p>Co ti v pokynech napovědělo, <em>dokdy</em> máš jít po cestičce a <em>kdy</em> můžeš otevřít bránu? Zkus vymyslet další pokyn s <span lang="en">until</span> nebo <span lang="en">if</span>.</p>
 </details>
 </section>
-<footer><p id="note">Vymyšlená herní scéna. K hraní není potřeba účet.</p><a id="backToLesson" href="./?lang=cs&amp;sample=game-english#winter-example">Mise v garáži a herní slovníček</a></footer>
+<footer><p id="note">Vymyšlená herní scéna. K hraní není potřeba účet.</p><a id="backToLesson" href="./?lang=cs#gaming-english">Mise v garáži a herní slovníček</a></footer>
 </main><script>
 'use strict';
 const by=id=>document.getElementById(id);
@@ -242,7 +242,7 @@ if(english){
  document.querySelector('details:not(#glossary) summary').textContent='All instructions and a question to try';
  document.querySelector('details:not(#glossary) p').textContent='Which words told you how long to follow the path and when to open the gate? Try writing another instruction with until or if.';
  by('note').textContent='A fictional game scene. No account needed.';
- by('backToLesson').href='./?lang=en&sample=game-english#winter-example';
+ by('backToLesson').href='./?lang=en#gaming-english';
  by('backToLesson').textContent='Garage mission and gaming glossary';
 }
 reset();draw();requestAnimationFrame(frame);

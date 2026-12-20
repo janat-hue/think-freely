@@ -816,9 +816,9 @@ window.ThinkFreelyStarterReference=async function(key){
   });
   setMode('pen');return true;
  }
- if(key==='game-english'){
+ if(key==='game-english'||key===window.ThinkFreelyGta?.id){
   if(hasWork())return false;
-  const {map,items}=await window.ThinkFreelyGameEnglish.load();
+  const {map,items}=await (key==='game-english'?window.ThinkFreelyGameEnglish:window.ThinkFreelyGta).load();
   await Promise.all(items.map(item=>window.ThinkFreelyBoard.readyImage(item.data)));
   if(hasWork())return false;
   images.set(map.data,map.image);

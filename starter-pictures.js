@@ -601,7 +601,8 @@ const budgetCopy={
 };
 const science=window.ThinkFreelyScience, scienceTask=document.getElementById('science-starters');
 const game=window.ThinkFreelyGameEnglish, gameId='game-english';
-const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',budgetId,...(science?.ids||[]),...(atmosphere?[atmosphereId]:[])];
+const gta=window.ThinkFreelyGta,gtaId=gta?.id;
+const ids=['winter','spring','summer','autumn','classroom','bedroom','ocean','market','clinic',photoId,dogId,triangleId,objectRemixId,'soup','solar-system',budgetId,...(science?.ids||[]),...(atmosphere?[atmosphereId]:[]),...(game?[gameId]:[]),...(gta?[gtaId]:[])];
 for(const [locale,extra] of Object.entries(window.ThinkFreelyStarterLocales||{})){
  for(const [key,target] of Object.entries({copy,gallery,oceanCopy,marketCopy,clinicCopy,photoCopy,dogCopy,triangleCopy,objectRemixCopy})){
   if(extra[key])target[locale]=extra[key];
@@ -619,6 +620,12 @@ const atmosphereBoard=atmosphere?.supports(boardExtra)||(()=>{});
 
 const gameHub=gamesHub&&(game?.supports(gamesHub.querySelector('.winterExampleBody')||gamesHub,{hub:true})||(()=>{}));
 const gameBoard=game?.supports(boardExtra)||(()=>{});
+const gamePreview=game?.supports(root.querySelector('.winterExampleBody')||root)||(()=>{});
+const zoom=document.createElement('a');zoom.className='game-picture-open';zoom.target='_blank';zoom.rel='noopener';zoom.hidden=true;img.after(zoom);
+const gtaHub=gamesHub&&gta?.mount(gamesHub.querySelector('.winterExampleBody')||gamesHub,'hub');
+const moreGamesHub=gamesHub&&window.ThinkFreelyMoreGames?.mount(gamesHub.querySelector('.winterExampleBody')||gamesHub);
+const gtaPreview=gta?.mount(root.querySelector('.winterExampleBody')||root,'preview');
+const gtaBoard=gta?.mount(boardExtra,'board');
 
 let selected=valid(params.get('sample'))?params.get('sample'):science?.has(requested)?requested:'winter';
 const select=document.getElementById('starterPicture');
@@ -629,6 +636,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
+ if(id===gtaId){const [name,alt]=gta.strings();return {prefix,error,name,alt,lang:['cs','sk'].includes(locale)?'cs':'en'};}
  if(id===gameId){const [name,alt]=game.strings();return {prefix,error,name,alt};}
  if(id===atmosphereId){const [name,alt]=atmosphere.strings();return {prefix,error,name,alt};}
  if(science?.has(id))return {prefix,error,...science.preview(id)};
@@ -641,7 +649,7 @@ function dictionary(){return Object.fromEntries(keys.map((key,i)=>[key,(copy[doc
 function link(example){
  const u=new URL('.',location.href);
  u.searchParams.set('lang',document.documentElement.lang);
- if(example){u.searchParams.set('example',selected);if(science?.has(selected))u.hash='art';}
+ if(example){u.searchParams.set('example',selected);if(science?.has(selected)||selected===gtaId||selected===gameId)u.hash='art';}
  else {if(selected!=='winter')u.searchParams.set('sample',selected);u.hash='winter-example';}
  if(selected===budgetId&&budgetCurrency!=='CZK')u.searchParams.set('currency',budgetCurrency);
  return u.href;
@@ -679,15 +687,20 @@ function render(){
  atmospherePreview(selected===atmosphereId);
  if(gameHub){
   hubSummary.textContent=locale==='cs'?'Herní angličtina':'Gaming English';
-  gameHub(true);
+  gameHub(true);gtaHub?.(true);moreGamesHub?.();
  }
- boardExtra.hidden=!(requested===gameId||requested===atmosphereId)||boardMessage!=='badge';
+ boardExtra.hidden=!(requested===gameId||requested===atmosphereId||requested===gtaId)||boardMessage!=='badge';
  atmosphereBoard(!boardExtra.hidden&&requested===atmosphereId);
  gameBoard(!boardExtra.hidden&&requested===gameId);
+ gamePreview(selected===gameId);
+ zoom.hidden=selected!==gameId&&selected!==gtaId;
+ if(!zoom.hidden){zoom.href=selected===gameId?game.src:gta.src;zoom.textContent=locale==='cs'?'Otevřít velkou mapu (nová karta)':'Open the full-size map (new tab)';}
+ gtaPreview?.(selected===gtaId);
+ gtaBoard?.(!boardExtra.hidden&&requested===gtaId);
  if(isScience){
   ['lead','words','draw','tell','ask'].forEach(key=>{root.querySelector('[data-winter="'+key+'"]').hidden=true;});
- }else if(selected===atmosphereId){
-  const c=atmosphere.strings();
+ }else if(selected===atmosphereId||selected===gtaId||selected===gameId){
+  const c=selected===gtaId?gta.strings():selected===gameId?game.strings():atmosphere.strings();
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{
    const el=root.querySelector('[data-winter="'+key+'"]');el.textContent=c[i+2];el.hidden=false;
   });
@@ -726,6 +739,7 @@ function render(){
   if(requested===objectRemixId&&boardMessage==='badge')tag.textContent=objectRemix[7];
   if(requested===triangleId&&boardMessage==='badge')tag.textContent=triangle[0]+' '+triangle[2]+(locale==='en'?' '+triangle[3]:'');
   if(requested===dogId&&boardMessage==='badge')tag.textContent=dog[2]+' '+dog[3];
+  if(requested===gtaId&&boardMessage==='badge'){const c=gta.strings();tag.lang=shown.lang;tag.textContent=c[2]+' '+c[4];}
   if(requested===gameId&&boardMessage==='badge'){const c=game.strings();tag.textContent=c[2]+' '+c[4];}
   if(requested===atmosphereId&&boardMessage==='badge'){const c=atmosphere.strings();tag.textContent=c[2]+' '+c[4];}
   if(requested==='solar-system'&&boardMessage==='badge'){const solar=solarCopy[locale]||solarCopy.en;tag.textContent=solar[2]+' '+solar[5];}
@@ -736,7 +750,7 @@ function render(){
  }
 }
 function openExample(){
- if(gamesHub&&(location.hash==='#gaming-english'||(legacyHub&&(location.hash==='#winter-example'||!location.hash)))){
+ if(gamesHub&&(location.hash==='#gaming-english'||(legacyHub&&!location.hash))){
   document.getElementById('first-lesson').open=true;gamesHub.open=true;
   requestAnimationFrame(()=>gamesHub.scrollIntoView({block:'start'}));
   return;
@@ -753,7 +767,7 @@ function showImage(){
  const dog=window.ThinkFreelyTalkingDog;
  if(selected===dogId){dog.preview(img,document.documentElement.lang);return;}
  dog.clear(img);
- const src=science?.has(selected)?science.preview(selected).src:selected===budgetId?budgetSrc:selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp'+(['summer','autumn'].includes(selected)?'?v=natural-scenes-1':'');
+ const src=science?.has(selected)?science.preview(selected).src:selected===budgetId?budgetSrc:selected===gtaId?gta.src:selected===gameId?game.src:selected===atmosphereId?atmosphere.src:selected===objectRemixId?'assets/examples/object-remix-board.webp':selected===triangleId?'assets/examples/triangle-board.svg':selected===photoId?'assets/examples/see-think-wonder-board.webp?v=2':selected==='clinic'?'assets/examples/clinic-board.webp?v=2':selected==='ocean'?'assets/examples/ocean-board.jpg':'assets/examples/'+selected+'-board.webp'+(['summer','autumn'].includes(selected)?'?v=natural-scenes-1':'');
  if(img.getAttribute('src')!==src)img.src=src;
 }
 select.addEventListener('change',()=>{
