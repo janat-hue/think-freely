@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const category='More games vocabulary';
+const extra=locale=>window.ThinkFreelyGameTranslations?.[locale]?.more;
 const packs=[
  ['🚌','Fortnite','https://www.epicgames.com/help/c-34254770/c-Trending_0/how-do-i-get-a-battle-bus-victory-royale-in-fortnite-a23351307',[
   ['Battle Bus','Autobus, ze kterého hráči na začátku seskakují.','The bus players jump from at the start.'],
@@ -39,25 +40,26 @@ function mount(parent){
  return ()=>{
   const language=document.documentElement.lang;
   if(last===language)return;
-  last=language;const cz=language==='cs';root.lang=cz?'cs':'en';
-  root.replaceChildren(make('h3',cz?'Slovíčka z dalších her':'Words from more games'),make('p',cz?'Vyber si hru, kterou znáš. Stejná slova často potkáš i jinde.':'Pick a game you know. You’ll often meet the same words elsewhere.'));
-  for(const [icon,title,url,rows] of packs){
+  last=language;const cz=language==='cs',local=extra(language);root.lang=cz||local?language:'en';
+  const t=(key,csText,enText)=>local?.[key]??(cz?csText:enText);
+  root.replaceChildren(make('h3',t('title','Slovíčka z dalších her','Words from more games')),make('p',t('intro','Vyber si hru, kterou znáš. Stejná slova často potkáš i jinde.','Pick a game you know. You’ll often meet the same words elsewhere.')));
+  for(const [pack,[icon,title,url,rows]] of packs.entries()){
    const details=make('details'),dl=make('dl');
    details.append(make('summary',icon+' '+title));
-   for(const [term,czDef,enDef] of rows){
-    const t=make('dt',term);t.lang='en';dl.append(t,make('dd',cz?czDef:enDef));
+   for(const [index,[term,czDef,enDef]] of rows.entries()){
+    const t=make('dt',term);t.lang='en';dl.append(t,make('dd',local?.definitions?.[pack]?.[index]??(cz?czDef:enDef)));
    }
-   const at=make('a',cz?'Oficiální zdroj':'Official source');at.href=url;at.target='_blank';at.rel='noopener noreferrer';
+   const at=make('a',t('source','Oficiální zdroj','Official source'));at.href=url;at.target='_blank';at.rel='noopener noreferrer';
    const p=make('p');p.append(at);details.append(dl,p);root.append(details);
   }
-  const task=make('details');task.append(make('summary',cz?'Minivýzva: Ke které hře se pokyn hodí?':'Mini challenge: Which game fits the instruction?'));
-  task.append(make('p',cz?'Vyber jeden pokyn. Které anglické slovo tě navedlo? Někdy může sedět i jiná hra.':'Pick one instruction. Which English word gave you a clue? More than one game may fit.'));
+  const task=make('details');task.append(make('summary',t('task','Minivýzva: Ke které hře se pokyn hodí?','Mini challenge: Which game fits the instruction?')));
+  task.append(make('p',t('clue','Vyber jeden pokyn. Které anglické slovo tě navedlo? Někdy může sedět i jiná hra.','Pick one instruction. Which English word gave you a clue? More than one game may fit.')));
   for(const i of [2,0,3,1]){
    const [icon,title,,,clue]=packs[i],answer=make('details'),prompt=make('summary',clue);
    prompt.lang='en';answer.append(prompt,make('p',icon+' '+title));task.append(answer);
   }
-  task.append(make('p',cz?'Zkus napsat vlastní pokyn a nech někoho hádat. Nemusíš žádnou z her spouštět.':'Write your own clue for someone to guess. You don’t need to open a game.'));
-  root.append(task,make('p',cz?'Kartičky najdeš v Objektech → Další hry · slovíčka.':'Find the cards in Objects → More games vocabulary.'));
+  task.append(make('p',t('extra','Zkus napsat vlastní pokyn a nech někoho hádat. Nemusíš žádnou z her spouštět.','Write your own clue for someone to guess. You don’t need to open a game.')));
+  root.append(task,make('p',t('cards','Kartičky najdeš v Objektech → Další hry · slovíčka.','Find the cards in Objects → More games vocabulary.')));
  };
 }
 const items={};let i=0;
@@ -68,7 +70,7 @@ for(const [,title,,rows] of packs)for(const [term] of rows){
 const catalogue=window.ThinkFreelyGalleryCatalogue,names=window.ThinkFreelyObjectLocales;
 if(catalogue)window.ThinkFreelyGalleryCatalogue=Object.freeze({...catalogue,...items});
 if(names)window.ThinkFreelyObjectLocales=Object.freeze({
- ...names,label:(key,fallback,locale=names.locale())=>key==='@'+category&&locale==='cs'?'Další hry · slovíčka':names.label(key,fallback,locale)
+ ...names,label:(key,fallback,locale=names.locale())=>key==='@'+category?(extra(locale)?.category||(locale==='cs'?'Další hry · slovíčka':fallback)):names.label(key,fallback,locale)
 });
 window.ThinkFreelyMoreGames=Object.freeze({mount,packs});
 })();

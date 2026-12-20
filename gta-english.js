@@ -50,8 +50,9 @@ const groups=[
 ];
 const cs=['GTA / GTA VI: Doruč zásilku','Kreslená mapa fiktivního města: garáž, obchod se zásilkou, uzavřený most a přístav. Na jihu vede druhý most.','Rozumíš pokynům, i když neznáš každé slovo?','Přečti si anglickou misi pod obrázkem. Co uděláš jako první?','Na tabuli posuň auto a balík. Vyznač cestu do přístavu.','Řekni nebo napiš jeden pokyn. Proč jsi zvolil/a tuhle trasu?','Co by se změnilo, kdyby byl severní most otevřený?'];
 const en=['GTA / GTA VI: Drop off the parcel','An illustrated fictional city map shows a garage, a shop with a parcel, a closed bridge and a marina. There is a second bridge to the south.','Can you follow the mission without knowing every word?','Read the mission below. What do you need to do first?','Move the car and parcel on the board. Mark your route to the marina.','Say or write one instruction. Why did you choose that route?','What would change if the north bridge were open?'];
-const lang=()=>['cs','sk'].includes(document.documentElement.lang)?'cs':'en';
-const strings=()=>lang()==='cs'?cs:en;
+const extra=(locale=document.documentElement.lang)=>window.ThinkFreelyGameTranslations?.[locale];
+const lang=()=>document.documentElement.lang==='cs'||extra()?document.documentElement.lang:'en';
+const strings=()=>extra()?.preview||(lang()==='cs'?cs:en);
 const instruction='Head to the shop and pick up the parcel. If the north bridge is closed, take the south bridge instead. Then drop off the parcel at the marina.';
 const make=(tag,t)=>{const el=document.createElement(tag);if(t)el.textContent=t;return el;};
 function mount(parent,kind){
@@ -61,40 +62,41 @@ function mount(parent,kind){
   root.hidden=!visible;
   if(!visible){for(const details of root.querySelectorAll('details'))details.open=false;return;}
   if(last===document.documentElement.lang)return;
-  last=document.documentElement.lang;const cz=lang()==='cs',s=strings();
+  last=document.documentElement.lang;const cz=lang()==='cs',s=strings(),local=extra()?.gta;
+  const t=(key,csText,enText)=>local?.[key]??(cz?csText:enText);
   root.lang=lang();
-  root.replaceChildren(make('h3',kind==='hub'?s[0]:cz?'Pokyny k misi':'Mission instructions'));
+  root.replaceChildren(make('h3',kind==='hub'?s[0]:t('instructions','Pokyny k misi','Mission instructions')));
   if(kind==='hub'){
-   const description=make('p',cz?'Vlastní městská mapa, krátká doručovací mise a slovníček pro starší hráče. Hru nepotřebuješ.':'An original city map, a short delivery mission and a glossary for older players. No game needed.');
+   const description=make('p',t('intro','Vlastní městská mapa, krátká doručovací mise a slovníček pro starší hráče. Hru nepotřebuješ.','An original city map, a short delivery mission and a glossary for older players. No game needed.'));
    const a=make('a');a.className='game-feature-link';a.href='?lang='+encodeURIComponent(document.documentElement.lang)+'&sample='+id+'#winter-example';
    const em=make('span','📦'),detail=make('span'),words=make('span','Head to · pick up · drop off');
    em.className='game-icon';em.setAttribute('aria-hidden','true');words.lang='en';
-   detail.append(make('strong',cz?'Otevřít misi a obrázek':'Open the mission and picture'),words);a.append(em,detail);root.append(description,a);
+   detail.append(make('strong',t('open','Otevřít misi a obrázek','Open the mission and picture')),words);a.append(em,detail);root.append(description,a);
   }else{
    const phrases=make('ul');phrases.className='game-phrases';
    for(const [i,t] of groups[1][2].slice(0,3).entries()){
     const item=make('li'),term=make('strong',t[0]);term.lang='en';item.append(term);
-    if(cz)item.append(make('span',['vydej se','vyzvedni','doruč'][i]));phrases.append(item);
+    const gloss=local?.phrases[i]||(cz?['vydej se','vyzvedni','doruč'][i]:'');if(gloss)item.append(make('span',gloss));phrases.append(item);
    }
    const p=make('p',instruction);p.lang='en';root.append(phrases,p);
    const answer=make('details');
-   answer.append(make('summary',cz?'Zkontroluj trasu až po vlastním pokusu':'Check your route after you try'),make('p',cz?'Nejprve vyzvedni balík v obchodě. Severní most je zavřený, proto jeď přes jižní a balík doruč do přístavu. Slovo if říká, kdy máš použít jižní most.':'Pick up the parcel at the shop first. The north bridge is closed, so cross the south bridge and drop off the parcel at the marina. The word if tells you when to use the south bridge.'));
+   answer.append(make('summary',t('answerTitle','Zkontroluj trasu až po vlastním pokusu','Check your route after you try')),make('p',t('answer','Nejprve vyzvedni balík v obchodě. Severní most je zavřený, proto jeď přes jižní a balík doruč do přístavu. Slovo if říká, kdy máš použít jižní most.','Pick up the parcel at the shop first. The north bridge is closed, so cross the south bridge and drop off the parcel at the marina. The word if tells you when to use the south bridge.')));
    root.append(answer);
-   const challenge=make('p',cz?'Navíc: Zkus spolužákovi napsat vlastní misi se slovy head to, pick up a drop off. Můžeš také vymyslet vtipný anglický název obchodu a vysvětlit slovní hříčku.':'Extra: Write your own mission for a classmate using head to, pick up and drop off. Or invent a funny English shop name and explain the pun.');
+   const challenge=make('p',t('extra','Navíc: Zkus spolužákovi napsat vlastní misi se slovy head to, pick up a drop off. Můžeš také vymyslet vtipný anglický název obchodu a vysvětlit slovní hříčku.','Extra: Write your own mission for a classmate using head to, pick up and drop off. Or invent a funny English shop name and explain the pun.'));
    root.append(challenge);
   }
   const bank=make('details');
-  bank.append(make('summary',cz?'Slovníček: GTA, GTA VI a herní chat':'Glossary: GTA, GTA VI and gaming chat'));
-  bank.append(make('p',cz?'Hlášky ze série, pokyny a běžný herní slang. Online výrazy nejsou příslibem funkcí GTA VI.':'Series terminology, instructions and common gaming slang. The online terms are not a list of GTA VI features.'));
-  for(const [czTitle,enTitle,rows] of groups){
+  bank.append(make('summary',t('glossary','Slovníček: GTA, GTA VI a herní chat','Glossary: GTA, GTA VI and gaming chat')));
+  bank.append(make('p',t('note','Hlášky ze série, pokyny a běžný herní slang. Online výrazy nejsou seznam funkcí GTA VI.','Series terminology, instructions and common gaming slang. The online terms are not a list of GTA VI features.')));
+  for(const [group,[czTitle,enTitle,rows]] of groups.entries()){
    const dl=make('dl');
-   for(const [term,czDef,enDef] of rows){
-    const t=make('dt',term);t.lang='en';dl.append(t,make('dd',cz?czDef:enDef));
+   for(const [index,[term,czDef,enDef]] of rows.entries()){
+    const t=make('dt',term);t.lang='en';dl.append(t,make('dd',local?.definitions?.[group]?.[index]??(cz?czDef:enDef)));
    }
-   bank.append(make('h4',cz?czTitle:enTitle),dl);
+   bank.append(make('h4',local?.groups[group]??(cz?czTitle:enTitle)),dl);
   }
-  const hint=make('p',cz?'Kartičky na tabuli: Objekty → GTA / GTA VI · slovíčka.':'Board cards: Objects → GTA / GTA VI vocabulary.');
-  const source=make('a',cz?'GTA VI: Vice City a Leonida (Rockstar Games)':'GTA VI: Vice City and Leonida (Rockstar Games)');
+  const hint=make('p',t('cards','Kartičky na tabuli: Objekty → GTA / GTA VI · slovíčka.','Board cards: Objects → GTA / GTA VI vocabulary.'));
+  const source=make('a',t('source','GTA VI: Vice City a Leonida (Rockstar Games)','GTA VI: Vice City and Leonida (Rockstar Games)'));
   source.href='https://www.rockstargames.com/VI';source.rel='noopener noreferrer';source.target='_blank';
   const foot=make('p');foot.append(source);
   bank.append(hint,foot);
@@ -125,9 +127,9 @@ for(const [, ,rows] of groups)for(const [term,czDef,enDef] of rows){
 if(catalogue)window.ThinkFreelyGalleryCatalogue=Object.freeze({...catalogue,...symbols});
 if(names)window.ThinkFreelyObjectLocales=Object.freeze({
  ...names,label:(key,fallback,locale=names.locale())=>{
-  if(key==='@'+category&&locale==='cs')return 'GTA / GTA VI · slovíčka';
+  if(key==='@'+category)return extra(locale)?.gta.category||(locale==='cs'?'GTA / GTA VI · slovíčka':fallback);
   return defs[key]?.term??names.label(key,fallback,locale);
  }
 });
-window.ThinkFreelyGta=Object.freeze({id,src,strings,mount,load,groups});
+window.ThinkFreelyGta=Object.freeze({id,src,strings,mount,load,groups,lang});
 })();

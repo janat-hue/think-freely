@@ -151,7 +151,8 @@ function mount(img){
   if(!visible){if(active){setPosition(start);step=0;feedback='';helper.open=false;} active=false;section.hidden=true;section.before(img);return;}
   if(!active){map.prepend(img);section.hidden=false;active=true;setPosition(start);}
   const locale=document.documentElement.lang;
-  section.lang=['cs','sk'].includes(locale)?'cs':'en';copy=text[section.lang];render();
+  const extra=window.ThinkFreelyGameTranslations?.[locale]?.live;
+  section.lang=extra||Object.hasOwn(text,locale)?locale:'en';copy=extra||text[section.lang];render();
  }
  return display;
 }

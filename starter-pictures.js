@@ -621,7 +621,7 @@ const atmosphereBoard=atmosphere?.supports(boardExtra)||(()=>{});
 const gameHub=gamesHub&&(game?.supports(gamesHub.querySelector('.winterExampleBody')||gamesHub,{hub:true})||(()=>{}));
 const gameBoard=game?.supports(boardExtra)||(()=>{});
 const gamePreview=game?.supports(root.querySelector('.winterExampleBody')||root)||(()=>{});
-const zoom=document.createElement('a');zoom.className='game-picture-open';zoom.target='_blank';zoom.rel='noopener';zoom.hidden=true;img.after(zoom);
+const zoom=document.createElement('a');zoom.id='starterPictureMapLink';zoom.className='game-picture-open';zoom.target='_blank';zoom.rel='noopener';zoom.hidden=true;img.after(zoom);
 const gtaHub=gamesHub&&gta?.mount(gamesHub.querySelector('.winterExampleBody')||gamesHub,'hub');
 const moreGamesHub=gamesHub&&window.ThinkFreelyMoreGames?.mount(gamesHub.querySelector('.winterExampleBody')||gamesHub);
 const gtaPlay=window.ThinkFreelyGtaPlay?.mount(img);
@@ -637,7 +637,7 @@ select.value=selected;
 function sample(locale,id){
  const [, ,prefix,error,words,names,alts]=gallery[locale]||gallery.en;
  const index=ids.indexOf(id);
- if(id===gtaId){const [name,alt]=gta.strings();return {prefix,error,name,alt,lang:['cs','sk'].includes(locale)?'cs':'en'};}
+ if(id===gtaId){const [name,alt]=gta.strings();return {prefix,error,name,alt,lang:gta.lang()};}
  if(id===gameId){const [name,alt]=game.strings();return {prefix,error,name,alt};}
  if(id===atmosphereId){const [name,alt]=atmosphere.strings();return {prefix,error,name,alt};}
  if(science?.has(id))return {prefix,error,...science.preview(id)};
@@ -657,13 +657,14 @@ function link(example){
 }
 function render(){
  const d=dictionary(),locale=document.documentElement.lang;
+ const gameTranslation=window.ThinkFreelyGameTranslations?.[locale];
  const [,label]=gallery[locale]||gallery.en;
  const ocean=oceanCopy[locale]||oceanCopy.en,market=marketCopy[locale]||marketCopy.en,clinic=clinicCopy[locale]||clinicCopy.en;
  const current=sample(locale,selected),budget=(budgetCopy[locale]||budgetCopy.en).map((text,index)=>index<7?budgetModel.text(text,budgetCurrency,locale):text);
  const finance=document.getElementById('finance-lesson'), financeLink=document.getElementById('openFinanceLesson');
  finance.hidden=selected!==budgetId;
  financeLink.textContent=budget[7];financeLink.href='rodinny-rozpocet.html?lang='+budget[8]+(budgetCurrency==='CZK'?'':'&currency='+budgetCurrency);
- for(const n of root.querySelectorAll('[data-winter]')){n.textContent=d[n.dataset.winter];n.hidden=false;}
+ for(const n of root.querySelectorAll('[data-winter]')){n.textContent=d[n.dataset.winter];n.hidden=false;n.removeAttribute('lang');}
  choice.textContent=label;
  for(let i=0;i<ids.length;i++)select.options[i].textContent=sample(locale,ids[i]).name;
  title.textContent=current.name; if(selected!==dogId)img.alt=current.alt;
@@ -687,7 +688,7 @@ function render(){
  document.getElementById('photoThinkingCredit').hidden=!isPhoto;
  atmospherePreview(selected===atmosphereId);
  if(gameHub){
-  hubSummary.textContent=locale==='cs'?'Herní angličtina':'Gaming English';
+  hubSummary.textContent=gameTranslation?.hub||(locale==='cs'?'Herní angličtina':'Gaming English');
   gameHub(true);gtaHub?.(true);moreGamesHub?.();
  }
  boardExtra.hidden=!(requested===gameId||requested===atmosphereId||requested===gtaId)||boardMessage!=='badge';
@@ -695,7 +696,7 @@ function render(){
  gameBoard(!boardExtra.hidden&&requested===gameId);
  gamePreview(selected===gameId);
  zoom.hidden=selected!==gameId&&selected!==gtaId;
- if(!zoom.hidden){zoom.href=selected===gameId?game.src:gta.src;zoom.textContent=locale==='cs'?'Otevřít velkou mapu (nová karta)':'Open the full-size map (new tab)';}
+ if(!zoom.hidden){zoom.href=selected===gameId?game.src:gta.src;zoom.textContent=gameTranslation?.zoom||(locale==='cs'?'Otevřít velkou mapu (nová karta)':'Open the full-size map (new tab)');}
  gtaPlay?.(selected===gtaId);
  gtaPreview?.(selected===gtaId);
  gtaBoard?.(!boardExtra.hidden&&requested===gtaId);
@@ -704,7 +705,7 @@ function render(){
  }else if(selected===gtaId&&gtaPlay){
   for(const key of ['words','draw','tell','ask'])root.querySelector('[data-winter="'+key+'"]').hidden=true;
   const lead=root.querySelector('[data-winter="lead"]');
-  lead.textContent=['cs','sk'].includes(locale)?'Chceš navrhnout vlastní trasu? Otevři si mapu na vlastní tabuli.':'Want to invent your own route? Open the map on your own board.';
+  lead.lang=gta.lang();lead.textContent=gameTranslation?.own||(locale==='cs'?'Chceš navrhnout vlastní trasu? Otevři si mapu na vlastní tabuli.':'Want to invent your own route? Open the map on your own board.');
  }else if(selected===atmosphereId||selected===gtaId||selected===gameId){
   const c=selected===gtaId?gta.strings():selected===gameId?game.strings():atmosphere.strings();
   ['lead','words','draw','tell','ask'].forEach((key,i)=>{

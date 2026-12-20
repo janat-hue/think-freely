@@ -91,7 +91,8 @@ function mount(anchor){
 const params=new URLSearchParams(location.search);
 const sample=document.getElementById('starterPicture');
 if(sample){
- const panel=mount(document.getElementById('winterExampleImage'));
+ // Anchor outside the movable preview image used by the GTA mini-mission.
+ const panel=mount(document.getElementById('starterPictureMapLink')||document.getElementById('winterExampleImage'));
  const show=()=>{panel.hidden=sample.value!=='soup';if(panel.hidden)panel.open=false;};
  sample.addEventListener('change',show);show();
 }
