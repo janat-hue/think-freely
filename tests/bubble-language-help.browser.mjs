@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {existsSync} from 'node:fs';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=fileURLToPath(new URL('../',import.meta.url));
+const base='https://think-freely-bubble-language.test/';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try {
+ const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+ const outbound=[];
+ await context.route('**/*',route=>{
+  const u=new URL(route.request().url()),path=root+(u.pathname==='/'?'index.html':u.pathname.slice(1));
+  if(u.origin!==new URL(base).origin||route.request().method()!=='GET'){outbound.push(u.origin);return route.abort();}
+  return existsSync(path)?route.fulfill({path}):route.fulfill({status:404,body:''});
+ });
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(7500);
+ await page.goto(base+'?lang=cs');
+ const id=name=>page.locator('#'+name);
+ if(await id('welcomeSkip').isVisible())await id('welcomeSkip').tap();
+ await id('createToggle').tap();
+ await id('galleryListenLanguage').selectOption('es');
+ await id('gallerySupportLanguage').selectOption('cs');
+ await id('boardTypeText').tap();
+ await id('addSpeechBubble').tap();
+ assert.ok(await id('speechBubbleDialog').isVisible());
+ const details=id('bubbleLanguageHelp'),target=id('bubblePracticeLanguage'),help=id('bubbleHelpLanguage'),topic=id('bubblePhraseTopic'),textarea=id('speechBubbleText');
+ assert.equal(await details.evaluate(e=>e.open),false);
+ await details.locator('summary').tap();
+ assert.equal(await target.inputValue(),'es');assert.equal(await help.inputValue(),'cs');
+ assert.equal(await details.locator('summary').textContent(),'Větná nápověda');
+ const phrases=id('bubblePhraseList').locator('button');
+ assert.equal(await phrases.count(),5);
+ assert.equal(await phrases.first().locator('strong').textContent(),'¡Hola!');
+ assert.equal(await phrases.first().locator('small').textContent(),'Ahoj!');
+ await phrases.first().tap();
+ assert.equal(await textarea.inputValue(),'¡Hola!');
+ await topic.selectOption('1');
+ const job=phrases.filter({hasText:'Soy la conserje de la escuela.'});
+ assert.equal(await job.locator('small').textContent(),'Jsem školnice.');
+ await job.tap();
+ assert.equal(await textarea.inputValue(),'¡Hola! Soy la conserje de la escuela.');
+ await id('saveSpeechBubble').tap();
+ const content=()=>page.evaluate(()=>state.boardItems?.at(-1)?.text);
+ assert.equal(await content(),'¡Hola! Soy la conserje de la escuela.');
+ await id('editSpeechBubble').tap();
+ assert.equal(await textarea.inputValue(),await content());
+ await details.locator('summary').tap();
+ for(const lang of ['cs','en','de','fr','es','sk','it','uk']){
+  await target.selectOption(lang);await topic.selectOption('3');
+  assert.equal(await phrases.count(),6);
+  assert.equal(await phrases.first().locator('strong').getAttribute('lang'),lang);
+  assert.ok((await phrases.first().locator('strong').textContent()).length>1);
+ }
+ await target.selectOption('es');await help.selectOption('none');
+ assert.equal(await phrases.first().locator('small').count(),0);
+ await help.selectOption('es');assert.equal(await phrases.first().locator('small').count(),0);
+ await help.selectOption('cs');await topic.selectOption('2');
+ await textarea.fill('Old text');await textarea.selectText();
+ await phrases.filter({hasText:'No entiendo.'}).tap();
+ assert.equal(await textarea.inputValue(),'No entiendo.');
+ await page.keyboard.press('Escape');
+ assert.equal(await content(),'¡Hola! Soy la conserje de la escuela.');
+ await id('editSpeechBubble').tap();
+ await details.locator('summary').tap();
+ await page.setViewportSize({width:320,height:568});
+ assert.ok(await details.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=window.innerWidth}));
+ await target.selectOption('es');await topic.selectOption('0');
+ await textarea.fill('a'.repeat(220));
+ await phrases.first().tap();
+ assert.match(await details.locator('[role=status]').textContent(),/příliš dlouhá/);
+ assert.equal((await textarea.inputValue()).length,220);
+ await page.keyboard.press('Escape');
+ assert.equal(await content(),'¡Hola! Soy la conserje de la escuela.');
+ assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
+ console.log('PASS Spanish/Czech example, all eight languages, translation controls, insertion, selected replacement, saved bubble, cancel and 320px layout');
+} finally {await browser.close()}
